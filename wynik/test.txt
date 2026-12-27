@@ -12,10 +12,10 @@ stuknięto Allow
 stuknięto Pair device with pairing code
 kod odczytany
 stuknięto Wpisz kod
-modul:  4180 u0_a209      pl.maciek.chlodnik          pl.maciek.chlodnik
- 4730 shell        chlodnik_modul              chlodnik_modul
- 4812 shell        sh                          sh -c ps -A -o PID,USER,NAME,ARGS | grep chlodnik
- 4815 shell        grep                        grep chlodnik
+modul:  4072 u0_a209      pl.maciek.chlodnik          pl.maciek.chlodnik
+ 4709 shell        chlodnik_modul              chlodnik_modul
+ 4773 shell        sh                          sh -c ps -A -o PID,USER,NAME,ARGS | grep chlodnik
+ 4776 shell        grep                        grep chlodnik
 
 adb_wifi po parowaniu: 0
 stuknięto Znajdź przyczynę
@@ -26,7 +26,12 @@ oom_adj grzałki 700
 <map>
     <int name="n:pl.test.hog" value="1" />
     <boolean name="watch" value="true" />
-    <string name="log">27.12 23:06  Uspokoiłem: Grzałka testowa (77% → 0%)</string>
+    <string name="log">27.12 23:14  Uspokoiłem: Grzałka testowa (72% → 0%)</string>
 </map>
  grzałka pid: 
-nie ma na ekranie: ^Włącz tryb chłodzenia$
+stuknięto Włącz tryb chłodzenia
+oszczędzanie po włączeniu: 1
+oszczędzanie po ostygnięciu: 0
+stuknięto Zamknij wszystko w tle
+moduł wrócił sam; adb_wifi: 0
+TEST ZALICZONY
