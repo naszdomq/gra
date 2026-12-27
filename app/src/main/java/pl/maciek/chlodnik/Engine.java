@@ -259,8 +259,16 @@ final class Engine {
     /** Łagodne zamknięcie (powiadomienia nadal przychodzą) i sprawdzenie, czy naprawdę pomogło. */
     private static void autofix(Context c, Report r) throws Exception {
         Map<String, Double> before = new HashMap<>();
+        long now0 = android.os.SystemClock.elapsedRealtime();
+        SEEN.values().removeIf(t -> now0 - t > 20 * 60_000L);
         for (Diagnoser.Cause x : r.causes) {
-            if (!x.auto || before.size() == 3) continue;
+            boolean again = false;
+            if (x.later) {
+                Long t = SEEN.putIfAbsent(x.pkg, now0);
+                again = t != null && now0 - t >= 150_000;
+            }
+            if (!(x.auto || again) || before.size() == 3) continue;
+            SEEN.remove(x.pkg);
             before.put(x.pkg, load(r, x.pkg));
             call(c, "kill", x.pkg);
         }
@@ -298,6 +306,8 @@ final class Engine {
             Link.ping(c);
         }
     }
+
+    private static final Map<String, Long> SEEN = new HashMap<>();
 
     private static double load(Report r, String pkg) {
         for (Diagnoser.App a : r.apps) if (pkg.equals(a.pkg)) return a.cpu;

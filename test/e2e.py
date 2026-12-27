@@ -95,6 +95,8 @@ sh('shell', 'input', 'keyevent', 'KEYCODE_HOME'); time.sleep(2)
 assert alive(), 'grzałka nie działa'
 print('oom_adj grzałki', sh('shell', 'cat', f'/proc/{alive()}/oom_score_adj'), flush=True)
 sh('shell', 'dumpsys', 'battery', 'set', 'temp', '421')
+time.sleep(25); assert alive(), 'zamknął świeżo opuszczoną apkę bez pytania'
+time.sleep(170); sh('shell', 'dumpsys', 'battery', 'set', 'temp', '425')
 ok = False
 for _ in range(30):
     time.sleep(2)

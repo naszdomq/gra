@@ -39,6 +39,8 @@ public final class Diagnoser {
         public double score;
         /** Można zamknąć samemu, bez pytania. */
         public boolean auto;
+        /** Świeżo opuszczona: zamknąć samemu dopiero, gdy grzeje także przy następnym sprawdzeniu. */
+        public boolean later;
         Cause(double score, String title, String why) { this.score = score; this.title = title; this.why = why; }
     }
 
@@ -68,6 +70,7 @@ public final class Diagnoser {
                 c.fix = Fix.STOP;
                 // 700 = apka, z której właśnie wyszedłeś; możesz chcieć do niej wrócić.
                 c.auto = !a.game && a.adj != 700;
+                c.later = !a.game && a.adj == 700;
             } else {
                 c = new Cause(Math.min(80, a.cpu), a.label + " działa w tle",
                         load + ". Może właśnie grać muzykę, nawigować albo coś pobierać, więc sam jej nie zamknę.");
