@@ -56,6 +56,7 @@ public class WatchService extends Service {
         nm.createNotificationChannel(new NotificationChannel("alert", "Przegrzanie", NotificationManager.IMPORTANCE_DEFAULT));
         startForeground(1, note("watch", "Pilnuję temperatury", "", null));
         getSystemService(PowerManager.class).addThermalStatusListener(getMainExecutor(), thermal);
+        Link.refresh(this, () -> shown = Integer.MIN_VALUE);
         registerReceiver(battery, new IntentFilter(Intent.ACTION_BATTERY_CHANGED));
         // Po restarcie telefonu moduł wraca sam, gdy tylko pojawi się znajome Wi-Fi.
         getSystemService(ConnectivityManager.class).registerNetworkCallback(
@@ -84,7 +85,8 @@ public class WatchService extends Service {
             return;
         }
         long now = SystemClock.elapsedRealtime();
-        if (busy || now - lastCheck < GAP) return;
+        // Podczas nagrywania i gry nie dokładamy pracy: pilnuje tego RecordService.
+        if (busy || RecordService.running || now - lastCheck < GAP) return;
         lastCheck = now;
         busy = true;
         Engine.check(this, true, r -> {
@@ -94,8 +96,9 @@ public class WatchService extends Service {
                 title = "Telefon się grzał";
                 text = r.note;
             } else if (!r.causes.isEmpty()) {
-                title = r.causes.get(0).title;
-                text = r.causes.get(0).why;
+                title = r.env.measured ? r.causes.get(0).title : "Telefon jest ciepły";
+                text = r.env.measured ? "" : "Możliwy trop: " + r.causes.get(0).title + ". ";
+                text += r.causes.get(0).why;
                 if (r.causes.get(0).fix == Diagnoser.Fix.STOP) stop = r.causes.get(0).pkg;
             } else return;
             if (title.equals(alerted)) return; // jedna przyczyna = jedno powiadomienie

@@ -34,6 +34,7 @@ import java.util.regex.Pattern;
 
 import pl.maciek.chlodnik.core.Diagnoser;
 import pl.maciek.chlodnik.core.Dumps;
+import pl.maciek.chlodnik.core.Lab;
 import pl.maciek.chlodnik.core.ProcSampler;
 
 /** Pomiar -> diagnoza -> naprawa -> ponowny pomiar, czy pomogło. */
@@ -44,7 +45,8 @@ final class Engine {
         List<Diagnoser.Cause> causes = new ArrayList<>();
         List<Diagnoser.Check> checks = new ArrayList<>();
         List<String> usage = new ArrayList<>();
-        String note = "";
+        String note = "", top = "";
+        long time = System.currentTimeMillis();
     }
 
     interface Done { void done(Report r); }
@@ -90,10 +92,13 @@ final class Engine {
             e.health = b.getIntExtra(BatteryManager.EXTRA_HEALTH, 0);
             e.cycles = b.getIntExtra("android.os.extra.CYCLE_COUNT", 0);
             double amp = Math.abs((double) c.getSystemService(BatteryManager.class).getLongProperty(BatteryManager.BATTERY_PROPERTY_CURRENT_NOW));
-            // Standard to mikroampery, ale część telefonów podaje miliampery.
-            amp /= amp < 20_000 ? 1e3 : 1e6;
-            double volt = b.getIntExtra(BatteryManager.EXTRA_VOLTAGE, 0) / 1000.0;
-            if (amp > 0 && amp < 15 && volt > 2 && volt < 10) e.watts = amp * volt;
+            // Telefony podają mikro- albo miliampery. Pewnie da się to rozpoznać tylko przy włączonym ekranie.
+            int unit = prefs(c).getInt("unit", 0);
+            if (unit == 0 && !e.charging && c.getSystemService(PowerManager.class).isInteractive()) {
+                unit = Lab.unit(amp);
+                if (unit != 0) prefs(c).edit().putInt("unit", unit).apply();
+            }
+            e.watts = Lab.watts(amp, unit, b.getIntExtra(BatteryManager.EXTRA_VOLTAGE, 0) / 1000.0);
         }
         try {
             e.refresh = Math.round(c.getSystemService(android.hardware.display.DisplayManager.class).getDisplay(0).getRefreshRate());
@@ -109,9 +114,8 @@ final class Engine {
             if (s != null) e.signal = s.getLevel();
         } catch (RuntimeException ignored) { }
         if (pm.isInteractive()) try {
-            // Suwak jasności: 0-255 na większości telefonów, na części OnePlusów więcej.
-            int v = Settings.System.getInt(c.getContentResolver(), Settings.System.SCREEN_BRIGHTNESS);
-            if (v <= 255) e.brightness = v * 100 / 255;
+            int v = Restore.brightness(c), max = Restore.maxBrightness();
+            if (v >= 0 && v <= max) e.brightness = v * 100 / max;
         } catch (Exception ignored) { }
         return e;
     }
@@ -140,6 +144,7 @@ final class Engine {
                 r.note = "Nie udało się zmierzyć apek: " + e.getMessage();
             }
         }
+        r.usage = Usage.suspects(c);
         r.causes = Diagnoser.diagnose(r.env, r.apps);
         return r;
     }
@@ -158,16 +163,16 @@ final class Engine {
         try {
             e.gpu = Integer.parseInt(call(c, "gpu").replaceAll("\\D", ""));
         } catch (Exception ignored) { }
-        e.gps = apps(c, Dumps.gps(dump(c, "location")));
+        e.gps = apps(c, Dumps.gps(dump(c, "location")), r);
         String cam = dump(c, "media.camera"), jobs = dump(c, "jobscheduler"), power = dump(c, "power"), tether = dump(c, "tethering");
-        if (!cam.isEmpty()) e.camera = apps(c, Dumps.camera(cam));
-        if (!jobs.isEmpty()) e.jobs = apps(c, Dumps.jobs(jobs));
+        if (!cam.isEmpty()) e.camera = apps(c, Dumps.camera(cam), r);
+        if (!jobs.isEmpty()) e.jobs = apps(c, Dumps.jobs(jobs), r);
         if (power.contains("Wake Locks")) {
             e.awake = new ArrayList<>();
             for (Map.Entry<Integer, Long> w : Dumps.wakeLocks(power).entrySet()) {
                 String[] p = w.getKey() < 10000 || w.getValue() < 120 ? null : c.getPackageManager().getPackagesForUid(w.getKey());
                 if (p == null || p[0].equals(c.getPackageName())) continue;
-                Diagnoser.App a = app(c, p[0], r.apps);
+                Diagnoser.App a = app(c, p[0], r);
                 a.cpu = w.getValue(); // tutaj: sekundy
                 e.awake.add(a);
             }
@@ -180,23 +185,22 @@ final class Engine {
         usage(c, Dumps.usage(use), r);
     }
 
-    private static List<Diagnoser.App> apps(Context c, Set<String> pkgs) {
+    private static List<Diagnoser.App> apps(Context c, Set<String> pkgs, Report r) {
         if (pkgs == null) return null;
         List<Diagnoser.App> l = new ArrayList<>();
-        for (String p : pkgs) l.add(app(c, p, new ArrayList<>()));
+        for (String p : pkgs) l.add(app(c, p, r));
         return l;
     }
 
-    private static Diagnoser.App app(Context c, String pkg, List<Diagnoser.App> known) {
+    private static Diagnoser.App app(Context c, String pkg, Report r) {
         Diagnoser.App a = new Diagnoser.App();
         boolean exists = info(c.getPackageManager(), pkg) != null;
         a.pkg = exists ? pkg : null;
         a.label = exists ? label(c, pkg) : pkg.equals("?") ? "system" : pkg;
         a.guarded = !exists || guards(c).contains(pkg) || systemOnly(c.getPackageManager(), pkg);
-        for (Diagnoser.App k : known) if (pkg.equals(k.pkg)) {
-            a.adj = k.adj;
-            a.foreground = k.foreground;
-        }
+        a.adj = 200; // stan nieznany: nie zakładamy, że apka jest bezczynna
+        a.foreground = pkg.equals(r.top);
+        for (Diagnoser.App k : r.apps) if (pkg.equals(k.pkg)) a.adj = k.adj;
         return a;
     }
 
@@ -247,6 +251,7 @@ final class Engine {
         String top = "";
         Matcher m = TOP.matcher(call(c, "dump", "activity activities"));
         if (m.find()) top = m.group(1);
+        r.top = top;
         r.apps = group(c, ProcSampler.decode(call(c, "sample", "" + ms)), top);
         r.env.measured = true;
     }
@@ -281,6 +286,19 @@ final class Engine {
         r.causes = Diagnoser.diagnose(r.env, r.apps);
     }
 
+    /** Lekki pomiar w trakcie gry: tylko procesor i grafika. */
+    static void sampleInto(Context c, Lab.Rec rec) {
+        try {
+            List<Diagnoser.App> l = group(c, ProcSampler.decode(call(c, "sample", "2000")), "");
+            rec.cpuRounds++;
+            for (Diagnoser.App a : l) rec.cpu.merge(a.label, a.cpu, Double::sum);
+            String g = call(c, "gpu").replaceAll("\\D", "");
+            if (!g.isEmpty()) { rec.gpuSum += Integer.parseInt(g); rec.gpuN++; }
+        } catch (Exception e) {
+            Link.ping(c);
+        }
+    }
+
     private static double load(Report r, String pkg) {
         for (Diagnoser.App a : r.apps) if (pkg.equals(a.pkg)) return a.cpu;
         return 0;
@@ -299,7 +317,10 @@ final class Engine {
                 call(c, "saver", "1");
                 Thread.sleep(500);
                 boolean on = c.getSystemService(PowerManager.class).isPowerSaveMode();
-                if (on) prefs(c).edit().putBoolean("saver", true).apply();
+                if (on) {
+                    prefs(c).edit().putBoolean("saver", true).putBoolean("watch", true).apply();
+                    try { WatchService.start(c); } catch (RuntimeException ignored) { } // pilnuje, żeby to potem wyłączyć
+                }
                 r.note = on ? "Tryb chłodzenia włączony. Wyłączę go, gdy bateria spadnie do 36,5°."
                             : "Telefon nie pozwolił włączyć oszczędzania. Podczas ładowania to normalne.";
             } else {
@@ -317,7 +338,8 @@ final class Engine {
             log(c, r.note);
             Thread.sleep(2500);
             r.env = env(c);
-            measure(c, r, 2500);
+            deep(c, r, 3000);
+            if (f == Diagnoser.Fix.STOP && load(r, pkg) > 5) r.note = label(c, pkg) + " dalej działa mimo zatrzymania. Zwykle uruchamia ją inna apka albo system.";
         } catch (Exception e) {
             r.note = "Nie udało się: " + e.getMessage();
         }
@@ -352,7 +374,7 @@ final class Engine {
 
     /** Wyłącza oszczędzanie, ale tylko jeśli włączyła je ta apka. */
     static void saverOffIfCool(Context c) {
-        if (!prefs(c).getBoolean("saver", false) || temp(c) > Diagnoser.COOL || !Link.ready) return;
+        if (!prefs(c).getBoolean("saver", false) || temp(c) > Diagnoser.COOL) return;
         prefs(c).edit().putBoolean("saver", false).apply();
         Context app = c.getApplicationContext();
         WORK.execute(() -> {
@@ -386,6 +408,7 @@ final class Engine {
                 a.label = pkg != null ? label(c, pkg) : shortName(base);
                 a.foreground = key.equals(top);
                 a.browser = web.contains(key);
+                a.game = ai != null && ai.category == ApplicationInfo.CATEGORY_GAME;
                 a.guarded = pkg == null || guard.contains(pkg) || systemOnly(pm, pkg);
                 m.put(key, a);
             }

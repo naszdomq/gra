@@ -6,5 +6,6 @@ public class Hog extends android.app.Activity {
         Thread t = new Thread(() -> { while (true) x++; });
         t.setDaemon(true);
         t.start();
+        startService(new android.content.Intent(this, Work.class));
     }
 }

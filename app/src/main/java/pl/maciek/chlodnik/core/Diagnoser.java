@@ -13,7 +13,7 @@ public final class Diagnoser {
         public String pkg, label;
         public double cpu;
         public int adj = 1000;
-        public boolean foreground, browser, guarded;
+        public boolean foreground, browser, guarded, game;
         /** Nic ważnego nie robi dla użytkownika (muzyka, nawigacja i rozmowa mają adj <= 250). */
         public boolean idle() { return !foreground && adj > 250; }
     }
@@ -52,22 +52,24 @@ public final class Diagnoser {
             String load = "Zajmuje " + Math.round(a.cpu) + "% jednego rdzenia procesora";
             Cause c;
             if (a.pkg == null || a.guarded) {
-                c = new Cause(a.cpu * 0.6, a.label + " mocno pracuje", load + ". " + systemHint(a));
+                c = new Cause(Math.min(70, a.cpu * 0.6), a.label + " mocno pracuje", load + ". " + systemHint(a));
             } else if (a.foreground && a.browser) {
-                c = new Cause(a.cpu * 0.8, "Ciężka strona w: " + a.label,
+                c = new Cause(Math.min(75, a.cpu * 0.8), "Ciężka strona w: " + a.label,
                         load + ". Zwykle winne są reklamy, wideo albo dużo otwartych kart. "
                         + "Ponowne uruchomienie zwalnia karty z pamięci. Niewysłane formularze przepadną.");
                 c.fix = Fix.RESTART_APP;
             } else if (a.foreground) {
-                c = new Cause(a.cpu * 0.7, a.label + " obciąża telefon",
+                c = new Cause(Math.min(75, a.cpu * 0.7), a.label + " obciąża telefon",
                         load + ". To apka, której teraz używasz.");
                 c.fix = e.charging || e.saver ? Fix.NONE : Fix.SAVER;
             } else if (a.idle()) {
-                c = new Cause(a.cpu * 1.5, a.label + " grzeje w tle", load + ", choć jej nie używasz.");
+                c = new Cause(Math.min(90, a.cpu * 1.5), a.label + (a.game ? " pracuje, choć jest zminimalizowana" : " grzeje w tle"),
+                        load + (a.game ? ". Jeśli trwa mecz, nie zatrzymuj jej." : ", choć nie ma jej na ekranie."));
                 c.fix = Fix.STOP;
-                c.auto = true;
+                // 700 = apka, z której właśnie wyszedłeś; możesz chcieć do niej wrócić.
+                c.auto = !a.game && a.adj != 700;
             } else {
-                c = new Cause(a.cpu, a.label + " działa w tle",
+                c = new Cause(Math.min(80, a.cpu), a.label + " działa w tle",
                         load + ". Może właśnie grać muzykę, nawigować albo coś pobierać, więc sam jej nie zamknę.");
                 c.fix = Fix.STOP;
             }
@@ -82,7 +84,7 @@ public final class Diagnoser {
             out.add(new Cause(e.hot() ? 55 : 25, "Ładowanie",
                     "Szybkie ładowanie samo grzeje baterię. Odłącz kabel albo odłóż telefon na czas ładowania."));
         if (e.mobile && e.signal >= 0 && e.signal <= 1) {
-            Cause c = new Cause(50, "Słaby zasięg",
+            Cause c = new Cause(e.hot() ? 50 : 15, "Słaby zasięg",
                     "Internet idzie przez sieć komórkową, a zasięg jest słaby. Modem nadaje wtedy z dużą mocą i grzeje nawet przy zwykłej przeglądarce.");
             c.fix = Fix.WIFI;
             out.add(c);
@@ -94,7 +96,7 @@ public final class Diagnoser {
         }
         if (out.isEmpty() && e.hot()) {
             Cause c = !e.measured
-                    ? new Cause(1, "Nie widzę jeszcze winnego", "Włącz pełny dostęp poniżej, żebym mógł sprawdzić inne apki.")
+                    ? new Cause(1, "Nie widzę jeszcze winnego", "Tu sprawdzam tylko podstawy. Zrób test 5 minut albo nagraj chwilę, w której telefon się grzeje.")
                     : new Cause(1, "Żadna apka nie wygląda na winną",
                         "Procesor pracuje na " + Math.round(sum) + "% jednego rdzenia. Możliwe: słońce, etui, albo ciepło, które jeszcze nie zeszło. "
                         + "Jeśli to wraca bez powodu, sprawdź stan baterii w ustawieniach.");
@@ -138,13 +140,9 @@ public final class Diagnoser {
             out.add(c);
         }
         if (e.health == 3 || e.health == 4 || e.health == 5 || e.health == 6) {
-            Cause c = new Cause(80, "Android zgłasza problem z baterią",
+            Cause c = new Cause(95, "Android zgłasza problem z baterią",
                     e.health == 3 ? "Bateria się przegrzewa. Odłącz ładowarkę i odłóż telefon w chłodne miejsce."
                             : "Tego nie naprawi żadna apka. Pokaż telefon w serwisie.");
-            c.fix = Fix.BATTERY;
-            out.add(c);
-        } else if (e.cycles >= 1000) {
-            Cause c = new Cause(e.hot() ? 24 : 12, "Bateria ma już dużo cykli", "Naliczono " + e.cycles + ". Zużyta bateria grzeje się bardziej przy tym samym obciążeniu.");
             c.fix = Fix.BATTERY;
             out.add(c);
         }
@@ -199,6 +197,7 @@ public final class Diagnoser {
         l.add(e.health == 0 || e.health == 1 ? none("Stan baterii") : new Check("Stan baterii",
                 (e.health == 2 ? "bez zgłoszonych usterek" : "zgłoszony problem") + (e.cycles > 0 ? ", cykle: " + e.cycles : ""),
                 e.health == 2 && e.cycles < 1000 ? 1 : 0));
+        if (!e.measured) l.removeIf(k -> k.state == -1);
         return l;
     }
 

@@ -38,6 +38,7 @@ public class PairService extends Service {
             show(note("Wpisz kod parowania", "6 cyfr z okienka w ustawieniach. Nie zamykaj go.", true));
         }));
         mdns.start();
+        ui.postDelayed(() -> { if (!busy) stopSelf(); }, 10 * 60_000L);
     }
 
     @Override
@@ -95,6 +96,7 @@ public class PairService extends Service {
 
     @Override
     public void onDestroy() {
+        ui.removeCallbacksAndMessages(null);
         try { mdns.stop(); } catch (RuntimeException ignored) { }
     }
 

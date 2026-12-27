@@ -63,7 +63,10 @@ final class Link {
         boolean ok = false;
         if (p(c).getInt("port", 0) > 0) try {
             ok = Daemon.VERSION.equals(call(c, 2500, "ping"));
-        } catch (Exception ignored) { }
+        } catch (java.net.ConnectException ignored) {
+        } catch (Exception slow) {
+            try { ok = Daemon.VERSION.equals(call(c, 6000, "ping")); } catch (Exception ignored) { }
+        }
         return ready = ok;
     }
 
@@ -87,6 +90,7 @@ final class Link {
     /** Łączy się z telefonem przez debugowanie bezprzewodowe, uruchamia moduł i rozłącza się. */
     static void startModule(Context c) throws Exception {
         if (ping(c)) return;
+        try { call(c, 2000, "quit"); } catch (Exception ignored) { }
         boolean switched = false;
         if (canSwitch(c) && Settings.Global.getInt(c.getContentResolver(), WIFI_ADB, 0) == 0) {
             Settings.Global.putInt(c.getContentResolver(), WIFI_ADB, 1);
@@ -147,6 +151,8 @@ final class Link {
             if (after != null) UI.post(after);
         });
     }
+
+    static boolean onWifi(Context c) { return !net(c).isEmpty(); }
 
     private static String net(Context c) {
         ConnectivityManager cm = c.getSystemService(ConnectivityManager.class);

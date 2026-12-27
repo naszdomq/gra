@@ -94,7 +94,8 @@ public final class Dumps {
     }
 
     public static boolean fiveG(String s) {
-        return Pattern.compile("nrState=CONNECTED").matcher(s).find();
+        int log = s.toLowerCase().indexOf("local log"); // dalej jest historia, nie stan obecny
+        return Pattern.compile("nrState=CONNECTED").matcher(log > 0 ? s.substring(0, log) : s).find();
     }
 
     public static final class Usage {

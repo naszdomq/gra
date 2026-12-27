@@ -19,7 +19,7 @@ import java.util.regex.Pattern;
  * Przyjmuje wyłącznie polecenia z listy poniżej, nie dowolne komendy.
  */
 public final class Daemon {
-    public static final String VERSION = "2";
+    public static final String VERSION = "3";
     private static final Pattern PKG = Pattern.compile("[A-Za-z]\\w*(\\.\\w+)+");
     private static final Pattern COMPONENT = Pattern.compile("[\\w.]+/[\\w.$]+");
     private static final Set<String> DUMPS = new HashSet<>(Arrays.asList(
@@ -30,16 +30,17 @@ public final class Daemon {
         byte[] key = Wire.unhex(System.getenv("CHLODNIK_KEY"));
         int port = Integer.parseInt(a[0]);
         File apk = new File(a[1]);
+        java.util.concurrent.ExecutorService pool = java.util.concurrent.Executors.newFixedThreadPool(4);
         try (ServerSocket ss = new ServerSocket(port, 8, InetAddress.getByAddress(new byte[]{127, 0, 0, 1}))) {
             ss.setSoTimeout(600_000);
             while (true) {
                 try {
                     Socket s = ss.accept();
-                    new Thread(() -> {
+                    pool.execute(() -> {
                         try (Socket c = s) {
                             Wire.serve(c, key, Daemon::handle);
                         } catch (Exception ignored) { }
-                    }).start();
+                    });
                 } catch (SocketTimeoutException ignored) { }
                 if (!apk.exists()) System.exit(0); // apkę odinstalowano lub zaktualizowano
             }
@@ -60,6 +61,17 @@ public final class Daemon {
             case "start":
                 if (!COMPONENT.matcher(c[1]).matches()) throw new Exception("zła nazwa");
                 return exec("am", "start", "-n", c[1]);
+            case "gameset": {
+                // Oficjalny tryb gier Androida: 60 klatek i 80% rozdzielczości. Nie dotyka samej gry.
+                String help = exec("cmd", "game", "help"), p = pkg(c[1]);
+                boolean custom = help.contains("custom");
+                exec("cmd", "game", "set", "--mode", custom ? "4" : "2", "--downscale", "0.8", "--fps", "60", p);
+                exec("cmd", "game", "mode", custom ? "custom" : "performance", p);
+                return exec("cmd", "game", "list-configs", p);
+            }
+            case "gamereset":
+                exec("cmd", "game", "mode", "standard", pkg(c[1]));
+                return exec("cmd", "game", "reset", c[1]);
             case "saver": return exec("cmd", "power", "set-mode", c[1].equals("1") ? "1" : "0");
             case "background":
                 exec("cmd", "appops", "set", pkg(c[1]), "RUN_ANY_IN_BACKGROUND", c[2].equals("1") ? "allow" : "ignore");

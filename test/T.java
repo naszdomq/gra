@@ -22,6 +22,19 @@ public class T {
     e.mobile=false; d=Diagnoser.diagnose(e,List.of()); ok(d.size()==1&&d.get(0).fix==Diagnoser.Fix.SAVER,"brak winnego");
     e.temp=30; ok(Diagnoser.diagnose(e,List.of()).isEmpty(),"chlodny = brak przyczyn");
 
+    ok(Lab.unit(900000)==1&&Lab.unit(420)==2&&Lab.unit(20000)==0,"jednostka pradu");
+    ok(Math.abs(Lab.watts(3000,1,4)-0.012)<1e-9,"maly prad to nie 12 W");
+    var A=Collections.nCopies(30,1.0);var B=Collections.nCopies(30,3.0);var C=Collections.nCopies(30,0.4);
+    var j=Lab.judge(A,B,A,C,A); ok(j.get(0).startsWith("!")&&j.get(1).startsWith("!")&&!j.get(2).startsWith("!"),"proba: ekran i siec "+j);
+    j=Lab.judge(A,A,A,A,A); ok(j.stream().noneMatch(q->q.startsWith("!")),"proba: nic nie odstaje");
+    j=Lab.judge(B,B,B,List.of(),List.of()); ok(j.stream().anyMatch(q->q.contains("pracuje w środku")),"proba: praca w srodku");
+    var ld=new Lab.Ladder(); ok(ld.step(39.5,0)==0&&ld.step(39.5,61000)==1&&ld.step(38.5,70000)==1&&ld.step(37,80000)==1&&ld.step(37,261000)==0,"stopnie chlodzenia");
+    ok(new Lab.Ladder().step(45.2,0)==4,"45 stopni od razu");
+    var rc=new Lab.Rec(); for(int k=0;k<200;k++) rc.add(k*5000L,36+k*0.03,5,"WR",false,true,1,50);
+    ok(rc.verdict("WR").toString().contains("samej gry")&&rc.verdict("WR").toString().contains("Słaby zasięg"),"raport z gry "+rc.verdict("WR"));
+    var gm=a("gra",150,700,false,false,false);gm.game=true; e.temp=41; ok(!Diagnoser.diagnose(e,List.of(gm)).get(0).auto,"gry nie zamyka sam");
+    ok(!Diagnoser.diagnose(e,List.of(a("x",60,700,false,false,false))).get(0).auto,"swiezo opuszczonej nie zamyka sam");
+    var cy=new Diagnoser.Env();cy.temp=41;cy.cycles=1500;cy.health=2; ok(Diagnoser.diagnose(cy,List.of()).get(0).title.contains("Nie widzę"),"cykle nie sa wina");
     // moduł uprawnień: poprawny klucz, zły klucz, polecenie spoza listy
     byte[] key=new byte[32]; key[3]=7; byte[] bad=new byte[32]; int port=47999;
     var pb=new ProcessBuilder("java","-cp",System.getProperty("java.class.path"),"pl.maciek.chlodnik.core.Daemon",""+port,"/tmp/t").inheritIO();

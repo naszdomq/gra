@@ -28,13 +28,45 @@ def alive(): return sh('shell', 'pidof', 'pl.test.hog').strip()
 sh('shell', 'settings', 'put', 'global', 'hide_error_dialogs', '1')
 time.sleep(60)  # niech emulator skończy rozruch
 sh('logcat', '-c')
-for a in ['app/build/outputs/apk/release/app-release.apk', 'hog/build/outputs/apk/debug/hog-debug.apk']:
+for a in ['app/build/outputs/apk/release/app-release.apk', 'hog/build/outputs/apk/debug/hog-debug.apk', 'hog/build/outputs/apk/gra/hog-gra.apk']:
     print(sh('install', '-r', a, check=True), flush=True)
 sh('shell', 'pm', 'grant', P, 'android.permission.POST_NOTIFICATIONS')
 sh('shell', 'dumpsys', 'deviceidle', 'whitelist', '+' + P)
 sh('shell', 'am', 'start', '-W', '-n', P + '/.MainActivity'); time.sleep(4); shot('1-start')
+# --- bez Wi-Fi i bez pełnego dostępu ---
+def app(): sh('shell', 'am', 'start', '-n', P + '/.MainActivity'); time.sleep(3)
+def up():
+    for _ in range(4): sh('shell', 'input', 'swipe', '500', '600', '500', '2200', '150')
+    time.sleep(1)
+G = 'pl.test.hog.gra'
+sh('shell', 'appops', 'set', P, 'GET_USAGE_STATS', 'allow'); sh('shell', 'appops', 'set', P, 'WRITE_SETTINGS', 'allow')
+sh('shell', 'svc', 'wifi', 'disable'); sh('shell', 'dumpsys', 'battery', 'unplug')
+sh('shell', 'settings', 'put', 'system', 'screen_brightness_mode', '0'); sh('shell', 'settings', 'put', 'system', 'screen_brightness', '200')
+app(); up(); tap('^Znajdź przyczynę$'); time.sleep(4); shot('1b-bez-dostepu')
+u = ui(); assert 'apek nie zmierzyłem' in u and 'Najbardziej prawdopodobna' not in u, u
+sh('shell', 'su', '0', 'am', 'start', '-n', P + '/.TestActivity', '--ei', 'speed', '5'); time.sleep(3); tap('^Zacznij$'); time.sleep(8); shot('1c-test')
+for _ in range(30):
+    if 'Włącz tryb samolotowy' in ui(): break
+    time.sleep(2)
+shot('1d-samolot'); sh('shell', 'cmd', 'connectivity', 'airplane-mode', 'enable')
+for _ in range(30):
+    if 'Wyłącz tryb samolotowy' in ui(): break
+    time.sleep(2)
+sh('shell', 'cmd', 'connectivity', 'airplane-mode', 'disable'); time.sleep(20); shot('1e-wynik')
+assert 'Wynik testu' in ui(), ui(); tap('^Wróć$')
+low = lambda: sh('shell', 'settings', 'get', 'global', 'low_power').strip()
+bri = lambda: int(sh('shell', 'settings', 'get', 'system', 'screen_brightness').strip())
+app(); up(); tap('^Graj: ', scroll=True); time.sleep(8); shot('1f-gra'); b1 = bri()
+print('jasność w grze', b1, flush=True); assert b1 == 160, b1
+sh('shell', 'dumpsys', 'battery', 'set', 'temp', '415'); time.sleep(140); b2 = bri(); print('jasność przy 41,5°', b2, flush=True); assert b2 < b1, b2
+app(); up(); shot('1g'); tap('^Zakończ i pokaż raport$', scroll=True); time.sleep(4); up(); shot('1h-raport')
+print('jasność po grze', bri(), flush=True); assert bri() == 200
+assert 'Raport z nagrania' in prefs() or 'session' in prefs(); print(prefs(), flush=True)
+sh('shell', 'am', 'force-stop', G); sh('shell', 'dumpsys', 'battery', 'set', 'temp', '250')
+sh('shell', 'svc', 'wifi', 'enable'); time.sleep(12); app(); up()
+# --- pełny dostęp ---
 sh('shell', 'settings', 'put', 'global', 'development_settings_enabled', '1')
-tap('^Połącz$'); time.sleep(3); shot('2-opcje')
+tap('^Połącz$', scroll=True); time.sleep(3); shot('2-opcje')
 tap('^Wireless debugging$', tries=14, scroll=True); time.sleep(2); shot('2b')
 if 'Pair device with pairing code' not in ui():
     tap('^(Use wireless debugging|OFF|Off)$'); time.sleep(2)
@@ -52,7 +84,7 @@ print('adb_wifi po parowaniu:', sh('shell', 'settings', 'get', 'global', 'adb_wi
 sh('shell', 'am', 'start', '-n', P + '/.MainActivity'); time.sleep(4); shot('4-polaczony')
 for d in ['thermalservice', 'power', 'location', 'jobscheduler', 'media.camera', 'tethering', 'batterystats --usage', 'telephony.registry']:
     open('wynik/dump-' + d.split()[0] + '.txt', 'w').write(sh('shell', 'dumpsys', *d.split())[:150000])
-tap('^Znajdź przyczynę$'); time.sleep(25); shot('5-pomiar')
+up(); tap('^(Znajdź przyczynę|Sprawdź ponownie)$'); time.sleep(25); shot('5-pomiar')
 u = ui(); assert 'Co pracuje teraz' in u, u
 sh('shell', 'input', 'swipe', '500', '1900', '500', '500', '300'); time.sleep(1); shot('5b-lista')
 sh('shell', 'input', 'swipe', '500', '1900', '500', '500', '300'); time.sleep(1); shot('5c-lista')
@@ -73,7 +105,6 @@ sh('shell', 'cmd', 'statusbar', 'collapse')
 sh('shell', 'am', 'start', '-n', P + '/.MainActivity'); time.sleep(2); shot('7-po')
 sh('shell', 'input', 'swipe', '500', '600', '500', '2200', '200'); sh('shell', 'input', 'swipe', '500', '600', '500', '2200', '200'); time.sleep(1); shot('7a-przyczyna')
 tap('^Włącz tryb chłodzenia$', scroll=True); time.sleep(12); shot('7b-chlodzenie')
-low = lambda: sh('shell', 'settings', 'get', 'global', 'low_power').strip()
 print('oszczędzanie po włączeniu:', low(), flush=True); assert low() == '1'
 sh('shell', 'dumpsys', 'battery', 'set', 'temp', '300'); time.sleep(6)
 print('oszczędzanie po ostygnięciu:', low(), flush=True); assert low() == '0'
@@ -82,6 +113,13 @@ assert 'Zamknąłem apki' in prefs(), prefs()
 crash = [l for l in sh('logcat', '-d', '-b', 'crash').splitlines() if P in l]
 assert not crash, crash
 assert ok and not alive(), 'nie zamknął grzałki'
+# Gra z pełnym dostępem i limitem klatek
+app(); up(); tap('^60 klatek', tries=12, scroll=True); up(); tap('^Graj: ', scroll=True); time.sleep(80)
+print('tryb gier:', sh('shell', 'cmd', 'game', 'list-configs', G), flush=True); cfg = sh('shell', 'cmd', 'game', 'list-configs', G)
+assert '60' in cfg, cfg
+app(); up(); tap('^Zakończ i pokaż raport$', scroll=True); time.sleep(6); up(); shot('7c-raport'); print(prefs(), flush=True)
+print('po grze:', sh('shell', 'cmd', 'game', 'list-configs', G), flush=True)
+sh('shell', 'am', 'force-stop', G)
 # Restart modułu bez udziału człowieka, jak po ponownym uruchomieniu telefonu.
 sh('shell', 'su 0 pkill -f chlodnik_modul'); time.sleep(2)
 assert 'chlodnik_modul' not in sh('shell', 'ps -A'), 'moduł nadal działa'

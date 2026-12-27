@@ -66,6 +66,7 @@ public class MainActivity extends Activity {
         super.onStart();
         registerReceiver(battery, new IntentFilter(Intent.ACTION_BATTERY_CHANGED));
         if (Engine.prefs(this).getBoolean("watch", false)) WatchService.start(this);
+        if (!RecordService.running && Restore.pending(this)) Link.WORK.execute(() -> Restore.all(this));
         render();
         Link.auto(this, this::render);
     }
@@ -88,7 +89,7 @@ public class MainActivity extends Activity {
         if (busy) return;
         busy = true;
         check.setEnabled(false);
-        check.setText("Badam telefon, ok. 15 s…");
+        check.setText(Link.ready ? "Badam telefon, ok. 15 s…" : "Sprawdzam podstawy…");
         j.run(r -> {
             busy = false;
             if (isDestroyed()) return;
@@ -102,16 +103,22 @@ public class MainActivity extends Activity {
     private void render() {
         body.removeAllViews();
         boolean ready = Link.ready;
-        if (!ready) setup();
         Engine.Report r = Engine.last;
         if (r != null) {
+            long age = (System.currentTimeMillis() - r.time) / 60_000;
+            if (age >= 5) body.addView(text("Wynik sprzed " + age + " min. Sprawdź ponownie.", 14, WARMC, false), gap(14));
+            if (!r.env.measured) {
+                LinearLayout q = card(WARMC);
+                q.addView(text("To tylko podstawy, apek nie zmierzyłem", 18, TEXT, true));
+                q.addView(text("Bez pełnego dostępu Android tego nie pokazuje. Dokładniej sprawdzisz testem 5 minut albo nagraniem. Oba działają na LTE.", 15, DIM, false), gap(4));
+            }
             if (!r.note.isEmpty()) card(COLD).addView(text(r.note, 16, TEXT, false));
             if (r.causes.isEmpty()) {
                 LinearLayout c = card(0);
                 c.addView(text(r.env.measured ? "Nic teraz nie grzeje telefonu" : "Nie widzę przyczyny", 19, TEXT, true));
                 if (r.env.measured) c.addView(text("Sprawdź w chwili, gdy telefon jest ciepły, albo włącz strażnika.", 15, DIM, false));
             }
-            for (int i = 0; i < Math.min(4, r.causes.size()); i++) cause(r.causes.get(i), i == 0, ready);
+            for (int i = 0; i < Math.min(4, r.causes.size()); i++) cause(r.causes.get(i), i == 0, ready, r.env.measured);
             if (!r.apps.isEmpty()) {
                 LinearLayout c = card(0);
                 c.addView(text("Co pracuje teraz", 17, TEXT, true));
@@ -122,13 +129,32 @@ public class MainActivity extends Activity {
                 }
             }
         }
+        String test = Engine.prefs(this).getString("test", ""), session = Engine.prefs(this).getString("session", "");
+        if (!session.isEmpty()) report("Raport z nagrania", session);
+        if (!test.isEmpty()) report("Wynik testu 5 minut", test);
+        game();
+        LinearLayout lab = card(0);
+        lab.addView(text("Szukaj bez Wi-Fi", 19, TEXT, true));
+        lab.addView(text("Test mierzy, ile prądu bierze ekran, sieć i reszta telefonu. Nagranie sprawdza zwykłe używanie, np. przeglądarkę.", 15, DIM, false), gap(4));
+        lab.addView(button("Test 5 minut", false, v -> startActivity(new Intent(this, TestActivity.class))), gap(12));
+        if (!RecordService.running) lab.addView(button("Nagrywaj, co grzeje", false, v -> { RecordService.start(this, null); body.postDelayed(this::render, 500); }), gap(4));
+        else if (RecordService.gameLabel == null) lab.addView(button("Zakończ nagranie", true, v -> stopRecord()), gap(4));
+        if (!Usage.granted(this)) need(lab, "Zezwól na dostęp do użycia, żebym wiedział, która apka jest na ekranie i co działa w tle.", Settings.ACTION_USAGE_ACCESS_SETTINGS, false);
+        if (!ready) setup();
+        if (r != null && !r.env.measured && !r.usage.isEmpty()) {
+            LinearLayout u = card(0);
+            u.addView(text("Co działało w tle przez dobę", 17, TEXT, true));
+            u.addView(text("To podejrzani, nie dowód. Nieużywaną apkę zatrzymaj w ustawieniach.", 13, DIM, false));
+            for (String x : r.usage) u.addView(text(x, 15, TEXT, false), gap(6));
+            u.addView(button("Otwórz listę apek", false, v -> open(new Intent(Settings.ACTION_MANAGE_APPLICATIONS_SETTINGS))), gap(12));
+        }
         if (r != null && r.env.measured && !r.usage.isEmpty()) {
             LinearLayout u = card(0);
             u.addView(text("Co zużyło prąd od ostatniego ładowania", 17, TEXT, true));
             u.addView(text("Szacunek Androida. Pokazuje też to, co grzało wcześniej.", 13, DIM, false));
             for (String x : r.usage) u.addView(text(x, 15, TEXT, false), gap(6));
         }
-        if (r != null && r.env.measured) {
+        if (r != null) {
             LinearLayout u = card(0);
             u.addView(text("Wszystko, co sprawdziłem", 17, TEXT, true));
             for (Diagnoser.Check k : r.checks) {
@@ -136,7 +162,7 @@ public class MainActivity extends Activity {
                         k.state == 0 ? WARMC : k.state == 1 ? TEXT : DIM, false);
                 u.addView(t, gap(6));
             }
-            u.addView(button("Zamknij wszystko w tle", false, v -> work(d -> Engine.killAll(this, d))), gap(14));
+            if (ready) u.addView(button("Zamknij wszystko w tle", false, v -> work(d -> Engine.killAll(this, d))), gap(14));
         }
         LinearLayout c = card(0);
         c.addView(toggle("Strażnik temperatury", "watch", false, on -> {
@@ -148,7 +174,7 @@ public class MainActivity extends Activity {
         }));
         c.addView(text("Od 39° sam szuka winnego.", 14, DIM, false));
         c.addView(toggle("Sam zamykaj winne apki w tle", "autofix", true, on -> { }), gap(12));
-        c.addView(text("Nie rusza telefonu, SMS-ów, budzika, muzyki ani apki, której używasz.", 14, DIM, false));
+        c.addView(text("Nie rusza telefonu, SMS-ów, budzika, muzyki, gier ani apki, której używasz. Wymaga pełnego dostępu.", 14, DIM, false));
 
         for (String pkg : Engine.prefs(this).getStringSet("restricted", new HashSet<>())) {
             LinearLayout x = card(0);
@@ -163,9 +189,83 @@ public class MainActivity extends Activity {
         }
     }
 
-    private void cause(Diagnoser.Cause x, boolean first, boolean ready) {
+    private void report(String title, String s) {
+        String[] l = s.split("\n");
+        LinearLayout c = card(COLD);
+        c.addView(text(title, 19, TEXT, true));
+        c.addView(text(l[0], 13, DIM, false));
+        for (int i = 1; i < l.length; i++) if (l[i].length() > 1) {
+            boolean w = l[i].startsWith("!");
+            c.addView(text((w ? "!  " : "") + l[i].substring(1), 15, w ? WARMC : TEXT, false), gap(8));
+        }
+    }
+
+    private void need(LinearLayout c, String why, String action, boolean pkg) {
+        c.addView(text(why + " Jeśli przełącznik jest szary: Informacje o apce Chłodnik → trzy kropki → Zezwól na ustawienia z ograniczeniami.", 14, WARMC, false), gap(12));
+        c.addView(button("Zezwól", false, v -> open(pkg ? new Intent(action, Uri.parse("package:" + getPackageName())) : new Intent(action))), gap(6));
+    }
+
+    private void stopRecord() {
+        startService(new Intent(this, RecordService.class).putExtra("stop", true));
+        body.postDelayed(() -> { render(); scroll.smoothScrollTo(0, 0); }, 1500);
+    }
+
+    private void game() {
+        LinearLayout c = card(PINK);
+        c.addView(text("Tryb gry", 22, TEXT, true));
+        java.util.List<android.content.pm.ApplicationInfo> games = new java.util.ArrayList<>();
+        for (android.content.pm.ApplicationInfo a : getPackageManager().getInstalledApplications(0))
+            if ((a.category == android.content.pm.ApplicationInfo.CATEGORY_GAME || a.packageName.startsWith("com.riotgames."))
+                    && getPackageManager().getLaunchIntentForPackage(a.packageName) != null) games.add(a);
+        if (games.isEmpty()) {
+            c.addView(text("Nie widzę żadnej gry na tym telefonie.", 15, DIM, false), gap(4));
+            return;
+        }
+        String saved = Engine.prefs(this).getString("game", ""), g = null;
+        for (android.content.pm.ApplicationInfo a : games) if (a.packageName.equals(saved)) g = saved;
+        if (g == null) for (android.content.pm.ApplicationInfo a : games) if (a.packageName.contains("wildrift")) g = a.packageName;
+        if (g == null) g = games.get(0).packageName;
+        String pick = g;
+        if (RecordService.running && RecordService.gameLabel != null) {
+            c.addView(text("Trwa: " + RecordService.gameLabel, 16, TEXT, false), gap(4));
+            c.addView(button("Zakończ i pokaż raport", true, v -> stopRecord()), gap(12));
+            return;
+        }
+        c.addView(text("Ściemnia ekran, gdy bateria się nagrzewa, ostrzega przed przegrzaniem i po grze mówi, co grzało. Potem przywraca ustawienia.", 15, DIM, false), gap(4));
+        c.addView(button("Graj: " + Engine.label(this, pick), true, v -> play(pick)), gap(12));
+        if (games.size() > 1) c.addView(button("Wybierz inną grę", false, v -> {
+            String[] n = new String[games.size()];
+            for (int i = 0; i < n.length; i++) n[i] = Engine.label(this, games.get(i).packageName);
+            new android.app.AlertDialog.Builder(this).setItems(n, (d, i) -> {
+                Engine.prefs(this).edit().putString("game", games.get(i).packageName).apply();
+                render();
+            }).show();
+        }), gap(4));
+        if (Link.ready) {
+            c.addView(toggle("60 klatek i 80% rozdzielczości", "strong", false, on -> { }), gap(12));
+            c.addView(text("Chłodzi najmocniej. Używa trybu gier Androida i nie rusza plików gry, ale Riot nigdzie tego wprost nie zatwierdza. Najbezpieczniej ustawić to samo w opcjach gry.", 14, DIM, false));
+        }
+        if (!Settings.System.canWrite(this)) need(c, "Zezwól na zmianę ustawień, żebym mógł ściemniać ekran.", Settings.ACTION_MANAGE_WRITE_SETTINGS, true);
+    }
+
+    private void play(String g) {
+        if (busy) return;
+        busy = true;
+        Link.WORK.execute(() -> {
+            String err = RecordService.strong(this, g);
+            runOnUiThread(() -> {
+                busy = false;
+                if (!err.isEmpty()) android.widget.Toast.makeText(this, err, android.widget.Toast.LENGTH_LONG).show();
+                RecordService.start(this, g);
+                Intent i = getPackageManager().getLaunchIntentForPackage(g);
+                if (i != null) open(i);
+            });
+        });
+    }
+
+    private void cause(Diagnoser.Cause x, boolean first, boolean ready, boolean measured) {
         LinearLayout c = card(first ? PINK : 0);
-        if (first) c.addView(text("Najbardziej prawdopodobna przyczyna", 13, PINK, true));
+        if (first) c.addView(text(measured ? "Najbardziej prawdopodobna przyczyna" : "Możliwy trop", 13, PINK, true));
         c.addView(text(x.title, first ? 22 : 18, TEXT, true));
         c.addView(text(x.why, 15, DIM, false), gap(4));
         switch (x.fix) {
@@ -203,9 +303,9 @@ public class MainActivity extends Activity {
 
     private void setup() {
         LinearLayout c = card(WARMC);
-        c.addView(text("Włącz pełny dostęp", 19, TEXT, true));
+        c.addView(text("Pełny dostęp (dokładniejszy)", 19, TEXT, true));
         if (Link.paired(this)) {
-            c.addView(text("Telefon jest już sparowany. Włącz Wi-Fi i naciśnij Uruchom.", 15, DIM, false), gap(4));
+            c.addView(text("Telefon jest już sparowany. Po restarcie połącz się na chwilę z Wi-Fi lub hotspotem i naciśnij Uruchom.", 15, DIM, false), gap(4));
             c.addView(button("Uruchom", true, v -> work(d -> Link.WORK.execute(() -> {
                 String err = null;
                 try {
@@ -223,7 +323,7 @@ public class MainActivity extends Activity {
             c.addView(button("Sparuj od nowa", false, v -> pair()), gap(4));
             return;
         }
-        c.addView(text("Jednorazowo, bez innych apek. Potrzebne jest Wi-Fi.\n\n"
+        c.addView(text("Widzi każdą apkę i sam ją zamyka. Na chwilę potrzebne jest Wi-Fi: wystarczy hotspot z innego telefonu, potem wracasz na LTE. Po restarcie telefonu trzeba to włączyć ponownie, ale już bez kodu.\n\n"
                 + "1. Ustawienia → Informacje o urządzeniu → Wersja: stuknij 7 razy w numer kompilacji.\n"
                 + "2. Wróć tu i naciśnij Połącz. Otworzą się Opcje programisty.\n"
                 + "3. Włącz i otwórz Debugowanie bezprzewodowe, potem „Sparuj urządzenie za pomocą kodu”.\n"
@@ -232,6 +332,11 @@ public class MainActivity extends Activity {
     }
 
     private void pair() {
+        if (!Link.onWifi(this)) {
+            android.widget.Toast.makeText(this, "Najpierw połącz się z Wi-Fi albo z hotspotem innego telefonu", android.widget.Toast.LENGTH_LONG).show();
+            open(new Intent(Settings.Panel.ACTION_WIFI));
+            return;
+        }
         PairService.start(this);
         android.os.Bundle b = new android.os.Bundle();
         b.putString(":settings:fragment_args_key", "toggle_adb_wireless");

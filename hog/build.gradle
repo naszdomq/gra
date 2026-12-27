@@ -2,5 +2,6 @@ plugins { id 'com.android.application' }
 android {
     namespace 'pl.test.hog'
     compileSdk 35
-    defaultConfig { applicationId 'pl.test.hog'; minSdk 30; targetSdk 34; versionCode 1; versionName '1' }
+    defaultConfig { applicationId 'pl.test.hog'; minSdk 30; targetSdk 34; versionCode 1; versionName '1'; manifestPlaceholders = [kat: 'productivity'] }
+    buildTypes { gra { initWith debug; applicationIdSuffix '.gra'; manifestPlaceholders = [kat: 'game']; signingConfig signingConfigs.debug } }
 }

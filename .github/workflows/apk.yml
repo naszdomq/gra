@@ -19,7 +19,7 @@ jobs:
         run: |
           set -o pipefail
           rm -rf wynik && mkdir wynik
-          gradle --no-daemon :app:assembleRelease :hog:assembleDebug 2>&1 | tee wynik/budowa.txt
+          gradle --no-daemon :app:assembleRelease :hog:assembleDebug :hog:assembleGra 2>&1 | tee wynik/budowa.txt
           cp app/build/outputs/apk/release/app-release.apk wynik/Chlodnik.apk
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
