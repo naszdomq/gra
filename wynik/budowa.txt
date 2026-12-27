@@ -17,14 +17,14 @@ Daemon will be stopped at the end of the build
 > Task :app:checkReleaseDuplicateClasses
 > Task :app:javaPreCompileRelease
 > Task :app:generateReleaseResValues
-> Task :app:checkReleaseAarMetadata
 
 > Task :app:stripReleaseDebugSymbols
 Unable to strip the following libraries, packaging them as they are: libconscrypt_jni.so, libspake2.so.
 
+> Task :app:checkReleaseAarMetadata
 > Task :app:mapReleaseSourceSetPaths
-> Task :app:extractReleaseNativeSymbolTables
 > Task :app:generateReleaseResources
+> Task :app:extractReleaseNativeSymbolTables
 > Task :app:mergeReleaseNativeDebugMetadata NO-SOURCE
 > Task :app:packageReleaseResources
 > Task :app:mergeReleaseResources
@@ -36,16 +36,15 @@ Unable to strip the following libraries, packaging them as they are: libconscryp
 > Task :app:desugarReleaseFileDependencies
 > Task :app:mergeReleaseStartupProfile
 > Task :app:mergeReleaseArtProfile
-> Task :app:mergeReleaseShaders
 > Task :app:processReleaseManifestForPackage
+> Task :app:mergeReleaseShaders
 > Task :app:compileReleaseShaders NO-SOURCE
 > Task :app:generateReleaseAssets UP-TO-DATE
 > Task :app:mergeReleaseAssets
 > Task :app:compressReleaseAssets
 > Task :app:extractReleaseVersionControlInfo
-> Task :app:processReleaseJavaRes NO-SOURCE
 > Task :app:processReleaseResources
-> Task :app:mergeReleaseJavaResource
+> Task :app:processReleaseJavaRes NO-SOURCE
 > Task :app:mergeExtDexRelease
 
 > Task :app:compileReleaseJavaWithJavac
@@ -55,7 +54,9 @@ Note: Recompile with -Xlint:deprecation for details.
 > Task :app:dexBuilderRelease
 > Task :app:mergeReleaseGlobalSynthetics
 > Task :app:collectReleaseDependencies
+> Task :app:optimizeReleaseResources
 > Task :app:sdkReleaseDependencyData
+> Task :app:mergeReleaseJavaResource
 > Task :app:mergeDexRelease
 > Task :app:validateSigningRelease
 > Task :app:compileReleaseArtProfile
@@ -78,34 +79,33 @@ Note: Recompile with -Xlint:deprecation for details.
 > Task :hog:processDebugManifest
 > Task :hog:mergeDebugShaders
 > Task :hog:processDebugManifestForPackage
+> Task :app:packageRelease
+> Task :app:createReleaseApkListingFileRedirect
+> Task :app:assembleRelease
 > Task :hog:compileDebugShaders NO-SOURCE
 > Task :hog:generateDebugAssets UP-TO-DATE
 > Task :hog:mergeDebugAssets
-> Task :app:optimizeReleaseResources
 > Task :hog:compressDebugAssets
 > Task :hog:processDebugJavaRes NO-SOURCE
 > Task :hog:checkDebugDuplicateClasses
-> Task :hog:desugarDebugFileDependencies
 > Task :hog:mergeDebugJavaResource
+> Task :hog:desugarDebugFileDependencies
 > Task :hog:mergeExtDexDebug
 > Task :hog:mergeLibDexDebug
 > Task :hog:mergeDebugJniLibFolders
 > Task :hog:mergeDebugNativeLibs NO-SOURCE
 > Task :hog:stripDebugDebugSymbols NO-SOURCE
-> Task :hog:processDebugResources
 > Task :hog:validateSigningDebug
-> Task :hog:compileDebugJavaWithJavac
-> Task :hog:dexBuilderDebug
-> Task :app:packageRelease
-> Task :app:createReleaseApkListingFileRedirect
-> Task :app:assembleRelease
 > Task :hog:writeDebugAppMetadata
 > Task :hog:writeDebugSigningConfigVersions
+> Task :hog:processDebugResources
+> Task :hog:compileDebugJavaWithJavac
+> Task :hog:dexBuilderDebug
 > Task :hog:mergeProjectDexDebug
 > Task :hog:packageDebug
 > Task :hog:createDebugApkListingFileRedirect
 > Task :hog:assembleDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1798412153233.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1798412460789.json
 
-BUILD SUCCESSFUL in 1m 7s
+BUILD SUCCESSFUL in 55s
 72 actionable tasks: 72 executed
