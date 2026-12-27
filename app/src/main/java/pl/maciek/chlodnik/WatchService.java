@@ -110,7 +110,7 @@ public class WatchService extends Service {
 
     private Notification note(String ch, String title, String text, String stop) {
         PendingIntent pi = PendingIntent.getActivity(this, 0, new Intent(this, MainActivity.class), PendingIntent.FLAG_IMMUTABLE);
-        Notification.Builder b = new Notification.Builder(this, ch).setSmallIcon(R.drawable.ic_stat)
+        Notification.Builder b = new Notification.Builder(this, ch).setSmallIcon(R.drawable.ic_stat).setGroup("straznik-" + ch)
                 .setContentTitle(title).setContentText(text)
                 .setStyle(new Notification.BigTextStyle().bigText(text))
                 .setContentIntent(pi).setOngoing(ch.equals("watch")).setAutoCancel(ch.equals("alert"))

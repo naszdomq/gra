@@ -30,6 +30,7 @@ public class PairService extends Service {
     public void onCreate() {
         getSystemService(NotificationManager.class).createNotificationChannel(
                 new NotificationChannel("pair", "Łączenie", NotificationManager.IMPORTANCE_HIGH));
+        for (int old : new int[]{2, 4, 6, 7}) getSystemService(NotificationManager.class).cancel(old); // nic nie może zasłonić pola na kod
         startForeground(3, note("Czekam na okienko z kodem", "W Debugowaniu bezprzewodowym wybierz „Sparuj urządzenie za pomocą kodu”.", false));
         mdns = new AdbMdns(this, AdbMdns.SERVICE_TYPE_TLS_PAIRING, (h, p) -> ui.post(() -> {
             if (busy || h == null || p <= 0) return;
@@ -82,7 +83,7 @@ public class PairService extends Service {
     private void show(Notification n) { getSystemService(NotificationManager.class).notify(3, n); }
 
     private Notification note(String title, String text, boolean input) {
-        Notification.Builder b = new Notification.Builder(this, "pair").setSmallIcon(R.drawable.ic_stat)
+        Notification.Builder b = new Notification.Builder(this, "pair").setSmallIcon(R.drawable.ic_stat).setGroup("laczenie")
                 .setContentTitle(title).setContentText(text).setStyle(new Notification.BigTextStyle().bigText(text))
                 .setContentIntent(PendingIntent.getActivity(this, 0, new Intent(this, MainActivity.class), PendingIntent.FLAG_IMMUTABLE));
         if (input) {

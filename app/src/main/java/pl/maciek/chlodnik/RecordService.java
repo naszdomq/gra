@@ -152,7 +152,7 @@ public class RecordService extends Service {
 
     private Notification note(String ch, String title, String text) {
         boolean live = ch.equals("rec");
-        Notification.Builder b = new Notification.Builder(this, ch).setSmallIcon(R.drawable.ic_stat).setContentTitle(title).setContentText(text)
+        Notification.Builder b = new Notification.Builder(this, ch).setSmallIcon(R.drawable.ic_stat).setGroup(ch).setContentTitle(title).setContentText(text)
                 .setStyle(new Notification.BigTextStyle().bigText(text)).setOngoing(live).setAutoCancel(!live)
                 .setContentIntent(PendingIntent.getActivity(this, 0, new Intent(this, MainActivity.class), PendingIntent.FLAG_IMMUTABLE));
         if (live) b.addAction(new Notification.Action.Builder(null, "Zakończ i pokaż raport",
