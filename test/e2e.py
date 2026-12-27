@@ -12,7 +12,9 @@ def ui():
     return sh('shell', 'cat', '/sdcard/u.xml')
 def tap(rx, tries=8, scroll=False):
     for _ in range(tries):
-        for n in re.findall(r'<node [^>]*>', ui()):
+        x = ui()
+        if "isn't responding" in x and rx != '^Wait$': tap('^Wait$'); x = ui()  # zawieszony pulpit emulatora
+        for n in re.findall(r'<node [^>]*>', x):
             t = re.search(r' text="([^"]*)"', n)
             if t and re.search(rx, t.group(1)):
                 x1, y1, x2, y2 = map(int, re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', n).groups())
