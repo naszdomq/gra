@@ -32,7 +32,7 @@ sh('shell', 'am', 'start', '-W', '-n', P + '/.MainActivity'); time.sleep(4); sho
 d = sh('shell', 'pm', 'path', 'moe.shizuku.privileged.api').split('package:')[1].strip().rsplit('/', 1)[0]
 print(sh('shell', d + '/lib/x86_64/libshizuku.so'), flush=True); time.sleep(4)
 sh('shell', 'am', 'start', '-n', P + '/.MainActivity'); time.sleep(2); shot('2-shizuku')
-tap('^Zezwól$'); shot('3-zgoda'); tap('(?i)^(allow all the time|allow)')
+tap('^Zezwól$'); shot('3-zgoda'); tap('(?i)^(allow all the time|allow|zezwól)$')
 time.sleep(2)
 tap('^Znajdź przyczynę$'); time.sleep(9); shot('4-pomiar')
 u = ui(); assert 'Co pracuje teraz' in u, u
