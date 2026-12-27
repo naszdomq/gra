@@ -7,7 +7,7 @@ import java.util.List;
 public final class Diagnoser {
     public static final double WARM = 39, HOT = 43, COOL = 36.5;
 
-    public enum Fix { NONE, STOP, RESTART_APP, SAVER, WIFI, BRIGHTNESS }
+    public enum Fix { NONE, STOP, RESTART_APP, SAVER, WIFI, BRIGHTNESS, LOCATION, HOTSPOT, NETWORK, BATTERY }
 
     public static final class App {
         public String pkg, label;
@@ -23,6 +23,13 @@ public final class Diagnoser {
         public int thermal;
         public boolean charging, mobile, measured, saver;
         public int signal = -1, brightness = -1;
+        public boolean wireless, hotspot, fiveG, screenOn = true, deep;
+        /** Stan baterii wg Androida: 2 = dobry, 0 = brak danych. */
+        public int health, cycles, refresh, gpu = -1;
+        public double kbps = -1, watts = Double.NaN;
+        public double cpuTemp = Double.NaN, gpuTemp = Double.NaN, skinTemp = Double.NaN;
+        /** null = system nie podał danych */
+        public List<App> gps, camera, jobs, awake;
         public boolean hot() { return temp >= WARM || thermal >= 2; }
     }
 
@@ -67,7 +74,11 @@ public final class Diagnoser {
             c.pkg = a.pkg;
             out.add(c);
         }
-        if (e.charging && e.temp >= 37)
+        extra(e, out, sum);
+        if (e.charging && e.wireless && e.temp >= 37)
+            out.add(new Cause(e.hot() ? 62 : 30, "Ładowanie bezprzewodowe",
+                    "Grzeje dużo mocniej niż kabel. Zdejmij telefon z ładowarki albo użyj kabla."));
+        else if (e.charging && e.temp >= 37)
             out.add(new Cause(e.hot() ? 55 : 25, "Ładowanie",
                     "Szybkie ładowanie samo grzeje baterię. Odłącz kabel albo odłóż telefon na czas ładowania."));
         if (e.mobile && e.signal >= 0 && e.signal <= 1) {
@@ -92,6 +103,115 @@ public final class Diagnoser {
         }
         out.sort((x, y) -> Double.compare(y.score, x.score));
         return out;
+    }
+
+    /** Przyczyny, których nie widać po samych apkach. */
+    private static void extra(Env e, List<Cause> out, double cpu) {
+        if (e.gps != null) for (App a : e.gps) {
+            Cause c = new Cause(e.hot() ? 48 : 18, "GPS pracuje dla: " + a.label,
+                    "Ciągłe ustalanie położenia grzeje telefon nawet przy zgaszonym ekranie.");
+            own(c, a, Fix.LOCATION, out);
+        }
+        if (e.camera != null) for (App a : e.camera)
+            own(new Cause(65, "Aparat jest włączony przez: " + a.label, "Kamera to jeden z najgorętszych podzespołów."), a, Fix.NONE, out);
+        if (e.awake != null) for (App a : e.awake)
+            own(new Cause(a.idle() ? 42 : 20, a.label + " nie daje telefonowi zasnąć",
+                    "Trzyma procesor obudzony od " + Math.max(1, Math.round(a.cpu / 60)) + " min."), a, Fix.NONE, out);
+        if (e.hotspot) {
+            Cause c = new Cause(58, "Włączony hotspot", "Telefon udostępnia internet innym urządzeniom. Modem i Wi-Fi pracują wtedy bez przerwy.");
+            c.fix = Fix.HOTSPOT;
+            out.add(c);
+        }
+        if (e.kbps >= 800) {
+            String jobs = "";
+            if (e.jobs != null) for (App a : e.jobs) jobs += (jobs.isEmpty() ? "" : ", ") + a.label;
+            out.add(new Cause(e.mobile ? 52 : 34, "Trwa duże pobieranie lub wysyłanie",
+                    "Teraz leci około " + Math.round(e.kbps / 102.4) / 10.0 + " MB na sekundę."
+                    + (jobs.isEmpty() ? " Zwykle to aktualizacje, kopia zdjęć albo wideo." : " W tle działają teraz: " + jobs + ".")));
+        }
+        if (e.gpu >= 60 || (e.gpuTemp >= 60 && !(e.cpuTemp > e.gpuTemp + 3)))
+            out.add(new Cause(46, "Mocno pracuje układ graficzny",
+                    (e.gpu >= 0 ? "Obciążenie grafiki: " + e.gpu + "%. " : "") + "Winna jest zwykle gra, wideo, animowana tapeta albo wysokie odświeżanie ekranu."));
+        if (e.mobile && e.fiveG && e.signal > 1 && e.hot()) {
+            Cause c = new Cause(28, "Internet przez 5G", "5G potrafi grzać bardziej niż LTE. Jeśli to się powtarza, ustaw preferowany typ sieci na LTE i porównaj.");
+            c.fix = Fix.NETWORK;
+            out.add(c);
+        }
+        if (e.health == 3 || e.health == 4 || e.health == 5 || e.health == 6) {
+            Cause c = new Cause(80, "Android zgłasza problem z baterią",
+                    e.health == 3 ? "Bateria się przegrzewa. Odłącz ładowarkę i odłóż telefon w chłodne miejsce."
+                            : "Tego nie naprawi żadna apka. Pokaż telefon w serwisie.");
+            c.fix = Fix.BATTERY;
+            out.add(c);
+        } else if (e.cycles >= 1000) {
+            Cause c = new Cause(e.hot() ? 24 : 12, "Bateria ma już dużo cykli", "Naliczono " + e.cycles + ". Zużyta bateria grzeje się bardziej przy tym samym obciążeniu.");
+            c.fix = Fix.BATTERY;
+            out.add(c);
+        }
+        if (e.measured && !e.charging && e.hot() && cpu < 60 && e.watts >= 3)
+            out.add(new Cause(20, "Prąd ucieka poza procesorem", "Telefon pobiera około " + Math.round(e.watts * 10) / 10.0
+                    + " W, choć apki prawie nic nie liczą. Wtedy grzeje ekran, modem albo grafika, a nie otwarte apki."));
+    }
+
+    private static void own(Cause c, App a, Fix system, List<Cause> out) {
+        c.pkg = a.pkg;
+        c.fix = a.pkg == null || a.guarded || a.foreground ? system : Fix.STOP;
+        out.add(c);
+    }
+
+    public static final class Check {
+        public final String name, value;
+        /** 1 dobrze, 0 podejrzane, -1 brak danych */
+        public final int state;
+        Check(String n, String v, int s) { name = n; value = v; state = s; }
+    }
+
+    /** Lista wszystkiego, co zostało sprawdzone, razem z tym, czego telefon nie udostępnił. */
+    public static List<Check> checks(Env e, List<App> apps) {
+        List<Check> l = new ArrayList<>();
+        double sum = 0, bg = 0, sys = 0;
+        for (App a : apps) {
+            sum += a.cpu;
+            if (a.pkg == null || a.guarded) sys += a.cpu; else if (!a.foreground) bg += a.cpu;
+        }
+        l.add(e.measured ? new Check("Apki w tle", Math.round(bg) + "% rdzenia", bg < 12 ? 1 : 0) : none("Apki w tle"));
+        l.add(e.measured ? new Check("Procesy systemu", Math.round(sys) + "% rdzenia", sys < 60 ? 1 : 0) : none("Procesy systemu"));
+        l.add(heat("Temperatura procesora", e.cpuTemp, 70));
+        l.add(heat("Temperatura grafiki", e.gpuTemp, 60));
+        l.add(heat("Temperatura obudowy", e.skinTemp, 40));
+        l.add(e.gpu < 0 ? none("Obciążenie grafiki") : new Check("Obciążenie grafiki", e.gpu + "%", e.gpu < 60 ? 1 : 0));
+        l.add(names("GPS", e.gps));
+        l.add(names("Aparat", e.camera));
+        l.add(names("Blokowanie uśpienia", e.awake));
+        l.add(e.jobs == null ? none("Zadania w tle") : new Check("Zadania w tle", e.jobs.isEmpty() ? "brak" : list(e.jobs), 1));
+        l.add(!e.deep ? none("Hotspot") : new Check("Hotspot", e.hotspot ? "włączony" : "wyłączony", e.hotspot ? 0 : 1));
+        l.add(e.kbps < 0 ? none("Ruch w sieci") : new Check("Ruch w sieci", Math.round(e.kbps) + " KB/s", e.kbps < 800 ? 1 : 0));
+        l.add(new Check("Sieć", !e.mobile ? "nie komórkowa" : (e.fiveG ? "5G" : "komórkowa")
+                + (e.signal < 0 ? "" : ", zasięg " + e.signal + "/4"), e.mobile && e.signal >= 0 && e.signal <= 1 ? 0 : 1));
+        l.add(new Check("Ładowanie", !e.charging ? "nie" : e.wireless ? "bezprzewodowe" : "kabel", e.charging && e.temp >= 37 ? 0 : 1));
+        l.add(new Check("Ekran", (e.brightness < 0 ? "" : "jasność " + e.brightness + "%, ") + e.refresh + " Hz", e.brightness >= 85 ? 0 : 1));
+        l.add(Double.isNaN(e.watts) || e.charging ? none("Pobór prądu")
+                : new Check("Pobór prądu", "ok. " + Math.round(e.watts * 10) / 10.0 + " W", e.watts < 4 ? 1 : 0));
+        l.add(e.health == 0 || e.health == 1 ? none("Stan baterii") : new Check("Stan baterii",
+                (e.health == 2 ? "bez zgłoszonych usterek" : "zgłoszony problem") + (e.cycles > 0 ? ", cykle: " + e.cycles : ""),
+                e.health == 2 && e.cycles < 1000 ? 1 : 0));
+        return l;
+    }
+
+    private static Check none(String n) { return new Check(n, "brak danych", -1); }
+
+    private static Check heat(String n, double t, double limit) {
+        return Double.isNaN(t) ? none(n) : new Check(n, Math.round(t) + "°", t < limit ? 1 : 0);
+    }
+
+    private static Check names(String n, List<App> l) {
+        return l == null ? none(n) : new Check(n, l.isEmpty() ? "nie" : list(l), l.isEmpty() ? 1 : 0);
+    }
+
+    private static String list(List<App> l) {
+        StringBuilder s = new StringBuilder();
+        for (App a : l) s.append(s.length() > 0 ? ", " : "").append(a.label);
+        return s.toString();
     }
 
     static String systemHint(App a) {

@@ -25,21 +25,16 @@ import java.util.HashSet;
 import java.util.Locale;
 
 import pl.maciek.chlodnik.core.Diagnoser;
-import rikka.shizuku.Shizuku;
 
 public class MainActivity extends Activity {
     private static final int CARD = 0xFF2A2030, TEXT = 0xFFF7EEF2, DIM = 0xFFB9A8B4,
             PINK = 0xFFF26B8A, COLD = 0xFF8FD3C1, WARMC = 0xFFF5B35C, HOTC = 0xFFFF6B4A;
-    private static final String SHIZUKU = "moe.shizuku.privileged.api";
 
     private TextView temp, state;
     private Button check;
     private LinearLayout body;
     private boolean busy;
 
-    private final Shizuku.OnRequestPermissionResultListener perm = (code, res) -> runOnUiThread(this::render);
-    private final Shizuku.OnBinderReceivedListener up = () -> runOnUiThread(this::render);
-    private final Shizuku.OnBinderDeadListener down = () -> runOnUiThread(this::render);
     private final BroadcastReceiver battery = new BroadcastReceiver() {
         @Override public void onReceive(Context c, Intent i) {
             showTemp(i.getIntExtra(BatteryManager.EXTRA_TEMPERATURE, 0) / 10.0);
@@ -62,9 +57,6 @@ public class MainActivity extends Activity {
         ScrollView s = new ScrollView(this);
         s.addView(root);
         setContentView(s);
-        Shizuku.addRequestPermissionResultListener(perm);
-        Shizuku.addBinderReceivedListenerSticky(up);
-        Shizuku.addBinderDeadListener(down);
         if (Build.VERSION.SDK_INT >= 33) requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, 1);
     }
 
@@ -74,20 +66,13 @@ public class MainActivity extends Activity {
         registerReceiver(battery, new IntentFilter(Intent.ACTION_BATTERY_CHANGED));
         if (Engine.prefs(this).getBoolean("watch", false)) WatchService.start(this);
         render();
+        Link.auto(this, this::render);
     }
 
     @Override
     protected void onStop() {
         unregisterReceiver(battery);
         super.onStop();
-    }
-
-    @Override
-    protected void onDestroy() {
-        Shizuku.removeRequestPermissionResultListener(perm);
-        Shizuku.removeBinderReceivedListener(up);
-        Shizuku.removeBinderDeadListener(down);
-        super.onDestroy();
     }
 
     private void showTemp(double t) {
@@ -102,7 +87,7 @@ public class MainActivity extends Activity {
         if (busy) return;
         busy = true;
         check.setEnabled(false);
-        check.setText("Mierzę…");
+        check.setText("Badam telefon, ok. 15 s…");
         j.run(r -> {
             busy = false;
             if (isDestroyed()) return;
@@ -114,7 +99,7 @@ public class MainActivity extends Activity {
 
     private void render() {
         body.removeAllViews();
-        boolean ready = Shell.ready();
+        boolean ready = Link.ready;
         if (!ready) setup();
         Engine.Report r = Engine.last;
         if (r != null) {
@@ -134,6 +119,22 @@ public class MainActivity extends Activity {
                     c.addView(text(Math.round(a.cpu) + "%   " + a.label + (a.foreground ? " (na ekranie)" : ""), 15, TEXT, false), gap(6));
                 }
             }
+        }
+        if (r != null && r.env.measured && !r.usage.isEmpty()) {
+            LinearLayout u = card(0);
+            u.addView(text("Co zużyło prąd od ostatniego ładowania", 17, TEXT, true));
+            u.addView(text("Szacunek Androida. Pokazuje też to, co grzało wcześniej.", 13, DIM, false));
+            for (String x : r.usage) u.addView(text(x, 15, TEXT, false), gap(6));
+        }
+        if (r != null && r.env.measured) {
+            LinearLayout u = card(0);
+            u.addView(text("Wszystko, co sprawdziłem", 17, TEXT, true));
+            for (Diagnoser.Check k : r.checks) {
+                TextView t = text((k.state == 1 ? "✓  " : k.state == 0 ? "!  " : "–  ") + k.name + ": " + k.value, 15,
+                        k.state == 0 ? WARMC : k.state == 1 ? TEXT : DIM, false);
+                u.addView(t, gap(6));
+            }
+            u.addView(button("Zamknij wszystko w tle", false, v -> work(d -> Engine.killAll(this, d))), gap(14));
         }
         LinearLayout c = card(0);
         c.addView(toggle("Strażnik temperatury", "watch", false, on -> {
@@ -184,6 +185,16 @@ public class MainActivity extends Activity {
             case BRIGHTNESS:
                 c.addView(button("Ustawienia ekranu", first, v -> open(new Intent(Settings.ACTION_DISPLAY_SETTINGS))), gap(12));
                 break;
+            case LOCATION:
+                c.addView(button("Ustawienia lokalizacji", first, v -> open(new Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS))), gap(12));
+                break;
+            case HOTSPOT:
+            case NETWORK:
+                c.addView(button("Ustawienia sieci", first, v -> open(new Intent(Settings.ACTION_WIRELESS_SETTINGS))), gap(12));
+                break;
+            case BATTERY:
+                c.addView(button("Ustawienia baterii", first, v -> open(new Intent(Intent.ACTION_POWER_USAGE_SUMMARY))), gap(12));
+                break;
             default:
         }
     }
@@ -191,32 +202,39 @@ public class MainActivity extends Activity {
     private void setup() {
         LinearLayout c = card(WARMC);
         c.addView(text("Włącz pełny dostęp", 19, TEXT, true));
-        boolean installed = getPackageManager().getLaunchIntentForPackage(SHIZUKU) != null;
-        boolean running;
-        try {
-            running = Shizuku.pingBinder();
-        } catch (Throwable t) {
-            running = false;
+        if (Link.paired(this)) {
+            c.addView(text("Telefon jest już sparowany. Włącz Wi-Fi i naciśnij Uruchom.", 15, DIM, false), gap(4));
+            c.addView(button("Uruchom", true, v -> work(d -> Link.WORK.execute(() -> {
+                String err = null;
+                try {
+                    Link.startModule(this);
+                } catch (Throwable e) {
+                    android.util.Log.e("Chlodnik", "start", e);
+                    err = "Nie udało się. Sprawdź, czy działa Wi-Fi i czy Debugowanie bezprzewodowe jest włączone.";
+                }
+                String msg = err;
+                runOnUiThread(() -> {
+                    if (msg != null) state.setText(msg);
+                    d.done(null);
+                });
+            }))), gap(12));
+            c.addView(button("Sparuj od nowa", false, v -> pair()), gap(4));
+            return;
         }
-        if (!installed) {
-            c.addView(text("Android nie pozwala zwykłej apce sprawdzać ani zamykać innych. Potrzebna jest darmowa apka Shizuku.", 15, DIM, false), gap(4));
-            c.addView(button("Zainstaluj Shizuku", true, v -> open(new Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=" + SHIZUKU)))), gap(12));
-        } else if (!running) {
-            c.addView(text("1. Ustawienia → Informacje o urządzeniu → Wersja: stuknij 7 razy w numer kompilacji.\n"
-                    + "2. W Opcjach programisty włącz Debugowanie USB i Debugowanie bezprzewodowe (potrzebne Wi-Fi).\n"
-                    + "3. W Shizuku wybierz Parowanie, potem w Debugowaniu bezprzewodowym „Paruj za pomocą kodu” i wpisz kod w powiadomieniu Shizuku.\n"
-                    + "4. W Shizuku naciśnij Uruchom.\n\n"
-                    + "Po restarcie telefonu powtórz tylko krok 4. Jeśli Shizuku zgłasza ograniczone uprawnienia, wyłącz w Opcjach programisty monitorowanie uprawnień.", 15, DIM, false), gap(4));
-            c.addView(button("Otwórz Shizuku", true, v -> open(getPackageManager().getLaunchIntentForPackage(SHIZUKU))), gap(12));
-            c.addView(button("Opcje programisty", false, v -> open(new Intent(Settings.ACTION_APPLICATION_DEVELOPMENT_SETTINGS))), gap(4));
-        } else {
-            c.addView(text("Shizuku działa. Zostało jedno potwierdzenie.", 15, DIM, false), gap(4));
-            c.addView(button("Zezwól", true, v -> {
-                if (Shizuku.isPreV11() || Shizuku.shouldShowRequestPermissionRationale())
-                    open(getPackageManager().getLaunchIntentForPackage(SHIZUKU));
-                else Shizuku.requestPermission(7);
-            }), gap(12));
-        }
+        c.addView(text("Jednorazowo, bez innych apek. Potrzebne jest Wi-Fi.\n\n"
+                + "1. Ustawienia → Informacje o urządzeniu → Wersja: stuknij 7 razy w numer kompilacji.\n"
+                + "2. Wróć tu i naciśnij Połącz. Otworzą się Opcje programisty.\n"
+                + "3. Włącz i otwórz Debugowanie bezprzewodowe, potem „Sparuj urządzenie za pomocą kodu”.\n"
+                + "4. Rozwiń powiadomienie Chłodnika i wpisz tam 6 cyfr.", 15, DIM, false), gap(4));
+        c.addView(button("Połącz", true, v -> pair()), gap(12));
+    }
+
+    private void pair() {
+        PairService.start(this);
+        android.os.Bundle b = new android.os.Bundle();
+        b.putString(":settings:fragment_args_key", "toggle_adb_wireless");
+        open(new Intent(Settings.ACTION_APPLICATION_DEVELOPMENT_SETTINGS)
+                .putExtra(":settings:fragment_args_key", "toggle_adb_wireless").putExtra(":settings:show_fragment_args", b));
     }
 
     private void open(Intent i) {

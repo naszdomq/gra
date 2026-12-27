@@ -1,0 +1,102 @@
+package pl.maciek.chlodnik.core;
+
+import java.io.ByteArrayOutputStream;
+import java.io.File;
+import java.io.InputStream;
+import java.net.InetAddress;
+import java.net.ServerSocket;
+import java.net.Socket;
+import java.net.SocketTimeoutException;
+import java.nio.file.Files;
+import java.util.Arrays;
+import java.util.HashSet;
+import java.util.Set;
+import java.util.concurrent.TimeUnit;
+import java.util.regex.Pattern;
+
+/**
+ * Wbudowany moduł uprawnień: mały proces z prawami powłoki (jak Shizuku, ale tylko dla tej apki).
+ * Przyjmuje wyłącznie polecenia z listy poniżej, nie dowolne komendy.
+ */
+public final class Daemon {
+    public static final String VERSION = "2";
+    private static final Pattern PKG = Pattern.compile("[A-Za-z]\\w*(\\.\\w+)+");
+    private static final Pattern COMPONENT = Pattern.compile("[\\w.]+/[\\w.$]+");
+    private static final Set<String> DUMPS = new HashSet<>(Arrays.asList(
+            "activity activities", "thermalservice", "power", "location", "jobscheduler", "media.camera",
+            "tethering", "batterystats --usage", "batterystats", "telephony.registry"));
+
+    public static void main(String[] a) throws Exception {
+        byte[] key = Wire.unhex(System.getenv("CHLODNIK_KEY"));
+        int port = Integer.parseInt(a[0]);
+        File apk = new File(a[1]);
+        try (ServerSocket ss = new ServerSocket(port, 8, InetAddress.getByAddress(new byte[]{127, 0, 0, 1}))) {
+            ss.setSoTimeout(600_000);
+            while (true) {
+                try {
+                    Socket s = ss.accept();
+                    new Thread(() -> {
+                        try (Socket c = s) {
+                            Wire.serve(c, key, Daemon::handle);
+                        } catch (Exception ignored) { }
+                    }).start();
+                } catch (SocketTimeoutException ignored) { }
+                if (!apk.exists()) System.exit(0); // apkę odinstalowano lub zaktualizowano
+            }
+        }
+    }
+
+    static String handle(String[] c) throws Exception {
+        switch (c[0]) {
+            case "ping": return VERSION;
+            case "sample": return ProcSampler.encode(ProcSampler.sample(Math.min(20_000, Long.parseLong(c[1]))));
+            case "dump":
+                if (!DUMPS.contains(c[1])) throw new Exception("niedozwolone");
+                return exec(("dumpsys " + c[1]).split(" "));
+            case "gpu": return read("/sys/class/kgsl/kgsl-3d0/gpu_busy_percentage");
+            case "kill": return exec("am", "kill", pkg(c[1]));
+            case "killall": return exec("am", "kill-all");
+            case "stop": return exec("am", "force-stop", pkg(c[1]));
+            case "start":
+                if (!COMPONENT.matcher(c[1]).matches()) throw new Exception("zła nazwa");
+                return exec("am", "start", "-n", c[1]);
+            case "saver": return exec("cmd", "power", "set-mode", c[1].equals("1") ? "1" : "0");
+            case "background":
+                exec("cmd", "appops", "set", pkg(c[1]), "RUN_ANY_IN_BACKGROUND", c[2].equals("1") ? "allow" : "ignore");
+                return exec("cmd", "appops", "get", pkg(c[1]), "RUN_ANY_IN_BACKGROUND");
+            case "quit":
+                new Thread(() -> {
+                    try { Thread.sleep(300); } catch (InterruptedException ignored) { }
+                    System.exit(0);
+                }).start();
+                return "";
+            default: throw new Exception("niedozwolone");
+        }
+    }
+
+    private static String pkg(String p) throws Exception {
+        if (!PKG.matcher(p).matches()) throw new Exception("zła nazwa");
+        return p;
+    }
+
+    private static String read(String f) {
+        try {
+            return new String(Files.readAllBytes(new File(f).toPath())).trim();
+        } catch (Exception e) {
+            return "";
+        }
+    }
+
+    private static String exec(String... argv) throws Exception {
+        Process p = new ProcessBuilder(argv).redirectErrorStream(true).start();
+        p.getOutputStream().close();
+        ByteArrayOutputStream b = new ByteArrayOutputStream();
+        try (InputStream in = p.getInputStream()) {
+            byte[] buf = new byte[16384];
+            int n;
+            while ((n = in.read(buf)) > 0) if (b.size() < 3_000_000) b.write(buf, 0, n);
+        }
+        if (!p.waitFor(10, TimeUnit.SECONDS)) p.destroy();
+        return b.toString("UTF-8");
+    }
+}

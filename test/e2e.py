@@ -1,4 +1,4 @@
-"""Test na emulatorze: Shizuku, zgoda, strażnik, wykrycie i zamknięcie grzejącej apki."""
+"""Test na emulatorze: wbudowane parowanie, strażnik, wykrycie i zamknięcie grzejącej apki."""
 import re, subprocess, sys, time
 P = 'pl.maciek.chlodnik'
 def sh(*a, check=False):
@@ -26,19 +26,35 @@ def alive(): return sh('shell', 'pidof', 'pl.test.hog').strip()
 sh('shell', 'settings', 'put', 'global', 'hide_error_dialogs', '1')
 time.sleep(60)  # niech emulator skończy rozruch
 sh('logcat', '-c')
-for a in ['app/build/outputs/apk/release/app-release.apk', 'hog/build/outputs/apk/debug/hog-debug.apk', 'shizuku.apk']:
+for a in ['app/build/outputs/apk/release/app-release.apk', 'hog/build/outputs/apk/debug/hog-debug.apk']:
     print(sh('install', '-r', a, check=True), flush=True)
 sh('shell', 'pm', 'grant', P, 'android.permission.POST_NOTIFICATIONS')
 sh('shell', 'dumpsys', 'deviceidle', 'whitelist', '+' + P)
 sh('shell', 'am', 'start', '-W', '-n', P + '/.MainActivity'); time.sleep(4); shot('1-start')
-d = sh('shell', 'pm', 'path', 'moe.shizuku.privileged.api').split('package:')[1].strip().rsplit('/', 1)[0]
-print(sh('shell', d + '/lib/x86_64/libshizuku.so'), flush=True); time.sleep(4)
-sh('shell', 'am', 'start', '-n', P + '/.MainActivity'); time.sleep(2); shot('2-shizuku')
-tap('^Zezwól$'); shot('3-zgoda'); tap('(?i)^(allow all the time|allow|zezwól)$')
-time.sleep(2)
-tap('^Znajdź przyczynę$'); time.sleep(9); shot('4-pomiar')
+sh('shell', 'settings', 'put', 'global', 'development_settings_enabled', '1')
+tap('^Połącz$'); time.sleep(3); shot('2-opcje')
+tap('^Wireless debugging$', tries=14, scroll=True); time.sleep(2); shot('2b')
+if 'Pair device with pairing code' not in ui():
+    tap('^(Use wireless debugging|OFF|Off)$'); time.sleep(2)
+if 'Always allow on this network' in ui():
+    tap('Always allow on this network'); tap('^(Allow|ALLOW)$'); time.sleep(3)
+shot('2c'); tap('^Pair device with pairing code$', scroll=True); time.sleep(4); shot('3-kod')
+code = re.search(r'text="(\d{6})"', ui()).group(1); print('kod odczytany', flush=True)
+time.sleep(4)
+sh('shell', 'cmd', 'statusbar', 'expand-notifications'); time.sleep(2); shot('3b-powiadomienie')
+tap('(?i)^wpisz kod$'); sh('shell', 'input', 'text', code); time.sleep(1); shot('3c-wpisany')
+sh('shell', 'input', 'keyevent', '66'); time.sleep(12); shot('3d-po')
+sh('shell', 'cmd', 'statusbar', 'collapse')
+print('modul:', sh('shell', 'ps -A -o PID,USER,NAME,ARGS | grep chlodnik'), flush=True)
+print('adb_wifi po parowaniu:', sh('shell', 'settings', 'get', 'global', 'adb_wifi_enabled').strip(), flush=True)
+sh('shell', 'am', 'start', '-n', P + '/.MainActivity'); time.sleep(4); shot('4-polaczony')
+for d in ['thermalservice', 'power', 'location', 'jobscheduler', 'media.camera', 'tethering', 'batterystats --usage', 'telephony.registry']:
+    open('wynik/dump-' + d.split()[0] + '.txt', 'w').write(sh('shell', 'dumpsys', *d.split())[:150000])
+tap('^Znajdź przyczynę$'); time.sleep(25); shot('5-pomiar')
 u = ui(); assert 'Co pracuje teraz' in u, u
-tap('Strażnik temperatury', scroll=True); shot('5-straznik')
+sh('shell', 'input', 'swipe', '500', '1900', '500', '500', '300'); time.sleep(1); shot('5b-lista')
+sh('shell', 'input', 'swipe', '500', '1900', '500', '500', '300'); time.sleep(1); shot('5c-lista')
+tap('Strażnik temperatury', scroll=True); shot('5d-straznik')
 sh('shell', 'dumpsys', 'battery', 'unplug')
 sh('shell', 'am', 'start', '-W', '-n', 'pl.test.hog/.Hog'); time.sleep(2)
 sh('shell', 'input', 'keyevent', 'KEYCODE_HOME'); time.sleep(2)
@@ -46,7 +62,7 @@ assert alive(), 'grzałka nie działa'
 print('oom_adj grzałki', sh('shell', 'cat', f'/proc/{alive()}/oom_score_adj'), flush=True)
 sh('shell', 'dumpsys', 'battery', 'set', 'temp', '421')
 ok = False
-for _ in range(20):
+for _ in range(30):
     time.sleep(2)
     if 'Uspoko' in prefs(): ok = True; break
 print(prefs(), 'grzałka pid:', alive(), flush=True)
@@ -57,4 +73,11 @@ sh('shell', 'dumpsys', 'battery', 'set', 'temp', '300')
 crash = [l for l in sh('logcat', '-d', '-b', 'crash').splitlines() if P in l]
 assert not crash, crash
 assert ok and not alive(), 'nie zamknął grzałki'
+# Restart modułu bez udziału człowieka, jak po ponownym uruchomieniu telefonu.
+sh('shell', 'su 0 pkill -f chlodnik_modul'); time.sleep(2)
+assert 'chlodnik_modul' not in sh('shell', 'ps -A'), 'moduł nadal działa'
+sh('shell', 'am', 'force-stop', P); sh('shell', 'am', 'start', '-n', P + '/.MainActivity'); time.sleep(25); shot('8-samoczynny')
+assert 'chlodnik_modul' in sh('shell', 'ps -A'), 'moduł nie wrócił sam'
+print('moduł wrócił sam; adb_wifi:', sh('shell', 'settings', 'get', 'global', 'adb_wifi_enabled').strip())
+time.sleep(20); assert 'chlodnik_modul' in sh('shell', 'ps -A'), 'moduł zginął po wyłączeniu debugowania'
 print('TEST ZALICZONY')

@@ -9,6 +9,11 @@ import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
+import android.net.ConnectivityManager;
+import android.net.LinkProperties;
+import android.net.Network;
+import android.net.NetworkCapabilities;
+import android.net.NetworkRequest;
 import android.os.BatteryManager;
 import android.os.IBinder;
 import android.os.PowerManager;
@@ -35,6 +40,12 @@ public class WatchService extends Service {
         if (s >= PowerManager.THERMAL_STATUS_MODERATE) onTemp(Engine.temp(this));
     };
 
+    private final ConnectivityManager.NetworkCallback wifi = new ConnectivityManager.NetworkCallback() {
+        @Override public void onLinkPropertiesChanged(Network n, LinkProperties l) {
+            if (!Link.ready) Link.auto(WatchService.this, null);
+        }
+    };
+
     static void start(Context c) { c.startForegroundService(new Intent(c, WatchService.class)); }
 
     @Override
@@ -46,6 +57,9 @@ public class WatchService extends Service {
         startForeground(1, note("watch", "Pilnuję temperatury", "", null));
         getSystemService(PowerManager.class).addThermalStatusListener(getMainExecutor(), thermal);
         registerReceiver(battery, new IntentFilter(Intent.ACTION_BATTERY_CHANGED));
+        // Po restarcie telefonu moduł wraca sam, gdy tylko pojawi się znajome Wi-Fi.
+        getSystemService(ConnectivityManager.class).registerNetworkCallback(
+                new NetworkRequest.Builder().addTransportType(NetworkCapabilities.TRANSPORT_WIFI).build(), wifi);
     }
 
     @Override
@@ -61,7 +75,7 @@ public class WatchService extends Service {
         if ((int) t != shown) {
             shown = (int) t;
             getSystemService(NotificationManager.class).notify(1, note("watch",
-                    String.format(new Locale("pl"), "Bateria %.0f°", t), Shell.ready() ? "" : "Shizuku nie działa: widzę temperaturę, ale nie apki", null));
+                    String.format(new Locale("pl"), "Bateria %.0f°", t), Link.ready ? "" : "Bez pełnego dostępu: widzę temperaturę, ale nie apki", null));
         }
         boolean hot = t >= Diagnoser.WARM
                 || getSystemService(PowerManager.class).getCurrentThermalStatus() >= PowerManager.THERMAL_STATUS_MODERATE;
@@ -107,6 +121,7 @@ public class WatchService extends Service {
     @Override
     public void onDestroy() {
         unregisterReceiver(battery);
+        getSystemService(ConnectivityManager.class).unregisterNetworkCallback(wifi);
         getSystemService(PowerManager.class).removeThermalStatusListener(thermal);
     }
 

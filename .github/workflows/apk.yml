@@ -21,7 +21,6 @@ jobs:
           rm -rf wynik && mkdir wynik
           gradle --no-daemon :app:assembleRelease :hog:assembleDebug 2>&1 | tee wynik/budowa.txt
           cp app/build/outputs/apk/release/app-release.apk wynik/Chlodnik.apk
-          gh release download -R RikkaApps/Shizuku -p '*.apk' -O shizuku.apk
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
       - name: Test na emulatorze
@@ -33,7 +32,7 @@ jobs:
           profile: pixel_6
           cores: 4
           ram-size: 4096M
-          script: bash -c 'set -o pipefail; python3 -u test/e2e.py 2>&1 | tee wynik/test.txt; r=$?; adb logcat -d | grep -iE "chlodnik|shizuku|AndroidRuntime" | tail -300 > wynik/logcat.txt; exit $r'
+          script: bash -c 'set -o pipefail; python3 -u test/e2e.py 2>&1 | tee wynik/test.txt; r=$?; adb logcat -d | grep -iE "chlodnik|adbd|AndroidRuntime" | tail -500 > wynik/logcat.txt; exit $r'
       - name: Zapisz wynik
         if: always()
         run: |
