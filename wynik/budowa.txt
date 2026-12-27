@@ -33,8 +33,8 @@ Daemon will be stopped at the end of the build
 > Task :app:desugarReleaseFileDependencies
 > Task :app:mergeReleaseStartupProfile
 > Task :app:processReleaseManifestForPackage
-> Task :app:mergeReleaseArtProfile
 > Task :app:mergeExtDexRelease
+> Task :app:mergeReleaseArtProfile
 > Task :app:mergeReleaseShaders
 > Task :app:compileReleaseShaders NO-SOURCE
 > Task :app:generateReleaseAssets UP-TO-DATE
@@ -42,9 +42,7 @@ Daemon will be stopped at the end of the build
 > Task :app:compressReleaseAssets
 > Task :app:extractReleaseVersionControlInfo
 > Task :app:processReleaseJavaRes NO-SOURCE
-> Task :app:collectReleaseDependencies
 > Task :app:processReleaseResources
-> Task :app:sdkReleaseDependencyData
 > Task :app:mergeReleaseJavaResource
 
 > Task :app:compileReleaseJavaWithJavac
@@ -60,17 +58,18 @@ warning: unknown enum constant Scope.LIBRARY_GROUP_PREFIX
 
 > Task :app:dexBuilderRelease
 > Task :app:mergeReleaseGlobalSynthetics
+> Task :app:collectReleaseDependencies
 > Task :app:mergeDexRelease
-> Task :app:validateSigningRelease
+> Task :app:sdkReleaseDependencyData
 > Task :app:compileReleaseArtProfile
+> Task :app:validateSigningRelease
 > Task :app:writeReleaseAppMetadata
 > Task :app:writeReleaseSigningConfigVersions
 > Task :hog:preBuild UP-TO-DATE
 > Task :hog:preDebugBuild UP-TO-DATE
 > Task :hog:mergeDebugNativeDebugMetadata NO-SOURCE
-> Task :hog:javaPreCompileDebug
 > Task :hog:checkDebugAarMetadata
-> Task :app:optimizeReleaseResources
+> Task :hog:javaPreCompileDebug
 > Task :hog:generateDebugResValues
 > Task :hog:mapDebugSourceSetPaths
 > Task :hog:generateDebugResources
@@ -82,34 +81,35 @@ warning: unknown enum constant Scope.LIBRARY_GROUP_PREFIX
 > Task :hog:processDebugMainManifest
 > Task :hog:processDebugManifest
 > Task :hog:mergeDebugShaders
-> Task :hog:processDebugManifestForPackage
-> Task :app:packageRelease
-> Task :app:createReleaseApkListingFileRedirect
-> Task :app:assembleRelease
 > Task :hog:compileDebugShaders NO-SOURCE
+> Task :hog:processDebugManifestForPackage
 > Task :hog:generateDebugAssets UP-TO-DATE
 > Task :hog:mergeDebugAssets
 > Task :hog:compressDebugAssets
 > Task :hog:processDebugJavaRes NO-SOURCE
-> Task :hog:mergeDebugJavaResource
+> Task :app:optimizeReleaseResources
 > Task :hog:checkDebugDuplicateClasses
+> Task :hog:mergeDebugJavaResource
 > Task :hog:desugarDebugFileDependencies
 > Task :hog:mergeExtDexDebug
-> Task :hog:mergeLibDexDebug
 > Task :hog:mergeDebugJniLibFolders
-> Task :hog:mergeDebugNativeLibs NO-SOURCE
-> Task :hog:stripDebugDebugSymbols NO-SOURCE
-> Task :hog:validateSigningDebug
-> Task :hog:writeDebugAppMetadata
-> Task :hog:writeDebugSigningConfigVersions
+> Task :hog:mergeLibDexDebug
 > Task :hog:processDebugResources
+> Task :hog:mergeDebugNativeLibs NO-SOURCE
 > Task :hog:compileDebugJavaWithJavac
 > Task :hog:dexBuilderDebug
+> Task :hog:stripDebugDebugSymbols NO-SOURCE
+> Task :hog:validateSigningDebug
 > Task :hog:mergeProjectDexDebug
+> Task :hog:writeDebugAppMetadata
+> Task :hog:writeDebugSigningConfigVersions
+> Task :app:packageRelease
+> Task :app:createReleaseApkListingFileRedirect
+> Task :app:assembleRelease
 > Task :hog:packageDebug
 > Task :hog:createDebugApkListingFileRedirect
 > Task :hog:assembleDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1798410459876.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1798410695835.json
 
-BUILD SUCCESSFUL in 37s
+BUILD SUCCESSFUL in 47s
 69 actionable tasks: 69 executed
