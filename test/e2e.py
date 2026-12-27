@@ -23,6 +23,8 @@ def tap(rx, tries=8, scroll=False):
     shot('blad'); raise SystemExit('nie ma na ekranie: ' + rx)
 def prefs(): return sh('shell', 'su', '0', 'cat', f'/data/data/{P}/shared_prefs/chlodnik.xml')
 def alive(): return sh('shell', 'pidof', 'pl.test.hog').strip()
+sh('shell', 'settings', 'put', 'global', 'hide_error_dialogs', '1')
+time.sleep(60)  # niech emulator skończy rozruch
 sh('logcat', '-c')
 for a in ['app/build/outputs/apk/release/app-release.apk', 'hog/build/outputs/apk/debug/hog-debug.apk', 'shizuku.apk']:
     print(sh('install', '-r', a, check=True), flush=True)
