@@ -126,7 +126,7 @@ public final class Diagnoser {
             String jobs = "";
             if (e.jobs != null) for (App a : e.jobs) jobs += (jobs.isEmpty() ? "" : ", ") + a.label;
             out.add(new Cause(e.mobile ? 52 : 34, "Trwa duże pobieranie lub wysyłanie",
-                    "Teraz leci około " + Math.round(e.kbps / 102.4) / 10.0 + " MB na sekundę."
+                    "Teraz leci około " + num(e.kbps / 1024) + " MB na sekundę."
                     + (jobs.isEmpty() ? " Zwykle to aktualizacje, kopia zdjęć albo wideo." : " W tle działają teraz: " + jobs + ".")));
         }
         if (e.gpu >= 60 || (e.gpuTemp >= 60 && !(e.cpuTemp > e.gpuTemp + 3)))
@@ -149,8 +149,12 @@ public final class Diagnoser {
             out.add(c);
         }
         if (e.measured && !e.charging && e.hot() && cpu < 60 && e.watts >= 3)
-            out.add(new Cause(20, "Prąd ucieka poza procesorem", "Telefon pobiera około " + Math.round(e.watts * 10) / 10.0
-                    + " W, choć apki prawie nic nie liczą. Wtedy grzeje ekran, modem albo grafika, a nie otwarte apki."));
+        {
+            Cause c = new Cause(20, "Prąd ucieka poza procesorem", "Telefon pobiera około " + num(e.watts)
+                    + " W, choć apki prawie nic nie liczą. Wtedy grzeje ekran, modem albo grafika, a nie otwarte apki.");
+            if (!e.saver) c.fix = Fix.SAVER;
+            out.add(c);
+        }
     }
 
     private static void own(Cause c, App a, Fix system, List<Cause> out) {
@@ -191,12 +195,14 @@ public final class Diagnoser {
         l.add(new Check("Ładowanie", !e.charging ? "nie" : e.wireless ? "bezprzewodowe" : "kabel", e.charging && e.temp >= 37 ? 0 : 1));
         l.add(new Check("Ekran", (e.brightness < 0 ? "" : "jasność " + e.brightness + "%, ") + e.refresh + " Hz", e.brightness >= 85 ? 0 : 1));
         l.add(Double.isNaN(e.watts) || e.charging ? none("Pobór prądu")
-                : new Check("Pobór prądu", "ok. " + Math.round(e.watts * 10) / 10.0 + " W", e.watts < 4 ? 1 : 0));
+                : new Check("Pobór prądu", "ok. " + num(e.watts) + " W", e.watts < 4 ? 1 : 0));
         l.add(e.health == 0 || e.health == 1 ? none("Stan baterii") : new Check("Stan baterii",
                 (e.health == 2 ? "bez zgłoszonych usterek" : "zgłoszony problem") + (e.cycles > 0 ? ", cykle: " + e.cycles : ""),
                 e.health == 2 && e.cycles < 1000 ? 1 : 0));
         return l;
     }
+
+    private static String num(double d) { return String.valueOf(Math.round(d * 10) / 10.0).replace('.', ','); }
 
     private static Check none(String n) { return new Check(n, "brak danych", -1); }
 

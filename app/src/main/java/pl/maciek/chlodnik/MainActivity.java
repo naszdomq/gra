@@ -32,6 +32,7 @@ public class MainActivity extends Activity {
 
     private TextView temp, state;
     private Button check;
+    private ScrollView scroll;
     private LinearLayout body;
     private boolean busy;
 
@@ -54,9 +55,9 @@ public class MainActivity extends Activity {
         root.addView(check, gap(20));
         body = column();
         root.addView(body);
-        ScrollView s = new ScrollView(this);
-        s.addView(root);
-        setContentView(s);
+        scroll = new ScrollView(this);
+        scroll.addView(root);
+        setContentView(scroll);
         if (Build.VERSION.SDK_INT >= 33) requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, 1);
     }
 
@@ -94,6 +95,7 @@ public class MainActivity extends Activity {
             check.setEnabled(true);
             check.setText("Sprawdź ponownie");
             render();
+            scroll.smoothScrollTo(0, 0);
         });
     }
 
