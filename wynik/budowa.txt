@@ -23,8 +23,8 @@ Daemon will be stopped at the end of the build
 Unable to strip the following libraries, packaging them as they are: libconscrypt_jni.so, libspake2.so.
 
 > Task :app:mapReleaseSourceSetPaths
-> Task :app:generateReleaseResources
 > Task :app:extractReleaseNativeSymbolTables
+> Task :app:generateReleaseResources
 > Task :app:mergeReleaseNativeDebugMetadata NO-SOURCE
 > Task :app:packageReleaseResources
 > Task :app:mergeReleaseResources
@@ -36,8 +36,8 @@ Unable to strip the following libraries, packaging them as they are: libconscryp
 > Task :app:desugarReleaseFileDependencies
 > Task :app:mergeReleaseStartupProfile
 > Task :app:mergeReleaseArtProfile
-> Task :app:processReleaseManifestForPackage
 > Task :app:mergeReleaseShaders
+> Task :app:processReleaseManifestForPackage
 > Task :app:compileReleaseShaders NO-SOURCE
 > Task :app:generateReleaseAssets UP-TO-DATE
 > Task :app:mergeReleaseAssets
@@ -56,16 +56,17 @@ Note: Recompile with -Xlint:deprecation for details.
 > Task :app:mergeReleaseGlobalSynthetics
 > Task :app:collectReleaseDependencies
 > Task :app:sdkReleaseDependencyData
-> Task :app:optimizeReleaseResources
+> Task :app:mergeDexRelease
 > Task :app:validateSigningRelease
+> Task :app:compileReleaseArtProfile
 > Task :app:writeReleaseAppMetadata
 > Task :app:writeReleaseSigningConfigVersions
 > Task :hog:preBuild UP-TO-DATE
 > Task :hog:preDebugBuild UP-TO-DATE
 > Task :hog:mergeDebugNativeDebugMetadata NO-SOURCE
 > Task :hog:javaPreCompileDebug
-> Task :hog:generateDebugResValues
 > Task :hog:checkDebugAarMetadata
+> Task :hog:generateDebugResValues
 > Task :hog:mapDebugSourceSetPaths
 > Task :hog:generateDebugResources
 > Task :hog:mergeDebugResources
@@ -80,32 +81,31 @@ Note: Recompile with -Xlint:deprecation for details.
 > Task :hog:compileDebugShaders NO-SOURCE
 > Task :hog:generateDebugAssets UP-TO-DATE
 > Task :hog:mergeDebugAssets
+> Task :app:optimizeReleaseResources
 > Task :hog:compressDebugAssets
 > Task :hog:processDebugJavaRes NO-SOURCE
 > Task :hog:checkDebugDuplicateClasses
-> Task :hog:mergeDebugJavaResource
 > Task :hog:desugarDebugFileDependencies
+> Task :hog:mergeDebugJavaResource
 > Task :hog:mergeExtDexDebug
-> Task :hog:mergeDebugJniLibFolders
 > Task :hog:mergeLibDexDebug
+> Task :hog:mergeDebugJniLibFolders
 > Task :hog:mergeDebugNativeLibs NO-SOURCE
 > Task :hog:stripDebugDebugSymbols NO-SOURCE
-> Task :hog:validateSigningDebug
-> Task :hog:writeDebugAppMetadata
-> Task :hog:writeDebugSigningConfigVersions
 > Task :hog:processDebugResources
+> Task :hog:validateSigningDebug
 > Task :hog:compileDebugJavaWithJavac
 > Task :hog:dexBuilderDebug
+> Task :app:packageRelease
+> Task :app:createReleaseApkListingFileRedirect
+> Task :app:assembleRelease
+> Task :hog:writeDebugAppMetadata
+> Task :hog:writeDebugSigningConfigVersions
 > Task :hog:mergeProjectDexDebug
 > Task :hog:packageDebug
 > Task :hog:createDebugApkListingFileRedirect
 > Task :hog:assembleDebug
-> Task :app:mergeDexRelease
-> Task :app:compileReleaseArtProfile
-> Task :app:packageRelease
-> Task :app:createReleaseApkListingFileRedirect
-> Task :app:assembleRelease
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1798411701098.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1798412153233.json
 
-BUILD SUCCESSFUL in 1m 15s
+BUILD SUCCESSFUL in 1m 7s
 72 actionable tasks: 72 executed
