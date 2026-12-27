@@ -18,9 +18,9 @@ jasność po grze 200
 <?xml version='1.0' encoding='utf-8' standalone='yes' ?>
 <map>
     <int name="unit" value="1" />
-    <string name="test">27.12 23:35&#10; Jasność ekranu prawie nie zmienia poboru.&#10; Tryb samolotowy prawie nic nie zmienił, więc sieć raczej nie jest winna.&#10;!Przy ciemnym ekranie i bez sieci telefon nadal bierze około 4,5 W. Coś pracuje w środku: apka w tle albo system. Która dokładnie, pokaże pełny dostęp.</string>
-    <string name="log">27.12 23:38  Grzałka testowa 2 min, najwyżej 41,5°</string>
-    <string name="session">27.12 23:38  Grzałka testowa&#10; Czas: 2 min. Bateria: 25,0° na początku, najwyżej 41,5°. 39° po 1 min.&#10; Grzałka testowa: około 4,5 W.&#10;!Najwięcej ciepła idzie z samej gry. Pomoże 60 zamiast 90/120 klatek, niższa rozdzielczość i niższe efekty w ustawieniach gry. Przy dużym upale ustaw 30 klatek.&#10; Bez pełnego dostępu widzę łączny pobór, ale nie to, ile pracuje każda apka w tle.</string>
+    <string name="test">27.12 23:46&#10; Jasność ekranu prawie nie zmienia poboru.&#10; Tryb samolotowy prawie nic nie zmienił, więc sieć raczej nie jest winna.&#10;!Przy ciemnym ekranie i bez sieci telefon nadal bierze około 4,5 W. Coś pracuje w środku: apka w tle albo system. Która dokładnie, pokaże pełny dostęp.</string>
+    <string name="log">27.12 23:49  Grzałka testowa 2 min, najwyżej 41,5°</string>
+    <string name="session">27.12 23:49  Grzałka testowa&#10; Czas: 2 min. Bateria: 25,0° na początku, najwyżej 41,5°. 39° po 1 min.&#10; Grzałka testowa: około 4,5 W.&#10;!Najwięcej ciepła idzie z samej gry. Pomoże 60 zamiast 90/120 klatek, niższa rozdzielczość i niższe efekty w ustawieniach gry. Przy dużym upale ustaw 30 klatek.&#10; Bez pełnego dostępu widzę łączny pobór, ale nie to, ile pracuje każda apka w tle.</string>
 </map>
 
 stuknięto Połącz
@@ -30,4 +30,24 @@ stuknięto Always allow on this network
 stuknięto Allow
 stuknięto Pair device with pairing code
 kod odczytany
-nie ma na ekranie: (?i)^wpisz kod$
+stuknięto Wpisz kod
+modul:  4135 u0_a209      pl.maciek.chlodnik          pl.maciek.chlodnik
+ 5763 shell        chlodnik_modul              chlodnik_modul
+ 5819 shell        sh                          sh -c ps -A -o PID,USER,NAME,ARGS | grep chlodnik
+ 5822 shell        grep                        grep chlodnik
+
+adb_wifi po parowaniu: 0
+stuknięto Sprawdź ponownie
+stuknięto Strażnik temperatury
+oom_adj grzałki 700
+
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <int name="unit" value="1" />
+    <string name="test">27.12 23:46&#10; Jasność ekranu prawie nie zmienia poboru.&#10; Tryb samolotowy prawie nic nie zmienił, więc sieć raczej nie jest winna.&#10;!Przy ciemnym ekranie i bez sieci telefon nadal bierze około 4,5 W. Coś pracuje w środku: apka w tle albo system. Która dokładnie, pokaże pełny dostęp.</string>
+    <string name="log">27.12 23:52  42,1°: Grzałka testowa grzeje w tle&#10;27.12 23:49  Grzałka testowa 2 min, najwyżej 41,5°</string>
+    <boolean name="watch" value="true" />
+    <string name="session">27.12 23:49  Grzałka testowa&#10; Czas: 2 min. Bateria: 25,0° na początku, najwyżej 41,5°. 39° po 1 min.&#10; Grzałka testowa: około 4,5 W.&#10;!Najwięcej ciepła idzie z samej gry. Pomoże 60 zamiast 90/120 klatek, niższa rozdzielczość i niższe efekty w ustawieniach gry. Przy dużym upale ustaw 30 klatek.&#10; Bez pełnego dostępu widzę łączny pobór, ale nie to, ile pracuje każda apka w tle.</string>
+</map>
+ grzałka pid: 6001
+nie ma na ekranie: ^Włącz tryb chłodzenia$

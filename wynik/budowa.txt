@@ -55,27 +55,25 @@ Note: Recompile with -Xlint:deprecation for details.
 > Task :app:dexBuilderRelease
 > Task :app:mergeReleaseGlobalSynthetics
 > Task :app:collectReleaseDependencies
-> Task :app:optimizeReleaseResources
 > Task :app:sdkReleaseDependencyData
-> Task :app:mergeDexRelease
 > Task :app:validateSigningRelease
-> Task :app:compileReleaseArtProfile
+> Task :app:optimizeReleaseResources
 > Task :app:writeReleaseAppMetadata
 > Task :app:writeReleaseSigningConfigVersions
 > Task :hog:preBuild UP-TO-DATE
 > Task :hog:preDebugBuild UP-TO-DATE
 > Task :hog:mergeDebugNativeDebugMetadata NO-SOURCE
 > Task :hog:javaPreCompileDebug
-> Task :hog:checkDebugAarMetadata
 > Task :hog:generateDebugResValues
+> Task :hog:checkDebugAarMetadata
 > Task :hog:mapDebugSourceSetPaths
 > Task :hog:generateDebugResources
 > Task :hog:mergeDebugResources
 > Task :hog:packageDebugResources
 > Task :hog:createDebugCompatibleScreenManifests
 > Task :hog:extractDeepLinksDebug
-> Task :hog:processDebugMainManifest
 > Task :hog:parseDebugLocalResources
+> Task :hog:processDebugMainManifest
 > Task :hog:processDebugManifest
 > Task :hog:processDebugManifestForPackage
 > Task :hog:mergeDebugShaders
@@ -84,8 +82,8 @@ Note: Recompile with -Xlint:deprecation for details.
 > Task :hog:mergeDebugAssets
 > Task :hog:compressDebugAssets
 > Task :hog:processDebugJavaRes NO-SOURCE
-> Task :hog:mergeDebugJavaResource
 > Task :hog:checkDebugDuplicateClasses
+> Task :hog:mergeDebugJavaResource
 > Task :hog:desugarDebugFileDependencies
 > Task :hog:mergeExtDexDebug
 > Task :hog:mergeLibDexDebug
@@ -101,50 +99,52 @@ Note: Recompile with -Xlint:deprecation for details.
 > Task :hog:checkGraAarMetadata
 > Task :hog:generateGraResValues
 > Task :hog:mapGraSourceSetPaths
-> Task :hog:generateGraResources
-> Task :hog:mergeGraResources
-> Task :hog:packageGraResources
 > Task :hog:processDebugResources
-> Task :hog:createGraCompatibleScreenManifests
-> Task :hog:parseGraLocalResources
+> Task :hog:generateGraResources
 > Task :hog:compileDebugJavaWithJavac
 > Task :hog:dexBuilderDebug
-> Task :hog:extractDeepLinksGra
 > Task :hog:mergeProjectDexDebug
+> Task :hog:mergeGraResources
+> Task :hog:packageGraResources
+> Task :hog:createGraCompatibleScreenManifests
+> Task :hog:parseGraLocalResources
+> Task :hog:extractDeepLinksGra
 > Task :hog:processGraMainManifest
 > Task :hog:processGraManifest
 > Task :hog:mergeGraShaders
 > Task :hog:processGraManifestForPackage
-> Task :app:packageRelease
-> Task :app:createReleaseApkListingFileRedirect
-> Task :app:assembleRelease
 > Task :hog:compileGraShaders NO-SOURCE
 > Task :hog:generateGraAssets UP-TO-DATE
 > Task :hog:mergeGraAssets
 > Task :hog:compressGraAssets
 > Task :hog:checkGraDuplicateClasses
+> Task :hog:packageDebug
+> Task :hog:createDebugApkListingFileRedirect
+> Task :hog:assembleDebug
 > Task :hog:desugarGraFileDependencies
-> Task :hog:mergeExtDexGra
 > Task :hog:processGraJavaRes NO-SOURCE
+> Task :hog:mergeExtDexGra
+> Task :hog:processGraResources
 > Task :hog:mergeGraJavaResource
+> Task :app:mergeDexRelease
+> Task :hog:compileGraJavaWithJavac
+> Task :app:compileReleaseArtProfile
+> Task :hog:mergeLibDexGra
+> Task :hog:dexBuilderGra
 > Task :hog:mergeGraJniLibFolders
 > Task :hog:mergeGraNativeLibs NO-SOURCE
 > Task :hog:stripGraDebugSymbols NO-SOURCE
 > Task :hog:validateSigningGra
-> Task :hog:mergeLibDexGra
+> Task :hog:mergeProjectDexGra
 > Task :hog:writeGraAppMetadata
 > Task :hog:writeGraSigningConfigVersions
-> Task :hog:processGraResources
-> Task :hog:compileGraJavaWithJavac
-> Task :hog:dexBuilderGra
-> Task :hog:packageDebug
-> Task :hog:createDebugApkListingFileRedirect
-> Task :hog:assembleDebug
-> Task :hog:mergeProjectDexGra
+> Task :app:packageRelease
+> Task :app:createReleaseApkListingFileRedirect
+> Task :app:assembleRelease
 > Task :hog:packageGra
 > Task :hog:createGraApkListingFileRedirect
 > Task :hog:assembleGra
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1798414215431.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1798414883003.json
 
 BUILD SUCCESSFUL in 1m 11s
 103 actionable tasks: 103 executed
