@@ -16,16 +16,16 @@ Daemon will be stopped at the end of the build
 > Task :app:mergeReleaseNativeLibs
 > Task :app:checkReleaseDuplicateClasses
 > Task :app:javaPreCompileRelease
-> Task :app:generateReleaseResValues
-> Task :app:checkReleaseAarMetadata
 
 > Task :app:stripReleaseDebugSymbols
 Unable to strip the following libraries, packaging them as they are: libconscrypt_jni.so, libspake2.so.
 
-> Task :app:mapReleaseSourceSetPaths
-> Task :app:generateReleaseResources
+> Task :app:generateReleaseResValues
+> Task :app:checkReleaseAarMetadata
 > Task :app:extractReleaseNativeSymbolTables
+> Task :app:mapReleaseSourceSetPaths
 > Task :app:mergeReleaseNativeDebugMetadata NO-SOURCE
+> Task :app:generateReleaseResources
 > Task :app:packageReleaseResources
 > Task :app:mergeReleaseResources
 > Task :app:createReleaseCompatibleScreenManifests
@@ -35,13 +35,13 @@ Unable to strip the following libraries, packaging them as they are: libconscryp
 > Task :app:processReleaseManifest
 > Task :app:desugarReleaseFileDependencies
 > Task :app:mergeReleaseStartupProfile
+> Task :app:processReleaseManifestForPackage
 > Task :app:mergeReleaseArtProfile
 > Task :app:mergeReleaseShaders
 > Task :app:compileReleaseShaders NO-SOURCE
 > Task :app:generateReleaseAssets UP-TO-DATE
 > Task :app:mergeReleaseAssets
 > Task :app:compressReleaseAssets
-> Task :app:processReleaseManifestForPackage
 > Task :app:extractReleaseVersionControlInfo
 > Task :app:processReleaseJavaRes NO-SOURCE
 > Task :app:processReleaseResources
@@ -49,21 +49,23 @@ Unable to strip the following libraries, packaging them as they are: libconscryp
 > Task :app:mergeExtDexRelease
 
 > Task :app:compileReleaseJavaWithJavac
-Note: /home/runner/work/gra/gra/app/src/main/java/pl/maciek/chlodnik/Link.java uses or overrides a deprecated API.
+Note: Some input files use or override a deprecated API.
 Note: Recompile with -Xlint:deprecation for details.
 
 > Task :app:dexBuilderRelease
 > Task :app:mergeReleaseGlobalSynthetics
 > Task :app:collectReleaseDependencies
+> Task :app:optimizeReleaseResources
 > Task :app:sdkReleaseDependencyData
+> Task :app:mergeDexRelease
 > Task :app:validateSigningRelease
+> Task :app:compileReleaseArtProfile
 > Task :app:writeReleaseAppMetadata
 > Task :app:writeReleaseSigningConfigVersions
 > Task :hog:preBuild UP-TO-DATE
 > Task :hog:preDebugBuild UP-TO-DATE
 > Task :hog:mergeDebugNativeDebugMetadata NO-SOURCE
 > Task :hog:javaPreCompileDebug
-> Task :app:optimizeReleaseResources
 > Task :hog:checkDebugAarMetadata
 > Task :hog:generateDebugResValues
 > Task :hog:mapDebugSourceSetPaths
@@ -71,13 +73,13 @@ Note: Recompile with -Xlint:deprecation for details.
 > Task :hog:mergeDebugResources
 > Task :hog:packageDebugResources
 > Task :hog:createDebugCompatibleScreenManifests
-> Task :hog:parseDebugLocalResources
 > Task :hog:extractDeepLinksDebug
 > Task :hog:processDebugMainManifest
+> Task :hog:parseDebugLocalResources
 > Task :hog:processDebugManifest
+> Task :hog:processDebugManifestForPackage
 > Task :hog:mergeDebugShaders
 > Task :hog:compileDebugShaders NO-SOURCE
-> Task :hog:processDebugManifestForPackage
 > Task :hog:generateDebugAssets UP-TO-DATE
 > Task :hog:mergeDebugAssets
 > Task :hog:compressDebugAssets
@@ -91,21 +93,58 @@ Note: Recompile with -Xlint:deprecation for details.
 > Task :hog:mergeDebugNativeLibs NO-SOURCE
 > Task :hog:stripDebugDebugSymbols NO-SOURCE
 > Task :hog:validateSigningDebug
-> Task :app:mergeDexRelease
 > Task :hog:writeDebugAppMetadata
-> Task :app:compileReleaseArtProfile
-> Task :hog:processDebugResources
 > Task :hog:writeDebugSigningConfigVersions
+> Task :hog:preGraBuild UP-TO-DATE
+> Task :hog:mergeGraNativeDebugMetadata NO-SOURCE
+> Task :hog:javaPreCompileGra
+> Task :hog:checkGraAarMetadata
+> Task :hog:generateGraResValues
+> Task :hog:mapGraSourceSetPaths
+> Task :hog:generateGraResources
+> Task :hog:mergeGraResources
+> Task :hog:packageGraResources
+> Task :hog:processDebugResources
+> Task :hog:createGraCompatibleScreenManifests
+> Task :hog:parseGraLocalResources
 > Task :hog:compileDebugJavaWithJavac
 > Task :hog:dexBuilderDebug
+> Task :hog:extractDeepLinksGra
 > Task :hog:mergeProjectDexDebug
+> Task :hog:processGraMainManifest
+> Task :hog:processGraManifest
+> Task :hog:mergeGraShaders
+> Task :hog:processGraManifestForPackage
 > Task :app:packageRelease
 > Task :app:createReleaseApkListingFileRedirect
 > Task :app:assembleRelease
+> Task :hog:compileGraShaders NO-SOURCE
+> Task :hog:generateGraAssets UP-TO-DATE
+> Task :hog:mergeGraAssets
+> Task :hog:compressGraAssets
+> Task :hog:checkGraDuplicateClasses
+> Task :hog:desugarGraFileDependencies
+> Task :hog:mergeExtDexGra
+> Task :hog:processGraJavaRes NO-SOURCE
+> Task :hog:mergeGraJavaResource
+> Task :hog:mergeGraJniLibFolders
+> Task :hog:mergeGraNativeLibs NO-SOURCE
+> Task :hog:stripGraDebugSymbols NO-SOURCE
+> Task :hog:validateSigningGra
+> Task :hog:mergeLibDexGra
+> Task :hog:writeGraAppMetadata
+> Task :hog:writeGraSigningConfigVersions
+> Task :hog:processGraResources
+> Task :hog:compileGraJavaWithJavac
+> Task :hog:dexBuilderGra
 > Task :hog:packageDebug
 > Task :hog:createDebugApkListingFileRedirect
 > Task :hog:assembleDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1798412889626.json
+> Task :hog:mergeProjectDexGra
+> Task :hog:packageGra
+> Task :hog:createGraApkListingFileRedirect
+> Task :hog:assembleGra
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1798414215431.json
 
-BUILD SUCCESSFUL in 1m 14s
-72 actionable tasks: 72 executed
+BUILD SUCCESSFUL in 1m 11s
+103 actionable tasks: 103 executed
