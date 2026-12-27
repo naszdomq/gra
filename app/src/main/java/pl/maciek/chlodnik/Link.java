@@ -96,11 +96,15 @@ final class Link {
         try {
             Exception last = null;
             boolean on = false;
-            for (int i = 0; i < 3 && !on; i++) try {
+            // Tuż po włączeniu system potrafi podać jeszcze stary adres, więc próbujemy przez chwilę.
+            long until = System.nanoTime() + 40_000_000_000L;
+            while (!on && System.nanoTime() < until) try {
                 on = adb.connectTls(c, 8000);
             } catch (Exception e) {
                 last = e;
-                Thread.sleep(1000);
+                android.util.Log.w("Chlodnik", "próba połączenia: " + e);
+                try { adb.disconnect(); } catch (Exception ignored) { }
+                Thread.sleep(2000);
             }
             if (!on) throw new Exception("brak połączenia z debugowaniem bezprzewodowym", last);
             byte[] key = new byte[32];
@@ -136,7 +140,9 @@ final class Link {
                 lastAuto = now;
                 try {
                     startModule(app);
-                } catch (Exception ignored) { }
+                } catch (Exception e) {
+                    android.util.Log.w("Chlodnik", "start samoczynny: " + e);
+                }
             }
             if (after != null) UI.post(after);
         });

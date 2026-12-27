@@ -69,14 +69,20 @@ print(prefs(), 'grzałka pid:', alive(), flush=True)
 sh('shell', 'cmd', 'statusbar', 'expand-notifications'); time.sleep(2); shot('6-powiadomienie')
 sh('shell', 'cmd', 'statusbar', 'collapse')
 sh('shell', 'am', 'start', '-n', P + '/.MainActivity'); time.sleep(2); shot('7-po')
-sh('shell', 'dumpsys', 'battery', 'set', 'temp', '300')
+tap('^Włącz tryb chłodzenia$'); time.sleep(12); shot('7b-chlodzenie')
+low = lambda: sh('shell', 'settings', 'get', 'global', 'low_power').strip()
+print('oszczędzanie po włączeniu:', low(), flush=True); assert low() == '1'
+sh('shell', 'dumpsys', 'battery', 'set', 'temp', '300'); time.sleep(6)
+print('oszczędzanie po ostygnięciu:', low(), flush=True); assert low() == '0'
+tap('^Zamknij wszystko w tle$', tries=12, scroll=True); time.sleep(25)
+assert 'Zamknąłem apki' in prefs(), prefs()
 crash = [l for l in sh('logcat', '-d', '-b', 'crash').splitlines() if P in l]
 assert not crash, crash
 assert ok and not alive(), 'nie zamknął grzałki'
 # Restart modułu bez udziału człowieka, jak po ponownym uruchomieniu telefonu.
 sh('shell', 'su 0 pkill -f chlodnik_modul'); time.sleep(2)
 assert 'chlodnik_modul' not in sh('shell', 'ps -A'), 'moduł nadal działa'
-sh('shell', 'am', 'force-stop', P); sh('shell', 'am', 'start', '-n', P + '/.MainActivity'); time.sleep(25); shot('8-samoczynny')
+sh('shell', 'am', 'force-stop', P); sh('shell', 'am', 'start', '-n', P + '/.MainActivity'); time.sleep(50); shot('8-samoczynny')
 assert 'chlodnik_modul' in sh('shell', 'ps -A'), 'moduł nie wrócił sam'
 print('moduł wrócił sam; adb_wifi:', sh('shell', 'settings', 'get', 'global', 'adb_wifi_enabled').strip())
 time.sleep(20); assert 'chlodnik_modul' in sh('shell', 'ps -A'), 'moduł zginął po wyłączeniu debugowania'

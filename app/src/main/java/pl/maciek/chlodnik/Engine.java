@@ -370,7 +370,7 @@ final class Engine {
         Set<String> guard = guards(c), web = browsers(c);
         Map<String, Diagnoser.App> m = new HashMap<>();
         for (ProcSampler.Proc p : procs) {
-            String base = p.name.split(":")[0], pkg = null;
+            String base = p.name.startsWith("[") ? "jądro systemu" : p.name.split(":")[0], pkg = null;
             ApplicationInfo ai = info(pm, base);
             if (ai != null && p.uid % 100000 >= 10000) {
                 pkg = base;
