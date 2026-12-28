@@ -24,7 +24,7 @@ def cpu(pkg):
     a=f(); time.sleep(20); return (f()-a)/20  # 100 tyknięć/s => % rdzenia
 P='pl.maciek.sluchacz.proba'
 srv=subprocess.Popen([sys.executable,'-u','test/serwer.py'],stdout=open(W+'/serwer.txt','w'),stderr=subprocess.STDOUT)
-sh('settings put global window_animation_scale 0'); sh('settings put system screen_off_timeout 600000'); sh('wm dismiss-keyguard')
+sh('settings put global hide_error_dialogs 1'); sh('am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS'); time.sleep(20); sh('settings put global window_animation_scale 0'); sh('settings put system screen_off_timeout 600000'); sh('wm dismiss-keyguard')
 subprocess.run(['adb','install','-r','proba.apk'],check=True); subprocess.run(['adb','install','-r','release.apk'],check=True)
 subprocess.run(['adb','logcat','-c'])
 sh(f'am start -n {P}/pl.maciek.sluchacz.MainActivity'); time.sleep(4); shot('1-start')
