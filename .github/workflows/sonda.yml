@@ -1,0 +1,10 @@
+name: Sonda Sluchacza
+on: { push: { branches: [sluchacz-live], paths: ['sonda/**'] } }
+permissions: { contents: read }
+jobs:
+  s:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: javac -encoding UTF-8 -d t app/src/main/java/pl/maciek/sluchacz/{State,Json,LiveException,Resolver,FlvAudio,LiveAudio}.java sonda/S.java && java -cp t pl.maciek.sluchacz.S

@@ -2,7 +2,7 @@ name: Zbuduj Sluchacz Live
 on:
   push:
     branches: [sluchacz-live]
-    paths-ignore: ['wynik/**']
+    paths-ignore: ['wynik/**', 'sonda/**', '.github/workflows/sonda.yml']
 permissions: { contents: write }
 concurrency: { group: sluchacz, cancel-in-progress: true }
 jobs:
