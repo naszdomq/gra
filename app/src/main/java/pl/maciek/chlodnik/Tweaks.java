@@ -156,7 +156,7 @@ final class Tweaks {
             "com.philips.lighting.", "com.tplink.", "com.samsung.android.oneconnect"};
 
     /** Apki potrzebne, choć rzadko otwierane. Rozpoznajemy je też po tym, co robią, a nie tylko po nazwie. */
-    static Set<String> needed(Context c) { return needs(c).keySet(); }
+    static Set<String> needed(Context c) { return new HashSet<>(needs(c).keySet()); }
 
     /** Facebook umie dzwonić i otwierać linki, więc wyglądał na potrzebnego, a to on nie dawał telefonowi zasnąć. */
     private static final String[] FEED = {"com.facebook.katana", "com.facebook.lite", "com.instagram.", "com.zhiliaoapp.musically", "com.ss.android.ugc.trill",
