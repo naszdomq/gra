@@ -81,9 +81,9 @@ print(re.findall('name="mroz.*', prefs('zapobieganie')), 'takty po:', burn5(), '
 assert alive() == pid0 and burn5() < 25 and 'mroz_n' in prefs('zapobieganie'), 'nie zamroził'
 sh('shell', 'am', 'start', '-W', '-n', f'{H}/.Hog'); time.sleep(3); assert alive() == pid0 and burn5() > 100, 'nie obudził się po otwarciu'
 print('obudzony po otwarciu, ten sam proces', flush=True); sh('shell', 'am', 'force-stop', H)
-for name, cmd in {'okna': 'dumpsys window windows', 'czujniki': 'dumpsys sensorservice', 'bluetooth': 'dumpsys bluetooth_manager', 'cao': 'dumpsys activity cao', 'watki': 'top -H -b -q -n 2 -d 3 -m 12 -o %CPU,CMD -p $(pidof system_server)', 'sf': 'dumpsys SurfaceFlinger', 'zadania': 'dumpsys activity activities'}.items():
+for name, cmd in {'okna': 'dumpsys window windows', 'czujniki': 'dumpsys sensorservice', 'bluetooth': 'dumpsys bluetooth_manager', 'zamrazanie': "dumpsys activity | grep -iE -A3 'freezer|frozen'", 'watki': 'top -H -b -q -n 2 -d 3 -m 12 -s 1 -o %CPU,CMD -p $(pidof system_server)', 'sf': 'dumpsys SurfaceFlinger', 'zadania': 'dumpsys activity activities'}.items():
     open(f'wynik/dump-{name}.txt', 'w').write(sh('shell', cmd)[:120000])
-r = report(); assert 'UKRYTE OBCIĄŻENIE' in r and 'Zamrażarka: ' in r and 'pl.test.hog' in r, r
+r = report(); assert 'UKRYTE OBCIĄŻENIE' in r and 'Zamrażarka: ' in r and 'pl.test.hog' in r and 'Zamrażanie w samym Androidzie: włączone' in r, r
 
 # --- „Schłodź teraz”: bez ściemniania, bez oszczędzania energii i z pełnym powrotem ---
 # Od 41° strażnik chłodzi też sam, więc najpierw kończymy to, co mógł zacząć.

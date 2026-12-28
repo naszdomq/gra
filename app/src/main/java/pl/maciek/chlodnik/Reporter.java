@@ -203,7 +203,7 @@ final class Reporter {
         List<Prevent.Rule> rules = get("zapobieganie", 8, new ArrayList<>(), () -> Prevent.rules(c));
         stage = "Czytam historię baterii";
         String secret = ask("ukryte obciążenie", 8, "raport", "ukryte"), inside = ask("wątki systemu", 9, "raport", "watki");
-        ice = ask("zamrażanie apek", 5, "raport", "zamrazanie");
+        ice = ask("zamrażanie apek", 8, "raport", "zamrazanie");
         String batText = ask("statystyki baterii", 22, "raport", "bateria");
         String usage = ask("zużycie apek", 10, "dump", "batterystats --usage");
         Health.Batt bat = get("odczyt statystyk", 4, new Health.Batt(), () -> Health.batt(batText));

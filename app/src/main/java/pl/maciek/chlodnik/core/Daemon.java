@@ -216,12 +216,12 @@ public final class Daemon {
                     // Tylko nazwy apek i stan odtwarzania, bez tytułów.
                     case "dzwiek": return exec("sh", "-c", "dumpsys power | grep \"'Audio\"; echo ==; dumpsys media_session | grep -oE 'package=[A-Za-z0-9_.]+|PlaybackState .state=[A-Z_]*[(]?[0-9]+'");
                     case "przod": return exec("sh", "-c", "dumpsys activity activities | grep -m1 -iE 'ResumedActivity[:=]'");
-                    case "zamrazanie": return exec("sh", "-c", "echo cached_apps_freezer=$(settings get global cached_apps_freezer); echo flaga=$(device_config get activity_manager_native_boot use_freezer); dumpsys activity cao | grep -iE 'freezer|Apps frozen' | head -12");
+                    case "zamrazanie": return exec("sh", "-c", "echo cached_apps_freezer=$(settings get global cached_apps_freezer); echo flaga=$(device_config get activity_manager_native_boot use_freezer); dumpsys activity | grep -iE 'use_freezer|freeze_debounce|Apps frozen' | sort -u | head -8");
                     // Kto zmusza system do pracy: nakładki na ekran, ułatwienia dostępu, okienka, czujniki, szukanie Bluetooth. Same nazwy apek.
                     case "ukryte": return exec("sh", "-c", "echo '#dostepnosc'; settings get secure enabled_accessibility_services; echo '#okna'; dumpsys window windows | grep -E 'Window #|ty=|isVisible=|isOnScreen='"
                             + "; echo '#okienka'; dumpsys activity activities | grep -E '[*] Task.*mode=(pinned|freeform)'; echo '#czujniki'; dumpsys sensorservice | grep -E '[|] uid [0-9]+|status: active'"
                             + "; echo '#bluetooth'; dumpsys bluetooth_manager | grep -E '[(]Registered[)]|LE scans' | head -60; echo '#skladanie'; dumpsys SurfaceFlinger | grep -oE '[|] +(DEVICE|CLIENT) +[|]' | sort | uniq -c");
-                    case "watki": return exec("sh", "-c", "top -H -b -q -n 2 -d 3 -m 12 -o %CPU,CMD -p $(pidof system_server)");
+                    case "watki": return exec("sh", "-c", "top -H -b -q -n 2 -d 3 -m 12 -s 1 -o %CPU,CMD -p $(pidof system_server)");
                     case "kubelki": return exec("am", "get-standby-bucket");
                     case "wstrzymane": return exec("cmd", "appops", "query-op", "RUN_ANY_IN_BACKGROUND", "ignore");
                     case "zwolnione": return exec("cmd", "deviceidle", "whitelist");

@@ -25,7 +25,7 @@ public final class Frost {
         return d;
     }
 
-    /** Czy zamrażanie Androida jest wyłączone, wg „dumpsys activity cao" i ustawień: true, false albo null, gdy nie wiadomo. */
+    /** Czy zamrażanie Androida jest wyłączone, wg „dumpsys activity" i ustawień: true, false albo null, gdy nie wiadomo. */
     public static Boolean off(String s) {
         if (s.matches("(?s).*cached_apps_freezer=disabled.*")) return true;
         java.util.regex.Matcher m = java.util.regex.Pattern.compile("use_freezer=(true|false)").matcher(s);
