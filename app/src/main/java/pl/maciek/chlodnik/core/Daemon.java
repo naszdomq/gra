@@ -8,8 +8,10 @@ import java.net.ServerSocket;
 import java.net.Socket;
 import java.net.SocketTimeoutException;
 import java.nio.file.Files;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 import java.util.concurrent.TimeUnit;
 import java.util.regex.Pattern;
@@ -19,7 +21,7 @@ import java.util.regex.Pattern;
  * Przyjmuje wyłącznie polecenia z listy poniżej, nie dowolne komendy.
  */
 public final class Daemon {
-    public static final String VERSION = "4";
+    public static final String VERSION = "5";
     private static final Pattern PKG = Pattern.compile("[A-Za-z]\\w*(\\.\\w+)+");
     private static final Pattern COMPONENT = Pattern.compile("[\\w.]+/[\\w.$]+");
     private static final Set<String> DUMPS = new HashSet<>(Arrays.asList(
@@ -31,6 +33,7 @@ public final class Daemon {
         int port = Integer.parseInt(a[0]);
         File apk = new File(a[1]);
         java.util.concurrent.ExecutorService pool = java.util.concurrent.Executors.newFixedThreadPool(4);
+        new Thread(Daemon::watchdog).start();
         try (ServerSocket ss = new ServerSocket(port, 8, InetAddress.getByAddress(new byte[]{127, 0, 0, 1}))) {
             ss.setSoTimeout(600_000);
             while (true) {
@@ -47,10 +50,107 @@ public final class Daemon {
         }
     }
 
+    private static volatile long lastCall = System.nanoTime();
+    private static volatile boolean fever;
+    private static volatile List<String> silent = new ArrayList<>();
+
+    /** Gdyby apka zniknęła, moduł sam przywraca internet apkom i prawdziwy odczyt temperatury. */
+    private static void watchdog() {
+        while (true) try {
+            Thread.sleep(30_000);
+            if (System.nanoTime() - lastCall < 240_000_000_000L) continue;
+            if (!silent.isEmpty()) net(silent, true);
+            if (fever) { exec("cmd", "thermalservice", "reset"); fever = false; }
+        } catch (Exception ignored) { }
+    }
+
+    /** Lista jest już sprawdzona wzorcem nazwy pakietu, więc bezpieczna w poleceniu powłoki. */
+    private static String net(List<String> pkgs, boolean on) throws Exception {
+        StringBuilder s = new StringBuilder(on ? "" : "cmd connectivity set-chain3-enabled true;");
+        for (String p : pkgs) s.append("cmd connectivity set-package-networking-enabled ").append(on).append(' ').append(p).append(";");
+        if (on) s.append("cmd connectivity set-chain3-enabled false;");
+        silent = on ? new ArrayList<>() : pkgs;
+        exec("sh", "-c", s.toString());
+        return exec("cmd", "connectivity", "get-chain3-enabled");
+    }
+
+    private static final String[] SCAN = {"wifi_scan_always_enabled", "ble_scan_always_enabled", "mobile_data_always_on"};
+    private static final String[][] QUIET = {{"advertise_is_enabled_adaptive", "true"}, {"force_all_apps_standby_adaptive", "true"},
+            {"force_background_check_adaptive", "true"}, {"enable_quick_doze_adaptive", "true"}, {"enable_night_mode_adaptive", "false"},
+            {"enable_brightness_adjustment_adaptive", "false"}, {"disable_animation_adaptive", "false"}, {"disable_aod_adaptive", "false"},
+            {"disable_vibration_adaptive", "false"}, {"disable_optional_sensors_adaptive", "false"}, {"enable_datasaver_adaptive", "false"},
+            {"enable_firewall_adaptive", "false"}, {"disable_launch_boost_adaptive", "true"}};
+
+    /** Ukryte metody: read zwraca stan do zapamiętania, check mówi "1", gdy telefon naprawdę przyjął zmianę. */
+    private static String tweak(String id, String act, String old) throws Exception {
+        boolean on = act.equals("on"), off = act.equals("off");
+        switch (id) {
+            case "dane":
+                if (on || off && old.equals("0")) return exec("cmd", "netpolicy", "set", "restrict-background", on ? "true" : "false");
+                return off ? "" : exec("cmd", "netpolicy", "get", "restrict-background").contains("enabled") ? "1" : "0";
+            case "skany": {
+                String[] o = old.split(",");
+                StringBuilder s = new StringBuilder();
+                boolean zero = true;
+                for (int i = 0; i < SCAN.length; i++) {
+                    if (on) exec("settings", "put", "global", SCAN[i], "0");
+                    else if (off) {
+                        if (i >= o.length || !o[i].matches("[01]")) exec("settings", "delete", "global", SCAN[i]);
+                        else exec("settings", "put", "global", SCAN[i], o[i]);
+                    } else {
+                        String v = exec("settings", "get", "global", SCAN[i]).trim();
+                        zero &= v.equals("0");
+                        s.append(i > 0 ? "," : "").append(v);
+                    }
+                }
+                return act.equals("check") ? zero ? "1" : "0" : s.toString();
+            }
+            case "ukryty":
+                if (on) {
+                    for (String[] q : QUIET) exec("device_config", "put", "battery_saver", q[0], q[1]);
+                    return exec("cmd", "power", "set-adaptive-power-saver-enabled", "true");
+                }
+                if (off) {
+                    exec("cmd", "power", "set-adaptive-power-saver-enabled", "false");
+                    for (String[] q : QUIET) exec("device_config", "delete", "battery_saver", q[0]);
+                    return "";
+                }
+                if (act.equals("read")) return "0";
+                return exec("dumpsys", "power").matches("(?s).*(mAdaptiveEnabled=true|ADAPTIVE_ENABLED|mState=OFF_ADAPTIVE|adaptive=true).*") ? "1" : "0";
+            case "goraczka": {
+                String d = exec("dumpsys", "thermalservice");
+                if (on) {
+                    if (d.matches("(?s).*Thermal Status: [2-9].*")) throw new Exception("telefon już jest naprawdę gorący");
+                    fever = true;
+                    return exec("cmd", "thermalservice", "override-status", "2");
+                }
+                if (off) { fever = false; return exec("cmd", "thermalservice", "reset"); }
+                return d.contains("IsStatusOverride: true") ? "1" : "0";
+            }
+            default: throw new Exception("niedozwolone");
+        }
+    }
+
     static String handle(String[] c) throws Exception {
+        lastCall = System.nanoTime();
         switch (c[0]) {
             case "ping": return VERSION;
             case "sample": return ProcSampler.encode(ProcSampler.sample(Math.min(20_000, Long.parseLong(c[1]))));
+            case "tw": return tweak(c[1], c[2], c.length > 3 ? c[3] : "");
+            case "cisza": {
+                List<String> l = new ArrayList<>();
+                for (int i = 2; i < c.length; i++) l.add(pkg(c[i]));
+                return net(l, !c[1].equals("1"));
+            }
+            case "compile": return exec("cmd", "package", "compile", "-m", "speed-profile", "-f", pkg(c[1]));
+            case "rentgen": {
+                // Tylko nazwy związane z wydajnością i tylko krótkie wartości liczbowe, nic osobistego.
+                StringBuilder s = new StringBuilder();
+                for (String t : new String[]{"system", "secure", "global"})
+                    for (String l : exec("settings", "list", t).split("\n"))
+                        if (l.matches("(?i)[a-z0-9_.]*(perform|refresh|thermal|hyper|bypass|smart_5g|smart5g|power_sav|low_power|ram_|resolution|game_|gt_mode|charg)[a-z0-9_.]*=-?[0-9.]{1,6}")) s.append(t).append(' ').append(l).append('\n');
+                return s.toString();
+            }
             case "ticks": return ProcSampler.ticks();
             case "idle":
                 return c[1].equals("1") ? exec("cmd", "deviceidle", "force-idle", "deep") : exec("cmd", "deviceidle", "unforce");
@@ -88,6 +188,7 @@ public final class Daemon {
                 return exec("cmd", "game", "reset", c[1]);
             case "saver": return exec("cmd", "power", "set-mode", c[1].equals("1") ? "1" : "0");
             case "background":
+                exec("am", "set-standby-bucket", pkg(c[1]), c[2].equals("1") ? "active" : "restricted");
                 exec("cmd", "appops", "set", pkg(c[1]), "RUN_ANY_IN_BACKGROUND", c[2].equals("1") ? "allow" : "ignore");
                 return exec("cmd", "appops", "get", pkg(c[1]), "RUN_ANY_IN_BACKGROUND");
             case "quit":

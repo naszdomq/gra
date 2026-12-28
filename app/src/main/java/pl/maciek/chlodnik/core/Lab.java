@@ -73,6 +73,42 @@ public final class Lab {
         return out;
     }
 
+    /** Wynik porównania metody: ile watów mniej i czy to pewne. */
+    public static final class Gain {
+        public double before = Double.NaN, watts = Double.NaN, noise;
+        /** 1 = działa, 0 = bez pewnej różnicy, -1 = szkodzi, -2 = brak danych */
+        public int verdict = -2;
+        public int percent() { return before > 0 ? (int) Math.round(100 * watts / before) : 0; }
+    }
+
+    /**
+     * Każdy pomiar z metodą porównujemy ze średnią pomiaru tuż przed nim i tuż po nim,
+     * więc powolne nagrzewanie i rozładowanie baterii się znoszą. Liczy się dopiero różnica ponad szum.
+     */
+    public static Gain gain(List<List<Double>> pre, List<List<Double>> on, List<List<Double>> post) {
+        Gain g = new Gain();
+        List<Double> d = new ArrayList<>(), base = new ArrayList<>();
+        double drift = 0;
+        for (int i = 0; i < on.size(); i++) {
+            double a = median(pre.get(i)), b = median(post.get(i)), x = median(on.get(i));
+            if (Double.isNaN(a) || Double.isNaN(b) || Double.isNaN(x)) return g;
+            d.add((a + b) / 2 - x);
+            base.add((a + b) / 2);
+            drift = Math.max(drift, Math.abs(a - b));
+        }
+        if (d.isEmpty()) return g;
+        double sum = 0, sb = 0;
+        for (double x : d) sum += x;
+        for (double x : base) sb += x;
+        g.watts = sum / d.size();
+        g.before = sb / base.size();
+        double dis = 0;
+        for (double x : d) dis = Math.max(dis, Math.abs(x - g.watts));
+        g.noise = Math.max(Math.max(0.05, g.before * 0.03), Math.max(dis, drift / 2));
+        g.verdict = g.watts > g.noise ? 1 : g.watts < -g.noise ? -1 : 0;
+        return g;
+    }
+
     /** Stopnie chłodzenia podczas gry: w górę po minucie, w dół dopiero po 3 minutach, żeby nic nie migało. */
     public static final class Ladder {
         static final double[] UP = {39, 41, 43, 45};

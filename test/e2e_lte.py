@@ -7,7 +7,7 @@ sh('shell', 'svc', 'wifi', 'disable')
 app(); shot('1-start')
 for t in ['Gra', 'Więcej', 'Winowajcy', 'Teraz']:  # także bez zgód każda zakładka ma się otworzyć
     tab(t); shot('1-' + {'Więcej': 'wiecej'}.get(t, t.lower()))
-ready(); app(fresh=True)
+ready(); app(fresh=True); dim_on()
 
 # --- uczciwe badanie podstaw ---
 tab('Teraz'); tap('^Znajdź przyczynę$'); find('apek nie zmierzyłem', tries=20); shot('2-bez-dostepu')

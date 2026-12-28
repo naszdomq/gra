@@ -22,7 +22,7 @@ final class Restore {
 
     /** Ustawia jasność na ułamek tej sprzed gry. Nigdy nie rozjaśnia i nie walczy z użytkownikiem. */
     static synchronized void dim(Context c, double factor) {
-        if (!Settings.System.canWrite(c)) return;
+        if (!Settings.System.canWrite(c) || !Engine.prefs(c).getBoolean("dim", false)) return;
         SharedPreferences p = p(c);
         ContentResolver r = c.getContentResolver();
         int now = brightness(c);
@@ -65,6 +65,7 @@ final class Restore {
             ContentResolver.setMasterSyncAutomatically(true);
             p(c).edit().remove("sync").commit();
         }
+        Tweaks.release(c);
         if (p(c).contains("idle")) idle(c);
         if (p(c).contains("hz")) hz(c);
     }
@@ -86,6 +87,6 @@ final class Restore {
 
     static boolean pending(Context c) {
         SharedPreferences p = p(c);
-        return p.contains("b") || p.contains("game") || p.contains("sync") || p.contains("idle") || p.contains("hz");
+        return p.contains("b") || p.contains("game") || p.contains("sync") || p.contains("idle") || p.contains("hz") || Tweaks.pending(c);
     }
 }

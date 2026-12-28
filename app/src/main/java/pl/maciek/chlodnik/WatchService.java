@@ -116,7 +116,7 @@ public class WatchService extends Service {
                     String.format(new Locale("pl"), "Bateria %.0f°", t), Link.ready ? "" : "Bez pełnego dostępu: widzę temperaturę, ale nie apki", null));
         }
         boolean hot = t >= Diagnoser.WARM
-                || getSystemService(PowerManager.class).getCurrentThermalStatus() >= PowerManager.THERMAL_STATUS_MODERATE;
+                || !Tweaks.active(this, "goraczka") && getSystemService(PowerManager.class).getCurrentThermalStatus() >= PowerManager.THERMAL_STATUS_MODERATE;
         if (!hot) {
             alerted = "";
             return;

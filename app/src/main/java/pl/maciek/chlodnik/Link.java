@@ -127,6 +127,7 @@ final class Link {
             for (int i = 0; i < 20 && !ping(c); i++) Thread.sleep(500);
             if (!ready) throw new Exception("moduł nie wystartował");
             p(c).edit().putString("net", net(c)).apply();
+            Tweaks.reapply(c);
             Restore.guarded(c); // moduł wrócił, więc można cofnąć to, co czekało
         } finally {
             try { adb.disconnect(); } catch (Exception ignored) { }

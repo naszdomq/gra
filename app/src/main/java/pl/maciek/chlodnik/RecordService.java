@@ -24,14 +24,13 @@ import pl.maciek.chlodnik.core.Lab;
 /** Nagrywa, co się dzieje podczas gry lub zwykłego używania, a w grze stopniowo chłodzi telefon. */
 public class RecordService extends Service {
     static volatile boolean running;
-    static volatile String gameLabel;
+    static volatile String gameLabel, game;
     private static final long STEP = 5000;
 
     private HandlerThread thread;
     private Handler h;
     private final Lab.Rec rec = new Lab.Rec();
     private final Lab.Ladder ladder = new Lab.Ladder();
-    private String game;
     private int tick, level;
     private long away = -1;
     private boolean done;
@@ -88,7 +87,9 @@ public class RecordService extends Service {
 
     private void prepare() {
         Restore.dim(this, Cool.active(this) ? 0.5 : 0.8);
-        if (Link.ping(this)) try { Link.call(this, 15_000, "killall"); } catch (Exception ignored) { }
+        if (!Link.ping(this)) return;
+        try { Link.call(this, 15_000, "killall"); } catch (Exception ignored) { }
+        for (String id : new String[]{"cisza", "skany"}) if (Tweaks.useful(this, id)) Tweaks.on(this, id);
     }
 
     /** Musi zadziałać przed uruchomieniem gry, więc woła to ekran główny. Wątek roboczy. */
@@ -122,7 +123,7 @@ public class RecordService extends Service {
                 String name = pkg != null ? Engine.label(RecordService.this, pkg) : game != null ? gameLabel : "Telefon ogółem";
                 rec.add(now, e.temp, e.watts, name, e.charging, e.mobile, e.signal, e.brightness);
                 rec.status = Math.max(rec.status, e.thermal);
-                if (tick % 12 == 6 && Link.ready) Engine.sampleInto(RecordService.this, rec);
+                if (tick % 12 == 6 && Link.ready || tick % 24 == 3 && Tweaks.active(RecordService.this, "cisza") && Link.ping(RecordService.this)) Engine.sampleInto(RecordService.this, rec);
             }
             tick++;
             if (game != null) cool(e, now);
@@ -176,7 +177,7 @@ public class RecordService extends Service {
     public void onDestroy() {
         done = true;
         running = false;
-        gameLabel = null;
+        gameLabel = game = null;
         thread.quitSafely();
     }
 

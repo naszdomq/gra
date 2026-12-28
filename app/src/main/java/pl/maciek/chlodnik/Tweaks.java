@@ -1,0 +1,169 @@
+package pl.maciek.chlodnik;
+
+import android.app.usage.UsageStats;
+import android.app.usage.UsageStatsManager;
+import android.content.Context;
+import android.content.Intent;
+import android.content.SharedPreferences;
+import android.content.pm.ApplicationInfo;
+import android.content.pm.PackageManager;
+import android.content.pm.ResolveInfo;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+
+import pl.maciek.chlodnik.core.Lab;
+
+/**
+ * Ukryte metody: przełączniki Androida, których nie ma w ustawieniach. Każda zapisuje poprzedni stan, sprawdza,
+ * czy telefon ją przyjął, i umie się cofnąć. Wszystko wołać z wątku roboczego.
+ */
+final class Tweaks {
+    static final class Tweak {
+        final String id, name, what;
+        /** Można zostawić na stałe. */
+        final boolean keep;
+        Tweak(String i, String n, String w, boolean k) { id = i; name = n; what = w; keep = k; }
+    }
+
+    static final Tweak[] ALL = {
+            new Tweak("ukryty", "Cichy tryb procesora", "Włącza niskie zużycie w sterowniku procesora i ogranicza tło, ale bez ciemnego motywu, ściemniania i ikony oszczędzania.", true),
+            new Tweak("dane", "Uśpienie modemu", "Blokuje dane apkom w tle, żeby modem LTE mógł odpoczywać. Powiadomienia z części apek mogą się spóźniać.", true),
+            new Tweak("skany", "Koniec ukrytego skanowania", "Wyłącza szukanie Wi-Fi i Bluetooth, które działa nawet przy wyłączonych przełącznikach. Lokalizacja w budynkach może być mniej dokładna.", true),
+            new Tweak("goraczka", "Wczesny alarm", "Mówi Androidowi, że telefon już jest ciepły. System sam wstrzymuje wtedy zadania w tle, zanim naprawdę się zagrzeje.", false),
+            new Tweak("cisza", "Cisza radiowa", "Odcina internet wszystkim zbędnym apkom, zostają gra, komunikatory i muzyka. Używana tylko w trybie gry.", false),
+    };
+
+    static Tweak get(String id) {
+        for (Tweak t : ALL) if (t.id.equals(id)) return t;
+        return null;
+    }
+
+    private static SharedPreferences p(Context c) { return Restore.p(c); }
+
+    static boolean active(Context c, String id) { return p(c).contains("t_" + id); }
+    static boolean kept(Context c, String id) { return Engine.prefs(c).getBoolean("keep_" + id, false); }
+
+    /** Zmierzony wynik: "werdykt;waty;procent" albo null. */
+    static String[] result(Context c, String id) {
+        String s = Engine.prefs(c).getString("m_" + id, null);
+        return s == null ? null : s.split(";");
+    }
+
+    static void save(Context c, String id, Lab.Gain g) {
+        Engine.prefs(c).edit().putString("m_" + id, g.verdict + ";" + g.watts + ";" + g.percent()).apply();
+    }
+
+    /** Nie używamy metod, które na tym telefonie nie pomogły. */
+    static boolean useful(Context c, String id) {
+        String[] r = result(c, id);
+        return r == null || !r[0].equals("-1") && !r[0].equals("0");
+    }
+
+    private static String call(Context c, String... cmd) throws Exception { return Link.call(c, 60_000, cmd).trim(); }
+
+    static synchronized boolean on(Context c, String id) {
+        if (active(c, id)) return true;
+        if (!Link.ping(c)) return false;
+        try {
+            if (id.equals("cisza")) {
+                List<String> l = noisy(c);
+                if (l.isEmpty()) return false;
+                p(c).edit().putString("t_cisza", String.join(",", l)).commit();
+                List<String> cmd = new ArrayList<>(Arrays.asList("cisza", "1"));
+                cmd.addAll(l);
+                if (call(c, cmd.toArray(new String[0])).contains("enabled")) return true;
+            } else {
+                p(c).edit().putString("t_" + id, call(c, "tw", id, "read")).commit();
+                call(c, "tw", id, "on");
+                if (call(c, "tw", id, "check").equals("1")) return true;
+            }
+        } catch (Exception e) {
+            android.util.Log.w("Chlodnik", "metoda " + id + ": " + e);
+        }
+        off(c, id); // telefon nie przyjął: nie zostawiamy śladu
+        return false;
+    }
+
+    static synchronized boolean off(Context c, String id) {
+        String old = p(c).getString("t_" + id, null);
+        if (old == null) return true;
+        if (!Link.ping(c)) return false;
+        try {
+            if (id.equals("cisza")) {
+                List<String> cmd = new ArrayList<>(Arrays.asList("cisza", "0"));
+                if (!old.isEmpty()) cmd.addAll(Arrays.asList(old.split(",")));
+                call(c, cmd.toArray(new String[0]));
+            } else call(c, "tw", id, "off", old);
+            p(c).edit().remove("t_" + id).commit();
+            return true;
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    /** Koniec chłodzenia lub gry: cofamy wszystko, czego użytkownik nie zostawił na stałe. */
+    static void release(Context c) { for (Tweak t : ALL) if (active(c, t.id) && !kept(c, t.id)) off(c, t.id); }
+
+    static boolean pending(Context c) {
+        for (Tweak t : ALL) if (active(c, t.id) && !kept(c, t.id)) return true;
+        return false;
+    }
+
+    /** Po powrocie modułu, np. po restarcie telefonu. */
+    static void reapply(Context c) {
+        for (Tweak t : ALL) if (kept(c, t.id)) try {
+            String old = p(c).getString("t_" + t.id, null);
+            if (old == null) on(c, t.id);
+            else if (!call(c, "tw", t.id, "check").equals("1")) call(c, "tw", t.id, "on");
+        } catch (Exception ignored) { }
+    }
+
+    private static final String[] TALK = {"com.whatsapp", "org.telegram", "org.thoughtcrime", "com.facebook.orca", "com.discord", "com.viber",
+            "com.microsoft.teams", "com.skype", "com.google.android.apps.messaging", "com.google.android.apps.tachyon", "com.google.android.dialer", "com.snapchat"};
+
+    /** Apki, które w czasie gry nie potrzebują internetu. */
+    private static List<String> noisy(Context c) throws Exception {
+        Set<String> spare = new HashSet<>(Engine.guards(c));
+        String front = Usage.foreground(c);
+        if (front != null) spare.add(front);
+        if (RecordService.game != null) spare.add(RecordService.game);
+        spare.add(c.getPackageName());
+        // Grająca muzyka, nawigacja i rozmowy zostają w sieci.
+        for (pl.maciek.chlodnik.core.Diagnoser.App a : Engine.quick(c).apps) if (a.pkg != null && a.adj <= 250) spare.add(a.pkg);
+        PackageManager pm = c.getPackageManager();
+        Set<String> out = new HashSet<>();
+        for (ResolveInfo r : pm.queryIntentActivities(new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER), 0)) {
+            String x = r.activityInfo.packageName;
+            boolean talk = false;
+            for (String t : TALK) talk |= x.startsWith(t);
+            ApplicationInfo a = r.activityInfo.applicationInfo;
+            if (!talk && !spare.contains(x) && !x.startsWith("com.riotgames") && a.uid % 100000 >= 10000 && !shared(pm, a.uid)) out.add(x);
+        }
+        List<String> l = new ArrayList<>(out);
+        return l.subList(0, Math.min(l.size(), 250));
+    }
+
+    private static boolean shared(PackageManager pm, int uid) {
+        String[] s = pm.getPackagesForUid(uid);
+        return s == null || s.length > 1;
+    }
+
+    /** Najczęściej używane zwykłe apki: ich kod można przygotować z góry, żeby procesor nie robił tego w trakcie. */
+    static List<String> favourites(Context c) {
+        List<String> out = new ArrayList<>();
+        if (!Usage.granted(c)) return out;
+        long now = System.currentTimeMillis();
+        Map<String, UsageStats> m = c.getSystemService(UsageStatsManager.class).queryAndAggregateUsageStats(now - 7 * 24 * 3600_000L, now);
+        m.values().stream().sorted((a, b) -> Long.compare(b.getTotalTimeInForeground(), a.getTotalTimeInForeground())).forEach(u -> {
+            String x = u.getPackageName();
+            if (out.size() < 8 && u.getTotalTimeInForeground() > 5 * 60_000 && !x.equals(c.getPackageName())
+                    && c.getPackageManager().getLaunchIntentForPackage(x) != null) out.add(x);
+        });
+        return out;
+    }
+}

@@ -49,7 +49,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        name: [lte, full]
+        name: [lte, full, metody]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
@@ -92,7 +92,7 @@ jobs:
           RUN: ${{ github.run_number }}
         run: |
           nowy="$RUNNER_TEMP/nowy"; mkdir -p "$nowy" "$RUNNER_TEMP/czesci"
-          for c in build lte full; do
+          for c in build lte full metody; do
             d="$RUNNER_TEMP/czesci/wynik-$c"
             [ -d "$d" ] || continue
             (cd "$d" && find . -type f -printf '%P\n') | while IFS= read -r f; do

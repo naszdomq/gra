@@ -303,6 +303,10 @@ public class MainActivity extends Activity {
         off(s);
         body.addView(s, k.gap(cooling ? 14 : 8));
         if (!cooling && !coolNote.isEmpty()) card(Ui.COLD).addView(k.text(coolNote, 16, Ui.TEXT, false));
+        LinearLayout hid = card(0);
+        hid.addView(k.text("Ukryte metody", 18, Ui.TEXT, true));
+        hid.addView(k.text("Chłodzą bez ściemniania i bez obcinania klatek. Mierzę w watach, które działają na Twoim telefonie.", 15, Ui.DIM, false), k.gap(4));
+        hid.addView(k.button("Otwórz ukryte metody", false, v -> startActivity(new Intent(this, MethodsActivity.class))), k.gap(12));
         boolean box = Engine.prefs(this).getBoolean("watch", false);
         if (!box || !Usage.granted(this)) {
             LinearLayout w = card(Ui.COLD);
@@ -581,7 +585,7 @@ public class MainActivity extends Activity {
         if (g == null) g = games.get(0);
         String pkg = g[0];
         List<String[]> all = games;
-        c.addView(k.text("Ściemnia ekran, gdy bateria się nagrzewa, ostrzega przed przegrzaniem i po grze mówi, co grzało. Potem przywraca ustawienia.", 15, Ui.DIM, false), k.gap(4));
+        c.addView(k.text("Z pełnym dostępem zamyka tło i odcina internet zbędnym apkom, żeby telefon pracował tylko dla gry. Ostrzega przed przegrzaniem i po grze mówi, co grzało.", 15, Ui.DIM, false), k.gap(4));
         c.addView(k.button("Graj: " + g[1], true, v -> play(pkg)), k.gap(12));
         if (all.size() > 1) c.addView(k.button("Wybierz inną grę", false, v -> {
             String[] n = new String[all.size()];
@@ -595,7 +599,13 @@ public class MainActivity extends Activity {
             c.addView(k.toggle("60 klatek i 80% rozdzielczości", "strong", false, on -> { }), k.gap(12));
             c.addView(k.text("Chłodzi najmocniej. Używa trybu gier Androida i nie rusza plików gry, ale Riot nigdzie tego wprost nie zatwierdza. Najbezpieczniej ustawić to samo w opcjach gry.", 14, Ui.DIM, false));
         }
-        if (!Settings.System.canWrite(this)) need(c, "Zezwól na zmianę ustawień, żebym mógł ściemniać ekran.", Settings.ACTION_MANAGE_WRITE_SETTINGS, true);
+        if (Build.MANUFACTURER.equalsIgnoreCase("OnePlus")) {
+            LinearLayout o = card(0);
+            o.addView(k.text("Ustaw raz na OnePlusie", 17, Ui.TEXT, true));
+            o.addView(k.text("Grasz pod kablem? Włącz Bateria → Ustawienia ładowania → Obejście baterii (nowszy OxygenOS 16). Prąd omija wtedy baterię, więc się nie grzeje od ładowania.\n\nW ustawieniach baterii wyłącz tryb wysokiej wydajności. Podnosi moc procesora bez przerwy.", 15, Ui.DIM, false), k.gap(4));
+            o.addView(k.button("Ustawienia baterii", false, v -> open(new Intent(Intent.ACTION_POWER_USAGE_SUMMARY))), k.gap(12));
+        }
+        if (Engine.prefs(this).getBoolean("dim", false) && !Settings.System.canWrite(this)) need(c, "Zezwól na zmianę ustawień, żebym mógł ściemniać ekran.", Settings.ACTION_MANAGE_WRITE_SETTINGS, true);
     }
 
     private void play(String g) {
@@ -636,6 +646,8 @@ public class MainActivity extends Activity {
         LinearLayout a = card(0);
         a.addView(k.toggle("Sam zamykaj winne apki w tle", "autofix", true, on -> { }));
         a.addView(k.text("Nie rusza telefonu, SMS-ów, budzika, muzyki, gier ani apki, której używasz. Wymaga pełnego dostępu i strażnika.", 14, Ui.DIM, false));
+        a.addView(k.toggle("Ściemniaj też ekran", "dim", false, on -> render()), k.gap(12));
+        a.addView(k.text("Dodatkowe chłodzenie w grze i przy „Schłodź teraz”. Domyślnie wyłączone.", 14, Ui.DIM, false), k.gap(2));
         a.addView(autocool(), k.gap(12));
         a.addView(k.text("Robi to samo co „Schłodź teraz” i potem przywraca ustawienia. Włącza też strażnika.", 14, Ui.DIM, false));
 
@@ -754,10 +766,18 @@ public class MainActivity extends Activity {
     private String summary(Detective.Report b) {
         StringBuilder s = new StringBuilder("Raport z Chłodnika\n");
         s.append("Telefon: ").append(Build.MODEL).append(", Android ").append(Build.VERSION.RELEASE).append('\n');
+        s.append("System: ").append(Build.DISPLAY).append('\n');
         s.append("Temperatura baterii: ").append(Ui.deg(Engine.temp(this))).append('\n');
         s.append("Pełny dostęp: ").append(Link.ready ? "tak" : "nie").append('\n');
         s.append("\nCzarna skrzynka\n").append(b.status).append('\n');
         for (Detective.Suspect x : b.suspects) s.append("- ").append(sure(x.confidence)).append(": ").append(x.title).append(". ").append(x.why).append('\n');
+        s.append("\nUkryte metody\n");
+        for (Tweaks.Tweak t : Tweaks.ALL) {
+            String[] m = Tweaks.result(this, t.id);
+            if (m != null) s.append("- ").append(t.name).append(": ").append(MethodsActivity.words(m)).append('\n');
+        }
+        String keys = Engine.prefs(this).getString("rentgen", "");
+        if (!keys.isEmpty()) s.append("\nUstawienia wydajności telefonu\n").append(keys);
         Engine.Report r = Engine.last;
         if (r == null || r.env == null) return s.append("\nOstatnie badanie: jeszcze nie było.\n").toString();
         s.append("\nOstatnie badanie, ").append(new SimpleDateFormat("d.MM HH:mm", Locale.ROOT).format(new Date(r.time))).append('\n');

@@ -104,8 +104,8 @@ final class Engine {
             e.refresh = Math.round(c.getSystemService(android.hardware.display.DisplayManager.class).getDisplay(0).getRefreshRate());
         } catch (RuntimeException ignored) { }
         PowerManager pm = c.getSystemService(PowerManager.class);
-        e.thermal = pm.getCurrentThermalStatus();
-        e.saver = pm.isPowerSaveMode();
+        e.thermal = Tweaks.active(c, "goraczka") ? 0 : pm.getCurrentThermalStatus(); // nasz wczesny alarm to nie prawdziwy stan
+        e.saver = Settings.Global.getInt(c.getContentResolver(), "low_power", 0) == 1;
         try {
             ConnectivityManager cm = c.getSystemService(ConnectivityManager.class);
             NetworkCapabilities n = cm.getNetworkCapabilities(cm.getActiveNetwork());
@@ -181,6 +181,7 @@ final class Engine {
         e.hotspot = Dumps.hotspot(tether);
         e.fiveG = Dumps.fiveG(dump(c, "telephony.registry"));
         if (ms <= 4000) return; // w automacie nie dokładamy pracy gorącemu telefonowi
+        try { prefs(c).edit().putString("rentgen", call(c, "rentgen")).apply(); } catch (Exception ignored) { }
         String use = dump(c, "batterystats --usage");
         if (!use.contains("Estimated power use")) use = dump(c, "batterystats");
         usage(c, Dumps.usage(use), r);

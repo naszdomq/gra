@@ -4,30 +4,10 @@ from lib import *
 
 
 def alive(): return sh('shell', 'pidof', 'pl.test.hog').strip()
-def module(): return 'chlodnik_modul' in sh('shell', 'ps -A')
-def adb_wifi(): return sh('shell', 'settings', 'get', 'global', 'adb_wifi_enabled').strip()
 
 
 begin('full-'); ready()
-sh('shell', 'svc', 'wifi', 'enable')
-wait(lambda: 'Wifi is connected' in sh('shell', 'cmd', 'wifi', 'status'), 60, 'Wi-Fi')
-sh('shell', 'settings', 'put', 'global', 'development_settings_enabled', '1')
-
-# --- parowanie ---
-app(); tab('Więcej'); shot('1-wiecej'); tap('^Połącz$', scroll=True, after=2); shot('2-opcje')
-tap('^Wireless debugging$', tries=14, scroll=True, after=2); shot('2b')
-if 'Pair device with pairing code' not in ui(): tap('^(Use wireless debugging|OFF|Off)$', after=2)
-if 'Always allow on this network' in ui(): tap('Always allow on this network'); tap('^(Allow|ALLOW)$', after=2)
-shot('2c'); tap('^Pair device with pairing code$', scroll=True)
-code = wait(lambda: re.search(r'text="(\d{6})"', ui()), 20, 'kod parowania').group(1); print('kod odczytany', flush=True); shot('3-kod')
-time.sleep(2)  # apka musi znaleźć okienko z kodem w sieci
-sh('shell', 'cmd', 'statusbar', 'expand-notifications'); time.sleep(1); shot('3b-powiadomienie')
-tap('(?i)^wpisz kod$', tries=12, after=2); sh('shell', 'input', 'text', code); time.sleep(1); shot('3c-wpisany')
-sh('shell', 'input', 'keyevent', '66')
-wait(module, 60, 'moduł po parowaniu'); wait(lambda: adb_wifi() == '0', 30, 'wyłączenie debugowania'); shot('3d-po')
-sh('shell', 'cmd', 'statusbar', 'collapse')
-print('modul:', sh('shell', 'ps -A -o PID,USER,NAME,ARGS | grep chlodnik'), flush=True)
-app(); tab('Więcej'); find('^Pełny dostęp działa$', tries=15); shot('4-polaczony')
+pair(); dim_on()
 
 # --- pełny pomiar i strażnik ---
 tab('Teraz'); tap('^(Znajdź przyczynę|Sprawdź ponownie)$'); time.sleep(8); find('^Sprawdź ponownie$', tries=40); shot('5-pomiar')

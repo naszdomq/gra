@@ -53,7 +53,7 @@ public final class Wire {
         new SecureRandom().nextBytes(nonce);
         out.write(nonce);
         out.flush();
-        byte[] cmd = get(in, 4096), sig = get(in, 64);
+        byte[] cmd = get(in, 60_000), sig = get(in, 64);
         if (!MessageDigest.isEqual(sig, sign(key, nonce, "cmd", cmd))) return;
         String r;
         try {

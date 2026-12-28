@@ -35,6 +35,12 @@ public class T {
     var gm=a("gra",150,700,false,false,false);gm.game=true; e.temp=41; ok(!Diagnoser.diagnose(e,List.of(gm)).get(0).auto,"gry nie zamyka sam");
     ok(!Diagnoser.diagnose(e,List.of(a("x",60,700,false,false,false))).get(0).auto,"swiezo opuszczonej nie zamyka sam");
     var cy=new Diagnoser.Env();cy.temp=41;cy.cycles=1500;cy.health=2; ok(Diagnoser.diagnose(cy,List.of()).get(0).title.contains("Nie widzę"),"cykle nie sa wina");
+    var w3=Collections.nCopies(16,3.0);var w25=Collections.nCopies(16,2.5);var w32=Collections.nCopies(16,3.2);
+    var gg=Lab.gain(List.of(w3,w3),List.of(w25,w25),List.of(w3,w3)); ok(gg.verdict==1&&gg.percent()==17,"metoda dziala");
+    ok(Lab.gain(List.of(w3,w3),List.of(w25,w32),List.of(w3,w3)).verdict==0,"raz lepiej raz gorzej = niepewne");
+    ok(Lab.gain(List.of(w3),List.of(w3),List.of(w3)).verdict==0,"brak roznicy");
+    ok(Lab.gain(List.of(w3),List.of(Collections.nCopies(16,3.6)),List.of(w3)).verdict==-1,"metoda szkodzi");
+    ok(Lab.gain(List.of(w3),List.of(new ArrayList<Double>()),List.of(w3)).verdict==-2,"metoda bez danych");
     // czarna skrzynka: 5 nagrzań przy słabym zasięgu; komunikator otwarty tak samo często w spokoju
     var rows=new ArrayList<Detective.Row>(); long t0=0;
     for(int ep=0;ep<5;ep++){ for(int k=0;k<60;k++){var q=new Detective.Row();q.t=t0+=60000;q.temp=33;q.screen=k%2==0;q.app=q.screen?"com.czat":"";q.mobile=true;q.signal=3;q.watts=1.5;rows.add(q);}

@@ -56,7 +56,7 @@ final class Cool {
         p(c).edit().putBoolean("on", true).putFloat("temp", (float) e.temp).putLong("since", System.currentTimeMillis()).putString("steps", "").commit();
         // Od razu, póki apka jest na ekranie: to strażnik kończy chłodzenie i wszystko cofa.
         try { WatchService.start(c); } catch (RuntimeException ignored) { }
-        if (!game && android.provider.Settings.System.canWrite(c)) {
+        if (!game && Engine.prefs(c).getBoolean("dim", false) && android.provider.Settings.System.canWrite(c)) {
             Restore.dim(c, 0.5);
             s.add("Ściemniłem ekran o połowę");
         }
@@ -76,6 +76,11 @@ final class Cool {
                 Link.call(c, 15_000, "killall");
                 s.add("Zwolniłem pamięć z nieużywanych apek");
             } catch (Exception ignored) { }
+            for (String id : new String[]{"ukryty", "dane", "skany", "goraczka"}) {
+                // Wczesny alarm mógłby kazać grze obniżyć jakość, więc w grze go nie używamy.
+                if (Tweaks.active(c, id) || !Tweaks.useful(c, id) || game && id.equals("goraczka")) continue;
+                if (Tweaks.on(c, id)) s.add(Tweaks.get(id).name + ": włączone");
+            }
             if (!e.charging && !e.saver) try {
                 Engine.prefs(c).edit().putBoolean("saver", true).commit();
                 Link.call(c, 15_000, "saver", "1");
@@ -107,6 +112,9 @@ final class Cool {
     /** Woła strażnik co pół minuty. Wątek roboczy. */
     static void tick(Context c) {
         if (!active(c)) return;
+        Link.ping(c); // moduł wie wtedy, że apka żyje
+        // Przy prawdziwym upale system musi znać prawdziwy stan.
+        if (Engine.temp(c) >= 43) Tweaks.off(c, "goraczka");
         if (Engine.temp(c) <= Diagnoser.COOL && System.currentTimeMillis() - since(c) > 60_000) end(c, "Telefon ostygł");
         else if (System.currentTimeMillis() - since(c) > LIMIT) end(c, "Minęło 25 minut");
     }
