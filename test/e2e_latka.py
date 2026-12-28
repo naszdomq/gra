@@ -22,7 +22,7 @@ def listed(): return bool(re.search(r'\b%s\b' % re.escape(P), sh('shell', 'dumps
 def autopilot(): return 'name="autopilot" value="true"' in prefs()
 def state(): return {'ustawienia': settings(), 'zgody': [op(P, o) for o in OWN], 'bateria': listed(), 'w tle': restricted(), 'autopilot': autopilot()}
 def texts(x=None): return [t for t, _ in nodes(x or ui()) if t]
-def home(): sh('shell', 'input', 'keyevent', 'KEYCODE_HOME'); time.sleep(1); sh('shell', 'am', 'start', '-W', '-n', P + '/.HomeActivity'); time.sleep(1.5)
+def home(): sh('shell', 'input', 'keyevent', 'KEYCODE_HOME'); time.sleep(1); sh('shell', 'am', 'start', '-W', '-f', '0x14000000', '-n', P + '/.HomeActivity'); time.sleep(1.5)
 def pid(): return sh('shell', 'pidof', H).strip()
 
 

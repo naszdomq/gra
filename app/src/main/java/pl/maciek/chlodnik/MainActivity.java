@@ -901,6 +901,7 @@ public class MainActivity extends Activity {
             LinearLayout c = card(Ui.COLD);
             c.addView(k.text("Pełny dostęp działa", 19, Ui.TEXT, true));
             c.addView(k.text("Mierzę każdą apkę i mogę zamykać te, które grzeją.", 15, Ui.DIM, false), k.gap(4));
+            if (!Patch.applied(this)) c.addView(k.button("Przejdź do leczenia telefonu", true, v -> startActivity(new Intent(this, HomeActivity.class).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP))), k.gap(12));
         } else setup();
 
         LinearLayout a = card(0);
