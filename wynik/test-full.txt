@@ -7,6 +7,7 @@ Success
 Performing Streamed Install
 Success
 
+stuknięto Wait
 stuknięto Więcej
 stuknięto Połącz
 stuknięto Wireless debugging
@@ -16,12 +17,14 @@ stuknięto Allow
 stuknięto Pair device with pairing code
 kod odczytany
 stuknięto Wpisz kod
-modul:  4406 u0_a209      pl.maciek.chlodnik          pl.maciek.chlodnik
- 4959 shell        chlodnik_modul              chlodnik_modul
- 5027 shell        sh                          sh -c ps -A -o PID,USER,NAME,ARGS | grep chlodnik
- 5030 shell        grep                        grep chlodnik
+modul:  4326 u0_a209      pl.maciek.chlodnik          pl.maciek.chlodnik
+ 4979 shell        chlodnik_modul              chlodnik_modul
+ 5037 shell        sh                          sh -c ps -A -o PID,USER,NAME,ARGS | grep chlodnik
+ 5039 shell        grep                        grep chlodnik
 
 stuknięto Więcej
+stuknięto Więcej
+stuknięto Ściemniaj też ekran
 stuknięto Teraz
 stuknięto Znajdź przyczynę
 stuknięto Wszystko, co sprawdziłem
@@ -31,10 +34,12 @@ oom_adj grzałki 700
 
 <?xml version='1.0' encoding='utf-8' standalone='yes' ?>
 <map>
+    <boolean name="dim" value="true" />
     <int name="unit" value="1" />
+    <string name="rentgen">secure adaptive_charging_visible=1&#10;secure charging_sounds_enabled=1&#10;secure charging_vibration_enabled=1&#10;secure incompatible_charger_warning_disabled=0&#10;secure low_power_warning_acknowledged=1&#10;global alt_bypass_wifi_requirement_time_millis=0&#10;global battery_charging_state_enforce_level=-1&#10;global battery_charging_state_update_delay=-1&#10;global ble_scan_low_power_interval_ms=1400&#10;global ble_scan_low_power_window_ms=140&#10;global low_power=0&#10;global wifi_power_save=120&#10;global zram_enabled=1&#10;    </string>
     <int name="n:pl.test.hog" value="1" />
     <boolean name="watch" value="true" />
-    <string name="log">28.12 00:59  Uspokoiłem: Grzałka testowa (100% → 0%)&#10;28.12 00:56  42,1°: Grzałka testowa grzeje w tle</string>
+    <string name="log">28.12 01:26  Uspokoiłem: Grzałka testowa (99% → 0%)&#10;28.12 01:23  42,1°: Grzałka testowa grzeje w tle</string>
 </map>
  grzałka pid: 
 stuknięto Teraz
@@ -48,10 +53,10 @@ stuknięto Zakończ chłodzenie
 <?xml version='1.0' encoding='utf-8' standalone='yes' ?>
 <map>
     <float name="temp" value="38.0" />
-    <long name="ended" value="1798419627060" />
-    <string name="steps">Ściemniłem ekran o połowę&#10;Wstrzymałem synchronizację kont&#10;Zwolniłem pamięć z nieużywanych apek&#10;Zwolniłem procesor oszczędzaniem energii&#10;Uśpiłem pracę apek w tle</string>
+    <long name="ended" value="1798421253884" />
+    <string name="steps">Ściemniłem ekran o połowę&#10;Wstrzymałem synchronizację kont&#10;Zwolniłem pamięć z nieużywanych apek&#10;Cichy tryb procesora: włączone&#10;Uśpienie modemu: włączone&#10;Koniec ukrytego skanowania: włączone&#10;Wczesny alarm: włączone&#10;Zwolniłem procesor oszczędzaniem energii&#10;Uśpiłem pracę apek w tle</string>
     <boolean name="on" value="false" />
-    <long name="since" value="1798419619331" />
+    <long name="since" value="1798421243243" />
 </map>
  <?xml version='1.0' encoding='utf-8' standalone='yes' ?>
 <map />
@@ -73,10 +78,12 @@ stuknięto Zakończ i pokaż raport
 <map>
     <int name="unit" value="1" />
     <boolean name="strong" value="true" />
+    <string name="rentgen">secure adaptive_charging_visible=1&#10;secure charging_sounds_enabled=1&#10;secure charging_vibration_enabled=1&#10;secure incompatible_charger_warning_disabled=0&#10;secure low_power_warning_acknowledged=1&#10;global alt_bypass_wifi_requirement_time_millis=0&#10;global battery_charging_state_enforce_level=-1&#10;global battery_charging_state_update_delay=-1&#10;global ble_scan_low_power_interval_ms=1400&#10;global ble_scan_low_power_window_ms=140&#10;global low_power=0&#10;global low_power_sticky=0&#10;global wifi_power_save=120&#10;global zram_enabled=1&#10;    </string>
     <boolean name="watch" value="true" />
-    <string name="log">28.12 01:00  Zamknąłem apki w tle, które nic teraz nie robią.&#10;28.12 01:00  Chłodzenie: 38,0° → 38,0° w 1 min. Zakończone ręcznie.&#10;28.12 01:00  Chłodzenie od 38,0°&#10;28.12 01:00  Telefon ostygł, wyłączam tryb chłodzenia.&#10;28.12 01:00  Tryb chłodzenia włączony. Wyłączę go, gdy bateria spadnie do 36,5°.&#10;28.12 00:59  Uspokoiłem: Grzałka testowa (100% → 0%)&#10;28.12 00:56  42,1°: Grzałka testowa grzeje w tle</string>
-    <string name="session">28.12 01:01  Grzałka testowa&#10; Nagranie było za krótkie. Potrzeba przynajmniej minuty, a najlepiej 10.</string>
+    <string name="log">28.12 01:27  Zamknąłem apki w tle, które nic teraz nie robią.&#10;28.12 01:27  Chłodzenie: 38,0° → 38,0° w 1 min. Zakończone ręcznie.&#10;28.12 01:27  Chłodzenie od 38,0°&#10;28.12 01:27  Telefon ostygł, wyłączam tryb chłodzenia.&#10;28.12 01:27  Tryb chłodzenia włączony. Wyłączę go, gdy bateria spadnie do 36,5°.&#10;28.12 01:26  Uspokoiłem: Grzałka testowa (99% → 0%)&#10;28.12 01:23  42,1°: Grzałka testowa grzeje w tle</string>
+    <string name="session">28.12 01:28  Grzałka testowa&#10; Nagranie było za krótkie. Potrzeba przynajmniej minuty, a najlepiej 10.</string>
     <boolean name="saver" value="false" />
+    <boolean name="dim" value="true" />
     <int name="n:pl.test.hog" value="1" />
 </map>
 
