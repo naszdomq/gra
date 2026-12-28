@@ -62,16 +62,31 @@ final class Patch {
             try {
                 if (!Link.ping(a)) throw new Exception("Pełny dostęp nie działa. Połącz się na chwilę z Wi-Fi i naciśnij Uruchom.");
                 heal(a, r);
-                p(a).edit().putBoolean("applied", true).putInt("count", r.done.size()).commit();
-                Engine.log(a, "Łatka założona, zmian: " + r.done.size());
-            } catch (Exception e) {
+                p(a).edit().putBoolean("applied", true).commit();
+                Engine.log(a, "Łatka założona, zmian: " + recount(a));
+            } catch (Exception | Error e) {
                 android.util.Log.w("Chlodnik", "łatka", e);
                 r.error = e.getMessage() == null ? "Coś przerwało pracę. Spróbuj jeszcze raz." : e.getMessage();
+                // Praca przerwana w połowie też zostawiła zmiany, więc musi dać się je cofnąć.
+                if (recount(a) > 0) p(a).edit().putBoolean("applied", true).commit();
+            } finally {
+                try { save(a, r); } finally {
+                    at("Gotowe", 100);
+                    running = false;
+                }
             }
-            save(a, r);
-            at("Gotowe", 100);
-            running = false;
         });
+    }
+
+    /** Ile zmian łatki działa teraz razem, a nie tylko z ostatniego uruchomienia. */
+    private static int recount(Context c) {
+        int n = 0;
+        for (String k : p(c).getAll().keySet()) if (k.startsWith("a_") && installed(c, k.substring(2))) n++;
+        if (!p(c).getBoolean("skany_user", false) && Tweaks.active(c, "skany") && Tweaks.kept(c, "skany")) n++;
+        if (p(c).getBoolean("autopilot", false)) n++;
+        if (!p(c).getString("own", "").isEmpty() && Usage.granted(c)) n++;
+        p(c).edit().putInt("count", n).commit();
+        return n;
     }
 
     private static void heal(Context c, Result r) throws Exception {
@@ -82,7 +97,8 @@ final class Patch {
             if (!Usage.granted(c)) own.add("GET_USAGE_STATS");
             if (!android.provider.Settings.System.canWrite(c)) own.add("WRITE_SETTINGS");
             if (!c.getSystemService(android.os.PowerManager.class).isIgnoringBatteryOptimizations(c.getPackageName())) own.add("idle");
-            p(c).edit().putString("own", String.join(",", own)).commit();
+            // Podobnie skanowanie: jeśli użytkownik wyłączył je na stałe przed łatką, przy cofaniu tak zostaje.
+            p(c).edit().putString("own", String.join(",", own)).putBoolean("skany_user", Tweaks.kept(c, "skany")).commit();
         }
         call(c, "grant");
         if (Usage.granted(c)) {
@@ -92,8 +108,8 @@ final class Patch {
         at("Włączam autopilota", 10);
         // Na początku, żeby strażnik utrzymał apkę przy życiu, gdy wyjdziesz z ekranu w trakcie.
         if (!Autopilot.on(c)) {
-            p(c).edit().putBoolean("autopilot", true).commit();
             Autopilot.set(c, true);
+            p(c).edit().putBoolean("autopilot", true).commit(); // po set(), bo ono kasuje ten znacznik
         }
 
         at("Mierzę, co pracuje w tle", 15);
@@ -101,19 +117,35 @@ final class Patch {
         r.cpuBefore = background(before);
 
         at("Czytam dowody z baterii", 30);
-        Stats st = Stats.parse(call(c, "dump", "batterystats -c"));
+        String dump = "";
+        try { dump = call(c, "dump", "batterystats -c"); } catch (Exception ignored) { } // bez statystyk zostaje czas użycia i pomiar
+        Stats st = Stats.parse(dump);
         List<PatchPlan.Step> plan = PatchPlan.plan(apps(c, st, before), st.hours);
         // To, co grzeje w tej chwili, dokładamy niezależnie od historii.
         Set<String> need = Tweaks.needed(c);
-        for (Diagnoser.Cause x : before.causes) if ((x.auto || x.later) && x.pkg != null && !need.contains(x.pkg) && !Tweaks.social(x.pkg)) {
+        need.addAll(Engine.guards(c));
+        need.addAll(Engine.prefs(c).getStringSet("shield_keep", new java.util.HashSet<>())); // wybrane przez użytkownika
+        Set<String> hot = new java.util.HashSet<>();
+        for (Diagnoser.Cause x : before.causes) if ((x.auto || x.later) && x.pkg != null && !need.contains(x.pkg) && !Tweaks.social(x.pkg)) hot.add(x.pkg);
+        if (!hot.isEmpty()) {
+            // Ograniczenie jest trwałe, więc jeden krótki zryw to za mało: apka musi grzać także w drugim pomiarze.
+            Set<String> still = new java.util.HashSet<>();
+            try {
+                for (Diagnoser.Cause x : Engine.quick(c).causes) if ((x.auto || x.later) && x.pkg != null) still.add(x.pkg);
+            } catch (Exception ignored) { }
+            hot.retainAll(still);
+        }
+        for (String pkg : hot) {
+            String label = Engine.label(c, pkg);
+            PatchPlan.Action act = PatchPlan.careful(pkg, label) ? PatchPlan.Action.SLOW : PatchPlan.Action.SLEEP;
             boolean known = false;
-            for (PatchPlan.Step s : plan) if (s.pkg.equals(x.pkg)) { s.action = PatchPlan.Action.SLEEP; known = true; }
+            for (PatchPlan.Step s : plan) if (s.pkg.equals(pkg)) { if (s.action == PatchPlan.Action.SLOW) s.action = act; known = true; }
             if (known) continue;
             PatchPlan.Step s = new PatchPlan.Step();
-            s.pkg = x.pkg;
-            s.label = Engine.label(c, x.pkg);
+            s.pkg = pkg;
+            s.label = label;
             s.why = "mocno obciąża procesor w tle";
-            s.action = PatchPlan.Action.SLEEP;
+            s.action = act;
             plan.add(0, s);
         }
         int i = 0;
@@ -123,16 +155,20 @@ final class Patch {
         }
 
         at("Wyłączam ukryte skanowanie", 68);
-        Engine.prefs(c).edit().putBoolean("keep_skany", true).commit();
+        boolean kept = Tweaks.kept(c, "skany");
+        if (!kept) Engine.prefs(c).edit().putBoolean("keep_skany", true).commit();
         if (Tweaks.on(c, "skany")) r.done.add(new String[]{"Ukryte skanowanie Wi-Fi i Bluetooth", "działało nawet przy wyłączonych przełącznikach"});
-        else Engine.prefs(c).edit().putBoolean("keep_skany", false).commit();
+        else if (!kept) Engine.prefs(c).edit().putBoolean("keep_skany", false).commit();
 
         if (Engine.temp(c) < 38) {
             List<String> fav = Tweaks.favourites(c);
             int n = 0, k = 0;
+            long t0 = System.nanoTime();
             for (String f : fav.subList(0, Math.min(5, fav.size()))) {
+                // Duża apka potrafi zająć minutę, a na ten wątek czeka też chłodzenie.
+                if (System.nanoTime() - t0 > 45_000_000_000L || Engine.temp(c) >= 38) break;
                 at("Przygotowuję: " + Engine.label(c, f), 72 + 3 * k++);
-                try { if (Link.call(c, 120_000, "compile", f).contains("Success")) n++; } catch (Exception ignored) { }
+                try { if (Link.call(c, 60_000, "compile", f).contains("Success")) n++; } catch (Exception ignored) { }
             }
             if (n > 0) r.done.add(new String[]{"Najczęściej używane apki (" + n + ")", "ich kod jest gotowy z góry, więc procesor ma mniej pracy"});
         }
@@ -141,9 +177,13 @@ final class Patch {
 
         at("Sprawdzam, czy pomogło", 92);
         Thread.sleep(6000);
-        Engine.Report after = Engine.quick(c);
-        r.cpuAfter = background(after);
-        left(c, after, r);
+        try {
+            Engine.Report after = Engine.quick(c);
+            r.cpuAfter = background(after);
+            left(c, after, r);
+        } catch (Exception e) { // zmiany już działają, brakuje tylko pomiaru
+            android.util.Log.w("Chlodnik", "pomiar po łatce: " + e);
+        }
     }
 
     /** Suma pracy wszystkiego poza ekranem, w procentach jednego rdzenia. */
@@ -171,7 +211,7 @@ final class Patch {
             a.label = pm.getApplicationLabel(i).toString();
             a.system = (i.flags & ApplicationInfo.FLAG_SYSTEM) != 0;
             String[] same = pm.getPackagesForUid(i.uid);
-            a.guarded = guard.contains(a.pkg) || Engine.protectedApp(c, a.pkg) || same == null || same.length > 1;
+            a.guarded = guard.contains(a.pkg) || Engine.systemOnly(pm, a.pkg) || same == null || same.length > 1;
             a.talk = Tweaks.social(a.pkg) || need.contains(a.pkg);
             a.keep = keep.contains(a.pkg);
             a.game = i.category == ApplicationInfo.CATEGORY_GAME;
@@ -193,21 +233,38 @@ final class Patch {
 
     /** Najpierw zapis starego stanu, potem zmiana i sprawdzenie. */
     private static boolean tame(Context c, PatchPlan.Step s) {
+        String key = "a_" + s.pkg, saved = p(c).getString(key, null);
+        // Uśpionej wcześniej apki kolejne uruchomienie nie budzi.
+        if (saved != null && saved.endsWith(" S")) s.action = PatchPlan.Action.SLEEP;
         boolean sleep = s.action == PatchPlan.Action.SLEEP;
         try {
-            String old = call(c, "patchread", s.pkg);
-            if (!p(c).contains("a_" + s.pkg)) {
+            String old = saved;
+            if (saved == null) {
+                old = call(c, "patchread", s.pkg);
                 // Już ograniczone przez użytkownika albo celowo zwolnione przez system: nie nasza sprawa.
                 if (old.endsWith("ignore") || old.startsWith("restricted") || old.startsWith("exempted")) return false;
-                if (!p(c).edit().putString("a_" + s.pkg, old + (sleep ? " S" : " W")).commit()) return false;
+                if (!sleep && old.startsWith("rare")) return false; // nie ma czego zmieniać
             }
+            // Pierwszy stan zostaje na zawsze, zmienia się tylko rodzaj ograniczenia.
+            String[] o = old.split(" ");
+            if (!p(c).edit().putString(key, o[0] + " " + (o.length > 1 ? o[1] : "default") + (sleep ? " S" : " W")).commit()) return false;
             String now = call(c, "patchset", s.pkg, sleep ? "restricted" : "rare", sleep ? "ignore" : "keep");
-            if (sleep && !now.endsWith("ignore")) return false;
-            if (sleep) call(c, "kill", s.pkg);
-            return true;
+            if (sleep ? !now.endsWith("ignore") : !now.startsWith("rare") && !now.startsWith("restricted")) {
+                // Telefon nie przyjął: nie zostawiamy połowy zmiany ani wpisu, który udaje, że działa.
+                if (saved == null) {
+                    call(c, "patchset", s.pkg, o[0], "keep");
+                    p(c).edit().remove(key).commit();
+                } else {
+                    if (saved.endsWith(" W")) call(c, "patchset", s.pkg, "rare", "keep");
+                    p(c).edit().putString(key, saved).commit();
+                }
+                return false;
+            }
         } catch (Exception e) {
-            return false;
+            return false; // wpis zostaje, bo nie wiadomo, czy zmiana weszła
         }
+        if (sleep) try { call(c, "kill", s.pkg); } catch (Exception ignored) { }
+        return true;
     }
 
     /** Rzeczy, których żadna apka nie zmieni sama. Bez zgadywania: tylko to, co widać w pomiarach. */
@@ -226,31 +283,50 @@ final class Patch {
     static void undo(Context c, Runnable done) {
         Context a = c.getApplicationContext();
         Link.WORK.execute(() -> {
-            if (Link.ping(a)) {
-                boolean all = true;
-                for (Map.Entry<String, ?> x : new HashMap<>(p(a).getAll()).entrySet()) if (x.getKey().startsWith("a_")) try {
-                    String[] old = String.valueOf(x.getValue()).split(" ");
-                    String pkg = x.getKey().substring(2), now = call(a, "patchread", pkg);
-                    // Jeśli użytkownik sam to potem zmienił, zostawiamy jego wybór.
-                    if (old.length < 3 || old[2].equals("W") || now.endsWith("ignore")) call(a, "patchset", pkg, old[0], old.length > 1 ? old[1] : "default");
-                    p(a).edit().remove(x.getKey()).commit();
-                } catch (Exception e) {
-                    // Odinstalowanej apki nie ma czego przywracać.
-                    if (!installed(a, x.getKey().substring(2))) p(a).edit().remove(x.getKey()).commit(); else all = false;
-                }
-                Engine.prefs(a).edit().putBoolean("keep_skany", false).commit();
-                all &= Tweaks.off(a, "skany");
-                if (p(a).getBoolean("autopilot", false)) Autopilot.set(a, false);
-                List<String> own = new ArrayList<>(java.util.Arrays.asList("ungrant"));
-                own.addAll(java.util.Arrays.asList(p(a).getString("own", "").split(",")));
-                try { call(a, own.toArray(new String[0])); } catch (Exception e) { all = false; }
-                if (all) {
-                    p(a).edit().clear().commit();
-                    Engine.log(a, "Łatka cofnięta");
-                }
+            try {
+                if (Link.ping(a)) revert(a);
+            } catch (RuntimeException e) {
+                android.util.Log.w("Chlodnik", "cofanie łatki", e);
+            } finally {
+                if (done != null) new Handler(Looper.getMainLooper()).post(done);
             }
-            if (done != null) new Handler(Looper.getMainLooper()).post(done);
         });
+    }
+
+    /** Każda rzecz znika z zapisu dopiero po przywróceniu, więc przerwane cofanie można dokończyć. */
+    private static void revert(Context a) {
+        boolean all = true;
+        for (Map.Entry<String, ?> x : new HashMap<>(p(a).getAll()).entrySet()) if (x.getKey().startsWith("a_")) {
+            String pkg = x.getKey().substring(2);
+            try {
+                if (installed(a, pkg)) { // odinstalowanej apki nie ma czego przywracać
+                    String[] old = String.valueOf(x.getValue()).split(" ");
+                    String now = call(a, "patchread", pkg), mode = old.length > 1 ? old[1] : "default";
+                    boolean slow = old.length > 2 && old[2].equals("W");
+                    // Jeśli użytkownik albo system sam to potem zmienił, zostawiamy ten nowszy stan.
+                    String bucket = now.startsWith(slow ? "rare" : "restricted") ? old[0] : "keep";
+                    boolean ours = !slow && now.endsWith("ignore");
+                    String end = call(a, "patchset", pkg, bucket, ours ? mode : "keep");
+                    if (ours && end.endsWith("ignore")) { all = false; continue; } // telefon odrzucił zmianę
+                }
+                p(a).edit().remove(x.getKey()).commit();
+            } catch (Exception e) {
+                all = false;
+            }
+        }
+        if (!p(a).getBoolean("skany_user", false)) {
+            Engine.prefs(a).edit().putBoolean("keep_skany", false).commit();
+            all &= Tweaks.off(a, "skany");
+        }
+        // Znacznik kasuje samo set(), także wtedy, gdy użytkownik przełączył autopilota po swojemu.
+        if (p(a).getBoolean("autopilot", false)) Autopilot.set(a, false);
+        List<String> own = new ArrayList<>(java.util.Arrays.asList("ungrant"));
+        own.addAll(java.util.Arrays.asList(p(a).getString("own", "").split(",")));
+        try { call(a, own.toArray(new String[0])); } catch (Exception e) { all = false; }
+        if (all) {
+            p(a).edit().clear().commit();
+            Engine.log(a, "Łatka cofnięta");
+        } else recount(a);
     }
 
     private static boolean installed(Context c, String pkg) {

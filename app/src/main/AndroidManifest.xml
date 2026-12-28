@@ -25,7 +25,7 @@
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
         </activity>
-        <activity android:name=".HealActivity" android:exported="false" android:configChanges="uiMode|orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden"/>
+        <activity android:name=".HealActivity" android:exported="false" android:launchMode="singleTop" android:configChanges="uiMode|orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden"/>
         <service android:name=".WatchService" android:exported="false" android:foregroundServiceType="specialUse">
             <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
                 android:value="Monitoring device temperature and stopping overheating apps"/>

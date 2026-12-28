@@ -42,7 +42,7 @@ import pl.maciek.chlodnik.core.Thermal;
 public class MainActivity extends Activity {
     private static final int NOW = 0, WHO = 1, GAME = 2, MORE = 3;
     /** Zgody w kolejności pytania. */
-    private static final int VPN = 0, USAGE = 1, BATTERY = 2, NOTES = 3, REQUEST = 20;
+    private static final int USAGE = 0, BATTERY = 1, NOTES = 2, VPN = 3, REQUEST = 20;
     private static final String[] TABS = {"Teraz", "Winowajcy", "Gra", "Więcej"},
             HEADS = {"", "Kto grzeje telefon", "Granie", "Ustawienia i dostęp"};
     private static final int[] ICONS = {R.drawable.ic_tab_now, R.drawable.ic_tab_who, R.drawable.ic_tab_game, R.drawable.ic_tab_more};
@@ -150,7 +150,7 @@ public class MainActivity extends Activity {
         registerReceiver(battery, new IntentFilter(Intent.ACTION_BATTERY_CHANGED));
         boolean cooling = Cool.active(this);
         // Podczas chłodzenia strażnik pilnuje, kiedy je zakończyć.
-        if (cooling || Engine.prefs(this).getBoolean("watch", false) || Engine.prefs(this).getBoolean("saver", false)) WatchService.start(this);
+        if (cooling || Engine.prefs(this).getBoolean("watch", false) || Engine.prefs(this).getBoolean("saver", false)) guard();
         if (!cooling && !RecordService.running && Restore.pending(this)) restore();
         render();
         ui.postDelayed(watchState, 3000);
@@ -240,7 +240,7 @@ public class MainActivity extends Activity {
         String back = RecordService.running ? "Jasność wróci po zakończeniu gry lub nagrania."
                 : Restore.pending(this) || Engine.prefs(this).getBoolean("saver", false)
                 ? "Części ustawień jeszcze nie przywróciłem. Zrobię to, gdy wróci pełny dostęp."
-                : "Ustawienia wróciły do poprzednich.";
+                : changed(Cool.steps(this)) ? "Ustawienia wróciły do poprzednich." : "Niczego nie zmieniałem, więc nie było czego cofać.";
         return "Koniec chłodzenia. " + Ui.deg(Cool.startTemp(this)) + " → " + Ui.deg(Cool.endTemp(this)) + " w " + min + " min. " + back;
     }
 
@@ -389,7 +389,7 @@ public class MainActivity extends Activity {
                 Autopilot.set(this, true);
                 render();
                 askAll = true;
-                ask(VPN);
+                ask(USAGE);
             }), k.gap(12));
             return;
         }
@@ -402,12 +402,12 @@ public class MainActivity extends Activity {
         if (needs(NOTES)) part(c, "-Nie zobaczysz ostrzeżeń: brakuje zgody na powiadomienia");
         if (!guard) c.addView(k.button("Włącz strażnika", true, v -> {
             Engine.prefs(this).edit().putBoolean("watch", true).apply();
-            WatchService.start(this);
+            guard();
             render();
         }), k.gap(12));
-        else if (needs(VPN) || needs(USAGE) || needs(BATTERY) || needs(NOTES)) c.addView(k.button("Uzupełnij zgody", true, v -> {
+        else if (wantsVpn() || needs(USAGE) || needs(BATTERY) || needs(NOTES)) c.addView(k.button("Uzupełnij zgody", true, v -> {
             askAll = true;
-            ask(VPN);
+            ask(USAGE);
         }), k.gap(12));
         c.addView(k.button("Wyłącz autopilota", false, v -> {
             Autopilot.set(this, false);
@@ -436,6 +436,13 @@ public class MainActivity extends Activity {
         return false;
     }
 
+    /** Pytam sam najwyżej raz, a w grach z pełnym dostępem VPN w ogóle nie jest potrzebny. */
+    private boolean wantsVpn() {
+        return needs(VPN) && !refused() && (!Link.ready || Engine.prefs(this).getBoolean("shield_sleep", false));
+    }
+
+    private boolean refused() { return Engine.prefs(this).getBoolean("vpn_no", false); }
+
     private boolean needs(int n) {
         switch (n) {
             case VPN: return !vpnBusy() && !Shield.allowed(this);
@@ -447,19 +454,19 @@ public class MainActivity extends Activity {
 
     /** Pyta o pierwszą brakującą zgodę od n. Każdą można pominąć. */
     private void ask(int n) {
-        while (n <= NOTES && !needs(n)) n = askAll ? n + 1 : NOTES + 1;
-        if (n > NOTES) {
+        while (n <= VPN && !(askAll && n == VPN ? wantsVpn() : needs(n))) n = askAll ? n + 1 : VPN + 1;
+        if (n > VPN) {
             asking = -1;
             askAll = false;
             render();
             return;
         }
         int step = n;
-        String[] title = {"Tarcza bez Wi-Fi", "Dostęp do użycia", "Praca w tle", "Powiadomienia"}, why = {
-                "Android zapyta o połączenie VPN. To tarcza w samym telefonie: odcina internet zbędnym apkom i nigdzie nie wysyła ruchu.",
+        String[] title = {"Dostęp do użycia", "Praca w tle", "Powiadomienia", "Tarcza bez Wi-Fi"}, why = {
                 "Na liście znajdź Chłodnik i włącz dostęp. Dzięki temu wiem, która apka jest na ekranie i kiedy grasz.\n\n" + HINT,
                 "Pozwól mi działać w tle, żeby Android nie wyłączył pilnowania temperatury.",
-                "Dam znać, gdy telefon się przegrzewa."};
+                "Dam znać, gdy telefon się przegrzewa.",
+                "Android zapyta o połączenie VPN. To tarcza w samym telefonie: odcina internet zbędnym apkom i nigdzie nie wysyła ruchu. Jeśli telefon ją blokuje, pomiń. Reszta działa bez niej."};
         new AlertDialog.Builder(this).setTitle(title[n]).setMessage(why[n])
                 .setPositiveButton("Dalej", (d, i) -> request(step))
                 .setNegativeButton("Pomiń", (d, i) -> next(step))
@@ -467,6 +474,8 @@ public class MainActivity extends Activity {
     }
 
     private void next(int n) {
+        // Odmowa albo blokada systemu: więcej sam o VPN nie pytam.
+        if (n == VPN && needs(VPN)) Engine.prefs(this).edit().putBoolean("vpn_no", true).apply();
         asking = -1;
         if (askAll) ask(n + 1); else render();
     }
@@ -496,7 +505,7 @@ public class MainActivity extends Activity {
     protected void onActivityResult(int code, int result, Intent data) {
         super.onActivityResult(code, result, data);
         int n = code - REQUEST;
-        if (n >= VPN && n <= NOTES && asking == n) ui.post(() -> { if (!isDestroyed()) next(n); });
+        if (n >= USAGE && n <= VPN && asking == n) ui.post(() -> { if (!isDestroyed()) next(n); });
     }
 
     @Override
@@ -546,10 +555,17 @@ public class MainActivity extends Activity {
         }).start();
     }
 
+    /** Czy chłodzenie coś zmieniło, czy ma tylko rady dla użytkownika. Teksty rad są w Cool. */
+    static boolean changed(List<String> steps) {
+        for (String s : steps) if (!s.startsWith("Odłącz ładowarkę") && !s.startsWith("Masz słaby zasięg") && !s.startsWith("Bez zgód")) return true;
+        return false;
+    }
+
     private void coolCard() {
         LinearLayout c = card(Ui.COLD);
         List<String> steps = Cool.steps(this);
-        c.addView(k.text("Chłodzenie trwa", 19, Ui.TEXT, true));
+        boolean real = steps.isEmpty() || changed(steps);
+        c.addView(k.text(real ? "Chłodzenie trwa" : "Nic nie zmieniłem, tylko mierzę", 19, Ui.TEXT, true));
         coolLine = k.text("", 17, Ui.COLD, true);
         c.addView(coolLine, k.gap(4));
         coolLine();
@@ -557,7 +573,7 @@ public class MainActivity extends Activity {
             c.addView(k.text("Zmieniam ustawienia, to potrwa chwilę.", 15, Ui.DIM, false), k.gap(8));
         }
         for (String s : steps) c.addView(k.text(s, 15, Ui.TEXT, false), k.gap(8));
-        c.addView(k.text("Ustawienia przywrócę, gdy telefon ostygnie, najpóźniej po około 25 minutach.", 13, Ui.DIM, false), k.gap(10));
+        if (real) c.addView(k.text("Ustawienia przywrócę, gdy telefon ostygnie, najpóźniej po około 25 minutach.", 13, Ui.DIM, false), k.gap(10));
         Button b = k.button("Zakończ chłodzenie", true, v -> cool(false));
         off(b);
         c.addView(b, k.gap(12));
@@ -680,7 +696,11 @@ public class MainActivity extends Activity {
         lab.addView(k.text("Test mierzy, ile prądu bierze ekran, sieć i reszta telefonu. Nagranie sprawdza zwykłe używanie, np. przeglądarkę.", 15, Ui.DIM, false), k.gap(4));
         lab.addView(k.button("Test 5 minut", false, v -> startActivity(new Intent(this, TestActivity.class))), k.gap(12));
         if (!RecordService.running) lab.addView(k.button("Nagrywaj, co grzeje", false, v -> {
-            RecordService.start(this, null);
+            try {
+                RecordService.start(this, null);
+            } catch (RuntimeException e) {
+                toast("Nie udało się zacząć nagrania. Spróbuj jeszcze raz");
+            }
             ui.postDelayed(this::render, 500);
         }), k.gap(4));
         else if (RecordService.gameLabel == null) lab.addView(k.button("Zakończ nagranie", true, v -> stopRecord()), k.gap(4));
@@ -718,7 +738,7 @@ public class MainActivity extends Activity {
     }
 
     private void guardOn() {
-        WatchService.start(this);
+        guard();
         if (!getSystemService(PowerManager.class).isIgnoringBatteryOptimizations(getPackageName()))
             open(new Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, Uri.parse("package:" + getPackageName())));
     }
@@ -784,25 +804,37 @@ public class MainActivity extends Activity {
         c.addView(k.toggle("Tarcza bez Wi-Fi", "shield_game", true, on -> {
             if (!on) Shield.drop(this, "gra");
             render();
-            if (on) askShield();
+            if (on && !Link.ready && !refused()) askShield();
         }));
         c.addView(k.text("W czasie gry odcina internet zbędnym apkom. Działa na LTE i bez pełnego dostępu. Po wyjściu z gry internet wraca wszystkim.", 15, Ui.DIM, false), k.gap(2));
         c.addView(k.text("Na górze ekranu zobaczysz kluczyk VPN. Tarcza nigdzie nie wysyła ruchu, tylko zatrzymuje go w telefonie. Nie działa razem z innym VPN-em.", 14, Ui.DIM, false), k.gap(8));
         if (!Engine.prefs(this).getBoolean("shield_game", true)) return;
-        shieldNeed(c);
+        if (!Link.ready) shieldNeed(c); // z pełnym dostępem internet odcina moduł, bez VPN-u
         if (!Usage.granted(this)) need(c, "Tarcza w grze potrzebuje też dostępu do użycia, żeby wiedzieć, kiedy wychodzisz z gry.", Settings.ACTION_USAGE_ACCESS_SETTINGS, false);
     }
 
     private void shieldNeed(LinearLayout c) {
         if (vpnBusy()) c.addView(k.text("Teraz działa inny VPN, więc tarcza się nie włączy.", 14, Ui.WARM, false), k.gap(12));
-        else if (needs(VPN)) c.addView(k.button("Zezwól na tarczę", false, v -> askShield()), k.gap(12));
+        else if (needs(VPN)) {
+            if (refused()) c.addView(k.text("Telefon nie dał zgody na VPN, więc tarcza nie działa.", 14, Ui.WARM, false), k.gap(12));
+            c.addView(k.button("Zezwól na tarczę", false, v -> askShield()), k.gap(12));
+        }
     }
 
     /** Te przełączniki działają tylko wtedy, gdy pracuje strażnik. */
     private void needGuard() {
         if (Engine.prefs(this).getBoolean("watch", false)) return;
         Engine.prefs(this).edit().putBoolean("watch", true).apply();
-        WatchService.start(this);
+        guard();
+    }
+
+    /** System może odmówić startu usługi, gdy ekran właśnie znika. Strażnik ruszy przy następnym otwarciu. */
+    private void guard() {
+        try {
+            WatchService.start(this);
+        } catch (RuntimeException e) {
+            android.util.Log.w("Chlodnik", "strażnik", e);
+        }
     }
 
     private void pick(LinearLayout c) {
@@ -884,7 +916,7 @@ public class MainActivity extends Activity {
         q.addView(k.toggle("Cisza, gdy ekran zgaszony", "shield_sleep", false, on -> {
             if (on) needGuard();
             render();
-            if (on) askShield();
+            if (on && !refused()) askShield();
         }));
         q.addView(k.text("Po 5 minutach ze zgaszonym ekranem odcina internet apkom innym niż komunikatory, telefon, poczta i muzyka. Powiadomienia z pozostałych przyjdą, gdy włączysz ekran. Nie działa podczas ładowania.\n\nW tle przestają wtedy działać m.in. kamery, inteligentny dom, śledzenie trasy, pobieranie i apki do pracy. Zaznacz niżej te, które mają zostać w sieci.", 14, Ui.DIM, false), k.gap(2));
         q.addView(k.button("Wybierz apki, które zostają w sieci", false, v -> keepOnline()), k.gap(8));
@@ -993,7 +1025,18 @@ public class MainActivity extends Activity {
             open(new Intent(Settings.Panel.ACTION_WIFI));
             return;
         }
-        PairService.start(this);
+        if (needs(NOTES)) { // bez powiadomień nie ma gdzie wpisać kodu
+            toast("Najpierw zezwól na powiadomienia, bo tam wpiszesz kod");
+            askAll = false;
+            ask(NOTES);
+            return;
+        }
+        try {
+            PairService.start(this);
+        } catch (RuntimeException e) {
+            toast("Nie udało się zacząć łączenia. Spróbuj jeszcze raz");
+            return;
+        }
         Bundle b = new Bundle();
         b.putString(":settings:fragment_args_key", "toggle_adb_wireless");
         open(new Intent(Settings.ACTION_APPLICATION_DEVELOPMENT_SETTINGS)

@@ -92,7 +92,7 @@ public class CoolTile extends TileService {
         t.setSubtitle(pending != null ? pending : deg);
         t.setState(on ? Tile.STATE_ACTIVE : Tile.STATE_INACTIVE);
         t.setContentDescription("Schłodź teraz, temperatura baterii " + deg);
-        t.setStateDescription(pending != null ? pending : on ? "Chłodzenie trwa" : "Wyłączone");
+        t.setStateDescription(pending != null ? pending : on ? MainActivity.changed(Cool.steps(this)) ? "Chłodzenie trwa" : "Tylko mierzę" : "Wyłączone");
         t.updateTile();
     }
 

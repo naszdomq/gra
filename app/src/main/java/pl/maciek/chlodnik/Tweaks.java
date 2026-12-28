@@ -111,6 +111,8 @@ final class Tweaks {
             if (id.equals("cisza")) {
                 if (!call(c, silence("0", old)).contains("disabled")) return false;
             } else call(c, "tw", id, "off", old);
+            // Telefon mógł odrzucić zapis: wtedy pamiętamy stary stan i próbujemy później.
+            if (id.equals("skany") && old.contains("1") && call(c, "tw", id, "check").equals("1")) return false;
             p(c).edit().remove("t_" + id).commit();
             return true;
         } catch (Exception e) {

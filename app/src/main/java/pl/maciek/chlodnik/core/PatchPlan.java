@@ -107,7 +107,7 @@ public final class PatchPlan {
     // nieznany czas na ekranie nie przekreśla pewnej liczby dni bez użycia
     if (act == null && !a.system && !screenKnown && unused >= 7) act = unused >= 30 ? Action.SLEEP : Action.SLOW;
     if (act == null) return null;
-    if (act == Action.SLEEP && unused < 60 && careful(a)) act = Action.SLOW;
+    if (act == Action.SLEEP && unused < 60 && careful(a.pkg, a.label)) act = Action.SLOW;
 
     Hit h = new Hit();
     h.score = any ? score : 0; h.unused = unused;
@@ -131,8 +131,9 @@ public final class PatchPlan {
     return s + (known ? " poza czasem na ekranie" : ", a nie wiadomo, kiedy była używana");
   }
 
-  static boolean careful(App a) {
-    String s = plain(a.pkg) + " " + plain(a.label);
+  /** Uśpienie tej apki może zaszkodzić, więc najwyżej rzadsza praca w tle. */
+  public static boolean careful(String pkg, String label) {
+    String s = plain(pkg) + " " + plain(label);
     for (String k : CARE) if (s.contains(k)) return true;
     for (String w : s.split("[^a-z0-9]+")) if (CARE_WORDS.contains(w)) return true;
     return false;

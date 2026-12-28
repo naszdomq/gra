@@ -21,7 +21,7 @@ import java.util.regex.Pattern;
  * Przyjmuje wyłącznie polecenia z listy poniżej, nie dowolne komendy.
  */
 public final class Daemon {
-    public static final String VERSION = "6";
+    public static final String VERSION = "7";
     private static final Pattern PKG = Pattern.compile("[A-Za-z]\\w*(\\.\\w+)+");
     private static final Pattern COMPONENT = Pattern.compile("[\\w.]+/[\\w.$]+");
     private static final Set<String> DUMPS = new HashSet<>(Arrays.asList(
@@ -196,6 +196,8 @@ public final class Daemon {
             }
             case "dump":
                 if (!DUMPS.contains(c[1])) throw new Exception("niedozwolone");
+                // Historia baterii bywa większa niż limit odczytu i zasłoniłaby same statystyki.
+                if (c[1].equals("batterystats -c")) return exec("sh", "-c", "dumpsys batterystats -c | grep -E '^[0-9]+,[0-9]+,l,'");
                 return exec(("dumpsys " + c[1]).split(" "));
             case "gpu": return read("/sys/class/kgsl/kgsl-3d0/gpu_busy_percentage");
             case "kill": return exec("am", "kill", pkg(c[1]));
@@ -261,6 +263,7 @@ public final class Daemon {
             case "30": return "frequent";
             case "40": return "rare";
             case "45": return "restricted";
+            case "50": return "rare"; // nigdy nieużywana; tego kubełka nie da się ustawić ręcznie
             case "5": return "exempted"; // zwolnionej apki nie przenosimy z powrotem ręcznie, system robi to sam
             default: return "active";
         }

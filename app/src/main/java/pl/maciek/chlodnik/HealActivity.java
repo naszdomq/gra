@@ -53,7 +53,14 @@ public class HealActivity extends Activity {
         scroll.setFillViewport(true);
         scroll.addView(root);
         setContentView(scroll);
-        if (b == null) {
+        if (b == null && getIntent().getBooleanExtra("undo", false)) {
+            // Samo cofanie z ekranu startowego: pokazuję ostatni wynik i od razu pytam, bez ponownego leczenia.
+            Patch.Result old = Patch.last(this);
+            if (!undoing) {
+                undone = -1;
+                if (!Patch.running()) askUndo(old == null ? 0 : old.time);
+            }
+        } else if (b == null) {
             start();
         } else {
             before = b.getLong("before", -1);
@@ -202,7 +209,8 @@ public class HealActivity extends Activity {
         c.addView(k.text(failed ? r.error : headline(r, done, left), 20, Ui.TEXT, true));
         if (failed) {
             c.addView(k.text(done > 0 ? "Zmiany z listy poniżej już działają. Spróbuj jeszcze raz, żeby dokończyć resztę." : "Nic nie zmieniłem w telefonie.", 15, Ui.DIM, false), k.gap(6));
-            c.addView(k.button("Spróbuj jeszcze raz", true, v -> again()), k.gap(14));
+            if (!Link.ready) c.addView(k.button("Wróć i uruchom dostęp", true, v -> finish()), k.gap(14)); // ponawianie bez dostępu nic nie da
+            c.addView(k.button("Spróbuj jeszcze raz", Link.ready, v -> again()), k.gap(Link.ready ? 14 : 8));
         }
 
         if (!failed || known(r.cpuBefore) && known(r.cpuAfter)) cpu(r);
@@ -211,7 +219,7 @@ public class HealActivity extends Activity {
         if (left > 0) section("Czego nie dało się naprawić", r.left, false);
 
         if (!failed) root.addView(k.button("Gotowe", true, v -> finish()), k.gap(20));
-        if (done > 0) root.addView(k.button("Cofnij łatkę", false, v -> askUndo(r.time)), k.gap(failed ? 20 : 10));
+        if (done > 0 || Patch.applied(this)) root.addView(k.button("Cofnij łatkę", false, v -> askUndo(r.time)), k.gap(failed ? 20 : 10));
     }
 
     static String headline(Patch.Result r, int done, int left) {
@@ -338,12 +346,12 @@ public class HealActivity extends Activity {
         LinearLayout c = card(all ? 0 : Ui.WARM);
         if (all) {
             c.addView(k.text("Ustawienia sprzed łatki wróciły", 20, Ui.TEXT, true));
-            c.addView(k.text("Zgody nadane Chłodnikowi zostają. Łatkę możesz nałożyć ponownie w każdej chwili.", 15, Ui.DIM, false), k.gap(6));
+            c.addView(k.text("Zgody, które łatka dała Chłodnikowi, też zostały zabrane. Łatkę możesz nałożyć ponownie w każdej chwili.", 15, Ui.DIM, false), k.gap(6));
             root.addView(k.button("Zamknij", true, v -> finish()), k.gap(20));
         } else {
             long time = undone;
             c.addView(k.text("Część zmian nadal działa", 20, Ui.TEXT, true));
-            c.addView(k.text("Sprawdź w zakładce Więcej, czy działa pełny dostęp, i cofnij łatkę jeszcze raz.", 15, Ui.DIM, false), k.gap(6));
+            c.addView(k.text(Link.ready ? "Cofnij łatkę jeszcze raz. Jeśli to nie pomoże, włącz na chwilę w Opcjach programisty „Wyłącz monitorowanie uprawnień”." : "Pełny dostęp nie działa. Wróć na ekran startowy, uruchom go i cofnij łatkę jeszcze raz.", 15, Ui.DIM, false), k.gap(6));
             c.addView(k.button("Cofnij jeszcze raz", true, v -> undo(time)), k.gap(14));
         }
     }

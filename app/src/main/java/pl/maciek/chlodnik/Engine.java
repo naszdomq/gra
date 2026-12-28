@@ -474,7 +474,7 @@ final class Engine {
     }
 
     /** Składnik systemu bez ikony na pulpicie. */
-    private static boolean systemOnly(PackageManager pm, String pkg) {
+    static boolean systemOnly(PackageManager pm, String pkg) {
         ApplicationInfo ai = info(pm, pkg);
         return ai == null || ((ai.flags & ApplicationInfo.FLAG_SYSTEM) != 0 && pm.getLaunchIntentForPackage(pkg) == null);
     }

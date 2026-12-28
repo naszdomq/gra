@@ -22,6 +22,8 @@ final class Autopilot {
             else e.putBoolean(KEYS[i], p.getBoolean("was_" + KEYS[i], DEF[i])).remove("was_" + KEYS[i]);
         }
         e.commit();
+        // Od tej chwili to wybór użytkownika. Łatka, która sama włącza autopilota, zaznacza to zaraz potem.
+        c.getSharedPreferences("latka", Context.MODE_PRIVATE).edit().remove("autopilot").commit();
         Engine.log(c, on ? "Autopilot włączony" : "Autopilot wyłączony");
         try { WatchService.start(c); } catch (RuntimeException ignored) { }
     }

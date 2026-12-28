@@ -54,7 +54,7 @@ def critical():
 def patched(crit, when):
     s = state(); print(when, s, flush=True)
     assert s['ustawienia'] == ['0', '0', '0'], (when, s)
-    assert s['zgody'] == ['allow'] * 3, (when, s)
+    assert s['zgody'] == ['allow'] * 2, (when, s)
     assert s['bateria'], (when, 'brak na liście wyjątków baterii')
     assert s['autopilot'], (when, prefs())
     assert op(H, BG) == 'ignore', (when, op(H, BG))

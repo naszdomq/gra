@@ -39,7 +39,7 @@ public class HomeActivity extends Activity {
 
     private final Handler ui = new Handler(Looper.getMainLooper());
     private Ui k;
-    private TextView temp, state, step, title, text, again;
+    private TextView temp, state, step, title, text, again, back;
     private ProgressBar spinner;
     private Button main, second;
     private double degrees;
@@ -67,7 +67,7 @@ public class HomeActivity extends Activity {
         if (b != null) {
             wizard = b.getBoolean("wizard");
             repair = b.getBoolean("repair");
-        }
+        } else if ((getIntent().getFlags() & Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY) == 0) fromNote(getIntent());
         LinearLayout page = k.column();
         page.setPadding(k.dp(24), k.dp(32), k.dp(24), k.dp(12));
         page.setGravity(Gravity.CENTER_HORIZONTAL);
@@ -117,6 +117,8 @@ public class HomeActivity extends Activity {
             update();
         });
         page.addView(again, k.gap(4));
+        back = link("Cofnij łatkę", v -> open(new Intent(this, HealActivity.class).putExtra("undo", true)));
+        page.addView(back, k.gap(4));
         page.addView(link("Zaawansowane", v -> open(new Intent(this, MainActivity.class))), k.gap(16));
 
         ScrollView scroll = new ScrollView(this);
@@ -125,6 +127,15 @@ public class HomeActivity extends Activity {
         scroll.setBackgroundColor(Ui.BG);
         scroll.addView(page);
         setContentView(scroll);
+    }
+
+    /** Powiadomienie „Połączone” obiecuje, że stuknięcie zacznie leczenie. */
+    private void fromNote(Intent i) { if (i.getBooleanExtra("heal", false)) wizard = true; }
+
+    @Override
+    protected void onNewIntent(Intent i) {
+        super.onNewIntent(i);
+        fromNote(i);
     }
 
     private TextView link(String s, View.OnClickListener l) {
@@ -216,6 +227,7 @@ public class HomeActivity extends Activity {
         }
         int s = now(note);
         if (wizard && Link.ready && resumed) {
+            getSystemService(NotificationManager.class).cancel(4); // „Połączone” już nieaktualne
             wizard = false; // tylko raz: powrót z naprawy nie może otworzyć jej ponownie
             if (s == HEAL) open(new Intent(this, HealActivity.class));
         }
@@ -223,6 +235,14 @@ public class HomeActivity extends Activity {
     }
 
     private void draw(int s, String note) {
+        back.setVisibility(s == DONE && !Patch.running() && !coolBusy ? View.VISIBLE : View.GONE);
+        if ((s == HEAL || s == DONE) && Patch.running()) { // ktoś wyszedł z ekranu leczenia, a praca trwa
+            show("", "Leczę telefon…", Patch.stage(), true);
+            button("Pokaż postęp", v -> open(new Intent(this, HealActivity.class)));
+            side(null, null);
+            again.setVisibility(View.GONE);
+            return;
+        }
         boolean paired = Link.paired(this) && !repair, cooling = Cool.active(this), patched = Patch.applied(this);
         String of = paired ? "Krok 1 z 2" : "Krok 1 z 3";
         switch (s) {
@@ -231,7 +251,7 @@ public class HomeActivity extends Activity {
                 button(null, null);
                 break;
             case INTRO:
-                show("", "Ulecz telefon", "Znajdę apki, które męczą telefon w tle, i ograniczę je na stałe. Nadam sobie też potrzebny dostęp do użycia i pracy w tle. Powiadomienia z ograniczonych apek mogą się spóźniać, a wszystko cofniesz jednym przyciskiem.\n\nAndroid wymaga najpierw jednorazowego połączenia: 3 kroki.", false);
+                show("", "Telefon się grzeje?", "Znajdę apki, które męczą telefon w tle, i ograniczę je na stałe. Nadam sobie też potrzebny dostęp do użycia i pracy w tle. Powiadomienia z ograniczonych apek mogą się spóźniać, a wszystko cofniesz jednym przyciskiem.\n\nAndroid wymaga najpierw jednorazowego połączenia: 3 kroki.", false);
                 button("Ulecz telefon", v -> {
                     wizard = true;
                     askNotes();
@@ -252,7 +272,8 @@ public class HomeActivity extends Activity {
                         .putExtra(Settings.EXTRA_APP_PACKAGE, getPackageName())));
                 break;
             case PAIR:
-                show("Krok 3 z 3", note.startsWith("Wpisz kod") ? "Wpisz kod w powiadomieniu" : note.startsWith("Nie udało") ? "Kod nie zadziałał, spróbuj jeszcze raz" : "Połącz Chłodnika",
+                show("Krok 3 z 3", note.startsWith("Wpisz kod") ? "Wpisz kod w powiadomieniu"
+                                : note.startsWith("Nie widzisz") ? "Wpisz port i kod w powiadomieniu" : note.startsWith("Kod ma") ? "Wpisz kod jeszcze raz w powiadomieniu" : note.startsWith("Nie udało") ? "Kod nie zadziałał, spróbuj jeszcze raz" : "Połącz Chłodnika",
                         "1. Włącz i otwórz „Debugowanie bezprzewodowe”.\n2. Wybierz „Sparuj urządzenie za pomocą kodu”.\n3. Nie zamykaj okienka. Rozwiń powiadomienie Chłodnika i wpisz tam 6 cyfr.\n4. Wróć tutaj.", false);
                 button("Otwórz debugowanie", v -> pair());
                 break;
@@ -271,11 +292,13 @@ public class HomeActivity extends Activity {
                 button("Ulecz telefon", v -> open(new Intent(this, HealActivity.class)));
                 break;
             default:
-                show("", "Łatka działa. Zmian: " + Patch.count(this) + ".", coolBusy ? "Chwila, zmieniam ustawienia…" : cooling ? progress() : summary(), coolBusy);
+                show("", Patch.count(this) == 0 ? "Sprawdziłem telefon, nie było czego zmieniać" : "Łatka działa. Zmian: " + Patch.count(this) + ".", coolBusy ? "Chwila, zmieniam ustawienia…" : cooling ? progress() : summary(), coolBusy);
                 button(coolBusy ? null : cooling ? "Zakończ chłodzenie" : "Schłodź teraz", v -> cool(!cooling));
         }
         if (s == DONE) {
             side("Sprawdź i popraw ponownie", v -> open(new Intent(this, HealActivity.class)));
+        } else if (s == START && !startError.isEmpty() && !cooling) {
+            side("Otwórz debugowanie", v -> debugging()); // błąd każe je włączyć, więc musi być jak tam wejść
         } else if (s != CHECK && s != LINKING && !coolBusy && (patched || cooling)) {
             side(cooling ? "Zakończ chłodzenie" : "Schłodź teraz", v -> cool(!cooling));
         } else side(null, null);
@@ -342,6 +365,10 @@ public class HomeActivity extends Activity {
             toast("Nie udało się zacząć łączenia. Spróbuj jeszcze raz");
             return;
         }
+        debugging();
+    }
+
+    private void debugging() {
         Bundle b = new Bundle();
         b.putString(":settings:fragment_args_key", "toggle_adb_wireless");
         open(new Intent(Settings.ACTION_APPLICATION_DEVELOPMENT_SETTINGS)
@@ -386,7 +413,7 @@ public class HomeActivity extends Activity {
     }
 
     private String progress() {
-        StringBuilder s = new StringBuilder("Chłodzę: " + Ui.deg(Cool.startTemp(this)) + " → " + Ui.deg(degrees) + ", "
+        StringBuilder s = new StringBuilder((MainActivity.changed(Cool.steps(this)) ? "Chłodzę: " : "Mierzę: ") + Ui.deg(Cool.startTemp(this)) + " → " + Ui.deg(degrees) + ", "
                 + Math.max(0, (System.currentTimeMillis() - Cool.since(this)) / 60_000) + " min.");
         for (String x : Cool.steps(this)) s.append("\n• ").append(x);
         return s.toString();

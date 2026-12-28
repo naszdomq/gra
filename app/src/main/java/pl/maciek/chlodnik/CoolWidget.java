@@ -39,7 +39,7 @@ public class CoolWidget extends AppWidgetProvider {
     private static RemoteViews view(Context c, String line) {
         double t = Engine.temp(c);
         boolean on = Cool.active(c);
-        if (line == null) line = on ? "Chłodzenie trwa" : t >= Diagnoser.WARM ? "Za ciepło" : "W normie";
+        if (line == null) line = on ? MainActivity.changed(Cool.steps(c)) ? "Chłodzenie trwa" : "Tylko mierzę" : t >= Diagnoser.WARM ? "Za ciepło" : "W normie";
         RemoteViews v = new RemoteViews(c.getPackageName(), R.layout.w_cool);
         v.setTextViewText(R.id.w_temp, Math.round(t) + "°");
         v.setTextColor(R.id.w_temp, Ui.heat(t));
