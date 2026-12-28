@@ -16,10 +16,10 @@ stuknięto Allow
 stuknięto Pair device with pairing code
 kod odczytany
 stuknięto Wpisz kod
-modul:  4297 u0_a209      pl.maciek.chlodnik          pl.maciek.chlodnik
- 4870 shell        chlodnik_modul              chlodnik_modul
- 4940 shell        sh                          sh -c ps -A -o PID,USER,NAME,ARGS | grep chlodnik
- 4943 shell        grep                        grep chlodnik
+modul:  4426 u0_a209      pl.maciek.chlodnik          pl.maciek.chlodnik
+ 4991 shell        chlodnik_modul              chlodnik_modul
+ 5055 shell        sh                          sh -c ps -A -o PID,USER,NAME,ARGS | grep chlodnik
+ 5058 shell        grep                        grep chlodnik
 
 stuknięto Więcej
 stuknięto Więcej
@@ -38,7 +38,7 @@ oom_adj grzałki 700
     <string name="rentgen">secure adaptive_charging_visible=1&#10;secure charging_sounds_enabled=1&#10;secure charging_vibration_enabled=1&#10;secure incompatible_charger_warning_disabled=0&#10;secure low_power_warning_acknowledged=1&#10;global alt_bypass_wifi_requirement_time_millis=0&#10;global battery_charging_state_enforce_level=-1&#10;global battery_charging_state_update_delay=-1&#10;global ble_scan_low_power_interval_ms=1400&#10;global ble_scan_low_power_window_ms=140&#10;global low_power=0&#10;global wifi_power_save=120&#10;global zram_enabled=1&#10;    </string>
     <int name="n:pl.test.hog" value="1" />
     <boolean name="watch" value="true" />
-    <string name="log">28.12 02:05  Uspokoiłem: Grzałka testowa (99% → 0%)&#10;28.12 02:02  42,1°: Grzałka testowa grzeje w tle</string>
+    <string name="log">28.12 02:55  Uspokoiłem: Grzałka testowa (100% → 0%)&#10;28.12 02:52  42,1°: Grzałka testowa grzeje w tle</string>
 </map>
  grzałka pid: 
 stuknięto Teraz
@@ -52,10 +52,11 @@ stuknięto Zakończ chłodzenie
 <?xml version='1.0' encoding='utf-8' standalone='yes' ?>
 <map>
     <float name="temp" value="38.0" />
-    <long name="ended" value="1798423574942" />
+    <long name="ended" value="1798426561625" />
+    <float name="endTemp" value="38.0" />
     <string name="steps">Ściemniłem ekran o połowę&#10;Wstrzymałem synchronizację kont&#10;Zwolniłem pamięć z nieużywanych apek&#10;Cichy tryb procesora: włączone&#10;Uśpienie modemu: włączone&#10;Koniec ukrytego skanowania: włączone&#10;Wczesny alarm: włączone&#10;Zwolniłem procesor oszczędzaniem energii&#10;Uśpiłem pracę apek w tle</string>
     <boolean name="on" value="false" />
-    <long name="since" value="1798423563718" />
+    <long name="since" value="1798426550367" />
 </map>
  <?xml version='1.0' encoding='utf-8' standalone='yes' ?>
 <map>
@@ -81,8 +82,8 @@ stuknięto Zakończ i pokaż raport
     <boolean name="strong" value="true" />
     <string name="rentgen">secure adaptive_charging_visible=1&#10;secure charging_sounds_enabled=1&#10;secure charging_vibration_enabled=1&#10;secure incompatible_charger_warning_disabled=0&#10;secure low_power_warning_acknowledged=1&#10;global alt_bypass_wifi_requirement_time_millis=0&#10;global battery_charging_state_enforce_level=-1&#10;global battery_charging_state_update_delay=-1&#10;global ble_scan_low_power_interval_ms=1400&#10;global ble_scan_low_power_window_ms=140&#10;global low_power=0&#10;global low_power_sticky=0&#10;global wifi_power_save=120&#10;global zram_enabled=1&#10;    </string>
     <boolean name="watch" value="true" />
-    <string name="log">28.12 02:06  Zamknąłem apki w tle, które nic teraz nie robią.&#10;28.12 02:06  Chłodzenie: 38,0° → 38,0° w 1 min. Zakończone ręcznie.&#10;28.12 02:06  Chłodzenie od 38,0°&#10;28.12 02:05  Telefon ostygł, wyłączam tryb chłodzenia.&#10;28.12 02:05  Tryb chłodzenia włączony. Wyłączę go, gdy bateria spadnie do 36,5°.&#10;28.12 02:05  Uspokoiłem: Grzałka testowa (99% → 0%)&#10;28.12 02:02  42,1°: Grzałka testowa grzeje w tle</string>
-    <string name="session">28.12 02:07  Grzałka testowa&#10; Nagranie było za krótkie. Potrzeba przynajmniej minuty, a najlepiej 10.</string>
+    <string name="log">28.12 02:56  Zamknąłem apki w tle, które nic teraz nie robią.&#10;28.12 02:56  Chłodzenie: 38,0° → 38,0° w 1 min. Zakończone ręcznie.&#10;28.12 02:55  Chłodzenie od 38,0°&#10;28.12 02:55  Telefon ostygł, wyłączam tryb chłodzenia.&#10;28.12 02:55  Tryb chłodzenia włączony. Wyłączę go, gdy bateria spadnie do 36,5°.&#10;28.12 02:55  Uspokoiłem: Grzałka testowa (100% → 0%)&#10;28.12 02:52  42,1°: Grzałka testowa grzeje w tle</string>
+    <string name="session">28.12 02:56  Grzałka testowa&#10; Nagranie było za krótkie. Potrzeba przynajmniej minuty, a najlepiej 10.</string>
     <boolean name="saver" value="false" />
     <boolean name="dim" value="true" />
     <int name="n:pl.test.hog" value="1" />

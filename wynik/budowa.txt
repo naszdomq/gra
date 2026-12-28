@@ -1,4 +1,4 @@
-OK   pomiar petli 1 rdzen = 102.8%
+OK   pomiar petli 1 rdzen = 102.3%
 OK   winny w tle przed przegladarka
 OK   ciezka strona, bez auto
 OK   muzyki nie zamyka sam
@@ -60,16 +60,38 @@ OK   przyczyny bez otwartych apek
    1 Ekran: 0 Hz
    -1 Pobór prądu: brak danych
    -1 Stan baterii: brak danych
+OK   skok 0.1: 10/10, najgorzej R 7%, tau 11%, otoczenie 0.5, blad 5 min 0.64
+OK   skok 0.5, wolny telefon: 10/10, najgorzej R 14%, tau 18%, otoczenie 1.1, blad 5 min 0.45
+OK   skok 1: 10/10, najgorzej R 10%, tau 11%, otoczenie 0.6, blad 5 min 0.74
+OK   z ladowaniem: 10/10, najgorzej R 6%, tau 4%, otoczenie 0.9, blad 5 min 0.67
+OK   za malo danych, punktow 78
+OK   stala moc odrzucona 10/10
+OK   samo ladowanie = brak modelu
+OK   losowe temperatury odrzucone
+OK   bledne odczyty nie psuja, R=2.9866302093008126
+OK   pusta lista
+OK   null
+OK   minutesTo zgodne z predict
+     Przy takim obciążeniu za około 30 min będzie 43°. | Telefon oddaje ciepło tak samo dobrze jak w poprzednich dniach. | W ostatniej dobie telefon był gorący przez 1 godz. 52 min, wcześniej średnio 19 min na dobę. To więcej niż zwykle.
+OK   prognoza progu
+OK   minuty goraca 112 / 19
+OK   prognoza spokojna: Przy takim obciążeniu temperatura ustali się koło 37°.
+OK   ladowanie = bez prognozy
+OK   brak mocy = bez prognozy
+OK   stare dane = bez prognozy
+OK   gorsze oddawanie wykryte 10/10
+OK   gorace otoczenie wykryte 10/10
+OK   falszywe alarmy 0/10
 To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.10.2/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
 Daemon will be stopped at the end of the build 
-> Task :hog:preBuild UP-TO-DATE
 > Task :app:preBuild UP-TO-DATE
-> Task :app:preReleaseBuild UP-TO-DATE
+> Task :hog:preBuild UP-TO-DATE
 > Task :hog:preDebugBuild UP-TO-DATE
+> Task :app:preReleaseBuild UP-TO-DATE
 > Task :hog:mergeDebugNativeDebugMetadata NO-SOURCE
 > Task :hog:javaPreCompileDebug FROM-CACHE
-> Task :hog:checkDebugAarMetadata
 > Task :hog:generateDebugResValues FROM-CACHE
+> Task :hog:checkDebugAarMetadata
 > Task :hog:mapDebugSourceSetPaths
 > Task :hog:generateDebugResources FROM-CACHE
 > Task :app:mergeReleaseJniLibFolders
@@ -79,19 +101,19 @@ Daemon will be stopped at the end of the build
 > Task :hog:parseDebugLocalResources FROM-CACHE
 > Task :hog:createDebugCompatibleScreenManifests
 > Task :hog:extractDeepLinksDebug FROM-CACHE
-> Task :app:javaPreCompileRelease FROM-CACHE
 > Task :hog:processDebugMainManifest FROM-CACHE
 > Task :hog:processDebugManifest FROM-CACHE
 > Task :hog:processDebugManifestForPackage FROM-CACHE
 > Task :app:checkReleaseDuplicateClasses
-> Task :app:generateReleaseResValues FROM-CACHE
-> Task :app:checkReleaseAarMetadata
+> Task :app:javaPreCompileRelease FROM-CACHE
 > Task :hog:processDebugResources FROM-CACHE
+> Task :app:generateReleaseResValues FROM-CACHE
 
 > Task :app:stripReleaseDebugSymbols
 Unable to strip the following libraries, packaging them as they are: libconscrypt_jni.so, libspake2.so.
 
 > Task :app:mapReleaseSourceSetPaths
+> Task :app:checkReleaseAarMetadata
 > Task :app:extractReleaseNativeSymbolTables FROM-CACHE
 > Task :app:mergeReleaseNativeDebugMetadata NO-SOURCE
 > Task :app:generateReleaseResources FROM-CACHE
@@ -127,8 +149,8 @@ Unable to strip the following libraries, packaging them as they are: libconscryp
 > Task :hog:preGraBuild UP-TO-DATE
 > Task :hog:mergeGraNativeDebugMetadata NO-SOURCE
 > Task :hog:javaPreCompileGra FROM-CACHE
-> Task :hog:checkGraAarMetadata
 > Task :hog:generateGraResValues FROM-CACHE
+> Task :hog:checkGraAarMetadata
 > Task :hog:mapGraSourceSetPaths
 > Task :hog:generateGraResources FROM-CACHE
 > Task :hog:mergeGraResources FROM-CACHE
@@ -150,13 +172,13 @@ Unable to strip the following libraries, packaging them as they are: libconscryp
 > Task :hog:desugarGraFileDependencies FROM-CACHE
 > Task :hog:mergeExtDexGra FROM-CACHE
 > Task :hog:processGraJavaRes NO-SOURCE
-> Task :hog:packageDebug
 > Task :hog:mergeGraJavaResource
-> Task :hog:createDebugApkListingFileRedirect
-> Task :hog:assembleDebug
 > Task :hog:mergeLibDexGra FROM-CACHE
 > Task :hog:dexBuilderGra FROM-CACHE
 > Task :hog:mergeProjectDexGra FROM-CACHE
+> Task :hog:packageDebug
+> Task :hog:createDebugApkListingFileRedirect
+> Task :hog:assembleDebug
 > Task :hog:mergeGraJniLibFolders
 > Task :hog:mergeGraNativeLibs NO-SOURCE
 > Task :hog:stripGraDebugSymbols NO-SOURCE
@@ -196,7 +218,7 @@ Note: Recompile with -Xlint:deprecation for details.
 > Task :app:packageRelease
 > Task :app:createReleaseApkListingFileRedirect
 > Task :app:assembleRelease
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798423029325.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798426011719.json
 
-BUILD SUCCESSFUL in 23s
+BUILD SUCCESSFUL in 17s
 103 actionable tasks: 50 executed, 53 from cache
