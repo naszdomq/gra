@@ -1,4 +1,4 @@
-OK   pomiar petli 1 rdzen = 102.2%
+OK   pomiar petli 1 rdzen = 101.9%
 OK   winny w tle przed przegladarka
 OK   ciezka strona, bez auto
 OK   muzyki nie zamyka sam
@@ -79,12 +79,12 @@ Daemon will be stopped at the end of the build
 > Task :hog:parseDebugLocalResources FROM-CACHE
 > Task :hog:createDebugCompatibleScreenManifests
 > Task :hog:extractDeepLinksDebug FROM-CACHE
-> Task :hog:processDebugMainManifest FROM-CACHE
 > Task :app:javaPreCompileRelease FROM-CACHE
+> Task :app:checkReleaseDuplicateClasses
+> Task :hog:processDebugMainManifest FROM-CACHE
 > Task :hog:processDebugManifest FROM-CACHE
 > Task :hog:processDebugManifestForPackage FROM-CACHE
 > Task :hog:processDebugResources FROM-CACHE
-> Task :app:checkReleaseDuplicateClasses
 > Task :app:generateReleaseResValues FROM-CACHE
 > Task :app:checkReleaseAarMetadata
 
@@ -117,10 +117,10 @@ Unable to strip the following libraries, packaging them as they are: libconscryp
 > Task :hog:mergeLibDexDebug FROM-CACHE
 > Task :hog:dexBuilderDebug FROM-CACHE
 > Task :hog:mergeProjectDexDebug FROM-CACHE
-> Task :hog:mergeDebugJavaResource
 > Task :hog:mergeDebugJniLibFolders
 > Task :hog:mergeDebugNativeLibs NO-SOURCE
 > Task :hog:stripDebugDebugSymbols NO-SOURCE
+> Task :hog:mergeDebugJavaResource
 > Task :hog:validateSigningDebug
 > Task :hog:writeDebugAppMetadata
 > Task :hog:writeDebugSigningConfigVersions
@@ -153,9 +153,6 @@ Unable to strip the following libraries, packaging them as they are: libconscryp
 > Task :hog:mergeGraJavaResource
 > Task :hog:mergeLibDexGra FROM-CACHE
 > Task :hog:dexBuilderGra FROM-CACHE
-> Task :hog:packageDebug
-> Task :hog:createDebugApkListingFileRedirect
-> Task :hog:assembleDebug
 > Task :hog:mergeProjectDexGra FROM-CACHE
 > Task :hog:mergeGraJniLibFolders
 > Task :hog:mergeGraNativeLibs NO-SOURCE
@@ -163,6 +160,9 @@ Unable to strip the following libraries, packaging them as they are: libconscryp
 > Task :hog:validateSigningGra
 > Task :hog:writeGraAppMetadata
 > Task :hog:writeGraSigningConfigVersions
+> Task :hog:packageDebug
+> Task :hog:createDebugApkListingFileRedirect
+> Task :hog:assembleDebug
 > Task :hog:packageGra
 > Task :hog:createGraApkListingFileRedirect
 > Task :hog:assembleGra
@@ -196,7 +196,7 @@ Note: Recompile with -Xlint:deprecation for details.
 > Task :app:packageRelease
 > Task :app:createReleaseApkListingFileRedirect
 > Task :app:assembleRelease
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798421430606.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798422139198.json
 
-BUILD SUCCESSFUL in 17s
+BUILD SUCCESSFUL in 18s
 103 actionable tasks: 50 executed, 53 from cache
