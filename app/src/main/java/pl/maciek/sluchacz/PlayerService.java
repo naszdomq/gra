@@ -66,7 +66,7 @@ public final class PlayerService extends MediaSessionService {
                     boolean stale = SystemClock.elapsedRealtime() - pausedAt > 5000;
                     pausedAt = 0;
                     // po pauzie wracamy do tego, co leci teraz, a nie do starego bufora
-                    if (stale) { player.stop(); player.prepare(); }
+                    if (stale) { player.stop(); player.seekToDefaultPosition(); player.prepare(); }
                 }
             }
             @Override public void onPlayerError(PlaybackException e) {
