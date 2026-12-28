@@ -16,17 +16,17 @@ stuknięto Allow
 stuknięto Pair device with pairing code
 kod odczytany
 stuknięto Wpisz kod
-modul:  4326 u0_a209      pl.maciek.chlodnik          pl.maciek.chlodnik
- 4967 shell        chlodnik_modul              chlodnik_modul
- 5034 shell        sh                          sh -c ps -A -o PID,USER,NAME,ARGS | grep chlodnik
- 5037 shell        grep                        grep chlodnik
+modul:  4435 u0_a209      pl.maciek.chlodnik          pl.maciek.chlodnik
+ 5016 shell        chlodnik_modul              chlodnik_modul
+ 5082 shell        sh                          sh -c ps -A -o PID,USER,NAME,ARGS | grep chlodnik
+ 5085 shell        grep                        grep chlodnik
 
 ekran główny: ['25,0°', 'Temperatura baterii w normie', 'Schłodź teraz', 'Pilnuję telefonu', 'Wyślij raport', 'Co grzało', 'Ustawienia']
 stuknięto Wyślij raport
 RAPORT CHŁODNIKA, wersja 8.2, format 2
 W środku: pomiary telefonu, nazwy pakietów apek i dziennik Chłodnika. Bez kont, nazw sieci, numerów, położenia i treści powiadomień.
 Dla Claude'a: „brak” znaczy, że nie zmierzono, a nie zero. Procent procesora: 100% = jeden rdzeń. Progi OCENY są przyjęte z doświadczenia, nie z danych producenta. Waty pochodzą z licznika baterii i przy dwóch ogniwach mogą być zaniżone.
-Data: 28.12 15:11 (pomiar 11 s)
+Data: 28.12 15:30 (pomiar 11 s)
 Telefon: Google sdk_gphone64_x86_64, Android 15, sdk_gphone64_x86_64-userdebug 15 AE3A.240806.043 12960925 dev-keys, poprawki zabezpieczeń 2024-09-05
 Od włączenia telefonu: 3 min. Od ostatniego wpisu z ładowaniem: brak w zapisie. Statystyki baterii obejmują: 0 h na baterii (za mało na wnioski)
 Pełny dostęp: tak, moduł 8.1
@@ -40,43 +40,42 @@ BRAK DANYCH | Pobór przy włączonym ekranie: za mało wpisów: 1 [min. 5 wpis�
 BRAK DANYCH | Najdłuższa blokada uśpienia: nie zmierzono [uwaga 6, źle 20]
 OK | Temperatura baterii teraz: 25° [uwaga 38, źle 42]
 OK | Temperatura obudowy teraz: 30,8° [uwaga 40, źle 44]
-OK | Procesor poza ekranem: 8,3% rdzenia [uwaga 60, źle 120]
-OK | Sieć: komórkowa HSPA, zasięg 4/4 [uwaga: zasięg 2/4 lub słaby przez 30% czasu; źle: 0-1/4]
+OK | Procesor poza ekranem: 7,9% rdzenia [uwaga 60, źle 120]
+OK | Sieć: Wi-Fi [uwaga: zasięg 2/4 lub słaby przez 30% czasu; źle: 0-1/4]
 OK | Ładowanie: nie ładuje się [uwaga: bezprzewodowe albo kabel przy 38°]
 OK | Zużycie baterii: cykle 10, pojemność odczyt 3000 mAh nie pasuje do 5400, może to jedno z dwóch ogniw, stan wg Androida: dobry [uwaga 1000 cykli lub 80%, źle 70%]
 OK | Ekran: 60 Hz, jasność 78% [sam fakt, nie oceniam]
 OK | Pełny dostęp: działa
 OK | Strażnik i zapis temperatury: działa [zapis młodszy niż 60 min]
-OK | Zapobieganie: działa 4, nie działa choć powinna 0, czeka na użytkownika 0, telefon nie obsługuje 1, do wyboru i wyłączone 1, czeka na warunki 1 [uwaga: coś nie działa albo czeka na użytkownika]
+OK | Zapobieganie: działa 3, nie działa choć powinna 0, czeka na użytkownika 0, telefon nie obsługuje 2, do wyboru i wyłączone 1, czeka na warunki 1 [uwaga: coś nie działa albo czeka na użytkownika]
 
 == PROCESOR TERAZ ==
-Próbka 10 s przy otwartym Chłodniku. Poza ekranem 8%: apki 0%, system 7%, jądro 1%. Apka na ekranie: pl.maciek.chlodnik. Sam Chłodnik z modułem: 0% (nie wliczam).
+Próbka 10 s przy otwartym Chłodniku. Poza ekranem 8%: apki 2%, system 6%, jądro 0%. Apka na ekranie: pl.maciek.chlodnik. Sam Chłodnik z modułem: 1% (nie wliczam).
 Pobór teraz: 4,5 W. Czujniki: obudowa 30,8°; stan cieplny Androida 0 z 6; hamulce: test cooling device=100. Sygnał komórkowy: HSPA, -44 dBm
-Wcześniej wg Androida (średnia z 0,8 min): system_server 54%, com.google.android.gms.persistent 53%, com.google.android.inputmethod.latin 17%, com.google.android.gms 14%, com.google.android.apps.nexuslauncher 9,1%, com.google.android.googlequicksearchbox:search 7%
-4,8% system_server (system Android)
-1% android.hardware.sensors-service.multihal (system Android)
-1% [kworker] (jądro)
-0,9% adbd (powłoka (też moduł Chłodnika))
-0,6% android.hardware.graphics.composer3-service.ranchu (system Android)
+Wcześniej wg Androida (średnia z 1,1 min): system_server 48%, com.google.android.gms.persistent 38%, com.google.android.inputmethod.latin 18%, com.google.android.gms 12%, com.google.android.apps.nexuslauncher 7,9%, com.google.android.as 7,9%
+4,6% system_server (system Android)
+1,6% com.google.android.apps.messaging (w tle)
+1% adbd (powłoka (też moduł Chłodnika))
+0,7% android.hardware.graphics.composer3-service.ranchu (system Android)
 
 == ZUŻYCIE OD OSTATNIEGO NAŁADOWANIA ==
 Ekran włączony 1 min, głęboki sen 0 min, ubyło: z ekranem 0%, bez ekranu 0%. Czas w LTE i 5G: brak danych.
 
 == NAGRZANIA 48 H ==
 Najcieplejsza obudowa:
-* 28.12 15:10 obudowa 30,8°, bateria 25°; na ekranie: brak danych
+* 28.12 15:29 obudowa 30,8°, bateria 25°; na ekranie: brak danych
 Najwyższa temperatura baterii co 30 min. „+” ładowanie, „.” brak wpisu (zwykle telefon spał):
-28.12 12:00 | . . . . . . 25
+28.12 12:00 | . . . . . . 25 .
 Nie było chwili powyżej 38,5°.
 
 == ŁATKA ==
-Ostatnie uruchomienie: 28.12 15:10. Procesor poza ekranem 55% → 25% (krótkie pomiary, sam spadek nie dowodzi, że to zasługa łatki).
+Ostatnie uruchomienie: 28.12 15:29. Procesor poza ekranem 52% → 11% (krótkie pomiary, sam spadek nie dowodzi, że to zasługa łatki).
 Nie ograniczyłem żadnej apki. Od ostatniego ładowania jest za mało danych o pracy apek. Sprawdzę je jeszcze raz sam, gdy się zbiorą. Działa teraz: zatrzymywanie zrywów w tle, ostrzeżenie przy ładowaniu. Najczęściej używane apki przygotuję, gdy zgasisz ekran.
 Weszło: Ukryte skanowanie Wi-Fi i Bluetooth. Zostało: brak
 Przy ostatnim planie było za mało statystyk baterii. Strażnik powtórzy plan sam, gdy zbierze 3 h.
 Apki ograniczone przez łatkę: żadna.
 Kubełki 3 zainstalowanych apek: zwolniona 1, nigdy nieużywana 2. Uśpione bez udziału łatki (przez system lub użytkownika): 0. Z zakazem pracy w tle: brak. Zwolnione z oszczędzania: 1.
-Liczniki z planowania: apki: zwykle=3 chronione=1 uzycie=tak; statystyki: godz=0.0 linie=549 uid=73 przerwane=nie; plan: uspij=0 rzadziej=0; wynik: {}; kubelki zwyklych: {5=1, 50=2}
+Liczniki z planowania: apki: zwykle=3 chronione=1 uzycie=tak; statystyki: godz=0.0 linie=554 uid=72 przerwane=nie; plan: uspij=0 rzadziej=0; wynik: {}; kubelki zwyklych: {5=1, 50=2}
 Rozpatrzone apki: 3. Ile razy który powód:
   2 x bez_zmian: za mało danych z baterii, ostatnio używana dziś
   1 x chroniona: telefon, SMS, klawiatura, pulpit albo powiadomienia
@@ -95,20 +94,20 @@ CZEKA NA WARUNKI | kompilacja | Porządek po aktualizacji | Czeka na zgaszony ek
 W PORZĄDKU | zryw | Zatrzymywanie zrywów w tle
 W PORZĄDKU | ladowanie | Ostrzeżenie przy ładowaniu
 TELEFON NIE OBSŁUGUJE | wydajnosc | Tryb wysokiej wydajności | Telefon nie mówi, czy ten tryb działa. Możesz to sprawdzić w ustawieniach baterii.
-W PORZĄDKU | lte | LTE zamiast 5G | 5G było już wyłączone.
+TELEFON NIE OBSŁUGUJE | lte | LTE zamiast 5G | Nie widzę karty SIM do internetu.
 WYŁĄCZONA (do wyboru) | dns | Mniej reklam w przeglądarce
 Zrywy w tle złapane przez strażnika: żadnych.
 Prywatny DNS: brak odczytu. Ustawienia producenta związane z wydajnością: secure adaptive_charging_visible=1, secure charging_sounds_enabled=1, secure charging_vibration_enabled=1, secure incompatible_charger_warning_disabled=0, secure low_power_warning_acknowledged=1, global alt_bypass_wifi_requirement_time_millis=0, global battery_charging_state_enforce_level=-1, global battery_charging_state_update_delay=-1, glob…
 
 == BŁĘDY I DZIENNIK ==
 Błędy przy zbieraniu raportu: brak.
-28.12 15:10  Łatka założona, zmian: 1
-28.12 15:10  Pilnowanie włączone
+28.12 15:29  Łatka założona, zmian: 1
+28.12 15:29  Pilnowanie włączone
 
 == DANE ==
 fmt=2
 app=8.2
-t=1798470668
+t=1798471809
 android=15
 access=1
 bad=0
@@ -119,7 +118,7 @@ skin=30.8
 peak48=25
 hot48=0
 log_h=0
-bgcpu=8.3
+bgcpu=7.9
 offdrain=
 awake=
 onwatts=4.5
@@ -127,8 +126,8 @@ wake_min_h=
 wake_pkg=
 off_h=0
 off_pct=0
-mobile=1
-net=HSPA
+mobile=0
+net=Wi-Fi
 signal=4
 weak_pct=
 radio_min_h=
@@ -140,7 +139,7 @@ guard=1
 patch=1
 patch_kept=0
 patch_lost=0
-rules_on=4
+rules_on=3
 rules_failed=0
 watts_now=4.5
 bucket45_system=0
@@ -150,7 +149,7 @@ rule_kompilacja=OFF
 rule_zryw=ON
 rule_ladowanie=ON
 rule_wydajnosc=UNSUPPORTED
-rule_lte=ON
+rule_lte=UNSUPPORTED
 rule_dns=OFF
 cap_counter=
 cap_learned=3000
@@ -164,7 +163,7 @@ oom_adj grzałki 700
 <?xml version='1.0' encoding='utf-8' standalone='yes' ?>
 <map>
     <int name="schema" value="8" />
-    <string name="log">28.12 15:15  Uspokoiłem: Grzałka testowa (99% → 0%)&#10;28.12 15:12  42,1°: Grzałka testowa grzeje w tle&#10;28.12 15:12  Chłodzenie od 42,1°&#10;28.12 15:10  Łatka założona, zmian: 1&#10;28.12 15:10  Pilnowanie włączone</string>
+    <string name="log">28.12 15:34  Uspokoiłem: Grzałka testowa (100% → 0%)&#10;28.12 15:31  42,1°: Grzałka testowa grzeje w tle&#10;28.12 15:31  Chłodzenie od 42,1°&#10;28.12 15:29  Łatka założona, zmian: 1&#10;28.12 15:29  Pilnowanie włączone</string>
     <boolean name="autopilot" value="true" />
     <boolean name="was_autocool" value="false" />
     <boolean name="autogame" value="true" />
@@ -184,27 +183,27 @@ Starting: Intent { cmp=pl.test.hog/.Hog (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: pl.test.hog/.Hog
-TotalTime: 1286
-WaitTime: 1290
+TotalTime: 1362
+WaitTime: 1386
 Complete
 
-na ekranie: PARTIAL_WAKE_LOCK                 'AudioMix' ACQ=-1s355ms (uid=1041 ws=WorkSource{10210})
-  PARTIAL_WAKE_LOCK                 'AudioMix' ACQ=-1s407ms (uid=1041)
-Unfreezing process pl.test.hog (6407) sticky=true
+na ekranie: PARTIAL_WAKE_LOCK                 'AudioMix' ACQ=-1s200ms (uid=1041 ws=WorkSource{10210})
+  PARTIAL_WAKE_LOCK                 'AudioMix' ACQ=-1s317ms (uid=1041)
+Unfreezing process pl.test.hog (6453) sticky=true
 
-w tle: PARTIAL_WAKE_LOCK                 'AudioMix' ACQ=-19s655ms (uid=1041 ws=WorkSource{10210}) pid 6407 adj 700
+w tle: PARTIAL_WAKE_LOCK                 'AudioMix' ACQ=-19s494ms (uid=1041 ws=WorkSource{10210}) pid 6453 adj 700
 
 <?xml version='1.0' encoding='utf-8' standalone='yes' ?>
 <map>
     <boolean name="ladowanie" value="true" />
-    <string name="zrywy">1798471157580|pl.test.hog|0|3|cichy dźwięk: zatrzymana</string>
+    <string name="zrywy">1798472300720|pl.test.hog|0|3|cichy dźwięk: zatrzymana</string>
 </map>
 
 stuknięto Wyślij raport
 RAPORT CHŁODNIKA, wersja 8.2, format 2
 W środku: pomiary telefonu, nazwy pakietów apek i dziennik Chłodnika. Bez kont, nazw sieci, numerów, położenia i treści powiadomień.
 Dla Claude'a: „brak” znaczy, że nie zmierzono, a nie zero. Procent procesora: 100% = jeden rdzeń. Progi OCENY są przyjęte z doświadczenia, nie z danych producenta. Waty pochodzą z licznika baterii i przy dwóch ogniwach mogą być zaniżone.
-Data: 28.12 15:19 (pomiar 11 s)
+Data: 28.12 15:38 (pomiar 11 s)
 Telefon: Google sdk_gphone64_x86_64, Android 15, sdk_gphone64_x86_64-userdebug 15 AE3A.240806.043 12960925 dev-keys, poprawki zabezpieczeń 2024-09-05
 Od włączenia telefonu: 11 min. Od ostatniego wpisu z ładowaniem: brak w zapisie. Statystyki baterii obejmują: 0,2 h na baterii (za mało na wnioski)
 Pełny dostęp: tak, moduł 8.1
@@ -218,45 +217,44 @@ BRAK DANYCH | Czuwanie bez snu przy zgaszonym ekranie: nie zmierzono [uwaga 10, 
 BRAK DANYCH | Najdłuższa blokada uśpienia: nie zmierzono [uwaga 6, źle 20]
 OK | Temperatura baterii teraz: 30,1° [uwaga 38, źle 42]
 OK | Temperatura obudowy teraz: 30,8° [uwaga 40, źle 44]
-OK | Procesor poza ekranem: 7,1% rdzenia [uwaga 60, źle 120]
-OK | Sieć: komórkowa HSPA, zasięg 4/4, słaby zasięg 0% czasu [uwaga: zasięg 2/4 lub słaby przez 30% czasu; źle: 0-1/4]
+OK | Procesor poza ekranem: 7,4% rdzenia [uwaga 60, źle 120]
+OK | Sieć: Wi-Fi, słaby zasięg 0% czasu [uwaga: zasięg 2/4 lub słaby przez 30% czasu; źle: 0-1/4]
 OK | Ładowanie: nie ładuje się [uwaga: bezprzewodowe albo kabel przy 38°]
 OK | Zużycie baterii: cykle 10, pojemność odczyt 3000 mAh nie pasuje do 5400, może to jedno z dwóch ogniw, stan wg Androida: dobry [uwaga 1000 cykli lub 80%, źle 70%]
 OK | Ekran: 60 Hz, jasność 78% [sam fakt, nie oceniam]
 OK | Pełny dostęp: działa
 OK | Strażnik i zapis temperatury: działa [zapis młodszy niż 60 min]
-OK | Zapobieganie: działa 4, nie działa choć powinna 0, czeka na użytkownika 0, telefon nie obsługuje 1, do wyboru i wyłączone 1, czeka na warunki 1 [uwaga: coś nie działa albo czeka na użytkownika]
+OK | Zapobieganie: działa 3, nie działa choć powinna 0, czeka na użytkownika 0, telefon nie obsługuje 2, do wyboru i wyłączone 1, czeka na warunki 1 [uwaga: coś nie działa albo czeka na użytkownika]
 
 == PROCESOR TERAZ ==
 Próbka 10 s przy otwartym Chłodniku. Poza ekranem 7%: apki 0%, system 6%, jądro 1%. Apka na ekranie: pl.maciek.chlodnik. Sam Chłodnik z modułem: 1% (nie wliczam).
 Pobór teraz: 4,5 W. Czujniki: obudowa 30,8°; stan cieplny Androida 0 z 6; hamulce: test cooling device=100. Sygnał komórkowy: HSPA, -44 dBm
-Wcześniej wg Androida (średnia z 5 min): system_server 1,5%, android.hardware.sensors-service.multihal 1%, android.hardware.graphics.composer3-service.ranchu 0,6%, com.android.systemui 0,5%, com.google.android.gms.persistent 0,5%, surfaceflinger 0,4%
-2,7% system_server (system Android)
-1,2% android.hardware.sensors-service.multihal (system Android)
-1% [kworker] (jądro)
+Wcześniej wg Androida (średnia z 5 min): system_server 1,9%, android.hardware.graphics.composer3-service.ranchu 0,8%, android.hardware.sensors-service.multihal 0,7%, com.google.android.gms.persistent 0,7%, android.hardware.audio.service 0,6%, surfaceflinger 0,6%
+3,1% system_server (system Android)
+1,4% android.hardware.sensors-service.multihal (system Android)
+1,2% [kworker] (jądro)
 0,9% adbd (powłoka (też moduł Chłodnika))
-0,7% android.hardware.graphics.composer3-service.ranchu (system Android)
-0,6% surfaceflinger (system Android)
+0,8% android.hardware.graphics.composer3-service.ranchu (system Android)
 
 == ZUŻYCIE OD OSTATNIEGO NAŁADOWANIA ==
 Ekran włączony 10 min, głęboki sen 3 min, ubyło: z ekranem 0%, bez ekranu 0%. Czas w LTE i 5G: brak danych.
 
 == NAGRZANIA 48 H ==
 Najcieplejsza obudowa:
-* 28.12 15:10 obudowa 30,8°, bateria 25°; na ekranie: brak danych
+* 28.12 15:29 obudowa 30,8°, bateria 25°; na ekranie: brak danych
 Najwyższa temperatura baterii co 30 min. „+” ładowanie, „.” brak wpisu (zwykle telefon spał):
-28.12 12:00 | . . . . . . 43
+28.12 12:00 | . . . . . . 25 43
 Chwil powyżej 38,5°: 1, od najnowszej. Procesor i ekran liczone od 15 min przed progiem:
-* 28.12 15:12, 3 min, 25° → 42,5° o 15:15; ładowanie 0% czasu, ekran 100%; na ekranie: com.google.android.apps.nexuslauncher 81%; sieć: HSPA 81%, komórkowa 19%, zasięg 4/4; pobór 4,5 W; procesor: pl.test.hog 72%, android-hardware-graphics-composer3-service-ranchu 2%, system_server 2%
+* 28.12 15:31, 3 min, 25° → 42,5° o 15:34; ładowanie 0% czasu, ekran 100%; na ekranie: com.google.android.apps.nexuslauncher 81%; sieć: Wi-Fi 100%; pobór 4,5 W; procesor: pl.test.hog 72%, android-hardware-graphics-composer3-service-ranchu 2%, system_server 2%
 
 == ŁATKA ==
-Ostatnie uruchomienie: 28.12 15:10. Procesor poza ekranem 55% → 25% (krótkie pomiary, sam spadek nie dowodzi, że to zasługa łatki).
+Ostatnie uruchomienie: 28.12 15:29. Procesor poza ekranem 52% → 11% (krótkie pomiary, sam spadek nie dowodzi, że to zasługa łatki).
 Nie ograniczyłem żadnej apki. Od ostatniego ładowania jest za mało danych o pracy apek. Sprawdzę je jeszcze raz sam, gdy się zbiorą. Działa teraz: zatrzymywanie zrywów w tle, ostrzeżenie przy ładowaniu. Najczęściej używane apki przygotuję, gdy zgasisz ekran.
 Weszło: Ukryte skanowanie Wi-Fi i Bluetooth. Zostało: brak
 Przy ostatnim planie było za mało statystyk baterii. Strażnik powtórzy plan sam, gdy zbierze 3 h.
 Apki ograniczone przez łatkę: żadna.
 Kubełki 3 zainstalowanych apek: zwolniona 1, aktywna 1, nigdy nieużywana 1. Uśpione bez udziału łatki (przez system lub użytkownika): 0. Z zakazem pracy w tle: brak. Zwolnione z oszczędzania: 1.
-Liczniki z planowania: apki: zwykle=3 chronione=1 uzycie=tak; statystyki: godz=0.0 linie=549 uid=73 przerwane=nie; plan: uspij=0 rzadziej=0; wynik: {}; kubelki zwyklych: {5=1, 50=2}
+Liczniki z planowania: apki: zwykle=3 chronione=1 uzycie=tak; statystyki: godz=0.0 linie=554 uid=72 przerwane=nie; plan: uspij=0 rzadziej=0; wynik: {}; kubelki zwyklych: {5=1, 50=2}
 Rozpatrzone apki: 3. Ile razy który powód:
   2 x bez_zmian: za mało danych z baterii, ostatnio używana dziś
   1 x chroniona: telefon, SMS, klawiatura, pulpit albo powiadomienia
@@ -275,25 +273,25 @@ CZEKA NA WARUNKI | kompilacja | Porządek po aktualizacji | Czeka na zgaszony ek
 W PORZĄDKU | zryw | Zatrzymywanie zrywów w tle
 W PORZĄDKU | ladowanie | Ostrzeżenie przy ładowaniu
 TELEFON NIE OBSŁUGUJE | wydajnosc | Tryb wysokiej wydajności | Telefon nie mówi, czy ten tryb działa. Możesz to sprawdzić w ustawieniach baterii.
-W PORZĄDKU | lte | LTE zamiast 5G | 5G było już wyłączone.
+TELEFON NIE OBSŁUGUJE | lte | LTE zamiast 5G | Nie widzę karty SIM do internetu.
 WYŁĄCZONA (do wyboru) | dns | Mniej reklam w przeglądarce
-Zrywy w tle złapane przez strażnika: 28.12 15:19 pl.test.hog 0% przez 3 min: cichy dźwięk: zatrzymana
+Zrywy w tle złapane przez strażnika: 28.12 15:38 pl.test.hog 0% przez 3 min: cichy dźwięk: zatrzymana
 Prywatny DNS: brak odczytu. Ustawienia producenta związane z wydajnością: secure adaptive_charging_visible=1, secure charging_sounds_enabled=1, secure charging_vibration_enabled=1, secure incompatible_charger_warning_disabled=0, secure low_power_warning_acknowledged=1, global alt_bypass_wifi_requirement_time_millis=0, global battery_charging_state_enforce_level=-1, global battery_charging_state_update_delay=-1, glob…
 
 == BŁĘDY I DZIENNIK ==
 Błędy przy zbieraniu raportu: brak.
-28.12 15:19  Grzałka testowa: zatrzymana, bo od 3 min po cichu trzymała włączony dźwięk
-28.12 15:15  Chłodzenie: 42,1° → 30,0° w 3 min. Telefon ostygł.
-28.12 15:15  Uspokoiłem: Grzałka testowa (99% → 0%)
-28.12 15:12  42,1°: Grzałka testowa grzeje w tle
-28.12 15:12  Chłodzenie od 42,1°
-28.12 15:10  Łatka założona, zmian: 1
-28.12 15:10  Pilnowanie włączone
+28.12 15:38  Grzałka testowa: zatrzymana, bo od 3 min po cichu trzymała włączony dźwięk
+28.12 15:34  Chłodzenie: 42,1° → 30,0° w 3 min. Telefon ostygł.
+28.12 15:34  Uspokoiłem: Grzałka testowa (100% → 0%)
+28.12 15:31  42,1°: Grzałka testowa grzeje w tle
+28.12 15:31  Chłodzenie od 42,1°
+28.12 15:29  Łatka założona, zmian: 1
+28.12 15:29  Pilnowanie włączone
 
 == DANE ==
 fmt=2
 app=8.2
-t=1798471175
+t=1798472318
 android=15
 access=1
 bad=0
@@ -304,7 +302,7 @@ skin=30.8
 peak48=42.5
 hot48=1
 log_h=0.14
-bgcpu=7.1
+bgcpu=7.4
 offdrain=
 awake=
 onwatts=4.5
@@ -312,8 +310,8 @@ wake_min_h=
 wake_pkg=
 off_h=0
 off_pct=0
-mobile=1
-net=HSPA
+mobile=0
+net=Wi-Fi
 signal=4
 weak_pct=0
 radio_min_h=
@@ -325,7 +323,7 @@ guard=1
 patch=1
 patch_kept=0
 patch_lost=0
-rules_on=4
+rules_on=3
 rules_failed=0
 watts_now=4.5
 bucket45_system=0
@@ -335,7 +333,7 @@ rule_kompilacja=OFF
 rule_zryw=ON
 rule_ladowanie=ON
 rule_wydajnosc=UNSUPPORTED
-rule_lte=ON
+rule_lte=UNSUPPORTED
 rule_dns=OFF
 cap_counter=
 cap_learned=3000
@@ -347,11 +345,11 @@ stuknięto Zakończ chłodzenie
 <?xml version='1.0' encoding='utf-8' standalone='yes' ?>
 <map>
     <float name="temp" value="38.0" />
-    <long name="ended" value="1798471212378" />
+    <long name="ended" value="1798472354487" />
     <float name="endTemp" value="38.0" />
     <string name="steps">Wstrzymałem synchronizację kont&#10;Uśpiłem pracę apek w tle</string>
     <boolean name="on" value="false" />
-    <long name="since" value="1798471204146" />
+    <long name="since" value="1798472346164" />
 </map>
  <?xml version='1.0' encoding='utf-8' standalone='yes' ?>
 <map>
@@ -363,4 +361,8 @@ stuknięto Włącz
 stuknięto Pomiń
 stuknięto Ustawienia
 stuknięto Włącz pełny dostęp
-nie doczekałem się: samoczynny powrót modułu
+moduł wrócił sam
+Performing Streamed Install
+Success
+
+nie doczekałem się: samoczynny początek leczenia po aktualizacji
