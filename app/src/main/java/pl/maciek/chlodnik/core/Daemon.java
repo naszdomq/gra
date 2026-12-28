@@ -45,7 +45,7 @@ public final class Daemon {
                         } catch (Exception ignored) { }
                     });
                 } catch (SocketTimeoutException ignored) { }
-                if (!apk.exists()) System.exit(0); // apkę odinstalowano lub zaktualizowano
+                if (!apk.exists()) { undo(); System.exit(0); } // apkę odinstalowano lub zaktualizowano
             }
         }
     }
@@ -58,20 +58,41 @@ public final class Daemon {
     private static void watchdog() {
         while (true) try {
             Thread.sleep(30_000);
-            if (System.nanoTime() - lastCall < 240_000_000_000L) continue;
-            if (!silent.isEmpty()) net(silent, true);
+            synchronized (Daemon.class) {
+                if (System.nanoTime() - lastCall >= 240_000_000_000L) undo();
+            }
+        } catch (Exception ignored) { }
+    }
+
+    /** Zmiany żyją w systemie, nie w tym procesie, więc przed końcem trzeba je zdjąć. */
+    private static synchronized void undo() {
+        try { if (!silent.isEmpty()) net(silent, true); } catch (Exception ignored) { }
+        try {
             if (fever) { exec("cmd", "thermalservice", "reset"); fever = false; }
         } catch (Exception ignored) { }
     }
 
+    /** Gdyby system zabił ten moduł nagle, mały strażnik w powłoce i tak przywróci internet i prawdziwą temperaturę. */
+    private static boolean guard;
+    private static void guard() throws Exception {
+        if (guard) return;
+        guard = true;
+        String pid = new File("/proc/self").getCanonicalFile().getName();
+        new ProcessBuilder("setsid", "sh", "-c", "for g in /acct /dev/cg2_bpf /sys/fs/cgroup; do echo $$ > $g/cgroup.procs; done 2>/dev/null;"
+                + "while kill -0 " + pid + " 2>/dev/null; do sleep 20; done; cmd connectivity set-chain3-enabled false; cmd thermalservice reset")
+                .redirectInput(new File("/dev/null")).redirectOutput(new File("/dev/null")).redirectErrorStream(true).start();
+    }
+
     /** Lista jest już sprawdzona wzorcem nazwy pakietu, więc bezpieczna w poleceniu powłoki. */
-    private static String net(List<String> pkgs, boolean on) throws Exception {
-        StringBuilder s = new StringBuilder(on ? "" : "cmd connectivity set-chain3-enabled true;");
+    private static synchronized String net(List<String> pkgs, boolean on) throws Exception {
+        if (!on) guard();
+        StringBuilder s = new StringBuilder(on ? "cmd connectivity set-chain3-enabled false;" : "cmd connectivity set-chain3-enabled true;");
         for (String p : pkgs) s.append("cmd connectivity set-package-networking-enabled ").append(on).append(' ').append(p).append(";");
-        if (on) s.append("cmd connectivity set-chain3-enabled false;");
-        silent = on ? new ArrayList<>() : pkgs;
+        if (!on) silent = pkgs;
         exec("sh", "-c", s.toString());
-        return exec("cmd", "connectivity", "get-chain3-enabled");
+        String now = exec("cmd", "connectivity", "get-chain3-enabled");
+        if (on && now.contains("disabled")) silent = new ArrayList<>(); // inaczej strażnik spróbuje jeszcze raz
+        return now;
     }
 
     private static final String[] SCAN = {"wifi_scan_always_enabled", "ble_scan_always_enabled", "mobile_data_always_on"};
@@ -82,7 +103,7 @@ public final class Daemon {
             {"enable_firewall_adaptive", "false"}, {"disable_launch_boost_adaptive", "true"}};
 
     /** Ukryte metody: read zwraca stan do zapamiętania, check mówi "1", gdy telefon naprawdę przyjął zmianę. */
-    private static String tweak(String id, String act, String old) throws Exception {
+    private static synchronized String tweak(String id, String act, String old) throws Exception {
         boolean on = act.equals("on"), off = act.equals("off");
         switch (id) {
             case "dane":
@@ -103,6 +124,9 @@ public final class Daemon {
                         s.append(i > 0 ? "," : "").append(v);
                     }
                 }
+                // Nowszy Android trzyma skanowanie Wi-Fi osobno, więc mówimy to także jemu.
+                if (on) exec("cmd", "wifi", "set-scan-always-available", "disabled");
+                if (off && o[0].equals("1")) exec("cmd", "wifi", "set-scan-always-available", "enabled");
                 return act.equals("check") ? zero ? "1" : "0" : s.toString();
             }
             case "ukryty":
@@ -116,11 +140,13 @@ public final class Daemon {
                     return "";
                 }
                 if (act.equals("read")) return "0";
+                if (!exec("device_config", "get", "battery_saver", "force_all_apps_standby_adaptive").contains("true")) return "0";
                 return exec("dumpsys", "power").matches("(?s).*(mAdaptiveEnabled=true|ADAPTIVE_ENABLED|mState=OFF_ADAPTIVE|adaptive=true).*") ? "1" : "0";
             case "goraczka": {
                 String d = exec("dumpsys", "thermalservice");
                 if (on) {
                     if (d.matches("(?s).*Thermal Status: [2-9].*")) throw new Exception("telefon już jest naprawdę gorący");
+                    guard();
                     fever = true;
                     return exec("cmd", "thermalservice", "override-status", "2");
                 }
@@ -194,6 +220,7 @@ public final class Daemon {
             case "quit":
                 new Thread(() -> {
                     try { Thread.sleep(300); } catch (InterruptedException ignored) { }
+                    undo();
                     System.exit(0);
                 }).start();
                 return "";

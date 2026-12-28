@@ -40,6 +40,7 @@ public class MethodsActivity extends Activity {
     private String note = "";
 
     // strojenie
+    static volatile boolean measuring;
     private boolean tuning;
     private volatile boolean load;
     private int speed = 1, phase, sec;
@@ -91,7 +92,7 @@ public class MethodsActivity extends Activity {
             } else c.addView(k.text(t.name, 17, Ui.TEXT, true));
             c.addView(k.text(t.what, 14, Ui.DIM, false), k.gap(2));
             String[] r = Tweaks.result(this, t.id);
-            if (r != null) c.addView(k.text(words(r), 15, r[0].equals("1") ? Ui.COLD : r[0].equals("-1") ? Ui.WARM : Ui.DIM, true), k.gap(8));
+            if (r != null) c.addView(k.text(r[0].equals("0") && t.id.equals("cisza") ? "W próbie bez pewnej różnicy. W grze i tak ją włączam, bo apki w tle odzywają się zrywami." : words(r), 15, r[0].equals("1") ? Ui.COLD : r[0].equals("-1") ? Ui.WARM : Ui.DIM, true), k.gap(8));
             if (!t.keep) c.addView(k.text(t.id.equals("cisza") ? "Włącza się sama w trybie gry." : "Włącza się sama przy „Schłodź teraz”.", 13, Ui.DIM, false), k.gap(4));
         }
         if (Link.ready) {
@@ -159,7 +160,8 @@ public class MethodsActivity extends Activity {
         if (e.charging) { note = "Odłącz ładowarkę, inaczej nie zmierzę poboru prądu."; list(); return; }
         if (e.temp >= 40) { note = "Telefon jest za ciepły na pomiar. Spróbuj, gdy ostygnie."; list(); return; }
         if (Cool.active(this) || RecordService.running) { note = "Najpierw zakończ chłodzenie albo nagranie."; list(); return; }
-        busy = tuning = true;
+        if (e.saver) { note = "Wyłącz oszczędzanie baterii, bo zafałszuje pomiar."; list(); return; }
+        busy = tuning = measuring = true;
         note = "";
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         WindowManager.LayoutParams l = getWindow().getAttributes();
@@ -188,8 +190,10 @@ public class MethodsActivity extends Activity {
         Context a = getApplicationContext();
         Link.WORK.execute(() -> {
             // Punkt zerowy bez metod włączonych na stałe.
-            for (Tweaks.Tweak x : Tweaks.ALL) Tweaks.off(a, x.id);
-            h.post(this::next);
+            boolean clean = true;
+            for (Tweaks.Tweak x : Tweaks.ALL) clean &= Tweaks.off(a, x.id);
+            boolean ok = clean;
+            h.post(() -> { if (ok) next(); else stop("Nie mogę wyłączyć poprzednich metod, więc nie zaczynam pomiaru. Uruchom telefon ponownie."); });
         });
     }
 
@@ -271,6 +275,7 @@ public class MethodsActivity extends Activity {
         Link.WORK.execute(() -> {
             Tweaks.release(a);
             Tweaks.reapply(a);
+            measuring = false;
             h.post(() -> { busy = false; if (!isDestroyed()) { list(); scroll.scrollTo(0, 0); } });
         });
     }

@@ -43,14 +43,21 @@ print('po cichym:', [x for x in prefs().splitlines() if 'keep_' in x], flush=Tru
 no_crash()
 
 # --- cisza radiowa w grze: grzałka bez internetu, gra z internetem ---
-app(); tab('Gra'); sh('shell', "su 0 sed -i '/m_/d' /data/data/%s/shared_prefs/chlodnik.xml" % P)
-sh('shell', 'am', 'force-stop', P); app(); tab('Gra'); tap('^Graj: ')
+app(); tab('Gra'); tap('^Graj: ')
 wait(lambda: 'disabled' in net('pl.test.hog') or 'false' in net('pl.test.hog'), 60, 'odcięcie internetu grzałce')
 print('gra:', net(G), '| grzałka:', net('pl.test.hog'), '| chłodnik:', net(P), flush=True); shot('5-gra')
 assert 'enabled' in net(G) or 'true' in net(G), net(G)
 app(); tab('Gra'); tap('^Zakończ i pokaż raport$', scroll=True)
 wait(lambda: 'disabled' in chain() and ('enabled' in net('pl.test.hog') or 'true' in net('pl.test.hog')), 60, 'powrót internetu')
 sh('shell', 'am', 'force-stop', G)
+
+# --- wyjście z gry na chwilę: internet dla wszystkich wraca od razu ---
+app(); tab('Gra'); tap('^Graj: '); wait(lambda: 'enabled' in chain(), 60, 'cisza w drugiej grze')
+time.sleep(6); sh('shell', 'input', 'keyevent', 'KEYCODE_HOME'); wait(lambda: 'disabled' in chain(), 30, 'internet po wyjściu z gry')
+print('internet wrócił po wyjściu z gry', flush=True)
+app(); tab('Gra'); tap('^Zakończ i pokaż raport$', scroll=True); time.sleep(3); sh('shell', 'am', 'force-stop', G)
+# Wyniki prób odrzuciłyby wczesny alarm (emulator ma stały pobór), więc je czyścimy.
+sh('shell', 'am', 'force-stop', P); sh('shell', "su 0 sed -i '/m_goraczka/d;/m_dane/d' /data/data/%s/shared_prefs/chlodnik.xml" % P); app()
 
 # --- wczesny alarm przy chłodzeniu i samoobrona modułu, gdy apka zniknie ---
 temp(380); idle(); tap('^Schłodź teraz$'); find('Wczesny alarm: włączone', tries=60, scroll=False); shot('6-chlodzenie')

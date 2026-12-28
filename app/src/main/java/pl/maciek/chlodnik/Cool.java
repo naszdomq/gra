@@ -33,7 +33,7 @@ final class Cool {
     static void start(Context c, Runnable done) {
         Context a = c.getApplicationContext();
         Link.WORK.execute(() -> {
-            if (!active(a)) run(a);
+            if (!active(a) && !MethodsActivity.measuring) run(a);
             finish(done);
         });
     }

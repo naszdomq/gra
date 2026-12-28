@@ -31,8 +31,8 @@ final class Tweaks {
     }
 
     static final Tweak[] ALL = {
-            new Tweak("ukryty", "Cichy tryb procesora", "Włącza niskie zużycie w sterowniku procesora i ogranicza tło, ale bez ciemnego motywu, ściemniania i ikony oszczędzania.", true),
-            new Tweak("dane", "Uśpienie modemu", "Blokuje dane apkom w tle, żeby modem LTE mógł odpoczywać. Powiadomienia z części apek mogą się spóźniać.", true),
+            new Tweak("ukryty", "Cichy tryb procesora", "Włącza niskie zużycie w sterowniku procesora i ogranicza tło, ale bez ciemnego motywu i ściemniania.", true),
+            new Tweak("dane", "Uśpienie modemu", "Blokuje dane apkom w tle, żeby modem LTE mógł odpoczywać. Powiadomienia z części apek mogą się spóźniać, a hotspot trzeba włączać po wyłączeniu tej metody.", true),
             new Tweak("skany", "Koniec ukrytego skanowania", "Wyłącza szukanie Wi-Fi i Bluetooth, które działa nawet przy wyłączonych przełącznikach. Lokalizacja w budynkach może być mniej dokładna.", true),
             new Tweak("goraczka", "Wczesny alarm", "Mówi Androidowi, że telefon już jest ciepły. System sam wstrzymuje wtedy zadania w tle, zanim naprawdę się zagrzeje.", false),
             new Tweak("cisza", "Cisza radiowa", "Odcina internet wszystkim zbędnym apkom, zostają gra, komunikatory i muzyka. Używana tylko w trybie gry.", false),
@@ -61,22 +61,28 @@ final class Tweaks {
     /** Nie używamy metod, które na tym telefonie nie pomogły. */
     static boolean useful(Context c, String id) {
         String[] r = result(c, id);
-        return r == null || !r[0].equals("-1") && !r[0].equals("0");
+        // W próbie tło bywa ciche, a w grze odzywa się zrywami, więc ciszę radiową odrzuca dopiero wynik na minus.
+        return r == null || !r[0].equals("-1") && (id.equals("cisza") || !r[0].equals("0"));
     }
 
     private static String call(Context c, String... cmd) throws Exception { return Link.call(c, 60_000, cmd).trim(); }
 
     static synchronized boolean on(Context c, String id) {
-        if (active(c, id)) return true;
         if (!Link.ping(c)) return false;
+        String saved = p(c).getString("t_" + id, null);
+        if (saved != null) try { // zapisane nie znaczy, że nadal działa: telefon mógł się zrestartować
+            if (id.equals("cisza")) return call(c, silence("1", saved)).contains("enabled");
+            if (!call(c, "tw", id, "check").equals("1")) call(c, "tw", id, "on");
+            return call(c, "tw", id, "check").equals("1");
+        } catch (Exception e) {
+            return false;
+        }
         try {
             if (id.equals("cisza")) {
                 List<String> l = noisy(c);
                 if (l.isEmpty()) return false;
                 p(c).edit().putString("t_cisza", String.join(",", l)).commit();
-                List<String> cmd = new ArrayList<>(Arrays.asList("cisza", "1"));
-                cmd.addAll(l);
-                if (call(c, cmd.toArray(new String[0])).contains("enabled")) return true;
+                if (call(c, silence("1", String.join(",", l))).contains("enabled")) return true;
             } else {
                 p(c).edit().putString("t_" + id, call(c, "tw", id, "read")).commit();
                 call(c, "tw", id, "on");
@@ -89,15 +95,19 @@ final class Tweaks {
         return false;
     }
 
+    private static String[] silence(String on, String pkgs) {
+        List<String> cmd = new ArrayList<>(Arrays.asList("cisza", on));
+        if (!pkgs.isEmpty()) cmd.addAll(Arrays.asList(pkgs.split(",")));
+        return cmd.toArray(new String[0]);
+    }
+
     static synchronized boolean off(Context c, String id) {
         String old = p(c).getString("t_" + id, null);
         if (old == null) return true;
         if (!Link.ping(c)) return false;
         try {
             if (id.equals("cisza")) {
-                List<String> cmd = new ArrayList<>(Arrays.asList("cisza", "0"));
-                if (!old.isEmpty()) cmd.addAll(Arrays.asList(old.split(",")));
-                call(c, cmd.toArray(new String[0]));
+                if (!call(c, silence("0", old)).contains("disabled")) return false;
             } else call(c, "tw", id, "off", old);
             p(c).edit().remove("t_" + id).commit();
             return true;
@@ -107,7 +117,12 @@ final class Tweaks {
     }
 
     /** Koniec chłodzenia lub gry: cofamy wszystko, czego użytkownik nie zostawił na stałe. */
-    static void release(Context c) { for (Tweak t : ALL) if (active(c, t.id) && !kept(c, t.id)) off(c, t.id); }
+    static void release(Context c) {
+        for (Tweak t : ALL) {
+            if (RecordService.running && (t.id.equals("cisza") || t.id.equals("skany"))) continue; // należą do trwającej gry
+            if (active(c, t.id) && !kept(c, t.id)) off(c, t.id);
+        }
+    }
 
     static boolean pending(Context c) {
         for (Tweak t : ALL) if (active(c, t.id) && !kept(c, t.id)) return true;
@@ -117,9 +132,7 @@ final class Tweaks {
     /** Po powrocie modułu, np. po restarcie telefonu. */
     static void reapply(Context c) {
         for (Tweak t : ALL) if (kept(c, t.id)) try {
-            String old = p(c).getString("t_" + t.id, null);
-            if (old == null) on(c, t.id);
-            else if (!call(c, "tw", t.id, "check").equals("1")) call(c, "tw", t.id, "on");
+            on(c, t.id);
         } catch (Exception ignored) { }
     }
 

@@ -32,7 +32,7 @@ public class RecordService extends Service {
     private final Lab.Rec rec = new Lab.Rec();
     private final Lab.Ladder ladder = new Lab.Ladder();
     private int tick, level;
-    private long away = -1;
+    private long away = -1, tried;
     private boolean done;
 
     static void start(Context c, String game) {
@@ -82,14 +82,19 @@ public class RecordService extends Service {
     private void clean() {
         running = false;
         Context app = getApplicationContext();
-        Link.WORK.execute(() -> Restore.guarded(app));
+        Link.WORK.execute(() -> {
+            if (!running) Tweaks.off(app, "cisza"); // internet wraca od razu, nawet gdy trwa chłodzenie
+            Restore.guarded(app);
+        });
     }
 
     private void prepare() {
         Restore.dim(this, Cool.active(this) ? 0.5 : 0.8);
         if (!Link.ping(this)) return;
         try { Link.call(this, 15_000, "killall"); } catch (Exception ignored) { }
-        for (String id : new String[]{"cisza", "skany"}) if (Tweaks.useful(this, id)) Tweaks.on(this, id);
+        Tweaks.off(this, "goraczka"); // gra nie może dostać sztucznego sygnału przegrzania
+        // Bez dostępu do użycia nie wiem, kiedy wychodzisz z gry, więc nie odcinam wtedy internetu.
+        for (String id : Usage.granted(this) ? new String[]{"cisza", "skany"} : new String[]{"skany"}) if (Tweaks.useful(this, id)) Tweaks.on(this, id);
     }
 
     /** Musi zadziałać przed uruchomieniem gry, więc woła to ekran główny. Wątek roboczy. */
@@ -113,6 +118,13 @@ public class RecordService extends Service {
             String pkg = Usage.foreground(RecordService.this);
             boolean gone = !on || (game != null && pkg != null && !pkg.equals(game));
             if (!gone) away = -1; else if (away < 0) away = now;
+            // Wyjście z gry choć na chwilę, np. do banku: internet dla wszystkich wraca od razu.
+            if (game != null && gone && Tweaks.active(RecordService.this, "cisza")) Tweaks.off(RecordService.this, "cisza");
+            else if (game != null && !gone && pkg != null && Link.ready && tick > 3 && !Tweaks.active(RecordService.this, "cisza")
+                    && now - tried > 60_000 && Tweaks.useful(RecordService.this, "cisza")) {
+                tried = now;
+                Tweaks.on(RecordService.this, "cisza");
+            }
             if ((gone && now - away > (game != null ? 180_000 : 900_000)) || now - rec.start > 3 * 3600_000L && rec.samples > 0) {
                 finish();
                 return;
