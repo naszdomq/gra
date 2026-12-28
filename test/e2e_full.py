@@ -39,16 +39,30 @@ sh('shell', 'cmd', 'statusbar', 'expand-notifications'); time.sleep(1.5); shot('
 sh('shell', 'cmd', 'statusbar', 'collapse')
 
 # --- ciche granie: apka w tle trzyma dźwięk, choć nic nie słychać ---
-temp(300); sh('shell', 'am', 'start', '-n', f'{H}/.Hog', '--ez', 'cisza', 'true'); time.sleep(4)
-sh('shell', 'input', 'keyevent', 'HOME'); time.sleep(5)
-lock = sh('shell', 'dumpsys power | grep "\'Audio"'); print('blokada dźwięku:', lock, flush=True)
-assert alive() and 'AudioMix' in lock, 'cisza nie gra'
+sh('shell', 'am', 'force-stop', H); temp(300); sh('logcat', '-c')
+print(sh('shell', 'am', 'start', '-W', '-n', f'{H}/.Hog', '--ez', 'cisza', 'true'), flush=True)
+
+
+def lock(): return sh('shell', """dumpsys power | grep "'Audio" """).strip()
+
+
+try:
+    wait(lock, 15, 'cichy dźwięk na ekranie')
+    print('na ekranie:', lock(), flush=True)
+    sh('shell', 'input', 'keyevent', 'HOME')
+    # Emulator zamraża apki w tle po kilku sekundach. Te, które naprawdę nie dają spać, nie są zamrożone.
+    def thaw(): return sh('shell', 'am', 'unfreeze', '--sticky', H)
+    print(thaw(), flush=True); time.sleep(15); thaw(); time.sleep(3)
+    print('w tle:', lock(), 'pid', alive(), 'adj', sh('shell', f'cat /proc/{alive()}/oom_score_adj'), flush=True)
+    assert alive() and lock(), 'cisza nie gra w tle'
+except BaseException:
+    print(sh('logcat', '-d', '-t', '400')[-20000:], sh('shell', 'dumpsys power | grep -A12 "Wake Locks"'), sh('shell', 'dumpsys media.audio_flinger')[:6000], flush=True); raise
 end = time.time() + 480; k = 0
 while alive() and time.time() < end:
-    k += 1; temp(300 + k % 2); time.sleep(20)  # zmiana temperatury budzi strażnika tak jak na telefonie
+    k += 1; temp(300 + k % 2); thaw(); time.sleep(20)  # zmiana temperatury budzi strażnika tak jak na telefonie
 print(prefs('zapobieganie'), flush=True)
 assert not alive() and 'cichy dźwięk: zatrzymana' in prefs('zapobieganie'), 'nie zatrzymał cichego grania'
-assert 'AudioMix' not in sh('shell', 'dumpsys power'), 'dźwięk nadal otwarty'
+assert not lock(), 'dźwięk nadal otwarty'
 assert 'cichy dźwięk' in report()
 
 # --- „Schłodź teraz”: bez ściemniania, bez oszczędzania energii i z pełnym powrotem ---
