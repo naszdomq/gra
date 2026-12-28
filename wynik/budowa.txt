@@ -79,6 +79,11 @@ OK   chroniona nr 1 -> null
 OK   chroniona nr 2 -> null
 OK   chroniona nr 3 -> null
 OK   duplikat: ochrona wygrywa
+OK   Facebook z raportu -> SLEEP (przez ok. 520 min nie dawała telefonowi zasnąć, a nie wiadomo, kiedy była używana)
+OK   Facebook wgrany fabrycznie -> SLEEP (przez ok. 520 min nie dawała telefonowi zasnąć, a nie wiadomo, kiedy była używana)
+OK   część systemu najwyżej rzadziej -> SLOW (przez ok. 520 min nie dawała telefonowi zasnąć, a nie wiadomo, kiedy była używana)
+OK   bank najwyżej rzadziej -> SLOW (przez ok. 585 min nie dawała telefonowi zasnąć poza czasem na ekranie)
+OK   bez czasu na ekranie ostrożnie -> SLOW (przez ok. 590 min nie dawała telefonowi zasnąć, a nie wiadomo, kiedy była używana)
 OK   34 dni i tło -> SLEEP (nieużywana od 34 dni, a pracowała w tle)
 OK   tekst z tłem
 OK   tekst bez dowodu nie zmyśla tła
@@ -201,7 +206,7 @@ OK   przecinki w nazwie = 8.0 (ma być 8.0)
 OK   stary format bez bp = 3.0 (ma być 3.0)
 OK   CRLF = 30.0 (ma być 30.0)
 OK   suma wakelockow ucieta = 600.0 (ma być 600.0)
-OK   fg uciete = 600.0 (ma być 600.0)
+OK   fg uciete do czasu ekranu = 120.0 (ma być 120.0)
 OK   cpu uciete = 6000.0 (ma być 6000.0)
 OK   absurdalne mAh pominiete = 0.0 (ma być 0.0)
 OK   nic z: 
@@ -219,10 +224,11 @@ OK   nic z: 9,99999999999,l,cpu,1,1
 OK   nic z: 9,5,l,cpu,1-2,1
 OK   nic z: 9,5,l,sr,-10000
 OK   nic z: 9,5,l,nt,0x1p3,1
+OK   gra na wierzchu przy zgaszonym ekranie nie jest na ekranie = 308.0 (ma być 308.0)
 OK   uciety w kazdym miejscu, z obu stron
 OK   20000 uszkodzonych zrzutow
-OK   3 MB w 33 ms
-OK   3 MB w jednej linii w 17 ms
+OK   3 MB w 21 ms
+OK   3 MB w jednej linii w 19 ms
 WSZYSTKO OK
 OK   zgodne z wartością z emulatora: 50055
 OK   nazwy na bity
@@ -299,6 +305,13 @@ OK   była na ekranie: to używanie, nie zryw
 OK   najmocniejszy pierwszy
 OK   pusto i jeden wpis
 OK   cofnięty zegar nie tworzy zrywu
+OK   uidy z dźwiękiem [10234, 1010250]
+OK   sam system się nie liczy
+OK   kto naprawdę gra
+OK   trzy minuty ciszy
+OK   przerwa zaczyna od nowa
+OK   po długiej dziurze zaczyna od nowa
+OK   dwa spostrzeżenia to za mało
 WSZYSTKO OK
 OK   bez pomiaru: BRAK DANYCH | Temperatura baterii teraz: nie zmierzono [uwaga 38, źle 42]
 OK   bez pomiaru: BRAK DANYCH | Temperatura obudowy teraz: nie zmierzono [uwaga 40, źle 44]
@@ -392,8 +405,8 @@ OK   godziny spadku = 2.0 (ma być 2.0)
 OK   spadek: brak danych
 OK   nowy wpis: 420;36.50;;0.00;1100;-1;-1;com.a;x y z=12,;5G z LTE;64
 OK   stary wpis nadal czytelny
-OK   powody łatki [Rozpatrzone apki: 61. Ile razy który powód:,   60 x SKIP: nieużywana od N dni,   1 x ODMOWA: telefon zostawił N, Apki (pakiet | decyzja | powód), najpierw odmowy i zmiany:,   com.x | ODMOWA | telefon zostawił 10]
-OK   odmowy na początku [Rozpatrzone apki: 4. Ile razy który powód:,   1 x zwolniona: x,   1 x odmowa: y,   1 x chroniona: ,   1 x odmowa: z, Apki (pakiet | decyzja | powód), najpierw odmowy i zmiany:,   a.e | odmowa | z,   a.c | odmowa | y,   a.d | chroniona | ,   a.b | zwolniona | x]
+OK   powody łatki [Rozpatrzone apki: 61. Ile razy który powód:,   60 x SKIP: nieużywana od N dni,   1 x ODMOWA: telefon zostawił N, Apki, które zużyły najwięcej, i co z nimi zrobiłem:,   com.x | ODMOWA | telefon zostawił 10]
+OK   odmowy na początku [Rozpatrzone apki: 4. Ile razy który powód:,   1 x zwolniona: x,   1 x odmowa: y,   1 x chroniona: ,   1 x odmowa: z, Apki, które zużyły najwięcej, i co z nimi zrobiłem:,   a.b | zwolniona | x,   a.c | odmowa | y,   a.d | chroniona | ,   a.e | odmowa | z, Apki (pakiet | decyzja | powód), najpierw odmowy i zmiany:,   a.e | odmowa | z,   a.c | odmowa | y,   a.d | chroniona | ,   a.b | zwolniona | x]
 OK   powody: pusto
 OK   zakryte: [ukryte] [ukryte]; [ukryte]; [ukryte] [ukryte] [ukryte] [ukryte] [ukryte] [ukryte]
 OK   zwykły tekst bez zmian
@@ -406,14 +419,14 @@ OK   blok danych: śmieci
 OK   porównanie [bateria teraz 33,1° → 28,4°; procesor poza ekranem 121% → brak, Nowe uwagi: radio:ZLE, Zniknęły uwagi: bgcpu:ZLE]
 OK   pierwszy raport i liczby surowe
 OK   4000 uszkodzonych zrzutów bez wyjątku
-OK   3 MB w 272 ms
+OK   3 MB w 265 ms
 WSZYSTKO OK
 To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.10.2/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
 Daemon will be stopped at the end of the build 
-> Task :hog:preBuild UP-TO-DATE
 > Task :app:preBuild UP-TO-DATE
-> Task :hog:preDebugBuild UP-TO-DATE
+> Task :hog:preBuild UP-TO-DATE
 > Task :app:preReleaseBuild UP-TO-DATE
+> Task :hog:preDebugBuild UP-TO-DATE
 > Task :hog:mergeDebugNativeDebugMetadata NO-SOURCE
 > Task :hog:javaPreCompileDebug FROM-CACHE
 > Task :hog:generateDebugResValues FROM-CACHE
@@ -423,36 +436,48 @@ Daemon will be stopped at the end of the build
 > Task :hog:mergeDebugResources FROM-CACHE
 > Task :hog:packageDebugResources FROM-CACHE
 > Task :app:mergeReleaseJniLibFolders
-> Task :app:mergeReleaseNativeLibs
 > Task :hog:parseDebugLocalResources FROM-CACHE
 > Task :hog:createDebugCompatibleScreenManifests
 > Task :hog:extractDeepLinksDebug FROM-CACHE
-> Task :app:checkReleaseDuplicateClasses
-> Task :app:javaPreCompileRelease FROM-CACHE
 > Task :hog:processDebugMainManifest FROM-CACHE
 > Task :hog:processDebugManifest FROM-CACHE
 > Task :hog:processDebugManifestForPackage FROM-CACHE
+> Task :app:mergeReleaseNativeLibs
+> Task :app:javaPreCompileRelease FROM-CACHE
+> Task :app:checkReleaseDuplicateClasses
 > Task :hog:processDebugResources FROM-CACHE
 > Task :app:generateReleaseResValues FROM-CACHE
+> Task :app:checkReleaseAarMetadata
 
 > Task :app:stripReleaseDebugSymbols
 Unable to strip the following libraries, packaging them as they are: libconscrypt_jni.so, libspake2.so.
 
-> Task :app:checkReleaseAarMetadata
+> Task :app:mapReleaseSourceSetPaths
 > Task :app:extractReleaseNativeSymbolTables FROM-CACHE
 > Task :app:mergeReleaseNativeDebugMetadata NO-SOURCE
-> Task :app:mapReleaseSourceSetPaths
 > Task :app:generateReleaseResources FROM-CACHE
 > Task :app:mergeReleaseResources FROM-CACHE
 > Task :app:packageReleaseResources FROM-CACHE
 > Task :app:parseReleaseLocalResources FROM-CACHE
 > Task :app:createReleaseCompatibleScreenManifests
 > Task :app:extractDeepLinksRelease FROM-CACHE
-> Task :app:processReleaseMainManifest FROM-CACHE
-> Task :app:processReleaseManifest FROM-CACHE
-> Task :app:processReleaseManifestForPackage FROM-CACHE
-> Task :app:processReleaseResources FROM-CACHE
-> Task :hog:compileDebugJavaWithJavac FROM-CACHE
+> Task :app:processReleaseMainManifest
+> Task :app:processReleaseManifest
+> Task :app:desugarReleaseFileDependencies FROM-CACHE
+> Task :app:mergeReleaseStartupProfile
+> Task :app:mergeExtDexRelease FROM-CACHE
+> Task :app:processReleaseManifestForPackage
+> Task :app:mergeReleaseArtProfile
+> Task :app:mergeReleaseShaders
+> Task :app:compileReleaseShaders NO-SOURCE
+> Task :app:generateReleaseAssets UP-TO-DATE
+> Task :app:mergeReleaseAssets
+> Task :app:compressReleaseAssets FROM-CACHE
+> Task :app:extractReleaseVersionControlInfo
+> Task :app:processReleaseJavaRes NO-SOURCE
+> Task :app:processReleaseResources
+> Task :app:collectReleaseDependencies
+> Task :hog:compileDebugJavaWithJavac
 > Task :hog:mergeDebugShaders
 > Task :hog:compileDebugShaders NO-SOURCE
 > Task :hog:generateDebugAssets UP-TO-DATE
@@ -460,27 +485,36 @@ Unable to strip the following libraries, packaging them as they are: libconscryp
 > Task :hog:compressDebugAssets FROM-CACHE
 > Task :hog:processDebugJavaRes NO-SOURCE
 > Task :hog:checkDebugDuplicateClasses
+> Task :hog:mergeDebugJavaResource
 > Task :hog:desugarDebugFileDependencies FROM-CACHE
 > Task :hog:mergeExtDexDebug FROM-CACHE
 > Task :hog:mergeLibDexDebug FROM-CACHE
-> Task :hog:mergeDebugJavaResource
-> Task :hog:dexBuilderDebug FROM-CACHE
-> Task :hog:mergeProjectDexDebug FROM-CACHE
+> Task :app:mergeReleaseJavaResource
+> Task :hog:dexBuilderDebug
 > Task :hog:mergeDebugJniLibFolders
 > Task :hog:mergeDebugNativeLibs NO-SOURCE
 > Task :hog:stripDebugDebugSymbols NO-SOURCE
+> Task :hog:mergeProjectDexDebug
 > Task :hog:validateSigningDebug
 > Task :hog:writeDebugAppMetadata
 > Task :hog:writeDebugSigningConfigVersions
+
+> Task :app:compileReleaseJavaWithJavac
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
 > Task :hog:preGraBuild UP-TO-DATE
 > Task :hog:mergeGraNativeDebugMetadata NO-SOURCE
 > Task :hog:javaPreCompileGra FROM-CACHE
-> Task :hog:checkGraAarMetadata
 > Task :hog:generateGraResValues FROM-CACHE
 > Task :hog:mapGraSourceSetPaths
 > Task :hog:generateGraResources FROM-CACHE
+> Task :hog:checkGraAarMetadata
 > Task :hog:mergeGraResources FROM-CACHE
 > Task :hog:packageGraResources FROM-CACHE
+> Task :hog:packageDebug
+> Task :hog:createDebugApkListingFileRedirect
+> Task :hog:assembleDebug
 > Task :hog:parseGraLocalResources FROM-CACHE
 > Task :hog:createGraCompatibleScreenManifests
 > Task :hog:extractDeepLinksGra FROM-CACHE
@@ -500,51 +534,30 @@ Unable to strip the following libraries, packaging them as they are: libconscryp
 > Task :hog:processGraJavaRes NO-SOURCE
 > Task :hog:mergeGraJavaResource
 > Task :hog:mergeLibDexGra FROM-CACHE
-> Task :hog:dexBuilderGra FROM-CACHE
+> Task :hog:dexBuilderGra
 > Task :hog:mergeProjectDexGra FROM-CACHE
 > Task :hog:mergeGraJniLibFolders
 > Task :hog:mergeGraNativeLibs NO-SOURCE
 > Task :hog:stripGraDebugSymbols NO-SOURCE
 > Task :hog:validateSigningGra
-> Task :hog:packageDebug
-> Task :hog:createDebugApkListingFileRedirect
-> Task :hog:assembleDebug
 > Task :hog:writeGraAppMetadata
 > Task :hog:writeGraSigningConfigVersions
 > Task :hog:packageGra
 > Task :hog:createGraApkListingFileRedirect
 > Task :hog:assembleGra
-
-> Task :app:compileReleaseJavaWithJavac
-Note: Some input files use or override a deprecated API.
-Note: Recompile with -Xlint:deprecation for details.
-
 > Task :app:dexBuilderRelease
-> Task :app:desugarReleaseFileDependencies FROM-CACHE
-> Task :app:mergeReleaseStartupProfile
-> Task :app:mergeExtDexRelease FROM-CACHE
-> Task :app:mergeReleaseArtProfile
 > Task :app:mergeReleaseGlobalSynthetics FROM-CACHE
-> Task :app:mergeReleaseShaders
-> Task :app:compileReleaseShaders NO-SOURCE
-> Task :app:generateReleaseAssets UP-TO-DATE
-> Task :app:mergeReleaseAssets
-> Task :app:compressReleaseAssets FROM-CACHE
-> Task :app:extractReleaseVersionControlInfo
-> Task :app:processReleaseJavaRes NO-SOURCE
-> Task :app:optimizeReleaseResources FROM-CACHE
-> Task :app:collectReleaseDependencies
 > Task :app:sdkReleaseDependencyData
 > Task :app:validateSigningRelease
 > Task :app:writeReleaseAppMetadata
 > Task :app:writeReleaseSigningConfigVersions
-> Task :app:mergeReleaseJavaResource
+> Task :app:optimizeReleaseResources
 > Task :app:mergeDexRelease
 > Task :app:compileReleaseArtProfile
 > Task :app:packageRelease
 > Task :app:createReleaseApkListingFileRedirect
 > Task :app:assembleRelease
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798457770265.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798466386234.json
 
-BUILD SUCCESSFUL in 22s
-103 actionable tasks: 50 executed, 53 from cache
+BUILD SUCCESSFUL in 18s
+103 actionable tasks: 59 executed, 44 from cache

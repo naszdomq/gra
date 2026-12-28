@@ -19,19 +19,97 @@ stuknięto Allow
 stuknięto Pair device with pairing code
 kod odczytany
 stuknięto Wpisz kod
-modul:  4831 u0_a216      pl.maciek.chlodnik          pl.maciek.chlodnik
- 6024 shell        chlodnik_modul              chlodnik_modul
- 6101 shell        sh                          sh -c ps -A -o PID,USER,NAME,ARGS | grep chlodnik
- 6104 shell        grep                        grep chlodnik
+modul:  4718 u0_a216      pl.maciek.chlodnik          pl.maciek.chlodnik
+ 5914 shell        chlodnik_modul              chlodnik_modul
+ 5979 shell        sh                          sh -c ps -A -o PID,USER,NAME,ARGS | grep chlodnik
+ 5982 shell        grep                        grep chlodnik
 
 po parowaniu: {'ustawienia': ['1', '1', '1'], 'zgody': ['default', 'default'], 'bateria': False, 'w tle': [], 'autopilot': False}
-grzałka przed leczeniem, takty w 5 s: 503
-wynik: ['Gotowe', 'Ograniczone apki w tle: 1', 'Od ostatniego ładowania jest za mało danych o pracy apek. Sprawdzę je jeszcze raz sam, gdy się zbiorą.', 'Działa teraz: zatrzymywanie zrywów w tle, ostrzeżenie przy ładowaniu.', 'Najczęściej używane apki przygotuję, gdy zgasisz ekran.', 'Praca procesora w tle', 'Przed', '131%', 'Po', '10%', '100% to jeden rdzeń zajęty bez przerwy.', 'Co zmieniłem', 'Grzałka testowa', 'mocno obciąża procesor w tle. Pracuje teraz tylko, gdy ją otworzysz', 'Ukryte skanowanie Wi-Fi i Bluetooth', 'działało nawet przy wyłączonych przełącznikach', 'Zamknij']
-po leczeniu: {'ustawienia': ['0', '0', '0'], 'zgody': ['allow', 'allow'], 'bateria': True, 'w tle': ['pl.test.hog'], 'autopilot': True}
-grzałka po leczeniu, takty w 5 s: 0 pid: 
-po zatrzymaniu apki: {'ustawienia': ['0', '0', '0'], 'zgody': ['allow', 'allow'], 'bateria': True, 'w tle': ['pl.test.hog'], 'autopilot': True}
-stuknięto Ustawienia
-stuknięto Cofnij wszystkie zmiany
-potwierdzenie: ['Cofnąć wszystkie zmiany?', 'Telefon wróci do ustawień sprzed leczenia. Uspokojone apki znów będą mogły grzać w tle.', 'ZOSTAW', 'COFNIJ']
-po cofnięciu: {'ustawienia': ['1', '1', '1'], 'zgody': ['default', 'default'], 'bateria': False, 'w tle': [], 'autopilot': False}
-TEST ZALICZONY
+grzałka przed leczeniem, takty w 5 s: 500
+=== DIAGNOSTYKA ===
+--- ekran: ['Nie dokończyłem', 'Coś przerwało pracę. Spróbuj jeszcze raz.', 'Żadnej apki teraz nie ograniczyłem.', 'Spróbuj jeszcze raz']
+--- stan: {'ustawienia': ['1', '1', '1'], 'zgody': ['allow', 'allow'], 'bateria': True, 'w tle': [], 'autopilot': True}
+--- grzałka: ('6025', 203, 'default')
+--- moduł: True
+--- ustawienia apki: <?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <int name="schema" value="8" />
+    <string name="log">28.12 14:05  Pilnowanie włączone</string>
+    <boolean name="autopilot" value="true" />
+    <boolean name="was_autocool" value="false" />
+    <boolean name="autogame" value="true" />
+    <boolean name="autocool" value="true" />
+    <int name="unit" value="1" />
+    <string name="rentgen">secure adaptive_charging_visible=1&#10;secure charge_optimization_mode=0&#10;secure charging_sounds_enabled=1&#10;secure charging_vibration_enabled=1&#10;secure incompatible_charger_warning_disabled=0&#10;secure low_power_warning_acknowledged=1&#10;global alt_bypass_wifi_requirement_time_millis=0&#10;global battery_charging_state_enforce_level=-1&#10;global battery_charging_state_update_delay=-1&#10;global ble_scan_low_power_interval_ms=1400&#10;global ble_scan_low_power_window_ms=140&#10;global low_power=0&#10;global wifi_power_save=120&#10;global zram_enabled=1</string>
+    <boolean name="watch" value="true" />
+    <boolean name="was_autofix" value="true" />
+    <boolean name="was_watch" value="false" />
+    <boolean name="autofix" value="true" />
+    <boolean name="was_autogame" value="true" />
+</map>
+
+--- aktywność:     topResumedActivity=ActivityRecord{137421036 u0 pl.maciek.chlodnik/.HealActivity t8}
+  ResumedActivity: ActivityRecord{137421036 u0 pl.maciek.chlodnik/.HealActivity t8}
+
+--- awarie: 
+--- logcat: 12-28 14:05:11.365  4718  4735 I maciek.chlodnik: AssetManager2(0x7f06a42018f8) locale list changing from [] to [en-US]
+12-28 14:05:11.366  4718  4735 I maciek.chlodnik: AssetManager2(0x7f06a4202578) locale list changing from [] to [en-US]
+12-28 14:05:11.367  4718  4735 I maciek.chlodnik: AssetManager2(0x7f06a420a278) locale list changing from [] to [en-US]
+12-28 14:05:11.368  4718  4735 I maciek.chlodnik: AssetManager2(0x7f06a4205778) locale list changing from [] to [en-US]
+12-28 14:05:11.370  4718  4735 I maciek.chlodnik: AssetManager2(0x7f06a420c7f8) locale list changing from [] to [en-US]
+12-28 14:05:11.373  4718  4735 I maciek.chlodnik: AssetManager2(0x7f06a4205138) locale list changing from [] to [en-US]
+12-28 14:05:11.375  4718  4735 I maciek.chlodnik: AssetManager2(0x7f06a4207398) locale list changing from [] to [en-US]
+12-28 14:05:11.383  4718  4735 I maciek.chlodnik: AssetManager2(0x7f06a4202258) locale list changing from [] to [en-US]
+12-28 14:05:11.385  4718  4735 I maciek.chlodnik: AssetManager2(0x7f06a4209918) locale list changing from [] to [en-US]
+12-28 14:05:11.387  4718  4735 I maciek.chlodnik: AssetManager2(0x7f06a4208c98) locale list changing from [] to [en-US]
+12-28 14:05:11.389  4718  4735 I maciek.chlodnik: AssetManager2(0x7f06a420bb78) locale list changing from [] to [en-US]
+12-28 14:05:11.391  4718  4735 I maciek.chlodnik: AssetManager2(0x7f06a4207cf8) locale list changing from [] to [en-US]
+12-28 14:05:11.392  4718  4735 I maciek.chlodnik: AssetManager2(0x7f06a42063f8) locale list changing from [] to [en-US]
+12-28 14:05:11.393  4718  4735 I maciek.chlodnik: AssetManager2(0x7f06a420aef8) locale list changing from [] to [en-US]
+12-28 14:05:11.398  4718  4735 I maciek.chlodnik: AssetManager2(0x7f06a4206718) locale list changing from [] to [en-US]
+12-28 14:05:11.401  4718  4735 I maciek.chlodnik: AssetManager2(0x7f06a4208fb8) locale list changing from [] to [en-US]
+12-28 14:05:11.406  4718  4735 I maciek.chlodnik: AssetManager2(0x7f06a420c1b8) locale list changing from [] to [en-US]
+12-28 14:05:11.408  4718  4735 I maciek.chlodnik: AssetManager2(0x7f06a4208018) locale list changing from [] to [en-US]
+12-28 14:05:11.410  4718  4735 I maciek.chlodnik: AssetManager2(0x7f06a4205a98) locale list changing from [] to [en-US]
+12-28 14:05:11.412  4718  4735 I maciek.chlodnik: AssetManager2(0x7f06a42095f8) locale list changing from [] to [en-US]
+12-28 14:05:11.414  4718  4735 I maciek.chlodnik: AssetManager2(0x7f06a420b218) locale list changing from [] to [en-US]
+12-28 14:05:11.417  4718  4735 I maciek.chlodnik: AssetManager2(0x7f06a4205458) locale list changing from [] to [en-US]
+12-28 14:05:11.418  4718  4735 I maciek.chlodnik: AssetManager2(0x7f06a420be98) locale list changing from [] to [en-US]
+12-28 14:05:11.423  4718  4735 I maciek.chlodnik: AssetManager2(0x7f06a4207078) locale list changing from [] to [en-US]
+12-28 14:05:11.425  4718  4735 I maciek.chlodnik: AssetManager2(0x7f06a4206a38) locale list changing from [] to [en-US]
+12-28 14:05:11.426  4718  4735 I maciek.chlodnik: AssetManager2(0x7f06a420a8b8) locale list changing from [] to [en-US]
+12-28 14:05:11.428  4718  4735 I maciek.chlodnik: AssetManager2(0x7f06a42079d8) locale list changing from [] to [en-US]
+12-28 14:05:11.431  4718  4735 I maciek.chlodnik: AssetManager2(0x7f06a4208338) locale list changing from [] to [en-US]
+12-28 14:05:11.437  4718  4735 I maciek.chlodnik: AssetManager2(0x7f06a4211618) locale list changing from [] to [en-US]
+12-28 14:05:11.438  4718  4735 I maciek.chlodnik: AssetManager2(0x7f06a420d798) locale list changing from [] to [en-US]
+12-28 14:05:11.447  4718  4735 I maciek.chlodnik: AssetManager2(0x7f06a420fd18) locale list changing from [] to [en-US]
+12-28 14:05:11.448  4718  4735 I maciek.chlodnik: AssetManager2(0x7f06a4211c58) locale list changing from [] to [en-US]
+12-28 14:05:11.451  4718  4735 I maciek.chlodnik: AssetManager2(0x7f06a420dab8) locale list changing from [] to [en-US]
+12-28 14:05:11.453  4718  4735 I maciek.chlodnik: AssetManager2(0x7f06a420ea58) locale list changing from [] to [en-US]
+12-28 14:05:11.455  4718  4735 I maciek.chlodnik: AssetManager2(0x7f06a4211f78) locale list changing from [] to [en-US]
+12-28 14:05:11.457  4718  4735 I maciek.chlodnik: AssetManager2(0x7f06a4213b98) locale list changing from [] to [en-US]
+12-28 14:05:11.458  4718  4735 I maciek.chlodnik: AssetManager2(0x7f06a4210678) locale list changing from [] to [en-US]
+12-28 14:05:11.460  4718  4735 I maciek.chlodnik: AssetManager2(0x7f06a4210998) locale list changing from [] to [en-US]
+12-28 14:05:11.461  4718  4735 I maciek.chlodnik: AssetManager2(0x7f06a4210cb8) locale list changing from [] to [en-US]
+12-28 14:05:11.463  4718  4735 I maciek.chlodnik: AssetManager2(0x7f06a4212298) locale list changing from [] to [en-US]
+12-28 14:05:11.466  4718  4735 I maciek.chlodnik: AssetManager2(0x7f06a4210038) locale list changing from [] to [en-US]
+12-28 14:05:11.476  4718  4735 I maciek.chlodnik: AssetManager2(0x7f06a4210fd8) locale list changing from [] to [en-US]
+12-28 14:05:11.502  4718  4735 I maciek.chlodnik: AssetManager2(0x7f06a4213238) locale list changing from [] to [en-US]
+12-28 14:05:11.506  4718  4735 I maciek.chlodnik: AssetManager2(0x7f06a42112f8) locale list changing from [] to [en-US]
+12-28 14:05:11.510  4718  4735 I maciek.chlodnik: AssetManager2(0x7f06a4214818) locale list changing from [] to [en-US]
+12-28 14:05:11.512  4718  4735 I maciek.chlodnik: AssetManager2(0x7f06a42144f8) locale list changing from [] to [en-US]
+12-28 14:05:11.513  4718  4735 I maciek.chlodnik: AssetManager2(0x7f06a420d478) locale list changing from [] to [en-US]
+12-28 14:05:11.515  4718  4735 I maciek.chlodnik: AssetManager2(0x7f06a420ce38) locale list changing from [] to [en-US]
+12-28 14:05:11.551  4718  4735 W Chlodnik: łatka
+12-28 14:05:11.551  4718  4735 W Chlodnik: java.lang.UnsupportedOperationException
+12-28 14:05:11.551  4718  4735 W Chlodnik: 	at java.util.AbstractCollection.add(AbstractCollection.java:251)
+12-28 14:05:11.551  4718  4735 W Chlodnik: 	at java.util.AbstractCollection.addAll(AbstractCollection.java:336)
+12-28 14:05:11.551  4718  4735 W Chlodnik: 	at pl.maciek.chlodnik.Patch.hot(Patch.java:209)
+12-28 14:05:11.551  4718  4735 W Chlodnik: 	at pl.maciek.chlodnik.Patch.limit(Patch.java:159)
+12-28 14:05:11.551  4718  4735 W Chlodnik: 	at pl.maciek.chlodnik.Patch.heal(Patch.java:128)
+12-28 14:05:11.551  4718  4735 W Chlodnik: 	at pl.maciek.chlodnik.Patch.lambda$run$0(Patch.java:71)
+12-28 14:05:11.551  4718  4735 W Chlodnik: 	at pl.maciek.chlodnik.Patch$$ExternalSyntheticLambda2.run(D8$$SyntheticClass:0)
+12-28 14:05:11.551  4718  4735 W Chlodnik: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1156)
+12-28 14:05:11.551  4718  4735 W Chlodnik: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:651)
+12-28 14:05:11.551  4718  4735 W Chlodnik: 	at java.lang.Thread.run(Thread.java:1119)
+nie ma na ekranie: ^Nic nie musisz klikać
