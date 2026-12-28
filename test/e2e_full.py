@@ -91,7 +91,10 @@ tap('^Pomiń$'); find('^Pełny dostęp włączysz w Ustawieniach'); assert 'Co j
 options(); tap('^Włącz pełny dostęp$'); find('^Połącz się z Wi-Fi$'); back(); find('^Schłodź teraz$')
 
 # --- powrót bez udziału człowieka, gdy tylko wróci znane Wi-Fi ---
-sh('shell', 'svc', 'wifi', 'enable'); wait(module, 150, 'samoczynny powrót modułu')
+def joined():
+    if 'Wifi is connected' in sh('shell', 'cmd', 'wifi', 'status'): return True
+    sh('shell', 'cmd', 'wifi', 'connect-network', 'AndroidWifi', 'open'); time.sleep(5)  # emulator czasem sam nie wraca do sieci
+sh('shell', 'svc', 'wifi', 'enable'); time.sleep(15); wait(joined, 90, 'Wi-Fi emulatora'); wait(module, 150, 'samoczynny powrót modułu')
 wait(lambda: adb_wifi() == '0', 30, 'wyłączenie debugowania'); print('moduł wrócił sam', flush=True)
 time.sleep(15); assert module(), 'moduł zginął po wyłączeniu debugowania'
 home(); find('^Schłodź teraz$'); find('^Pilnuję telefonu$'); shot('11-samoczynny')
