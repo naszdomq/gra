@@ -46,13 +46,16 @@ def down(): sh('shell', 'input', 'swipe', '500', '1500', '500', '900', '400')
 
 def find(rx, tries=8, scroll=False):
     """Zwraca (tekst, granice) pierwszego pasującego elementu na ekranie."""
-    for _ in range(tries):
+    tries *= 2 if scroll and tries >= 10 else 1
+    for i in range(tries):
         x = ui()
         if "isn't responding" in x and rx != '^Wait$':  # zawieszony pulpit emulatora
             tap('^Wait$'); x = ui()
         for t, b in nodes(x):
             if re.search(rx, t): return t, b
-        if scroll: down()
+        # Szybkie przewinięcie potrafi przeskoczyć szukany napis, więc drugie pół prób idzie z powrotem.
+        if scroll and i >= tries // 2 and tries >= 10: sh('shell', 'input', 'swipe', '540', '900', '540', '1500', '900')
+        elif scroll: down()
         time.sleep(0.4 if scroll else 1)
     fail('nie ma na ekranie: ' + rx)
 

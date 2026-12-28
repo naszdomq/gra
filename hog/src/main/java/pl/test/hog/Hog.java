@@ -1,6 +1,7 @@
 package pl.test.hog;
 public class Hog extends android.app.Activity {
     static volatile long x;
+    static android.media.session.MediaSession held; // system trzyma sesję tylko słabą referencją
     @Override protected void onCreate(android.os.Bundle b) {
         super.onCreate(b);
         // --ez net true: tylko sprawdza internet, bez grzania. Tryb trwa do zatrzymania apki, także po starcie zwykłą ikoną.
@@ -24,6 +25,7 @@ public class Hog extends android.app.Activity {
                     @Override public void onPause() { a.pause(); m.setPlaybackState(p.setState(android.media.session.PlaybackState.STATE_PAUSED, 0, 0).build()); }
                 });
                 m.setActive(true);
+                held = m;
             }
             Thread q = new Thread(() -> { byte[] zero = new byte[8820]; while (true) if (a.write(zero, 0, zero.length) <= 0) android.os.SystemClock.sleep(100); });
             q.setDaemon(true);
