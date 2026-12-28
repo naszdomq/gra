@@ -33,6 +33,7 @@ public class RecordService extends Service {
     private final Lab.Ladder ladder = new Lab.Ladder();
     private int tick, level;
     private long away = -1, tried;
+    private final long began = SystemClock.elapsedRealtime();
     private boolean done;
 
     static void start(Context c, String game) {
@@ -119,7 +120,7 @@ public class RecordService extends Service {
             boolean gone = !on || (game != null && pkg != null && !pkg.equals(game));
             if (!gone) away = -1; else if (away < 0) away = now;
             // Wyjście z gry choć na chwilę, np. do banku: internet dla wszystkich wraca od razu.
-            if (game != null && gone && Tweaks.active(RecordService.this, "cisza")) Tweaks.off(RecordService.this, "cisza");
+            if (game != null && gone && now - began > 20_000 && Tweaks.active(RecordService.this, "cisza")) Tweaks.off(RecordService.this, "cisza");
             else if (game != null && !gone && pkg != null && Link.ready && tick > 3 && !Tweaks.active(RecordService.this, "cisza")
                     && now - tried > 60_000 && Tweaks.useful(RecordService.this, "cisza")) {
                 tried = now;
