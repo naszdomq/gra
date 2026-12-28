@@ -7,7 +7,7 @@ Success
 Performing Streamed Install
 Success
 
-start: ['25,0°', 'Temperatura baterii w normie', 'Telefon się grzeje?', 'Znajdę apki, które grzeją w tle, i je uspokoję.&#10;Ich powiadomienia mogą się spóźniać.&#10;Nadam sobie dostęp do użycia i pracy w tle.&#10;Wszystko cofniesz jednym przyciskiem.&#10;&#10;Najpierw łączymy się raz, w 3 krokach.', 'Ulecz telefon', 'Wyślij raport', 'Co grzało', 'Ustawienia']
+start: ['25,0°', 'Temperatura baterii w normie', 'Telefon się grzeje?', 'Poszukam apek, które grzeją w tle, i je uspokoję.&#10;Ich powiadomienia mogą się spóźniać.&#10;Nadam sobie zgodę na pracę w tle i podgląd czasu użycia apek.&#10;Wszystko cofniesz jednym przyciskiem.&#10;&#10;Najpierw trzeba się połączyć, w 3 krokach.', 'Ulecz telefon', 'Wyślij raport', 'Co grzało', 'Ustawienia']
 stuknięto Co grzało
 stuknięto Ustawienia
 stuknięto Wybierz apki
@@ -17,7 +17,7 @@ stuknięto Wyślij raport
 RAPORT CHŁODNIKA, wersja 8.0, format 2
 W środku: pomiary telefonu, nazwy pakietów apek i dziennik Chłodnika. Bez kont, nazw sieci, numerów, położenia i treści powiadomień.
 Dla Claude'a: „brak” znaczy, że nie zmierzono, a nie zero. Procent procesora: 100% = jeden rdzeń. Progi OCENY są przyjęte z doświadczenia, nie z danych producenta. Waty pochodzą z licznika baterii i przy dwóch ogniwach mogą być zaniżone.
-Data: 28.12 11:26 (pomiar 4 s)
+Data: 28.12 11:40 (pomiar 4 s)
 Telefon: Google sdk_gphone64_x86_64, Android 15, sdk_gphone64_x86_64-userdebug 15 AE3A.240806.043 12960925 dev-keys, poprawki zabezpieczeń 2024-09-05
 Od włączenia telefonu: 2 min. Od ostatniego wpisu z ładowaniem: brak w zapisie. Statystyki baterii obejmują: brak
 Pełny dostęp: nie, więc brakuje procesora, blokad i stanu apek
@@ -73,7 +73,7 @@ Dziennik apki jest pusty.
 == DANE ==
 fmt=2
 app=8.0
-t=1798457168
+t=1798458013
 android=15
 access=0
 bad=2
@@ -114,6 +114,7 @@ rule_lte=OFF
 rule_dns=OFF
 cap_counter=
 cap_learned=
+skipped=
 notok=access:ZLE,guard:ZLE,patch:UWAGA,skin:BRAK,hot:BRAK,bgcpu:BRAK,offdrain:BRAK,awake:BRAK,onwatts:BRAK,wakelock:BRAK,rules:BRAK
 
 stuknięto Co grzało
@@ -125,4 +126,9 @@ stuknięto Pilnuj telefonu w tle&#10;Zapisuję temperaturę i szukam tego, co gr
 stuknięto Co grzało
 stuknięto Ustawienia
 stuknięto Pilnuj telefonu w tle&#10;Zapisuję temperaturę i szukam tego, co grzeje.
+po wersji 7: ['25,0°', 'Temperatura baterii w normie', 'Schłodź teraz', 'Co jest nie tak', 'Leczenie trzeba powtórzyć', 'Masz nową wersję Chłodnika. Potrzebne będzie Wi-Fi na chwilę.', 'Ulecz', 'Pomiń', 'Wyślij raport', 'Co grzało', 'Ustawienia']
+stuknięto Ulecz
+stuknięto Pomiń
+stuknięto Pomiń
+stuknięto Ustawienia
 TEST ZALICZONY
