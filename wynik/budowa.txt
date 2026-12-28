@@ -1,4 +1,4 @@
-OK   pomiar petli 1 rdzen = 101.9%
+OK   pomiar petli 1 rdzen = 102.2%
 OK   winny w tle przed przegladarka
 OK   ciezka strona, bez auto
 OK   muzyki nie zamyka sam
@@ -62,10 +62,10 @@ OK   przyczyny bez otwartych apek
    -1 Stan baterii: brak danych
 To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.10.2/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
 Daemon will be stopped at the end of the build 
-> Task :app:preBuild UP-TO-DATE
 > Task :hog:preBuild UP-TO-DATE
-> Task :app:preReleaseBuild UP-TO-DATE
+> Task :app:preBuild UP-TO-DATE
 > Task :hog:preDebugBuild UP-TO-DATE
+> Task :app:preReleaseBuild UP-TO-DATE
 > Task :hog:mergeDebugNativeDebugMetadata NO-SOURCE
 > Task :hog:javaPreCompileDebug FROM-CACHE
 > Task :hog:checkDebugAarMetadata
@@ -79,13 +79,13 @@ Daemon will be stopped at the end of the build
 > Task :hog:parseDebugLocalResources FROM-CACHE
 > Task :hog:createDebugCompatibleScreenManifests
 > Task :hog:extractDeepLinksDebug FROM-CACHE
-> Task :app:javaPreCompileRelease FROM-CACHE
 > Task :hog:processDebugMainManifest FROM-CACHE
+> Task :app:javaPreCompileRelease FROM-CACHE
 > Task :hog:processDebugManifest FROM-CACHE
-> Task :app:checkReleaseDuplicateClasses
 > Task :hog:processDebugManifestForPackage FROM-CACHE
-> Task :app:generateReleaseResValues FROM-CACHE
 > Task :hog:processDebugResources FROM-CACHE
+> Task :app:checkReleaseDuplicateClasses
+> Task :app:generateReleaseResValues FROM-CACHE
 > Task :app:checkReleaseAarMetadata
 
 > Task :app:stripReleaseDebugSymbols
@@ -100,41 +100,27 @@ Unable to strip the following libraries, packaging them as they are: libconscryp
 > Task :app:parseReleaseLocalResources FROM-CACHE
 > Task :app:createReleaseCompatibleScreenManifests
 > Task :app:extractDeepLinksRelease FROM-CACHE
-> Task :app:processReleaseMainManifest
+> Task :app:processReleaseMainManifest FROM-CACHE
+> Task :app:processReleaseManifest FROM-CACHE
+> Task :app:processReleaseManifestForPackage FROM-CACHE
+> Task :app:processReleaseResources FROM-CACHE
 > Task :hog:compileDebugJavaWithJavac FROM-CACHE
 > Task :hog:mergeDebugShaders
 > Task :hog:compileDebugShaders NO-SOURCE
 > Task :hog:generateDebugAssets UP-TO-DATE
 > Task :hog:mergeDebugAssets
 > Task :hog:compressDebugAssets FROM-CACHE
-> Task :app:processReleaseManifest
 > Task :hog:processDebugJavaRes NO-SOURCE
-> Task :app:desugarReleaseFileDependencies FROM-CACHE
-> Task :app:mergeReleaseStartupProfile
 > Task :hog:checkDebugDuplicateClasses
 > Task :hog:desugarDebugFileDependencies FROM-CACHE
 > Task :hog:mergeExtDexDebug FROM-CACHE
 > Task :hog:mergeLibDexDebug FROM-CACHE
 > Task :hog:dexBuilderDebug FROM-CACHE
 > Task :hog:mergeProjectDexDebug FROM-CACHE
+> Task :hog:mergeDebugJavaResource
 > Task :hog:mergeDebugJniLibFolders
 > Task :hog:mergeDebugNativeLibs NO-SOURCE
 > Task :hog:stripDebugDebugSymbols NO-SOURCE
-> Task :hog:mergeDebugJavaResource
-> Task :app:mergeExtDexRelease FROM-CACHE
-> Task :app:mergeReleaseArtProfile
-> Task :app:processReleaseManifestForPackage
-> Task :app:mergeReleaseShaders
-> Task :app:compileReleaseShaders NO-SOURCE
-> Task :app:generateReleaseAssets UP-TO-DATE
-> Task :app:mergeReleaseAssets
-> Task :app:compressReleaseAssets FROM-CACHE
-> Task :app:extractReleaseVersionControlInfo
-> Task :app:processReleaseJavaRes NO-SOURCE
-> Task :app:collectReleaseDependencies
-> Task :app:processReleaseResources
-> Task :app:sdkReleaseDependencyData
-> Task :app:mergeReleaseJavaResource
 > Task :hog:validateSigningDebug
 > Task :hog:writeDebugAppMetadata
 > Task :hog:writeDebugSigningConfigVersions
@@ -167,6 +153,9 @@ Unable to strip the following libraries, packaging them as they are: libconscryp
 > Task :hog:mergeGraJavaResource
 > Task :hog:mergeLibDexGra FROM-CACHE
 > Task :hog:dexBuilderGra FROM-CACHE
+> Task :hog:packageDebug
+> Task :hog:createDebugApkListingFileRedirect
+> Task :hog:assembleDebug
 > Task :hog:mergeProjectDexGra FROM-CACHE
 > Task :hog:mergeGraJniLibFolders
 > Task :hog:mergeGraNativeLibs NO-SOURCE
@@ -174,9 +163,6 @@ Unable to strip the following libraries, packaging them as they are: libconscryp
 > Task :hog:validateSigningGra
 > Task :hog:writeGraAppMetadata
 > Task :hog:writeGraSigningConfigVersions
-> Task :hog:packageDebug
-> Task :hog:createDebugApkListingFileRedirect
-> Task :hog:assembleDebug
 > Task :hog:packageGra
 > Task :hog:createGraApkListingFileRedirect
 > Task :hog:assembleGra
@@ -186,17 +172,31 @@ Note: Some input files use or override a deprecated API.
 Note: Recompile with -Xlint:deprecation for details.
 
 > Task :app:dexBuilderRelease
+> Task :app:desugarReleaseFileDependencies FROM-CACHE
+> Task :app:mergeReleaseStartupProfile
+> Task :app:mergeExtDexRelease FROM-CACHE
+> Task :app:mergeReleaseArtProfile
 > Task :app:mergeReleaseGlobalSynthetics FROM-CACHE
+> Task :app:mergeReleaseShaders
+> Task :app:compileReleaseShaders NO-SOURCE
+> Task :app:generateReleaseAssets UP-TO-DATE
+> Task :app:mergeReleaseAssets
+> Task :app:compressReleaseAssets FROM-CACHE
+> Task :app:extractReleaseVersionControlInfo
+> Task :app:processReleaseJavaRes NO-SOURCE
+> Task :app:optimizeReleaseResources FROM-CACHE
+> Task :app:collectReleaseDependencies
+> Task :app:sdkReleaseDependencyData
 > Task :app:validateSigningRelease
 > Task :app:writeReleaseAppMetadata
 > Task :app:writeReleaseSigningConfigVersions
-> Task :app:optimizeReleaseResources
+> Task :app:mergeReleaseJavaResource
 > Task :app:mergeDexRelease
 > Task :app:compileReleaseArtProfile
 > Task :app:packageRelease
 > Task :app:createReleaseApkListingFileRedirect
 > Task :app:assembleRelease
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798420689902.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798421430606.json
 
-BUILD SUCCESSFUL in 15s
-103 actionable tasks: 55 executed, 48 from cache
+BUILD SUCCESSFUL in 17s
+103 actionable tasks: 50 executed, 53 from cache
