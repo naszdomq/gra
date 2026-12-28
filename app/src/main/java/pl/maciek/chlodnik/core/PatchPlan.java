@@ -15,6 +15,7 @@ public final class PatchPlan {
     public double screenMin7, mah, wakeMin, cpuMin;   // ekran: 7 dni; reszta: od ładowania
     public double fgMin = Double.NaN;                 // ekran w tym samym czasie co statystyki, NaN = nie wiadomo
     public boolean guarded, talk, keep, active, game, system;
+    public boolean feed;                              // Facebook, TikTok i podobne: nic pilnego, a często pracują w tle
     public String shield;                             // dlaczego jest chroniona, do dziennika
   }
 
@@ -27,7 +28,7 @@ public final class PatchPlan {
 
   static final int MAX = 40;
   /** Progi na godzinę statystyk, już po odjęciu pracy, którą tłumaczy ekran: {czuwanie min, procesor min, mAh}. */
-  private static final double[] HEAVY = {6, 3, 15}, MODERATE = {1.5, 0.75, 4}, ANY = {0.1, 0.05, 0.3};
+  private static final double[] EXTREME = {15, 9, 45}, HEAVY = {6, 3, 15}, MODERATE = {1.5, 0.75, 4}, ANY = {0.1, 0.05, 0.3};
   /** Ile {czuwania, procesora (suma rdzeni), mAh} może uczciwie zużyć minuta na ekranie. */
   private static final double[] PER_SCREEN = {1, 2, 10}, PER_SCREEN_GAME = {1, 4, 18};
   /** Do tylu minut na ekranie w tygodniu aplikacja jest „mało używana". */
@@ -123,10 +124,12 @@ public final class PatchPlan {
         if (x[i] / HEAVY[i] > x[top] / HEAVY[top]) top = i;
       }
     }
-    boolean heavy = over(x, HEAVY), moderate = over(x, MODERATE), any = over(x, ANY);
+    boolean heavy = over(x, HEAVY), extreme = over(x, EXTREME), moderate = over(x, MODERATE), any = over(x, ANY);
 
     Action act = null;
-    if (a.system || !known) { if (heavy) act = Action.SLOW; }
+    // Skrajną pracę w tle widać wprost w statystykach, więc nie trzeba wiedzieć, kiedy apka była używana.
+    if (extreme && a.fgMin >= 0 && (a.feed || !known && !a.system)) act = Action.SLEEP;
+    else if (a.system || !known) { if (heavy) act = Action.SLOW; }
     else if (unused >= 30 || unused >= 14 && any || heavy && screen <= LOW_SCREEN) act = Action.SLEEP;
     else if (moderate || unused >= 7) act = Action.SLOW;
     // nieznany czas na ekranie nie przekreśla pewnej liczby dni bez użycia

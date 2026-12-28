@@ -11,6 +11,7 @@ import android.content.pm.ResolveInfo;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
@@ -155,22 +156,36 @@ final class Tweaks {
             "com.philips.lighting.", "com.tplink.", "com.samsung.android.oneconnect"};
 
     /** Apki potrzebne, choć rzadko otwierane. Rozpoznajemy je też po tym, co robią, a nie tylko po nazwie. */
-    static Set<String> needed(Context c) {
+    static Set<String> needed(Context c) { return needs(c).keySet(); }
+
+    /** Facebook umie dzwonić i otwierać linki, więc wyglądał na potrzebnego, a to on nie dawał telefonowi zasnąć. */
+    private static final String[] FEED = {"com.facebook.katana", "com.facebook.lite", "com.instagram.", "com.zhiliaoapp.musically", "com.ss.android.ugc.trill",
+            "com.twitter.android", "com.pinterest", "com.reddit.frontpage", "com.linkedin.android", "com.tumblr", "pl.wykop"};
+
+    static boolean feed(String pkg) {
+        for (String t : FEED) if (pkg.startsWith(t)) return true;
+        return false;
+    }
+
+    /** Pakiet -> dlaczego jest potrzebny. */
+    static Map<String, String> needs(Context c) {
         PackageManager pm = c.getPackageManager();
-        Set<String> s = new HashSet<>(Engine.browsers(c)); // powiadomienia stron i apek z przeglądarki
+        Map<String, String> s = new HashMap<>();
+        for (String b : Engine.browsers(c)) s.put(b, "przeglądarka"); // powiadomienia stron i apek z przeglądarki
         for (String a : new String[]{"android.net.VpnService", "android.companion.CompanionDeviceService", "android.nfc.cardemulation.action.HOST_APDU_SERVICE",
                 "android.service.autofill.AutofillService", "android.view.InputMethod", "android.telecom.ConnectionService"})
-            for (ResolveInfo r : pm.queryIntentServices(new Intent(a), PackageManager.MATCH_ALL)) s.add(r.serviceInfo.packageName);
+            for (ResolveInfo r : pm.queryIntentServices(new Intent(a), PackageManager.MATCH_ALL)) s.putIfAbsent(r.serviceInfo.packageName, "usługa " + a.substring(a.lastIndexOf('.') + 1));
         List<android.content.ComponentName> admins = c.getSystemService(android.app.admin.DevicePolicyManager.class).getActiveAdmins();
-        if (admins != null) for (android.content.ComponentName a : admins) s.add(a.getPackageName());
+        if (admins != null) for (android.content.ComponentName a : admins) s.putIfAbsent(a.getPackageName(), "administrator telefonu");
         android.app.AlarmManager.AlarmClockInfo n = c.getSystemService(android.app.AlarmManager.class).getNextAlarmClock();
-        if (n != null && n.getShowIntent() != null) s.add(n.getShowIntent().getCreatorPackage());
+        if (n != null && n.getShowIntent() != null) s.putIfAbsent(n.getShowIntent().getCreatorPackage(), "ustawiony budzik");
         android.os.PowerManager pw = c.getSystemService(android.os.PowerManager.class);
         for (ApplicationInfo a : pm.getInstalledApplications(0)) {
-            boolean spare = pw.isIgnoringBatteryOptimizations(a.packageName) || pm.checkPermission("android.permission.USE_EXACT_ALARM", a.packageName) == PackageManager.PERMISSION_GRANTED;
-            for (String x : NEVER) spare |= a.packageName.startsWith(x);
-            if (spare) s.add(a.packageName);
+            for (String x : NEVER) if (a.packageName.startsWith(x)) s.putIfAbsent(a.packageName, "bank, zdrowie, dom albo część telefonu");
+            if (pw.isIgnoringBatteryOptimizations(a.packageName)) s.putIfAbsent(a.packageName, "wyjątek od oszczędzania baterii");
+            if (pm.checkPermission("android.permission.USE_EXACT_ALARM", a.packageName) == PackageManager.PERMISSION_GRANTED) s.putIfAbsent(a.packageName, "budzik albo kalendarz");
         }
+        s.keySet().removeIf(Tweaks::feed);
         return s;
     }
 

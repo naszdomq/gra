@@ -591,8 +591,12 @@ public final class Health {
         l.sort((a, b) -> b.getValue().size() - a.getValue().size());
         out.add("Rozpatrzone apki: " + n + ". Ile razy który powód:");
         int left = 0;
+        List<String> top = new ArrayList<>();
+        for (String x : log.split("\n")) if (top.size() < 8 && x.trim().matches("[^|]+\\|[^|]+\\|.*")) top.add(cut(x.trim().replace("|", " | "), 170));
         for (int i = 0; i < l.size(); i++) if (i < 12) out.add("  " + l.get(i).getValue().size() + " x " + cut(l.get(i).getKey(), 130)); else left += l.get(i).getValue().size();
         if (left > 0) out.add("  " + left + " x inne powody");
+        out.add("Apki, które zużyły najwięcej, i co z nimi zrobiłem:");
+        for (String x : top) out.add("  " + x);
         Collections.reverse(l);
         l.sort((a, b) -> Integer.compare(rank(a.getKey()), rank(b.getKey())));
         out.add("Apki (pakiet | decyzja | powód), najpierw odmowy i zmiany:");
@@ -602,7 +606,7 @@ public final class Health {
         return out;
     }
 
-    private static final List<String> FIRST = Arrays.asList("odmowa", "blad", "za_wysoko", "uspiona", "bez_tla", "rzadziej", "bez_zmian");
+    private static final List<String> FIRST = Arrays.asList("odmowa", "blad", "za_wysoko", "uspiona", "uspiona_lagodnie", "bez_tla", "rzadziej", "bez_zmian");
 
     private static int rank(String group) {
         int i = FIRST.indexOf(group.substring(0, group.indexOf(':')));

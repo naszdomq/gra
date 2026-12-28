@@ -26,6 +26,13 @@ public class PatchPlanT {
     for (int i = 0; i < 4; i++) is(null, with(app("a.b", 90, 0, 500, 300, 900), prot.get(i)), 10, "chroniona nr " + i);
     ok(PatchPlan.plan(Arrays.asList(app("a.b", 90, 0, 0, 0, 0), with(app("a.b", 90, 0, 0, 0, 0), a -> a.keep = true)), 10).isEmpty(), "duplikat: ochrona wygrywa");
 
+    // Facebook z raportu z prawdziwego telefonu: 590 min blokady uśpienia, 70 min na ekranie, brak dostępu do użycia
+    is(SLEEP, with(app("com.facebook.katana", -1, NAN, 590, 207, 342), a -> a.fgMin = 70), 17.7, "Facebook z raportu");
+    is(SLEEP, with(app("com.facebook.katana", -1, NAN, 590, 207, 342), a -> { a.fgMin = 70; a.system = a.feed = true; }), 17.7, "Facebook wgrany fabrycznie");
+    is(SLOW, with(app("a.b", -1, NAN, 590, 207, 342), a -> { a.fgMin = 70; a.system = true; }), 17.7, "część systemu najwyżej rzadziej");
+    is(SLOW, with(app("pl.bank.x", 0, 100, 590, 0, 0), a -> a.fgMin = 5), 17.7, "bank najwyżej rzadziej");
+    is(SLOW, app("a.b", -1, NAN, 590, 0, 0), 17.7, "bez czasu na ekranie ostrożnie");
+
     // nieużywane
     is(SLEEP, app("a.b", 34, 0, 5, 0, 0), 10, "34 dni i tło");
     ok("nieużywana od 34 dni, a pracowała w tle".equals(one(app("a.b", 34, 0, 5, 0, 0), 10).why), "tekst z tłem");

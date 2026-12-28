@@ -152,6 +152,8 @@ final class Patch {
         p(c).edit().putBoolean("again", !enough).putLong("againT", System.currentTimeMillis()).commit();
 
         List<PatchPlan.App> apps = apps(c, st, now);
+        // Dziennik zaczyna się od tych, które zużyły najwięcej.
+        apps.sort((a, b) -> Double.compare(b.mah + b.wakeMin + b.cpuMin, a.mah + a.wakeMin + a.cpuMin));
         Map<String, String> why = new TreeMap<>(), code = new HashMap<>();
         List<PatchPlan.Step> plan = PatchPlan.plan(apps, st.hours, why);
         if (first) hot(c, now, plan, why);
@@ -166,7 +168,7 @@ final class Patch {
             if (s.action == PatchPlan.Action.SLOW) slow++;
             boolean listed = false;
             for (String[] d : r.done) listed |= d[0].equals(s.label);
-            if (x[1].isEmpty() && !listed) r.done.add(new String[]{s.label, s.why + (x[0].equals("rzadziej") ? ". Rzadziej pracuje w tle, dopóki jej nie otworzysz" : ". Pracuje teraz tylko, gdy ją otworzysz")});
+            if (x[1].isEmpty() && !listed) r.done.add(new String[]{s.label, s.why + (x[0].equals("rzadziej") ? ". Rzadziej pracuje w tle, dopóki jej nie otworzysz" : x[0].equals("uspiona_lagodnie") ? ". Telefon mocno ogranicza teraz jej pracę w tle" : ". Pracuje teraz tylko, gdy ją otworzysz")});
             if (x[0].equals("za_wysoko") && s.heavy && !PatchPlan.careful(s.pkg, s.label) && r.left.size() < 4)
                 r.left.add(new String[]{s.label + " dużo pracuje w tle", "Telefon nie pozwala mi jej ograniczyć. Możesz to zrobić w ustawieniach tej apki, w części o baterii."});
         }
@@ -285,7 +287,7 @@ final class Patch {
         boolean usage = Usage.granted(c) && !all.isEmpty();
         Map<String, Diagnoser.App> live = new HashMap<>();
         for (Diagnoser.App a : now.apps) if (a.pkg != null) live.put(a.pkg, a);
-        Set<String> need = Tweaks.needed(c);
+        Map<String, String> need = Tweaks.needs(c);
         Set<String> guard = Engine.guards(c), keep = Tweaks.keep(c);
         // Bez żadnych czasów ekranu w statystykach zero nie znaczy „nie była na ekranie".
         boolean timed = false;
@@ -300,14 +302,15 @@ final class Patch {
             String[] same = pm.getPackagesForUid(i.uid);
             boolean inner = Engine.systemOnly(pm, a.pkg), shared = same == null || same.length > 1;
             a.guarded = guard.contains(a.pkg) || inner || shared;
-            a.talk = Tweaks.social(a.pkg) || need.contains(a.pkg);
+            a.talk = Tweaks.social(a.pkg) || need.containsKey(a.pkg);
+            a.feed = Tweaks.feed(a.pkg);
             a.keep = keep.contains(a.pkg);
             a.game = i.category == ApplicationInfo.CATEGORY_GAME;
             Diagnoser.App l = live.get(a.pkg);
             a.active = a.pkg.equals(now.top) || l != null && l.adj <= 250 && l.cpu < 30;
             a.shield = inner ? "część systemu" : guard.contains(a.pkg) ? "telefon, SMS, klawiatura, pulpit albo powiadomienia" : shared ? "wspólne konto z inną apką"
                     : a.keep ? "wybrana przez Ciebie" : Tweaks.social(a.pkg) ? "komunikator, poczta, muzyka, mapy albo zdrowie"
-                    : need.contains(a.pkg) ? "przeglądarka, VPN, bank, budzik, zegarek albo wyjątek od oszczędzania baterii" : a.active ? "teraz działa dla Ciebie" : null;
+                    : need.containsKey(a.pkg) ? need.get(a.pkg) : a.active ? "teraz działa dla Ciebie" : null;
             UsageStats u = all.get(a.pkg);
             if (usage) {
                 long last = u == null ? 0 : u.getLastTimeUsed();
@@ -332,6 +335,7 @@ final class Patch {
         if (saved != null && saved.endsWith(" S")) s.action = PatchPlan.Action.SLEEP;
         boolean sleep = s.action == PatchPlan.Action.SLEEP;
         String kind = saved != null && saved.endsWith(" B") ? "B" : sleep ? "S" : "W";
+        boolean mild = false;
         try {
             String old = saved;
             if (saved == null) {
@@ -348,7 +352,9 @@ final class Patch {
             String[] o = old.split(" ");
             if (!p(c).edit().putString(key, o[0] + " " + (o.length > 1 ? o[1] : "default") + " " + kind).commit()) return new String[]{"blad", "nie mogę zapisać starego stanu"};
             String[] now = call(c, "patchset", s.pkg, kind.equals("B") ? "keep" : sleep ? "restricted" : "rare", kind.equals("W") ? "keep" : "ignore").split("\n", 2);
-            if (kind.equals("W") ? !now[0].startsWith("rare") && !now[0].startsWith("restricted") : !now[0].endsWith("ignore")) {
+            // Część telefonów broni samego zakazu pracy w tle, ale przyjmuje kubełek. To słabsze, ale działa.
+            mild = kind.equals("S") && now[0].startsWith("restricted") && !now[0].endsWith("ignore");
+            if (!mild && (kind.equals("W") ? !now[0].startsWith("rare") && !now[0].startsWith("restricted") : !now[0].endsWith("ignore"))) {
                 // Telefon nie przyjął: nie zostawiamy połowy zmiany ani wpisu, który udaje, że działa.
                 if (saved == null) {
                     call(c, "patchset", s.pkg, kind.equals("B") ? "keep" : o[0], "keep");
@@ -365,7 +371,7 @@ final class Patch {
             return new String[]{"blad", String.valueOf(e.getMessage())}; // wpis zostaje, bo nie wiadomo, czy zmiana weszła
         }
         if (!kind.equals("W")) try { call(c, "kill", s.pkg); } catch (Exception ignored) { }
-        return new String[]{kind.equals("W") ? "rzadziej" : kind.equals("B") ? "bez_tla" : "uspiona", ""};
+        return new String[]{kind.equals("W") ? "rzadziej" : kind.equals("B") ? "bez_tla" : mild ? "uspiona_lagodnie" : "uspiona", ""};
     }
 
     /** Rzeczy, których żadna apka nie zmieni sama. Bez zgadywania: tylko to, co widać w pomiarach. */

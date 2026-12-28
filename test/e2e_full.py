@@ -38,6 +38,19 @@ print(prefs(), 'grzałka pid:', alive(), flush=True); assert not alive(), 'nie z
 sh('shell', 'cmd', 'statusbar', 'expand-notifications'); time.sleep(1.5); shot('8-powiadomienie')
 sh('shell', 'cmd', 'statusbar', 'collapse')
 
+# --- ciche granie: apka w tle trzyma dźwięk, choć nic nie słychać ---
+temp(300); sh('shell', 'am', 'start', '-n', f'{H}/.Hog', '--ez', 'cisza', 'true'); time.sleep(4)
+sh('shell', 'input', 'keyevent', 'HOME'); time.sleep(5)
+lock = sh('shell', 'dumpsys power | grep "\'Audio"'); print('blokada dźwięku:', lock, flush=True)
+assert alive() and 'AudioMix' in lock, 'cisza nie gra'
+end = time.time() + 480; k = 0
+while alive() and time.time() < end:
+    k += 1; temp(300 + k % 2); time.sleep(20)  # zmiana temperatury budzi strażnika tak jak na telefonie
+print(prefs('zapobieganie'), flush=True)
+assert not alive() and 'cichy dźwięk: zatrzymana' in prefs('zapobieganie'), 'nie zatrzymał cichego grania'
+assert 'AudioMix' not in sh('shell', 'dumpsys power'), 'dźwięk nadal otwarty'
+assert 'cichy dźwięk' in report()
+
 # --- „Schłodź teraz”: bez ściemniania, bez oszczędzania energii i z pełnym powrotem ---
 # Od 41° strażnik chłodzi też sam, więc najpierw kończymy to, co mógł zacząć.
 def cooling(): return 'name="on" value="true"' in prefs('chlodzenie')

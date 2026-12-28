@@ -21,7 +21,7 @@ import java.util.regex.Pattern;
  * Przyjmuje wyłącznie polecenia z listy poniżej, nie dowolne komendy.
  */
 public final class Daemon {
-    public static final String VERSION = "8";
+    public static final String VERSION = "8.1";
     private static final Pattern PKG = Pattern.compile("[A-Za-z]\\w*(\\.\\w+)+");
     private static final Set<String> DUMPS = new HashSet<>(Arrays.asList(
             "activity activities", "thermalservice", "power", "location", "jobscheduler", "media.camera",
@@ -213,6 +213,9 @@ public final class Daemon {
             case "raport": // stałe odczyty do raportu, bez żadnych zmian w telefonie
                 switch (c[1]) {
                     case "bateria": return exec("sh", "-c", "dumpsys -t 20 batterystats -c | grep -E '^[0-9]+,[0-9]+,l,(bt|m|dc|pwi|cpu|st|fg|awl|wl|wua|jb|kwl|wr|sgt|dct),|DUMP TIMEOUT'");
+                    // Tylko nazwy apek i stan odtwarzania, bez tytułów.
+                    case "dzwiek": return exec("sh", "-c", "dumpsys power | grep \"'Audio\"; echo ==; dumpsys media_session | grep -oE 'package=[A-Za-z0-9_.]+|PlaybackState .state=[A-Z_]*[(]?[0-9]+'");
+                    case "przod": return exec("sh", "-c", "dumpsys activity activities | grep -m1 -iE 'ResumedActivity[:=]'");
                     case "kubelki": return exec("am", "get-standby-bucket");
                     case "wstrzymane": return exec("cmd", "appops", "query-op", "RUN_ANY_IN_BACKGROUND", "ignore");
                     case "zwolnione": return exec("cmd", "deviceidle", "whitelist");

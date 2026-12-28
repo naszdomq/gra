@@ -107,7 +107,7 @@ public class WatchService extends Service {
             if (!Engine.prefs(WatchService.this).getBoolean("watch", false) || !Engine.prefs(WatchService.this).getBoolean("autogame", true)
                     || !getSystemService(PowerManager.class).isInteractive()) return;
             ui.postDelayed(this, 30_000);
-            if (RecordService.running || !Usage.granted(WatchService.this)) return;
+            if (RecordService.running || !Usage.able(WatchService.this)) return;
             Link.POOL.execute(() -> {
                 String f = Usage.foreground(WatchService.this);
                 if (f == null) return;

@@ -92,8 +92,8 @@ public class HealthT {
 
     // --- dziennik łatki ---
     var log = new StringBuilder("zla linia\n||\ncom.x|ODMOWA|telefon zostawił 10\n"); for (int n = 0; n < 60; n++) log.append("com.a" + n + "|SKIP|nieużywana od " + n + " dni\n");
-    var w = Health.why(log.toString(), 25); ok(w.get(0).contains("61") && w.get(1).contains("60 x SKIP: nieużywana od N dni") && w.get(4).contains("com.x") && w.size() < 32, "powody łatki " + w.subList(0, 5));
-    ok(Health.why("a.b|zwolniona|x\na.c|odmowa|y\na.d|chroniona|\na.e|odmowa|z", 25).get(6).contains("odmowa"), "odmowy na początku " + Health.why("a.b|zwolniona|x\na.c|odmowa|y\na.d|chroniona|\na.e|odmowa|z", 25));
+    var w = Health.why(log.toString(), 25); ok(w.get(0).contains("61") && w.get(1).contains("60 x SKIP: nieużywana od N dni") && w.indexOf("Apki, które zużyły najwięcej, i co z nimi zrobiłem:") == 3 && w.get(4).contains("com.x | ODMOWA") && w.size() < 42, "powody łatki " + w.subList(0, 5));
+    ok(Health.why("a.b|zwolniona|x\na.c|odmowa|y\na.d|chroniona|\na.e|odmowa|z", 25).get(12).contains("a.c | odmowa"), "odmowy na początku " + Health.why("a.b|zwolniona|x\na.c|odmowa|y\na.d|chroniona|\na.e|odmowa|z", 25));
     ok(Health.why(null, 25).isEmpty() && Health.why("", 25).isEmpty(), "powody: pusto");
 
     // --- prywatność i długość ---

@@ -36,11 +36,14 @@ public class StatsT {
     eq(Stats.parse((HEAD + FB).replace("\n", "\r\n")).uids.get(10123).cpuMin, 30, "CRLF");
 
     var c = Stats.parse(HEAD + wl(5, "a", 9 * H, 9 * H) + wl(5, "b", 9 * H, 9 * H) + "9,5,l,cpu,999999999999999,1,0\n9,5,l,fg,999999999999999,1\n9,5,l,pwi,uid,1e15,0\n").uids.get(5);
-    eq(c.wakeMin, 600, "suma wakelockow ucieta"); eq(c.fgMin, 600, "fg uciete"); eq(c.cpuMin, 6000, "cpu uciete"); eq(c.mah, 0, "absurdalne mAh pominiete");
+    eq(c.wakeMin, 600, "suma wakelockow ucieta"); eq(c.fgMin, 120, "fg uciete do czasu ekranu"); eq(c.cpuMin, 6000, "cpu uciete"); eq(c.mah, 0, "absurdalne mAh pominiete");
 
     for (String e : new String[]{"", "\n\n", null, "Can't find service: batterystats", "9,0,l", "9,0,l,", "9,,l,wl,a", "9,5,l,pwi", "9,5,l,wl,p,p,p,p", "9,5,l,cpu,NaN,1", "9,5,l,cpu,-5,1", "9,99999999999,l,cpu,1,1", "9,5,l,cpu,1-2,1", "9,5,l,sr,-10000", "9,5,l,nt,0x1p3,1"}) {
       Stats z = Stats.parse(e); ok(z.uids.isEmpty() && z.hours == 0 && z.screenOnMin == 0, "nic z: " + (e == null ? null : e.trim()));
     }
+
+    s = Stats.parse("9,0,l,bt,1,63720000,60000000,63720000\n9,0,l,m,18480000,0\n9,10200,l,fg,53040000,3\n");
+    eq(s.uids.get(10200).fgMin, 308, "gra na wierzchu przy zgaszonym ekranie nie jest na ekranie");
 
     String full = HEAD + FB; boolean good = true;
     for (int i = 0; i <= full.length(); i++) good &= sane(full.substring(0, i)) & sane(full.substring(i));

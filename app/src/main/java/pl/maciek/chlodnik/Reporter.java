@@ -355,7 +355,7 @@ final class Reporter {
             return;
         }
         s.add("Ekran włączony " + min(b.screenMin) + ", głęboki sen " + min(b.dozeMin) + ", ubyło: z ekranem " + pct(b.onPct) + ", bez ekranu " + pct(b.offPct)
-                + ". Czas w sieci: LTE " + part(b.lte) + ", 5G " + part(b.nr) + " (5G z LTE bywa liczone jako LTE).");
+                + (b.lte + b.nr > 0 ? ". Czas w sieci: LTE " + part(b.lte) + ", 5G " + part(b.nr) + " (5G z LTE bywa liczone jako LTE)." : ". Czas w LTE i 5G: brak danych."));
         List<String> parts = new ArrayList<>();
         Dumps.usage(usage).parts.entrySet().stream().sorted((x, y) -> Double.compare(y.getValue(), x.getValue())).limit(7)
                 .forEach(x -> { if (x.getValue() >= 1) parts.add(x.getKey() + " " + Math.round(x.getValue())); });
@@ -473,7 +473,7 @@ final class Reporter {
             int b = buckets.getOrDefault(pkg, -1);
             if (b < 0 && !held.contains(pkg)) { state.add(pkg + ": stan nieznany"); continue; }
             // Rzadszy kubełek system sam podnosi po otwarciu apki, więc to nie jest usterka.
-            boolean ok = sleep ? held.contains(pkg) : b >= 40;
+            boolean ok = sleep ? held.contains(pkg) || b == 45 : b >= 40;
             if (ok || !sleep) kept++; else lost++;
             state.add(pkg + (sleep ? ": zakaz pracy w tle, " + (ok ? "trzyma" : "PUŚCIŁA") : ": rzadsza praca") + (b < 0 ? "" : ", kubełek " + Health.bucket(b)));
         }

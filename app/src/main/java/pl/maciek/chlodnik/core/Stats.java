@@ -184,7 +184,8 @@ public final class Stats {
             u.mah = r.mah;
             u.wakeMin = min(r.aggMs >= 0 ? r.aggMs : r.wakeMs, cap);
             u.cpuMin = min(r.cpuMs, cap * MAX_CORES);
-            u.fgMin = min(Math.max(r.topMs, r.fgMs), cap);
+            // „fg" liczy też apkę zostawioną na wierzchu przy zgaszonym ekranie.
+            u.fgMin = min(Math.max(r.topMs, r.fgMs), st.screenOnMin > 0 ? st.screenOnMin : cap);
             u.mobileMb = Math.min(r.bytes / 1e6, MAX_MB);
             u.gpsMin = min(r.gpsMs, cap);
             out.put(e.getKey(), u);

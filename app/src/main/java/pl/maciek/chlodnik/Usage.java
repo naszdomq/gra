@@ -24,9 +24,26 @@ final class Usage {
     private static String front;
     private static long asked;
 
-    /** Apka na ekranie albo null. */
+    /** Czy umiem powiedzieć, co jest na ekranie: przez dostęp do użycia albo przez pełny dostęp. */
+    static boolean able(Context c) { return Link.ready || granted(c); }
+
+    private static final java.util.regex.Pattern TOP = java.util.regex.Pattern.compile(" u\\d+ ([\\w.]+)/");
+    private static long shell;
+
+    /** Apka na ekranie albo null. Wołać z wątku roboczego. */
     static synchronized String foreground(Context c) {
-        if (!granted(c)) return null;
+        if (!granted(c)) {
+            if (!Link.ready) return null;
+            long t = android.os.SystemClock.elapsedRealtime();
+            if (shell == 0 || t - shell > 4000) try {
+                java.util.regex.Matcher m = TOP.matcher(Link.call(c, 6000, "raport", "przod"));
+                front = m.find() ? m.group(1) : null;
+                shell = t;
+            } catch (Exception e) {
+                return null;
+            }
+            return front;
+        }
         long now = System.currentTimeMillis();
         UsageEvents ev = c.getSystemService(UsageStatsManager.class).queryEvents(asked == 0 ? now - 3 * 3600_000L : asked - 2000, now);
         asked = now;

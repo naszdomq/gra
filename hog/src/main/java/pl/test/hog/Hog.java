@@ -8,6 +8,17 @@ public class Hog extends android.app.Activity {
             startForegroundService(new android.content.Intent(this, Net.class));
             return;
         }
+        // --ez cisza true: odtwarza samą ciszę, także po wyjściu na pulpit, jak apki, które nie dają telefonowi zasnąć.
+        if (getIntent().getBooleanExtra("cisza", false)) {
+            android.media.AudioTrack a = new android.media.AudioTrack.Builder().setBufferSizeInBytes(88200)
+                    .setAudioFormat(new android.media.AudioFormat.Builder().setSampleRate(44100).setEncoding(android.media.AudioFormat.ENCODING_PCM_16BIT)
+                            .setChannelMask(android.media.AudioFormat.CHANNEL_OUT_MONO).build()).build();
+            a.play();
+            Thread q = new Thread(() -> { byte[] zero = new byte[8820]; while (true) a.write(zero, 0, zero.length); });
+            q.setDaemon(true);
+            q.start();
+            return;
+        }
         Thread t = new Thread(() -> { while (true) x++; });
         t.setDaemon(true);
         t.start();

@@ -44,6 +44,7 @@ import pl.maciek.chlodnik.core.Charge;
 import pl.maciek.chlodnik.core.Diagnoser;
 import pl.maciek.chlodnik.core.NetTypes;
 import pl.maciek.chlodnik.core.Runaway;
+import pl.maciek.chlodnik.core.Silent;
 
 /**
  * Zapobieganie: rzeczy, które usuwają źródło ciepła, zanim powstanie. Wołać z wątku roboczego.
@@ -83,7 +84,7 @@ final class Prevent {
         return Arrays.asList(
                 new Rule("skany", "Koniec ukrytego skanowania", "Wyłączone Wi-Fi i Bluetooth nie szukają sieci, ale lokalizacja w budynkach może być mniej dokładna.", true),
                 new Rule("kompilacja", "Porządek po aktualizacji", "Po aktualizacji systemu przygotowuję apki przy zgaszonym ekranie, a nie wtedy, gdy ich używasz.", true),
-                new Rule("zryw", "Zatrzymywanie zrywów w tle", "Zatrzymuję apkę, która przez kilka minut mocno pracuje w tle.", true),
+                new Rule("zryw", "Zatrzymywanie zrywów w tle", "Zatrzymuję apkę, która w tle mocno pracuje albo po cichu trzyma włączony dźwięk.", true),
                 new Rule("ladowanie", "Ostrzeżenie przy ładowaniu", "Dam cichy znak, gdy używanie telefonu na kablu ma go zagrzać powyżej 38°.", true),
                 new Rule("wydajnosc", "Tryb wysokiej wydajności", "W tym trybie procesor pracuje szybciej i mocniej się grzeje.", false),
                 new Rule("lte", "LTE zamiast 5G", "Modem nie szuka 5G, ale pobieranie może być wolniejsze.", false),
@@ -603,6 +604,7 @@ final class Prevent {
         Diagnoser.Env e = Engine.env(c);
         cable(c, e, screen, now);
         try { calm(c); } catch (Exception x) { android.util.Log.w("Chlodnik", "zrywy: " + x); }
+        try { hush(c, now); } catch (Exception x) { android.util.Log.w("Chlodnik", "ciche granie: " + x); }
         if (screen) offSince = 0;
         else if (offSince == 0) offSince = now;
         else if (now - offSince > 120_000) Link.POOL.execute(() -> compile(c));
@@ -639,17 +641,11 @@ final class Prevent {
         LAST.values().removeIf(t -> now - t > 3600_000L);
         hits.removeIf(h -> LAST.containsKey(h.name));
         if (hits.isEmpty()) return;
-        PackageManager pm = c.getPackageManager();
-        boolean auto = Engine.prefs(c).getBoolean("autofix", true);
-        Set<String> need = Tweaks.needed(c), keep = Tweaks.keep(c);
+        Set<String> need = Tweaks.needed(c);
         List<Runaway.Hit> stop = new ArrayList<>();
         for (Runaway.Hit h : hits) {
-            ApplicationInfo i = null;
-            try { i = pm.getApplicationInfo(h.name, 0); } catch (PackageManager.NameNotFoundException ignored) { }
-            String no = i == null || (i.flags & ApplicationInfo.FLAG_SYSTEM) != 0 || Engine.protectedApp(c, h.name) ? "część systemu, tylko zapisuję"
-                    : keep.contains(h.name) ? "wybrana przez Ciebie, nie ruszam" : need.contains(h.name) || Tweaks.social(h.name) ? "nie ruszam, bo jest potrzebna"
-                    : i.category == ApplicationInfo.CATEGORY_GAME ? "gra, nie ruszam" : !auto ? "zatrzymywanie jest wyłączone"
-                    : kills(c, h.name) >= 2 ? "wraca mimo zatrzymania, odinstaluj ją albo zaktualizuj" : null;
+            String no = spare(c, h.name, need);
+            if (no == null && kills(c, h.name, "") >= 2) no = "wraca mimo zatrzymania, odinstaluj ją albo zaktualizuj";
             if (no == null) stop.add(h); else note(c, h, no);
         }
         if (stop.isEmpty() || !Link.ping(c)) return;
@@ -660,7 +656,7 @@ final class Prevent {
             Diagnoser.App a = app(r, h.name);
             if (a == null || a.cpu < 15) { LAST.put(h.name, now - 50 * 60_000L); continue; } // cisza, wrócimy za 10 minut
             // Bez dostępu do użycia nie wiemy, czy nie była na ekranie przed chwilą (700 = poprzednia apka).
-            if (!a.idle() || a.adj == 700 && !Usage.granted(c)) { note(c, h, "robi coś dla Ciebie, nie ruszam"); continue; }
+            if (!a.idle() || a.adj == 700 && !Usage.able(c)) { note(c, h, "robi coś dla Ciebie, nie ruszam"); continue; }
             call(c, 15_000, "kill", h.name);
             killed.add(h);
         }
@@ -682,12 +678,68 @@ final class Prevent {
         return null;
     }
 
+    /** Dlaczego nie wolno zatrzymać tej apki, null = wolno. */
+    private static String spare(Context c, String pkg, Set<String> need) {
+        ApplicationInfo i = null;
+        try { i = c.getPackageManager().getApplicationInfo(pkg, 0); } catch (PackageManager.NameNotFoundException ignored) { }
+        return i == null || (i.flags & ApplicationInfo.FLAG_SYSTEM) != 0 && !Tweaks.feed(pkg) || Engine.protectedApp(c, pkg) ? "część systemu, tylko zapisuję"
+                : Tweaks.keep(c).contains(pkg) ? "wybrana przez Ciebie, nie ruszam" : need.contains(pkg) || Tweaks.social(pkg) ? "nie ruszam, bo jest potrzebna"
+                : i.category == ApplicationInfo.CATEGORY_GAME ? "gra, nie ruszam" : !Engine.prefs(c).getBoolean("autofix", true) ? "zatrzymywanie jest wyłączone" : null;
+    }
+
+    private static final Silent SILENT = new Silent();
+    private static final Map<String, Long> TOLD = new HashMap<>();
+
+    /** Apki, które trzymają dźwięk, choć nic nie odtwarzają: przez nie telefon nie zasypia. */
+    private static Set<String> quiet(Context c) throws Exception {
+        String[] s = call(c, 8000, "raport", "dzwiek").split("(?m)^==$", 2);
+        Set<String> out = new java.util.HashSet<>(), play = Silent.playing(s.length > 1 ? s[1] : "");
+        for (int uid : Silent.uids(s[0])) {
+            String[] p = Engine.packages(c.getPackageManager(), uid);
+            if (p != null && p.length == 1 && !play.contains(p[0]) && !p[0].equals(c.getPackageName())) out.add(p[0]);
+        }
+        return out;
+    }
+
+    private static void hush(Context c, long now) throws Exception {
+        if (!Link.ready) return;
+        Map<String, Long> hits = SILENT.step(now, quiet(c));
+        TOLD.values().removeIf(t -> now - t > 3600_000L);
+        hits.keySet().removeIf(TOLD::containsKey);
+        if (hits.isEmpty()) return;
+        Set<String> need = Tweaks.needed(c);
+        Engine.Report r = Engine.quick(c);
+        for (Map.Entry<String, Long> x : hits.entrySet()) {
+            Diagnoser.App a = app(r, x.getKey());
+            if (a != null && a.foreground) continue; // gra na ekranie
+            Runaway.Hit h = new Runaway.Hit();
+            h.name = x.getKey();
+            h.cpu = a == null ? 0 : a.cpu;
+            h.minutes = x.getValue();
+            String no = spare(c, h.name, need);
+            if (no == null && (a == null || !a.idle())) no = "robi coś dla Ciebie, nie ruszam";
+            if (no == null && kills(c, h.name, "cichy dźwięk: ") >= 6) no = "wraca mimo zatrzymania";
+            if (no != null) {
+                TOLD.put(h.name, now);
+                note(c, h, "cichy dźwięk: " + no);
+                continue;
+            }
+            call(c, 15_000, "kill", h.name);
+            Thread.sleep(4000);
+            boolean ok = !quiet(c).contains(h.name);
+            SILENT.forget(h.name);
+            if (!ok) TOLD.put(h.name, now);
+            note(c, h, "cichy dźwięk: " + (ok ? "zatrzymana" : "nie dała się zatrzymać"));
+            Engine.log(c, Engine.label(c, h.name) + (ok ? ": zatrzymana, bo od " : ": nie dała się zatrzymać, a od ") + x.getValue() + " min po cichu trzymała włączony dźwięk");
+        }
+    }
+
     /** Ile razy zatrzymana w ostatnich 6 godzinach. Zatrzymywanie w kółko kosztuje więcej niż pomaga. */
-    private static int kills(Context c, String pkg) {
+    private static int kills(Context c, String pkg, String why) {
         int n = 0;
         for (String l : bursts(c)) {
             String[] f = l.split("\\|", 5);
-            if (f.length == 5 && f[1].equals(pkg) && (f[4].startsWith("zatrzymana") || f[4].startsWith("nie dała")) && System.currentTimeMillis() - Long.parseLong(f[0]) < 6 * 3600_000L) n++;
+            if (f.length == 5 && f[1].equals(pkg) && (f[4].startsWith(why + "zatrzymana") || f[4].startsWith(why + "nie dała")) && System.currentTimeMillis() - Long.parseLong(f[0]) < 6 * 3600_000L) n++;
         }
         return n;
     }

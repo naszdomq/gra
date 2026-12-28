@@ -76,6 +76,18 @@ public class PreventT {
     ok(h.size() == 2 && h.get(0).name.equals("b"), "najmocniejszy pierwszy");
     ok(Runaway.find(List.of()).isEmpty() && Runaway.find(List.of(row(0, "", "a", 99))).isEmpty(), "pusto i jeden wpis");
     ok(Runaway.find(List.of(row(5, ""), row(4, "", "a", 99), row(3, "", "a", 99), row(2, "", "a", 99))).isEmpty(), "cofnięty zegar nie tworzy zrywu");
+
+    // --- ciche granie ---
+    var p = "Wake Locks: size=2\n  PARTIAL_WAKE_LOCK              'AudioMix' ACQ=-3m2s1ms LONG (uid=1041 ws=WorkSource{10234, 1010250 com.b})\n"
+        + "  PARTIAL_WAKE_LOCK              'AudioIn' ACQ=-3s (uid=1041 ws=WorkSource{10111})\n  PARTIAL_WAKE_LOCK 'inny' (uid=10999 ws=WorkSource{10998})\n";
+    ok(Silent.uids(p).equals(Set.of(10234, 1010250)), "uidy z dźwiękiem " + Silent.uids(p));
+    ok(Silent.uids("  PARTIAL_WAKE_LOCK 'AudioMix' ACQ=-1s (uid=1041 pid=123456 ws=WorkSource{1041 audioserver})").isEmpty() && Silent.uids(null).isEmpty(), "sam system się nie liczy");
+    ok(Silent.playing("package=com.a\nPlaybackState {state=PAUSED(2\npackage=com.b\nPlaybackState {state=PLAYING(3\npackage=com.c\nPlaybackState {state=3\npackage=com.d\nPlaybackState {state=NONE(0").equals(Set.of("com.b", "com.c")), "kto naprawdę gra");
+    var q = new Silent(); var fb = Set.of("fb");
+    ok(q.step(0, fb).isEmpty() && q.step(M, fb).isEmpty() && q.step(2 * M, fb).isEmpty() && q.step(3 * M, fb).get("fb") == 3, "trzy minuty ciszy");
+    ok(q.step(4 * M, Set.of()).isEmpty() && q.step(5 * M, fb).isEmpty(), "przerwa zaczyna od nowa");
+    ok(q.step(60 * M, fb).isEmpty() && q.step(61 * M, fb).isEmpty(), "po długiej dziurze zaczyna od nowa");
+    q = new Silent(); q.step(0, fb); ok(q.step(10 * M, fb).isEmpty() && q.step(12 * M, fb).get("fb") == 12, "dwa spostrzeżenia to za mało");
     System.out.println(bad == 0 ? "WSZYSTKO OK" : "BLEDY: " + bad);
     if (bad > 0) System.exit(1);
   }
