@@ -51,6 +51,7 @@ public class WatchService extends Service {
 
     private final BroadcastReceiver battery = new BroadcastReceiver() {
         @Override public void onReceive(Context c, Intent i) {
+            if (i.getIntExtra(BatteryManager.EXTRA_PLUGGED, 0) != 0) Shield.drop(c, "sen");
             onTemp(i.getIntExtra(BatteryManager.EXTRA_TEMPERATURE, 0) / 10.0);
         }
     };
@@ -90,10 +91,12 @@ public class WatchService extends Service {
             if (RecordService.running || !Usage.granted(WatchService.this)) return;
             Link.POOL.execute(() -> {
                 String f = Usage.foreground(WatchService.this);
-                if (f == null || !game(f)) return;
+                if (f == null) return;
+                if (!f.equals(RecordService.skip)) RecordService.skip = null; else return;
+                if (!game(f)) return;
                 ui.post(() -> {
                     if (RecordService.running) return;
-                    try { RecordService.start(WatchService.this, f); } catch (RuntimeException ignored) { }
+                    try { RecordService.start(WatchService.this, f); } catch (RuntimeException e) { android.util.Log.w("Chlodnik", "samoczynny tryb gry: " + e); }
                 });
             });
         }
@@ -141,8 +144,8 @@ public class WatchService extends Service {
             // Zegar usługi staje, gdy telefon śpi, więc koniec chłodzenia pilnuje też budzik systemu.
             long at = Cool.since(this) + Cool.LIMIT + 5000;
             if (at > System.currentTimeMillis()) getSystemService(android.app.AlarmManager.class).setAndAllowWhileIdle(
-                    android.app.AlarmManager.RTC_WAKEUP, at, PendingIntent.getForegroundService(this, 11,
-                            new Intent(this, WatchService.class), PendingIntent.FLAG_IMMUTABLE));
+                    android.app.AlarmManager.RTC_WAKEUP, at, PendingIntent.getBroadcast(this, 11,
+                            new Intent(this, CoolWidget.Stop.class), PendingIntent.FLAG_IMMUTABLE));
         }
         if (i != null && i.getBooleanExtra("cool", false)) {
             getSystemService(NotificationManager.class).cancel(2);
@@ -164,8 +167,8 @@ public class WatchService extends Service {
         if (Engine.prefs(this).getBoolean("watch", false)) Link.WORK.execute(() -> {
             if (BlackBox.record(this)) ui.post(this::soon);
         });
-        if ((int) t != shown) {
-            shown = (int) t;
+        if (Math.round(t) != shown) {
+            shown = (int) Math.round(t);
             CoolWidget.refresh(this);
             getSystemService(NotificationManager.class).notify(1, note("watch",
                     String.format(new Locale("pl"), "Bateria %.0f°", t), Link.ready ? "" : "Bez pełnego dostępu: widzę temperaturę, ale nie apki", null));

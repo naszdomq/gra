@@ -8,8 +8,8 @@ import java.util.List;
 
 /** Jeden przełącznik na wszystko, co potrafi działać samo. Poprzednie wybory wracają po wyłączeniu. */
 final class Autopilot {
-    private static final String[] KEYS = {"watch", "autofix", "autocool", "autogame", "shield_game", "shield_sleep"};
-    private static final boolean[] DEF = {false, true, false, true, true, false};
+    private static final String[] KEYS = {"watch", "autofix", "autocool", "autogame", "shield_game"};
+    private static final boolean[] DEF = {false, true, false, true, true};
 
     static boolean on(Context c) { return Engine.prefs(c).getBoolean("autopilot", false); }
 
@@ -32,10 +32,13 @@ final class Autopilot {
         l.add("+Pilnuję temperatury i zapisuję, co ją podnosi");
         boolean seen = Usage.granted(c), vpn = Shield.allowed(c) && !Shield.otherVpn(c);
         String shield = Shield.otherVpn(c) ? "działa inny VPN" : "brakuje zgody na tarczę";
-        if (p.getBoolean("autogame", true)) l.add(seen ? "+Sam wykrywam gry i włączam tryb gry" : "-Nie wykrywam gier: brakuje dostępu do użycia");
+        if (p.getBoolean("autogame", true)) {
+            boolean back = Shield.allowed(c) || c.getSystemService(android.os.PowerManager.class).isIgnoringBatteryOptimizations(c.getPackageName());
+            l.add(seen && back ? "+Sam wykrywam gry i włączam tryb gry" : "-Nie włączam trybu gry sam: brakuje " + (seen ? "zgody na pracę w tle" : "dostępu do użycia"));
+        }
         if (p.getBoolean("shield_game", true)) l.add(seen && (Link.ready || vpn) ? "+W grze odcinam internet zbędnym apkom"
                 : "-W grze nie odcinam internetu: " + (seen ? shield : "brakuje dostępu do użycia"));
-        if (p.getBoolean("shield_sleep", false)) l.add(vpn ? "+5 minut po zgaszeniu ekranu robię ciszę w sieci, poza ładowaniem. Powiadomienia z części apek przyjdą po włączeniu ekranu"
+        if (p.getBoolean("shield_sleep", false)) l.add(vpn ? "+Najwcześniej 5 minut po zgaszeniu ekranu robię ciszę w sieci, poza ładowaniem. Powiadomienia z części apek przyjdą po włączeniu ekranu"
                 : "-Nie robię ciszy przy zgaszonym ekranie: " + shield);
         if (p.getBoolean("autocool", false)) l.add("+Od 41° sam chłodzę i cofam zmiany, gdy telefon ostygnie");
         if (p.getBoolean("autofix", true)) l.add(Link.ready ? "+Zamykam apki, które grzeją w tle" : "-Nie zamykam apek: to wymaga pełnego dostępu, czyli na chwilę Wi-Fi lub hotspotu");

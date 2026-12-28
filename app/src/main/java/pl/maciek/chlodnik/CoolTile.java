@@ -65,7 +65,8 @@ public class CoolTile extends TileService {
             return;
         }
         if (MethodsActivity.measuring) { // w trakcie pomiaru chłodzenie i tak by nie ruszyło
-            open();
+            pending = "Trwa pomiar";
+            show();
             return;
         }
         try {

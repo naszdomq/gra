@@ -77,6 +77,7 @@ end_game(); restored('raport po samoczynnej'); wait(lambda: not service('RecordS
 sh('shell', 'am', 'force-stop', G)
 
 # --- zgaszony ekran ---
+app(); tab('Więcej'); tap('^Cisza, gdy ekran zgaszony$', tries=15, scroll=True); shot('5-wiecej')
 put_int('sleep_after_s', 20)
 app(); wait(lambda: service('WatchService'), 20, 'strażnik po starcie')
 assert 'name="shield_sleep" value="true"' in prefs(), prefs()

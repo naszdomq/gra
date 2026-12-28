@@ -236,12 +236,12 @@ public class MainActivity extends Activity {
     }
 
     private String ended() {
-        long min = Math.max(1, (System.currentTimeMillis() - Cool.since(this)) / 60_000);
+        long min = Math.max(1, (Cool.endedAt(this) - Cool.since(this)) / 60_000);
         String back = RecordService.running ? "Jasność wróci po zakończeniu gry lub nagrania."
                 : Restore.pending(this) || Engine.prefs(this).getBoolean("saver", false)
                 ? "Części ustawień jeszcze nie przywróciłem. Zrobię to, gdy wróci pełny dostęp."
                 : "Ustawienia wróciły do poprzednich.";
-        return "Koniec chłodzenia. " + Ui.deg(Cool.startTemp(this)) + " → " + Ui.deg(degrees) + " w " + min + " min. " + back;
+        return "Koniec chłodzenia. " + Ui.deg(Cool.startTemp(this)) + " → " + Ui.deg(Cool.endTemp(this)) + " w " + min + " min. " + back;
     }
 
     private void loadBox() {
@@ -520,6 +520,32 @@ public class MainActivity extends Activity {
         b.setAlpha(0.6f);
     }
 
+    /** Wyjątki od tarczy i ciszy radiowej, także w grze. */
+    private void keepOnline() {
+        Context app = getApplicationContext();
+        new Thread(() -> {
+            java.util.Set<String> keep = new java.util.HashSet<>(Engine.prefs(app).getStringSet("shield_keep", new java.util.HashSet<>()));
+            java.util.Set<String> all = new java.util.HashSet<>(Tweaks.candidates(app, new java.util.HashSet<>()));
+            all.addAll(keep);
+            List<String[]> l = new ArrayList<>();
+            for (String p : all) l.add(new String[]{p, Engine.label(app, p)});
+            l.sort((a, b) -> a[1].compareToIgnoreCase(b[1]));
+            String[] names = new String[l.size()];
+            boolean[] on = new boolean[l.size()];
+            for (int i = 0; i < names.length; i++) {
+                names[i] = l.get(i)[1];
+                on[i] = keep.contains(l.get(i)[0]);
+            }
+            ui.post(() -> {
+                if (isDestroyed() || isFinishing()) return;
+                new android.app.AlertDialog.Builder(this).setTitle("Zostają w sieci")
+                        .setMultiChoiceItems(names, on, (d, i, yes) -> { if (yes) keep.add(l.get(i)[0]); else keep.remove(l.get(i)[0]); })
+                        .setPositiveButton("Zapisz", (d, w) -> Engine.prefs(app).edit().putStringSet("shield_keep", keep).apply())
+                        .setNegativeButton("Anuluj", null).show();
+            });
+        }).start();
+    }
+
     private void coolCard() {
         LinearLayout c = card(Ui.COLD);
         List<String> steps = Cool.steps(this);
@@ -529,7 +555,6 @@ public class MainActivity extends Activity {
         coolLine();
         if (steps.isEmpty()) {
             c.addView(k.text("Zmieniam ustawienia, to potrwa chwilę.", 15, Ui.DIM, false), k.gap(8));
-            return;
         }
         for (String s : steps) c.addView(k.text(s, 15, Ui.TEXT, false), k.gap(8));
         c.addView(k.text("Ustawienia przywrócę, gdy telefon ostygnie, najpóźniej po około 25 minutach.", 13, Ui.DIM, false), k.gap(10));
@@ -861,7 +886,8 @@ public class MainActivity extends Activity {
             render();
             if (on) askShield();
         }));
-        q.addView(k.text("Po 5 minutach ze zgaszonym ekranem odcina internet apkom innym niż komunikatory, telefon, poczta i muzyka. Powiadomienia z pozostałych przyjdą, gdy włączysz ekran. Nie działa podczas ładowania.", 14, Ui.DIM, false), k.gap(2));
+        q.addView(k.text("Po 5 minutach ze zgaszonym ekranem odcina internet apkom innym niż komunikatory, telefon, poczta i muzyka. Powiadomienia z pozostałych przyjdą, gdy włączysz ekran. Nie działa podczas ładowania.\n\nW tle przestają wtedy działać m.in. kamery, inteligentny dom, śledzenie trasy, pobieranie i apki do pracy. Zaznacz niżej te, które mają zostać w sieci.", 14, Ui.DIM, false), k.gap(2));
+        q.addView(k.button("Wybierz apki, które zostają w sieci", false, v -> keepOnline()), k.gap(8));
         if (Engine.prefs(this).getBoolean("shield_sleep", false)) shieldNeed(q);
         q.addView(k.toggle("Sam wykrywaj gry", "autogame", true, on -> {
             if (on) needGuard();

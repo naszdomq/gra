@@ -34,7 +34,10 @@ public class RecordService extends Service {
     private int tick, level;
     private long away = -1, tried;
     private final long began = SystemClock.elapsedRealtime();
-    private boolean done;
+    private volatile boolean done;
+    private boolean front;
+    /** Gra, której nagranie użytkownik sam zakończył. Nie zaczynamy od nowa, dopóki z niej nie wyjdzie. */
+    static volatile String skip;
 
     static void start(Context c, String game) {
         c.startForegroundService(new Intent(c, RecordService.class).putExtra("game", game));
@@ -49,6 +52,7 @@ public class RecordService extends Service {
         try {
             startForeground(5, note("rec", "Nagrywam, co grzeje telefon", "Używaj telefonu normalnie."));
         } catch (IllegalStateException e) {
+            done = true;
             clean();
             stopSelf();
         }
@@ -65,10 +69,11 @@ public class RecordService extends Service {
             return START_STICKY;
         }
         if (i.getBooleanExtra("stop", false)) {
+            skip = game;
             h.post(this::finish);
             return START_STICKY;
         }
-        if (rec.samples == 0 && tick == 0) {
+        if (!done && rec.samples == 0 && tick == 0) {
             game = i.getStringExtra("game");
             gameLabel = game == null ? null : Engine.label(this, game);
             h.removeCallbacksAndMessages(null);
@@ -81,7 +86,8 @@ public class RecordService extends Service {
     }
 
     private void shield() {
-        if (Usage.granted(this) && Engine.prefs(this).getBoolean("shield_game", true)) Shield.raise(this, "gra");
+        if (Usage.granted(this) && Engine.prefs(this).getBoolean("shield_game", true) && !done) Shield.raise(this, "gra");
+        if (done) Shield.drop(this, "gra");
     }
 
     private void clean() {
@@ -126,10 +132,13 @@ public class RecordService extends Service {
             boolean gone = !on || (game != null && pkg != null && !pkg.equals(game));
             if (!gone) away = -1; else if (away < 0) away = now;
             // Wyjście z gry choć na chwilę, np. do banku: internet dla wszystkich wraca od razu.
-            if (game != null && !Link.ready) {
-                if (gone && now - began > 20_000) Shield.drop(RecordService.this, "gra"); else if (!gone && pkg != null) shield();
+            if (game != null && !gone && pkg != null) front = true;
+            if (game != null) {
+                // Zanim gra się wczyta, na ekranie jest jeszcze Chłodnik, więc "wyjście" liczy się dopiero potem.
+                if (gone && (front || now - began > 20_000) || Tweaks.active(RecordService.this, "cisza")) Shield.drop(RecordService.this, "gra");
+                else if (!gone && pkg != null && !Link.ready) shield();
             }
-            if (game != null && gone && now - began > 20_000 && Tweaks.active(RecordService.this, "cisza")) Tweaks.off(RecordService.this, "cisza");
+            if (game != null && gone && (front || now - began > 20_000) && Tweaks.active(RecordService.this, "cisza")) Tweaks.off(RecordService.this, "cisza");
             else if (game != null && !gone && pkg != null && Link.ready && tick > 3 && !Tweaks.active(RecordService.this, "cisza")
                     && now - tried > 60_000 && Tweaks.useful(RecordService.this, "cisza")) {
                 tried = now;
@@ -198,6 +207,7 @@ public class RecordService extends Service {
     @Override
     public void onDestroy() {
         done = true;
+        Shield.drop(this, "gra");
         running = false;
         gameLabel = game = null;
         thread.quitSafely();

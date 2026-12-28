@@ -178,9 +178,10 @@ final class Tweaks {
         return candidates(c, spare);
     }
 
-    private static List<String> candidates(Context c, Set<String> also) {
+    static List<String> candidates(Context c, Set<String> also) {
         Set<String> spare = new HashSet<>(Engine.guards(c));
         spare.addAll(also);
+        spare.addAll(Engine.prefs(c).getStringSet("shield_keep", new HashSet<>())); // wybrane przez użytkownika
         if (RecordService.game != null) spare.add(RecordService.game);
         spare.add(c.getPackageName());
         PackageManager pm = c.getPackageManager();

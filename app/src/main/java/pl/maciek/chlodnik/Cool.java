@@ -22,6 +22,8 @@ final class Cool {
     static boolean active(Context c) { return p(c).getBoolean("on", false); }
     static double startTemp(Context c) { return p(c).getFloat("temp", 0); }
     static long since(Context c) { return p(c).getLong("since", 0); }
+    static long endedAt(Context c) { return p(c).getLong("ended", System.currentTimeMillis()); }
+    static double endTemp(Context c) { return p(c).getFloat("endTemp", 0); }
     static List<String> steps(Context c) {
         String s = p(c).getString("steps", "");
         return s.isEmpty() ? new ArrayList<>() : new ArrayList<>(Arrays.asList(s.split("\n")));
@@ -129,7 +131,7 @@ final class Cool {
         if (!active(c)) return;
         double from = startTemp(c), now = Engine.temp(c);
         long min = Math.max(1, (System.currentTimeMillis() - since(c)) / 60_000);
-        p(c).edit().putBoolean("on", false).putLong("ended", System.currentTimeMillis()).commit();
+        p(c).edit().putBoolean("on", false).putLong("ended", System.currentTimeMillis()).putFloat("endTemp", (float) now).commit();
         if (Engine.prefs(c).getBoolean("saver", false)) try { Engine.saverOff(c); } catch (Exception ignored) { }
         if (RecordService.running) Restore.rest(c); else Restore.all(c);
         Engine.log(c, String.format(new java.util.Locale("pl"), "Chłodzenie: %.1f° → %.1f° w %d min. %s.", from, now, min, why));

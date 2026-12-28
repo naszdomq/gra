@@ -41,9 +41,9 @@ public class CoolWidget extends AppWidgetProvider {
         boolean on = Cool.active(c);
         if (line == null) line = on ? "Chłodzenie trwa" : t >= Diagnoser.WARM ? "Za ciepło" : "W normie";
         RemoteViews v = new RemoteViews(c.getPackageName(), R.layout.w_cool);
-        v.setTextViewText(R.id.w_temp, Ui.deg(t));
+        v.setTextViewText(R.id.w_temp, Math.round(t) + "°");
         v.setTextColor(R.id.w_temp, Ui.heat(t));
-        v.setContentDescription(R.id.w_temp, "Temperatura baterii " + Ui.deg(t) + ". Otwórz Chłodnik");
+        v.setContentDescription(R.id.w_temp, "Temperatura baterii " + Math.round(t) + "°" + ". Otwórz Chłodnik");
         v.setTextViewText(R.id.w_line, line);
         v.setTextViewText(R.id.w_button, on ? "Zakończ" : "Schłodź");
         v.setTextColor(R.id.w_button, on ? Ui.TEXT : 0xFF2A0B15);

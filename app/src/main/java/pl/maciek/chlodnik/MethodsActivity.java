@@ -41,6 +41,7 @@ public class MethodsActivity extends Activity {
 
     // strojenie
     static volatile boolean measuring;
+    private static volatile boolean compiling;
     private boolean tuning;
     private volatile boolean load;
     private int speed = 1, phase, sec;
@@ -132,17 +133,19 @@ public class MethodsActivity extends Activity {
 
     private void compile() {
         if (busy) return;
-        busy = true;
+        if (compiling) { note = "Przygotowanie apek jeszcze trwa."; list(); return; }
+        busy = compiling = true;
         note = "Przygotowuję apki, to potrwa kilka minut…";
         list();
         Context a = getApplicationContext();
-        Link.WORK.execute(() -> {
+        Link.POOL.execute(() -> {
             int ok = 0;
             List<String> l = Tweaks.favourites(a);
             for (String x : l) {
                 if (Engine.temp(a) >= 39) break;
                 try { if (Link.call(a, 180_000, "compile", x).contains("Success")) ok++; } catch (Exception ignored) { }
             }
+            compiling = false;
             int n = ok;
             h.post(() -> {
                 busy = false;
@@ -157,6 +160,7 @@ public class MethodsActivity extends Activity {
     private void begin() {
         if (busy) return;
         Diagnoser.Env e = Engine.env(this);
+        if (compiling) { note = "Poczekaj, aż skończę przygotowywać apki."; list(); return; }
         if (e.charging) { note = "Odłącz ładowarkę, inaczej nie zmierzę poboru prądu."; list(); return; }
         if (e.temp >= 40) { note = "Telefon jest za ciepły na pomiar. Spróbuj, gdy ostygnie."; list(); return; }
         if (Cool.active(this) || RecordService.running) { note = "Najpierw zakończ chłodzenie albo nagranie."; list(); return; }
@@ -255,6 +259,8 @@ public class MethodsActivity extends Activity {
             Lab.Gain g = Lab.gain(b, on, a);
             if (refused.containsKey(id)) g.verdict = -3;
             Tweaks.save(this, id, g);
+            // Skoro tu nie pomaga, nie może zostać włączona na stałe.
+            if (g.verdict != 1 && g.verdict != -2) Engine.prefs(this).edit().putBoolean("keep_" + id, false).commit();
             if (g.verdict == 1) { good++; sum = Math.max(sum, g.watts); }
         }
         stop(good == 0 ? "Gotowe. Żadna metoda nie dała tu pewnej różnicy, więc żadnej nie zostawiam. Przy zwykłej pracy telefon nie ma czego uciąć, a przyczyny szukaj w zakładce Winowajcy."

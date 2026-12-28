@@ -69,11 +69,21 @@ public class Shield extends VpnService {
         }
     }
 
-    static synchronized void drop(Context c, String reason) {
-        REASONS.remove(reason);
-        Shield s = live;
-        if (s == null) return;
-        if (REASONS.isEmpty()) s.close(); else s.open();
+    /** Nigdy nie bierzemy blokady usługi, trzymając blokadę klasy, i nie robimy tego na głównym wątku. */
+    static void drop(Context c, String reason) {
+        Shield s;
+        synchronized (Shield.class) {
+            if (!REASONS.remove(reason)) return;
+            s = live;
+        }
+        if (s != null) Link.POOL.execute(s::sync);
+    }
+
+    /** Doprowadza tarczę do stanu zgodnego z aktualnymi powodami. */
+    private synchronized void sync() {
+        boolean none;
+        synchronized (Shield.class) { none = REASONS.isEmpty(); }
+        if (none) close(); else open();
     }
 
     @Override
@@ -81,10 +91,8 @@ public class Shield extends VpnService {
 
     @Override
     public int onStartCommand(Intent i, int flags, int id) {
-        boolean wanted;
-        synchronized (Shield.class) { wanted = !REASONS.isEmpty(); }
         // Zawsze włączony VPN z ustawień systemu uruchomiłby nas bez powodu. Wtedy niczego nie blokujemy.
-        if (wanted) Link.POOL.execute(this::open); else close();
+        Link.POOL.execute(this::sync);
         return START_NOT_STICKY; // po ubiciu internet ma działać, a nie zostać odcięty
     }
 
@@ -97,7 +105,9 @@ public class Shield extends VpnService {
         try {
             List<String> l = Tweaks.needless(this, sleep);
             Builder b = new Builder().setSession("Chłodnik: tarcza").addAddress("10.111.111.1", 32).addAddress("fd00:c0::1", 128)
-                    .addRoute("0.0.0.0", 0).addRoute("::", 0).setBlocking(false);
+                    .addRoute("0.0.0.0", 0).addRoute("::", 0)
+                    // Pytania o adresy też mają trafić donikąd, inaczej szłyby przez LTE i budziły modem.
+                    .addDnsServer("10.111.111.2").addDnsServer("fd00:c0::2").setBlocking(false);
             int n = 0;
             for (String p : l) try {
                 b.addAllowedApplication(p);
@@ -129,7 +139,7 @@ public class Shield extends VpnService {
     @Override
     public void onRevoke() {
         synchronized (Shield.class) { REASONS.clear(); }
-        close();
+        Link.POOL.execute(this::sync);
     }
 
     @Override
