@@ -65,9 +65,10 @@ final class Engine {
         WORK.execute(() -> post(run(app, auto), cb));
     }
 
-    static void fix(Context c, Diagnoser.Fix f, String pkg, Done cb) {
+    /** Zatrzymuje wskazaną apkę i sprawdza, czy pomogło. */
+    static void stop(Context c, String pkg, Done cb) {
         Context app = c.getApplicationContext();
-        WORK.execute(() -> post(apply(app, f, pkg), cb));
+        WORK.execute(() -> post(halt(app, pkg), cb));
     }
 
     private static void post(Report r, Done cb) {
@@ -181,7 +182,6 @@ final class Engine {
         e.hotspot = Dumps.hotspot(tether);
         e.fiveG = Dumps.fiveG(dump(c, "telephony.registry"));
         if (ms <= 4000) return; // w automacie nie dokładamy pracy gorącemu telefonowi
-        try { prefs(c).edit().putString("rentgen", call(c, "rentgen")).apply(); } catch (Exception ignored) { }
         String use = dump(c, "batterystats --usage");
         if (!use.contains("Estimated power use")) use = dump(c, "batterystats");
         usage(c, Dumps.usage(use), r);
@@ -232,23 +232,6 @@ final class Engine {
             if (x.getValue() >= 1) r.usage.add(x.getKey() + ": " + Math.round(x.getValue()) + " mAh");
     }
 
-    static void killAll(Context c, Done cb) {
-        Context app = c.getApplicationContext();
-        WORK.execute(() -> {
-            String note;
-            try {
-                call(app, "killall");
-                note = "Zamknąłem apki w tle, które nic teraz nie robią.";
-                log(app, note);
-            } catch (Exception e) {
-                note = "Nie udało się: " + e.getMessage();
-            }
-            Report r = run(app, false);
-            r.note = note;
-            post(r, cb);
-        });
-    }
-
     private static void measure(Context c, Report r, long ms) throws Exception {
         String top = "";
         Matcher m = TOP.matcher(call(c, "dump", "activity activities"));
@@ -261,9 +244,11 @@ final class Engine {
     /** Łagodne zamknięcie (powiadomienia nadal przychodzą) i sprawdzenie, czy naprawdę pomogło. */
     private static void autofix(Context c, Report r) throws Exception {
         Map<String, Double> before = new HashMap<>();
+        Set<String> keep = Tweaks.keep(c);
         long now0 = android.os.SystemClock.elapsedRealtime();
         SEEN.values().removeIf(t -> now0 - t > 20 * 60_000L);
         for (Diagnoser.Cause x : r.causes) {
+            if (x.pkg != null && keep.contains(x.pkg)) continue;
             boolean again = false;
             if (x.later) {
                 Long t = SEEN.putIfAbsent(x.pkg, now0);
@@ -327,42 +312,21 @@ final class Engine {
         return 0;
     }
 
-    private static Report apply(Context c, Diagnoser.Fix f, String pkg) {
+    private static Report halt(Context c, String pkg) {
         Report r = new Report();
         r.env = env(c);
-        boolean app = f == Diagnoser.Fix.STOP || f == Diagnoser.Fix.RESTART_APP;
         if (!Link.ready) {
             r.note = "Najpierw włącz pełny dostęp.";
-        } else if (app && (pkg == null || !PKG.matcher(pkg).matches() || guards(c).contains(pkg))) {
+        } else if (!PKG.matcher(pkg).matches() || guards(c).contains(pkg)) {
             r.note = "Tej apki nie ruszam, bo jest potrzebna systemowi.";
         } else try {
-            if (f == Diagnoser.Fix.SAVER) {
-                call(c, "saver", "1");
-                Thread.sleep(500);
-                boolean on = c.getSystemService(PowerManager.class).isPowerSaveMode();
-                if (on) {
-                    prefs(c).edit().putBoolean("saver", true).putBoolean("watch", true).apply();
-                    try { WatchService.start(c); } catch (RuntimeException ignored) { } // pilnuje, żeby to potem wyłączyć
-                }
-                r.note = on ? "Tryb chłodzenia włączony. Wyłączę go, gdy bateria spadnie do 36,5°."
-                            : "Telefon nie pozwolił włączyć oszczędzania. Podczas ładowania to normalne.";
-            } else {
-                call(c, "stop", pkg);
-                if (f == Diagnoser.Fix.RESTART_APP) {
-                    Thread.sleep(700);
-                    Intent i = c.getPackageManager().getLaunchIntentForPackage(pkg);
-                    if (i != null && i.getComponent() != null)
-                        call(c, "start", i.getComponent().flattenToString());
-                    r.note = label(c, pkg) + ": uruchomiona na nowo.";
-                } else {
-                    r.note = label(c, pkg) + ": zatrzymana. Do ponownego otwarcia nie będzie wysyłać powiadomień.";
-                }
-            }
+            call(c, "stop", pkg);
+            r.note = label(c, pkg) + ": zatrzymana. Do ponownego otwarcia nie będzie wysyłać powiadomień.";
             log(c, r.note);
             Thread.sleep(2500);
             r.env = env(c);
             deep(c, r, 3000);
-            if (f == Diagnoser.Fix.STOP && load(r, pkg) > 5) r.note = label(c, pkg) + " dalej działa mimo zatrzymania. Zwykle uruchamia ją inna apka albo system.";
+            if (load(r, pkg) > 5) r.note = label(c, pkg) + " dalej działa mimo zatrzymania. Zwykle uruchamia ją inna apka albo system.";
         } catch (Exception e) {
             r.note = "Nie udało się: " + e.getMessage();
         }
@@ -370,33 +334,14 @@ final class Engine {
         return r;
     }
 
-    /** Stałe ograniczenie pracy w tle. Można cofnąć w apce. */
-    static void restrict(Context c, String pkg, boolean on, Done cb) {
-        Context app = c.getApplicationContext();
-        WORK.execute(() -> {
-            Report r = last == null ? new Report() : last;
-            if (r.env == null) r.env = env(app);
-            if (!PKG.matcher(pkg).matches() || (on && guards(app).contains(pkg))) {
-                r.note = "Tej apki nie ograniczam, bo jest potrzebna systemowi.";
-                post(r, cb);
-                return;
-            }
-            try {
-                String now = call(app, "background", pkg, on ? "0" : "1");
-                boolean ok = now.contains("ignore") == on;
-                if (ok) {
-                    Set<String> s = new HashSet<>(prefs(app).getStringSet("restricted", new HashSet<>()));
-                    if (on) s.add(pkg); else s.remove(pkg);
-                    prefs(app).edit().putStringSet("restricted", s).apply();
-                }
-                r.note = !ok ? "Telefon nie przyjął tej zmiany."
-                        : label(app, pkg) + (on ? ": ograniczona w tle. Powiadomienia mogą się spóźniać." : ": ograniczenie zdjęte.");
-                log(app, r.note);
-            } catch (Exception e) {
-                r.note = "Nie udało się: " + e.getMessage();
-            }
-            post(r, cb);
-        });
+    /** Zdejmuje ręczne ograniczenia apek z wersji 7. Wątek roboczy. */
+    static boolean unrestrict(Context c) {
+        Set<String> s = new HashSet<>(prefs(c).getStringSet("restricted", new HashSet<>()));
+        for (String pkg : new ArrayList<>(s)) try {
+            if (info(c.getPackageManager(), pkg) == null || !call(c, "background", pkg, "1").contains("ignore")) s.remove(pkg);
+        } catch (Exception ignored) { }
+        prefs(c).edit().putStringSet("restricted", s).commit();
+        return s.isEmpty();
     }
 
     /** Działa także bez modułu: zgoda z parowania pozwala cofnąć tę jedną zmianę. */
@@ -408,21 +353,6 @@ final class Engine {
             Settings.Global.putInt(c.getContentResolver(), "low_power", 0);
         }
         prefs(c).edit().putBoolean("saver", false).commit();
-    }
-
-    /** Wyłącza oszczędzanie, ale tylko jeśli włączyła je ta apka. */
-    static void saverOffIfCool(Context c) {
-        if (Cool.active(c) || !prefs(c).getBoolean("saver", false) || temp(c) > Diagnoser.COOL) return;
-        prefs(c).edit().putBoolean("saver", false).apply();
-        Context app = c.getApplicationContext();
-        WORK.execute(() -> {
-            try {
-                saverOff(app);
-                log(app, "Telefon ostygł, wyłączam tryb chłodzenia.");
-            } catch (Exception e) {
-                prefs(app).edit().putBoolean("saver", true).apply();
-            }
-        });
     }
 
     private static List<Diagnoser.App> group(Context c, List<ProcSampler.Proc> procs, String top) {

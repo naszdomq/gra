@@ -25,6 +25,8 @@ public class StatsT {
     ok(s.uids.keySet().equals(Set.of(10123, 1010123, 1000)), "uidy, bez ekranu i sieci " + s.uids.keySet());
     var u = s.uids.get(10123);
     eq(u.mah, 123.4, "mAh"); eq(u.wakeMin, 45, "wakelocki w tle"); eq(u.cpuMin, 30, "cpu"); eq(u.fgMin, 15, "na ekranie");
+    ok(s.lines > 15 && !s.timeout, "liczba linii " + s.lines);
+    ok(Stats.parse("*** SERVICE 'batterystats' DUMP TIMEOUT (40000ms) EXPIRED ***").timeout, "przerwany zrzut");
     eq(u.mobileMb, 5, "dane komorkowe"); eq(u.gpsMin, 9, "gps");
     eq(s.uids.get(1010123).mah, 7.5, "drugi uzytkownik osobno"); eq(s.uids.get(1010123).cpuMin, 1, "drugi uzytkownik cpu");
 

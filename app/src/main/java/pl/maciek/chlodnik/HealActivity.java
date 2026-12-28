@@ -2,6 +2,7 @@ package pl.maciek.chlodnik;
 
 import android.app.Activity;
 import android.app.AlertDialog;
+import android.content.Context;
 import android.content.res.ColorStateList;
 import android.os.Bundle;
 import android.os.Handler;
@@ -18,7 +19,7 @@ import java.util.List;
 import java.util.Locale;
 
 /**
- * Jednorazowa łatka: rusza sama po otwarciu, pokazuje bieżący krok, a potem to, co naprawdę się zmieniło.
+ * Leczenie: rusza samo po otwarciu, pokazuje bieżący krok, a potem to, co naprawdę się zmieniło. Z dodatkiem „undo” cofa wszystko.
  * Cała praca siedzi w Patch, więc ekran można zamknąć, obrócić i otworzyć ponownie.
  */
 public class HealActivity extends Activity {
@@ -28,6 +29,8 @@ public class HealActivity extends Activity {
     // Cofanie też przeżywa zamknięcie ekranu. Pola statyczne nie trzymają aktywności.
     private static boolean undoing;
     private static long undone = -1;
+    /** Czy zasady i ręczne ograniczenia też wróciły; o reszcie mówi Patch.last. */
+    private static volatile boolean clean = true;
 
     private final Handler h = new Handler(Looper.getMainLooper());
     private final Runnable tick = this::poll;
@@ -41,27 +44,21 @@ public class HealActivity extends Activity {
     private long before = -1, idle, moved;
     private String lastStage = "";
     private int lastPercent = -1;
-    private boolean doneOpen, leftOpen;
+    private boolean doneOpen, leftOpen, asking;
 
     @Override
     protected void onCreate(Bundle b) {
         super.onCreate(b);
         k = new Ui(this);
         root = k.column();
-        root.setPadding(k.dp(20), k.dp(28), k.dp(20), k.dp(40));
-        scroll = new ScrollView(this);
-        scroll.setFillViewport(true);
-        scroll.addView(root);
+        root.setPadding(k.dp(24), k.dp(28), k.dp(24), k.dp(32));
+        scroll = k.page(root);
         setContentView(scroll);
-        if (b == null && getIntent().getBooleanExtra("undo", false)) {
-            // Samo cofanie z ekranu startowego: pokazuję ostatni wynik i od razu pytam, bez ponownego leczenia.
-            Patch.Result old = Patch.last(this);
-            if (!undoing) {
-                undone = -1;
-                if (!Patch.running()) askUndo(old == null ? 0 : old.time);
-            }
+        if (b == null ? getIntent().getBooleanExtra("undo", false) && !undoing && !Patch.running() : b.getBoolean("asking")) {
+            undone = -1;
+            askUndo();
         } else if (b == null) {
-            start();
+            if (!getIntent().getBooleanExtra("undo", false)) start(); // przy trwającym cofaniu tylko pokazuję postęp
         } else {
             before = b.getLong("before", -1);
             doneOpen = b.getBoolean("done");
@@ -77,6 +74,7 @@ public class HealActivity extends Activity {
         b.putBoolean("done", doneOpen);
         b.putBoolean("left", leftOpen);
         b.putLong("undone", undone);
+        b.putBoolean("asking", asking);
     }
 
     @Override
@@ -112,6 +110,7 @@ public class HealActivity extends Activity {
 
     private void poll() {
         h.removeCallbacks(tick);
+        if (asking) return;
         if (undoing) {
             if (shown != UNDOING) undoingView();
         } else if (Patch.running()) {
@@ -123,7 +122,7 @@ public class HealActivity extends Activity {
             boolean fresh = r != null && r.time != before;
             // Patch kasuje wynik tylko wtedy, gdy cofnął wszystko.
             if (undone >= 0 && (r == null || r.time == undone)) {
-                if (shown != UNDONE) undoneView(r == null);
+                if (shown != UNDONE) undoneView(r == null && clean);
                 return;
             }
             if (fresh) {
@@ -151,7 +150,7 @@ public class HealActivity extends Activity {
         int keep = WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON;
         if (state == WORK || state == UNDOING) getWindow().addFlags(keep); else getWindow().clearFlags(keep);
         setTitle(title);
-        TextView t = k.text(title, 28, Ui.TEXT, true);
+        TextView t = k.text(title, 30, Ui.TEXT, true);
         t.setAccessibilityHeading(true);
         root.addView(t);
     }
@@ -161,8 +160,9 @@ public class HealActivity extends Activity {
         lastStage = "";
         lastPercent = -1;
         moved = SystemClock.elapsedRealtime();
-        LinearLayout c = card(0);
-        step = k.text("Zaczynam", 19, Ui.TEXT, true);
+        LinearLayout c = k.column();
+        root.addView(c, k.gap(28));
+        step = k.text("Zaczynam", 20, Ui.TEXT, true);
         step.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
         c.addView(step);
         bar = new ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal);
@@ -171,12 +171,12 @@ public class HealActivity extends Activity {
         bar.setProgressTintList(ColorStateList.valueOf(Ui.PINK));
         bar.setProgressBackgroundTintList(ColorStateList.valueOf(Ui.DIM));
         c.addView(bar, k.gap(16));
-        percent = k.text("0%", 15, Ui.DIM, false);
+        percent = k.text("0%", 17, Ui.DIM, false);
         c.addView(percent, k.gap(4));
-        slow = k.text("Ten krok trwa dłużej niż zwykle. Nadal pracuję.", 15, Ui.WARM, false);
+        slow = k.text("Ten krok trwa dłużej niż zwykle. Nadal pracuję.", 17, Ui.WARM, false);
         slow.setVisibility(View.GONE);
         c.addView(slow, k.gap(8));
-        root.addView(k.text("Nic nie musisz klikać. Możesz wyjść z tego ekranu i wrócić po wynik.", 15, Ui.DIM, false), k.gap(14));
+        root.addView(k.text("Nic nie musisz klikać. Możesz wyjść i wrócić po wynik.", 17, Ui.DIM, false), k.gap(28));
     }
 
     private void progress() {
@@ -205,21 +205,18 @@ public class HealActivity extends Activity {
         int done = size(r.done), left = size(r.left);
         clear(RESULT, failed ? "Nie dokończyłem" : "Gotowe");
 
-        LinearLayout c = card(failed ? Ui.WARM : done > 0 ? Ui.COLD : 0);
-        c.addView(k.text(failed ? r.error : headline(r, done, left), 20, Ui.TEXT, true));
+        root.addView(k.text(failed ? r.error : r.headline != null && !r.headline.isEmpty() ? r.headline : headline(r, done, left), 20, failed ? Ui.WARM : done > 0 ? Ui.COLD : Ui.TEXT, true), k.gap(8));
         if (failed) {
-            c.addView(k.text(done > 0 ? "Zmiany z listy poniżej już działają. Spróbuj jeszcze raz, żeby dokończyć resztę." : "Nic nie zmieniłem w telefonie.", 15, Ui.DIM, false), k.gap(6));
-            if (!Link.ready) c.addView(k.button("Wróć i uruchom dostęp", true, v -> finish()), k.gap(14)); // ponawianie bez dostępu nic nie da
-            c.addView(k.button("Spróbuj jeszcze raz", Link.ready, v -> again()), k.gap(Link.ready ? 14 : 8));
+            root.addView(k.text(done > 0 ? "Zmiany z listy poniżej już działają." : "Nic nie zmieniłem w telefonie.", 17, Ui.DIM, false), k.gap(6));
+            if (Link.ready) root.addView(k.button("Spróbuj jeszcze raz", true, v -> again()), k.gap(16));
+            else root.addView(k.button("Wróć i włącz dostęp", true, v -> finish()), k.gap(16)); // ponawianie bez dostępu nic nie da
         }
-
-        if (!failed || known(r.cpuBefore) && known(r.cpuAfter)) cpu(r);
-        if (done > 0) watts(r);
+        for (String x : r.info) root.addView(k.text(x, 17, Ui.DIM, false), k.gap(8));
+        if (known(r.cpuBefore) && known(r.cpuAfter)) cpu(r);
+        if (done > 0 && r.wattsSure && known(r.wattsBefore) && known(r.wattsAfter)) watts(r);
         if (done > 0) section("Co zmieniłem", r.done, true);
-        if (left > 0) section("Czego nie dało się naprawić", r.left, false);
-
-        if (!failed) root.addView(k.button("Gotowe", true, v -> finish()), k.gap(20));
-        if (done > 0 || Patch.applied(this)) root.addView(k.button("Cofnij łatkę", false, v -> askUndo(r.time)), k.gap(failed ? 20 : 10));
+        if (left > 0) section("Czego nie mogę zmienić sam", r.left, false);
+        if (!failed) root.addView(k.button("Gotowe", true, v -> finish()), k.gap(28));
     }
 
     static String headline(Patch.Result r, int done, int left) {
@@ -232,27 +229,18 @@ public class HealActivity extends Activity {
     private static boolean lower(double from, double to) { return from - to >= 5 && to <= from * 0.8; }
 
     private void cpu(Patch.Result r) {
-        LinearLayout c = card(0);
-        c.addView(k.text("Praca procesora w tle", 17, Ui.TEXT, true));
-        if (!known(r.cpuBefore) || !known(r.cpuAfter)) {
-            c.addView(k.text("Tym razem nie udało się jej zmierzyć przed i po.", 15, Ui.DIM, false), k.gap(4));
-            return;
-        }
-        boolean less = lower(r.cpuBefore, r.cpuAfter), more = lower(r.cpuAfter, r.cpuBefore);
+        LinearLayout c = part("Praca procesora w tle");
+        // Gdy niczego nie ograniczyłem, spadek nie jest zasługą łatki.
+        boolean less = r.limited > 0 && lower(r.cpuBefore, r.cpuAfter), more = lower(r.cpuAfter, r.cpuBefore);
         pair(c, Math.round(r.cpuBefore) + "%", Math.round(r.cpuAfter) + "%", less);
-        c.addView(k.text((less ? "" : more ? "Teraz jest wyższa. Tuż po zmianach telefon może jeszcze kończyć stare zadania. " : "Nie widać wyraźnej różnicy. ")
-                + "100% to jeden rdzeń zajęty bez przerwy.", 14, Ui.DIM, false), k.gap(6));
+        c.addView(k.text((less || r.limited == 0 && lower(r.cpuBefore, r.cpuAfter) ? "" : more ? "Teraz jest wyższa. Tuż po zmianach telefon może jeszcze kończyć stare zadania. " : "Nie widać wyraźnej różnicy. ")
+                + "100% to jeden rdzeń zajęty bez przerwy.", 16, Ui.DIM, false), k.gap(6));
     }
 
     private void watts(Patch.Result r) {
-        LinearLayout c = card(0);
-        c.addView(k.text("Pobór prądu", 17, Ui.TEXT, true));
-        if (r.wattsSure && known(r.wattsBefore) && known(r.wattsAfter)) {
-            pair(c, w(r.wattsBefore), w(r.wattsAfter), r.wattsAfter < r.wattsBefore);
-            if (r.wattsAfter >= r.wattsBefore) c.addView(k.text("Pobór na razie nie spadł.", 14, Ui.DIM, false), k.gap(6));
-        } else {
-            c.addView(k.text("Pomiar od razu po zmianach nie byłby pewny. Różnicę będzie widać po dobie zwykłego używania.", 15, Ui.DIM, false), k.gap(4));
-        }
+        LinearLayout c = part("Pobór prądu");
+        pair(c, w(r.wattsBefore), w(r.wattsAfter), r.wattsAfter < r.wattsBefore);
+        if (r.wattsAfter >= r.wattsBefore) c.addView(k.text("Pobór na razie nie spadł.", 16, Ui.DIM, false), k.gap(6));
     }
 
     private void pair(LinearLayout c, String from, String to, boolean better) {
@@ -263,18 +251,15 @@ public class HealActivity extends Activity {
         for (int i = 0; i < 2; i++) {
             LinearLayout col = k.column();
             col.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS);
-            col.addView(k.text(name[i], 14, Ui.DIM, false));
-            col.addView(k.text(value[i], 28, i == 1 && better ? Ui.COLD : Ui.TEXT, true));
+            col.addView(k.text(name[i], 16, Ui.DIM, false));
+            col.addView(k.text(value[i], 32, i == 1 && better ? Ui.COLD : Ui.TEXT, true));
             row.addView(col, new LinearLayout.LayoutParams(0, -2, 1));
         }
         c.addView(row, k.gap(8));
     }
 
     private void section(String title, List<String[]> items, boolean done) {
-        LinearLayout c = card(0);
-        TextView t = k.text(title, 19, Ui.TEXT, true);
-        t.setAccessibilityHeading(true);
-        c.addView(t);
+        LinearLayout c = part(title);
         LinearLayout list = k.column();
         c.addView(list);
         fill(list, items, done);
@@ -288,9 +273,9 @@ public class HealActivity extends Activity {
             String[] x = items.get(i);
             if (x == null || x.length == 0) continue;
             LinearLayout line = k.column();
-            line.addView(k.text(x[0], 16, Ui.TEXT, true));
-            if (x.length > 1 && x[1] != null && !x[1].isEmpty()) line.addView(k.text(x[1], 15, Ui.DIM, false), k.gap(2));
-            list.addView(line, k.gap(12));
+            line.addView(k.text(x[0], 18, Ui.TEXT, true));
+            if (x.length > 1 && x[1] != null && !x[1].isEmpty()) line.addView(k.text(x[1], 16, Ui.DIM, false), k.gap(2));
+            list.addView(line, k.gap(14));
         }
         if (all > FOLD) list.addView(k.expander(open ? "Zwiń listę" : "Pokaż pozostałe (" + (all - FOLD) + ")", open, v -> {
             if (done) doneOpen = !doneOpen; else leftOpen = !leftOpen;
@@ -300,10 +285,8 @@ public class HealActivity extends Activity {
 
     private void brokenView() {
         clear(BROKEN, "Nie dokończyłem");
-        LinearLayout c = card(Ui.WARM);
-        c.addView(k.text("Praca została przerwana", 20, Ui.TEXT, true));
-        c.addView(k.text("Łatka nie doszła do końca. Spróbuj jeszcze raz i zostań na tym ekranie do końca.", 15, Ui.DIM, false), k.gap(6));
-        c.addView(k.button("Spróbuj jeszcze raz", true, v -> again()), k.gap(14));
+        root.addView(k.text("Coś przerwało pracę. Spróbuj jeszcze raz i zostań na tym ekranie do końca.", 18, Ui.DIM, false), k.gap(8));
+        root.addView(k.button("Spróbuj jeszcze raz", true, v -> again()), k.gap(20));
     }
 
     private void again() {
@@ -313,18 +296,37 @@ public class HealActivity extends Activity {
 
     // ---- cofanie ----
 
-    private void askUndo(long time) {
-        if (undoing || dialog != null && dialog.isShowing()) return;
-        dialog = new AlertDialog.Builder(this).setTitle("Cofnąć łatkę?")
-                .setMessage("Przywrócę ustawienia sprzed łatki. Apki, które uspokoiłem, znów będą mogły pracować w tle i grzać telefon.")
-                .setPositiveButton("Cofnij łatkę", (d, i) -> undo(time))
-                .setNegativeButton("Zostaw", null).show();
+    private void askUndo() {
+        asking = true;
+        Patch.Result old = Patch.last(this);
+        long time = old == null ? 0 : old.time;
+        dialog = new AlertDialog.Builder(this).setTitle("Cofnąć wszystkie zmiany?")
+                .setMessage("Telefon wróci do ustawień sprzed leczenia. Uspokojone apki znów będą mogły grzać w tle.")
+                .setPositiveButton("Cofnij", (d, i) -> undo(time))
+                .setNegativeButton("Zostaw", (d, i) -> finish())
+                .setOnCancelListener(d -> finish()).show();
     }
 
     private void undo(long time) {
-        if (undoing || Patch.running()) return;
+        asking = false;
+        if (undoing || Patch.running()) {
+            poll();
+            return;
+        }
         undoing = true;
-        Patch.undo(getApplicationContext(), finished(time));
+        Context a = getApplicationContext();
+        Runnable end = finished(time);
+        // Zasady najpierw, bo cofnięcie łatki zabiera na końcu zgody Chłodnika.
+        Link.WORK.execute(() -> {
+            boolean ok = false;
+            try {
+                ok = Prevent.undoAll(a) & Engine.unrestrict(a);
+            } catch (RuntimeException e) {
+                android.util.Log.w("Chlodnik", "cofanie zasad", e);
+            }
+            clean = ok;
+            Patch.undo(a, end);
+        });
         poll();
     }
 
@@ -337,30 +339,30 @@ public class HealActivity extends Activity {
     }
 
     private void undoingView() {
-        clear(UNDOING, "Cofam łatkę");
-        card(0).addView(k.text("Przywracam poprzednie ustawienia. To potrwa chwilę.", 17, Ui.TEXT, false));
+        clear(UNDOING, "Cofam zmiany");
+        root.addView(k.text("Przywracam poprzednie ustawienia. To potrwa chwilę.", 18, Ui.DIM, false), k.gap(8));
     }
 
     private void undoneView(boolean all) {
-        clear(UNDONE, all ? "Łatka cofnięta" : "Nie cofnąłem wszystkiego");
-        LinearLayout c = card(all ? 0 : Ui.WARM);
+        clear(UNDONE, all ? "Wszystko cofnięte" : "Nie cofnąłem wszystkiego");
         if (all) {
-            c.addView(k.text("Ustawienia sprzed łatki wróciły", 20, Ui.TEXT, true));
-            c.addView(k.text("Zgody, które łatka dała Chłodnikowi, też zostały zabrane. Łatkę możesz nałożyć ponownie w każdej chwili.", 15, Ui.DIM, false), k.gap(6));
+            root.addView(k.text("Wróciły ustawienia sprzed leczenia.", 18, Ui.DIM, false), k.gap(8));
             root.addView(k.button("Zamknij", true, v -> finish()), k.gap(20));
-        } else {
-            long time = undone;
-            c.addView(k.text("Część zmian nadal działa", 20, Ui.TEXT, true));
-            c.addView(k.text(Link.ready ? "Cofnij łatkę jeszcze raz. Jeśli to nie pomoże, włącz na chwilę w Opcjach programisty „Wyłącz monitorowanie uprawnień”." : "Pełny dostęp nie działa. Wróć na ekran startowy, uruchom go i cofnij łatkę jeszcze raz.", 15, Ui.DIM, false), k.gap(6));
-            c.addView(k.button("Cofnij jeszcze raz", true, v -> undo(time)), k.gap(14));
+            return;
         }
+        long time = undone;
+        if (!Prevent.failed.isEmpty()) root.addView(k.text("Nie wróciło: " + String.join(", ", Prevent.failed) + ".", 18, Ui.WARM, false), k.gap(8));
+        root.addView(k.text(Link.ready ? "Spróbuj jeszcze raz. Jeśli to nie pomoże, włącz na chwilę w Opcjach programisty „Wyłącz monitorowanie uprawnień”."
+                : "Pełny dostęp jest wyłączony. Włącz go na ekranie głównym i cofnij jeszcze raz.", 18, Ui.DIM, false), k.gap(8));
+        root.addView(Link.ready ? k.button("Cofnij jeszcze raz", true, v -> undo(time)) : k.button("Zamknij", true, v -> finish()), k.gap(20));
     }
 
     // ---- drobiazgi ----
 
-    private LinearLayout card(int border) {
-        LinearLayout l = k.card(border);
-        root.addView(l, k.gap(14));
+    private LinearLayout part(String title) {
+        LinearLayout l = k.column();
+        l.addView(k.heading(title));
+        root.addView(l, k.gap(32));
         return l;
     }
 

@@ -39,7 +39,7 @@ public class CoolWidget extends AppWidgetProvider {
     private static RemoteViews view(Context c, String line) {
         double t = Engine.temp(c);
         boolean on = Cool.active(c);
-        if (line == null) line = on ? MainActivity.changed(Cool.steps(c)) ? "Chłodzenie trwa" : "Tylko mierzę" : t >= Diagnoser.WARM ? "Za ciepło" : "W normie";
+        if (line == null) line = on ? Cool.changed(c) ? "Chłodzenie trwa" : "Tylko mierzę" : t >= Diagnoser.WARM ? "Za ciepło" : "W normie";
         RemoteViews v = new RemoteViews(c.getPackageName(), R.layout.w_cool);
         v.setTextViewText(R.id.w_temp, Math.round(t) + "°");
         v.setTextColor(R.id.w_temp, Ui.heat(t));
@@ -53,7 +53,7 @@ public class CoolWidget extends AppWidgetProvider {
         v.setOnClickPendingIntent(R.id.w_button, on
                 ? PendingIntent.getBroadcast(c, 21, new Intent(c, Stop.class), KEEP)
                 : PendingIntent.getForegroundService(c, 20, new Intent(c, WatchService.class).putExtra("cool", true), KEEP));
-        PendingIntent open = PendingIntent.getActivity(c, 22, new Intent(c, MainActivity.class), KEEP);
+        PendingIntent open = PendingIntent.getActivity(c, 22, new Intent(c, HomeActivity.class), KEEP);
         v.setOnClickPendingIntent(R.id.w_temp, open);
         v.setOnClickPendingIntent(R.id.w_line, open);
         return v;

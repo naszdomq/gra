@@ -1,5 +1,6 @@
 package pl.maciek.chlodnik;
 
+import android.app.Activity;
 import android.content.Context;
 import android.content.res.ColorStateList;
 import android.graphics.Canvas;
@@ -9,11 +10,17 @@ import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
 import android.graphics.drawable.RippleDrawable;
+import android.text.SpannableStringBuilder;
+import android.text.Spanned;
+import android.text.style.ForegroundColorSpan;
+import android.text.style.RelativeSizeSpan;
 import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
 import android.widget.Button;
+import android.widget.ImageButton;
 import android.widget.LinearLayout;
+import android.widget.ScrollView;
 import android.widget.Switch;
 import android.widget.TextView;
 
@@ -24,7 +31,7 @@ import pl.maciek.chlodnik.core.Diagnoser;
 
 /** Klocki widoku: kolory, teksty, przyciski, karty i wykres. */
 final class Ui {
-    static final int BG = 0xFF1B1420, CARD = 0xFF2A2030, RAISED = 0xFF3A2D42, TEXT = 0xFFF7EEF2, DIM = 0xFFB9A8B4,
+    static final int BG = 0xFF1B1420, CARD = 0xFF2A2030, RAISED = 0xFF3A2D42, TEXT = 0xFFF7EEF2, DIM = 0xFFC8B8C3,
             PINK = 0xFFF26B8A, COLD = 0xFF8FD3C1, WARM = 0xFFF5B35C, HOT = 0xFFFF6B4A;
 
     interface OnSet { void set(boolean on); }
@@ -65,6 +72,7 @@ final class Ui {
         t.setText(s);
         t.setTextSize(sp);
         t.setTextColor(color);
+        t.setLineSpacing(0, 1.12f);
         if (bold) t.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
         return t;
     }
@@ -73,8 +81,8 @@ final class Ui {
         Button b = new Button(c);
         b.setText(s);
         b.setAllCaps(false);
-        b.setTextSize(16);
-        b.setMinHeight(dp(52));
+        b.setTextSize(18);
+        b.setMinHeight(dp(56));
         b.setGravity(Gravity.CENTER);
         b.setTextColor(main ? 0xFF2A0B15 : TEXT);
         b.setStateListAnimator(null);
@@ -83,18 +91,70 @@ final class Ui {
         return b;
     }
 
-    Switch toggle(String s, String key, boolean def, OnSet l) {
+    /** Przełącznik z opisem w jednym polu: większy cel dla palca i jedna wypowiedź TalkBacka. */
+    Switch toggle(String s, String why, boolean on, OnSet l) {
         Switch w = new Switch(c);
-        w.setText(s);
-        w.setTextSize(17);
+        SpannableStringBuilder t = new SpannableStringBuilder(s);
+        if (!why.isEmpty()) {
+            t.append("\n").append(why);
+            t.setSpan(new RelativeSizeSpan(0.84f), s.length(), t.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            t.setSpan(new ForegroundColorSpan(DIM), s.length(), t.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        }
+        w.setText(t);
+        w.setTextSize(18);
         w.setTextColor(TEXT);
-        w.setMinHeight(dp(48));
-        w.setChecked(Engine.prefs(c).getBoolean(key, def));
-        w.setOnCheckedChangeListener((v, on) -> {
-            Engine.prefs(c).edit().putBoolean(key, on).apply();
-            l.set(on);
-        });
+        w.setLineSpacing(0, 1.12f);
+        w.setSwitchPadding(dp(16));
+        w.setPadding(0, dp(14), 0, dp(14));
+        w.setMinHeight(dp(56));
+        w.setChecked(on);
+        w.setOnCheckedChangeListener((v, now) -> l.set(now));
         return w;
+    }
+
+    static void enable(View v, boolean on) {
+        v.setEnabled(on);
+        v.setAlpha(on ? 1 : 0.5f);
+    }
+
+    /** Tytuł ekranu ze strzałką wstecz. Gest i przycisk systemu działają tak samo. */
+    LinearLayout header(Activity a, String s) {
+        LinearLayout l = new LinearLayout(c);
+        l.setGravity(Gravity.CENTER_VERTICAL);
+        ImageButton b = new ImageButton(c);
+        b.setImageResource(R.drawable.ic_back);
+        b.setContentDescription("Wróć");
+        b.setBackground(ripple(null));
+        b.setOnClickListener(v -> a.finish());
+        b.setPaddingRelative(0, dp(12), dp(24), dp(12)); // strzałka równa się z tekstem niżej, a pole dotyku zostaje duże
+        l.addView(b, new LinearLayout.LayoutParams(dp(48), dp(48)));
+        TextView t = text(s, 28, TEXT, true);
+        t.setAccessibilityHeading(true);
+        l.addView(t, new LinearLayout.LayoutParams(0, -2, 1));
+        return l;
+    }
+
+    TextView heading(String s) {
+        TextView t = text(s, 20, TEXT, true);
+        t.setAccessibilityHeading(true);
+        return t;
+    }
+
+    View line() {
+        View v = new View(c);
+        v.setBackgroundColor(RAISED);
+        v.setLayoutParams(new LinearLayout.LayoutParams(-1, Math.max(1, dp(1))));
+        return v;
+    }
+
+    /** Przewijana strona, która omija paski systemu i wycięcie także przy rysowaniu od krawędzi do krawędzi. */
+    ScrollView page(LinearLayout content) {
+        ScrollView s = new ScrollView(c);
+        s.setFillViewport(true);
+        s.setFitsSystemWindows(true);
+        s.setBackgroundColor(BG);
+        s.addView(content);
+        return s;
     }
 
     /** Wiersz, który po stuknięciu rozwija szczegóły. */
@@ -109,27 +169,6 @@ final class Ui {
         t.setBackground(ripple(null));
         t.setOnClickListener(l);
         return t;
-    }
-
-    TextView tab(String s, int icon, View.OnClickListener l) {
-        TextView t = text(s, 12, DIM, true);
-        // Cztery zakładki muszą się zmieścić także przy bardzo dużej czcionce.
-        t.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 12 * Math.min(1.3f, c.getResources().getConfiguration().fontScale));
-        t.setGravity(Gravity.CENTER);
-        t.setSingleLine(true);
-        t.setMinHeight(dp(60));
-        t.setPadding(0, dp(8), 0, dp(8));
-        t.setCompoundDrawablesRelativeWithIntrinsicBounds(0, icon, 0, 0);
-        t.setCompoundDrawablePadding(dp(3));
-        t.setBackground(ripple(null));
-        t.setOnClickListener(l);
-        return t;
-    }
-
-    static void select(TextView tab, boolean on) {
-        tab.setSelected(on);
-        tab.setTextColor(on ? PINK : DIM);
-        tab.setCompoundDrawableTintList(ColorStateList.valueOf(on ? PINK : DIM));
     }
 
     private GradientDrawable shape(int color, int radius) {

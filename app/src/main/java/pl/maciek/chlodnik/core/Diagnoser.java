@@ -99,7 +99,7 @@ public final class Diagnoser {
         }
         if (out.isEmpty() && e.hot()) {
             Cause c = !e.measured
-                    ? new Cause(1, "Nie widzę jeszcze winnego", "Tu sprawdzam tylko podstawy. Zrób test 5 minut albo nagraj chwilę, w której telefon się grzeje.")
+                    ? new Cause(1, "Nie widzę jeszcze winnego", "Bez pełnego dostępu Android nie pokazuje mi pracy apek.")
                     : new Cause(1, "Żadna apka nie wygląda na winną",
                         "Procesor pracuje na " + Math.round(sum) + "% jednego rdzenia. Możliwe: słońce, etui, albo ciepło, które jeszcze nie zeszło. "
                         + "Jeśli to wraca bez powodu, sprawdź stan baterii w ustawieniach.");

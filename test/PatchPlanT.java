@@ -50,6 +50,23 @@ public class PatchPlanT {
     is(SLOW, app("a.b", 0, 200, 500, 0, 0), 10, "często używana, dużo tła: tylko rzadziej");
     is(null, app("a.b", 1, 5, 25, 0, 0), 48, "to samo zużycie w 48 h to mało");
 
+    // dokładny czas na ekranie w okresie statystyk
+    is(null, app("a.b", 0, 300, 200, 400, 900), 8, "ekran z tygodnia zasłania pracę w tle");
+    is(SLOW, with(app("a.b", 0, 300, 200, 400, 900), a -> a.fgMin = 0), 8, "ale w tym czasie nie była na ekranie, a jest często używana");
+    is(SLEEP, with(app("a.b", 0, 50, 200, 400, 900), a -> a.fgMin = 0), 8, "to samo, mało używana");
+    is(null, with(app("a.b", 0, 300, 100, 200, 900), a -> a.fgMin = 120), 8, "dokładny ekran tłumaczy zużycie");
+    is(null, with(app("a.b", 0, 200, 150, 200, 900), a -> a.fgMin = NAN), 10, "nieznany dokładny czas: jak dawniej");
+
+    // dziennik powodów
+    Map<String, String> why = new HashMap<>();
+    List<Step> done = PatchPlan.plan(Arrays.asList(app("a.sen", 40, 0, 5, 0, 0), app("a.nic", 2, 0, 0, 1, 0), with(app("a.moja", 90, 0, 0, 0, 0), a -> a.keep = true),
+        with(app("a.sys", 90, 0, 0, 0, 0), a -> { a.guarded = true; a.shield = "ważna"; })), 10, why);
+    ok(done.size() == 1 && done.get(0).any && !done.get(0).heavy && !why.containsKey("a.sen"), "krok mówi, czy są dowody");
+    ok(why.get("a.nic").equals("mało pracy w tle: na godzinę 0.1 min procesora, 0.0 min czuwania, 0.0 mAh, ostatnio używana 2 dni temu"), "powód: " + why.get("a.nic"));
+    ok(why.get("a.moja").equals("wybrana przez Ciebie") && why.get("a.sys").equals("ważna"), "powód ochrony");
+    why.clear(); PatchPlan.plan(Arrays.asList(app("a.nic", 0, 0, 9, 9, 9)), 0.4, why);
+    ok(why.get("a.nic").equals("za mało danych z baterii, ostatnio używana dziś"), "powód: " + why.get("a.nic"));
+
     // systemowe
     is(null, with(app("a.s", 90, 0, 20, 0, 0), a -> a.system = true), 10, "systemowa bez mocnego dowodu");
     is(SLOW, with(app("a.s", 90, 0, 300, 0, 0), a -> a.system = true), 10, "systemowa z mocnym dowodem");
@@ -88,6 +105,8 @@ public class PatchPlanT {
     many.add(app("z.idle", 300, 0, 0, 0, 0));
     List<Step> l = PatchPlan.plan(many, 10);
     ok(l.size() == 40, "limit 40");
+    why.clear(); PatchPlan.plan(many, 10, why);
+    ok(why.size() == 21 && why.get("p.0").contains("limit"), "ponad limit też ma powód");
     ok(l.get(0).pkg.equals("p.59") && l.get(39).pkg.equals("p.20"), "najmocniejsze dowody pierwsze");
     Collections.shuffle(many, new Random(1));
     List<Step> l2 = PatchPlan.plan(many, 10); boolean same = true;

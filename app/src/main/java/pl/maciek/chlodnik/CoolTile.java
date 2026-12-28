@@ -64,11 +64,6 @@ public class CoolTile extends TileService {
             Cool.stop(this, this::settle);
             return;
         }
-        if (MethodsActivity.measuring) { // w trakcie pomiaru chłodzenie i tak by nie ruszyło
-            pending = "Trwa pomiar";
-            show();
-            return;
-        }
         try {
             startForegroundService(new Intent(this, WatchService.class).putExtra("cool", true));
             pending = "Zaczynam…";
@@ -92,7 +87,7 @@ public class CoolTile extends TileService {
         t.setSubtitle(pending != null ? pending : deg);
         t.setState(on ? Tile.STATE_ACTIVE : Tile.STATE_INACTIVE);
         t.setContentDescription("Schłodź teraz, temperatura baterii " + deg);
-        t.setStateDescription(pending != null ? pending : on ? MainActivity.changed(Cool.steps(this)) ? "Chłodzenie trwa" : "Tylko mierzę" : "Wyłączone");
+        t.setStateDescription(pending != null ? pending : on ? Cool.changed(this) ? "Chłodzenie trwa" : "Tylko mierzę" : "Wyłączone");
         t.updateTile();
     }
 
@@ -104,7 +99,7 @@ public class CoolTile extends TileService {
     @SuppressLint("StartActivityAndCollapseDeprecated")
     @SuppressWarnings("deprecation")
     private void launch() {
-        Intent i = new Intent(this, MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        Intent i = new Intent(this, HomeActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
         try {
             if (Build.VERSION.SDK_INT >= 34) startActivityAndCollapse(PendingIntent.getActivity(this, 23, i, PendingIntent.FLAG_IMMUTABLE));
             else startActivityAndCollapse(i);

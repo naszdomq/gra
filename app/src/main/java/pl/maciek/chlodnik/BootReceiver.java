@@ -8,6 +8,7 @@ public class BootReceiver extends BroadcastReceiver {
     @Override
     public void onReceive(Context c, Intent i) {
         Context app = c.getApplicationContext();
+        Restore.upgrade(app);
         // Prawdziwy restart zdejmuje te dwie zmiany sam. Android 15 wysyła ten sygnał także po wymuszonym zatrzymaniu apki.
         if (Restore.p(app).getInt("boot", -1) != Tweaks.boots(app))
             Restore.p(app).edit().remove("t_cisza").remove("t_goraczka").commit();
@@ -20,6 +21,11 @@ public class BootReceiver extends BroadcastReceiver {
                 wait.finish();
             }
         });
-        if (Engine.prefs(c).getBoolean("watch", false) || Engine.prefs(c).getBoolean("saver", false)) WatchService.start(c);
+        CoolWidget.refresh(app); // stary widżet wskazuje ekran, którego już nie ma
+        if (Engine.prefs(c).getBoolean("watch", false)) try {
+            WatchService.start(c);
+        } catch (RuntimeException e) { // telefon może zabronić startu w tle
+            Engine.log(app, "Strażnik nie wystartował po uruchomieniu telefonu: " + e.getClass().getSimpleName());
+        }
     }
 }

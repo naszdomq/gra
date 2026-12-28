@@ -1,6 +1,7 @@
 """Wspólne narzędzia testów na emulatorze."""
 import os, re, subprocess, time
 P = 'pl.maciek.chlodnik'
+H = 'pl.test.hog'
 G = 'pl.test.hog.gra'
 prefix = ''
 
@@ -62,19 +63,39 @@ def tap(rx, tries=8, scroll=False, after=0.7):
     print('stuknięto', t, flush=True)
 
 
-def app(fresh=False):
-    """fresh = wyjdź najpierw na pulpit, żeby apka na nowo odczytała zgody."""
-    if fresh: sh('shell', 'input', 'keyevent', 'KEYCODE_HOME'); time.sleep(1)
-    sh('shell', 'am', 'start', '-W', '-n', P + '/.MainActivity')
-    find('^Winowajcy$')
+def texts(x=None): return [t for t, _ in nodes(x or ui()) if t]
+def back(): sh('shell', 'input', 'keyevent', 'BACK'); time.sleep(1)
+def resumed(): return sh('shell', 'dumpsys activity activities | grep -i ResumedActivity')
 
 
-def tab(name): tap(f'^{name}$')  # zakładka zawsze otwiera się od góry
+def home():
+    """Najpierw pulpit, żeby apka na nowo odczytała zgody. CLEAR_TOP zamyka ekrany otwarte nad głównym."""
+    sh('shell', 'input', 'keyevent', 'KEYCODE_HOME'); time.sleep(1)
+    sh('shell', 'am', 'start', '-W', '-f', '0x14000000', '-n', P + '/.HomeActivity'); time.sleep(1.5)
 
 
-def idle():
-    """Teraz: poczekaj, aż skończy się bieżąca praca."""
-    tab('Teraz'); find('^(Znajdź przyczynę|Sprawdź ponownie)$', tries=40)
+def heat(): home(); tap('^Co grzało$', tries=12, scroll=True); find('^Co pracuje teraz$', tries=12, scroll=True)
+def options(): home(); tap('^Ustawienia$', tries=12, scroll=True); find('^Pilnuj telefonu w tle', tries=12)
+
+
+def top():
+    """Przewija ekran na początek."""
+    for _ in range(4): sh('shell', 'input', 'swipe', '500', '700', '500', '1900', '150')
+    time.sleep(0.7)
+
+
+def report():
+    """Jeden przycisk: raport, schowek i okno udostępniania. Zwraca treść z pliku apki."""
+    sh('shell', 'su', '0', 'rm', '-f', f'/data/data/{P}/files/raport.txt')
+    home(); tap('^Wyślij raport$', tries=12, scroll=True)
+    wait(lambda: re.search(r'(?i)chooser|resolver', resumed()), 60, 'okno udostępniania'); shot('raport-okno')
+    back(); wait(lambda: P in resumed(), 15, 'powrót do apki')
+    find('^Raport skopiowany', tries=12, scroll=True); find('^Udostępnij jeszcze raz$', scroll=True); shot('raport-gotowy')
+    r = sh('shell', 'su', '0', 'cat', f'/data/data/{P}/files/raport.txt')
+    print(r, flush=True)
+    assert r.startswith('RAPORT CHŁODNIKA'), r[:300]
+    for part in ['== OCENA ==', '== DANE ==']: assert part in r, ('w raporcie brakuje', part)
+    return r
 
 
 def prefs(name='chlodnik'): return sh('shell', 'su', '0', 'cat', f'/data/data/{P}/shared_prefs/{name}.xml')
@@ -128,18 +149,15 @@ def module(): return 'chlodnik_modul' in sh('shell', 'ps -A')
 def adb_wifi(): return sh('shell', 'settings', 'get', 'global', 'adb_wifi_enabled').strip()
 
 
-def dim_on():
-    """Ściemnianie jest domyślnie wyłączone, a testy sprawdzają też jego cofanie."""
-    tab('Więcej'); tap('^Ściemniaj też ekran$', tries=15, scroll=True); assert 'name="dim" value="true"' in prefs(), prefs()
-
-
 def pair():
     sh('shell', 'svc', 'wifi', 'enable')
     wait(lambda: 'Wifi is connected' in sh('shell', 'cmd', 'wifi', 'status'), 60, 'Wi-Fi')
     sh('shell', 'settings', 'put', 'global', 'development_settings_enabled', '1')
 
-    # --- parowanie ---
-    app(); tab('Więcej'); shot('1-wiecej'); tap('^Połącz$', scroll=True, after=2); shot('2-opcje')
+    # --- parowanie przez kreator, od dowolnego kroku ---
+    home(); find('^(Ulecz telefon|Otwórz debugowanie)$', tries=15, scroll=True)
+    if 'Otwórz debugowanie' not in ui(): tap('^Ulecz telefon$')
+    shot('1-kreator'); tap('^Otwórz debugowanie$', tries=15, scroll=True, after=2); shot('2-opcje')
     tap('^Wireless debugging$', tries=14, scroll=True, after=2); shot('2b')
     if 'Pair device with pairing code' not in ui(): tap('^(Use wireless debugging|OFF|Off)$', after=2)
     if 'Always allow on this network' in ui(): tap('Always allow on this network'); tap('^(Allow|ALLOW)$', after=2)
@@ -152,64 +170,45 @@ def pair():
     wait(module, 60, 'moduł po parowaniu'); wait(lambda: adb_wifi() == '0', 30, 'wyłączenie debugowania'); shot('3d-po')
     sh('shell', 'cmd', 'statusbar', 'collapse')
     print('modul:', sh('shell', 'ps -A -o PID,USER,NAME,ARGS | grep chlodnik'), flush=True)
-    app(); tab('Więcej'); find('^Pełny dostęp działa$', tries=15); shot('4-polaczony')
-
-
-# --- tarcza i prawdziwy internet ---
-H = 'pl.test.hog'
-
-
-def probe(pkg):
-    """Uruchamia apkę testową w trybie sprawdzania internetu, bez grzania."""
-    sh('shell', 'am', 'start', '-W', '-n', pkg + '/pl.test.hog.Hog', '--ez', 'net', 'true')
-
-
-def hognet(pkg, n=2, fresh=15):
-    """'ok' albo 'fail', gdy n ostatnich, świeżych prób dało to samo. Inaczej None."""
-    now, got = float(sh('shell', 'date', '+%s').strip()), []
-    for l in sh('logcat', '-d', '-v', 'epoch', '-s', 'HOGNET:I').splitlines():
-        m = re.search(r'^\s*(\d+\.\d+)\s.*HOGNET\s*:\s*(ok|fail) (\S+)\s*$', l)
-        if m and m.group(3) == pkg and now - float(m.group(1)) <= fresh: got.append(m.group(2))
-    got = got[-n:]
-    return got[0] if len(got) == n and len(set(got)) == 1 else None
-
-
-def uid(pkg):
-    m = re.search(r'^package:%s uid:(\d+)' % re.escape(pkg), sh('shell', 'pm', 'list', 'packages', '-U', pkg), re.M)
-    return int(m.group(1)) if m else fail('nie znam uid: ' + pkg)
-
-
-def vpn_lines():
-    """Tylko działające teraz sieci VPN, bez historii."""
-    d = sh('shell', 'dumpsys', 'connectivity').partition('Current Networks:')[2].partition('Current network preferences')[0]
-    return [l.strip() for l in d.splitlines() if 'NetworkAgentInfo' in l and re.search(r'Transports: [A-Z_|]*VPN', l)]
-
-
-def in_vpn(pkg):
-    """Czy uid apki jest w zakresie działającego VPN-u."""
-    u = uid(pkg)
-    for l in vpn_lines():
-        if re.search(r'\bUid: %d\b' % u, l): return True
-        for part in re.findall(r'\bUids: <([^>]*)>', l):
-            if any(int(a) <= u <= int(b) for a, b in re.findall(r'(\d+)-(\d+)', part)): return True
-    return False
-
-
-def vpn_dump(name):
-    with open(f'wynik/{prefix}vpn-{name}.txt', 'w') as f:
-        f.write(sh('shell', 'dumpsys', 'vpn_management') + '\n--- connectivity ---\n' + '\n'.join(vpn_lines()) + '\n')
 
 
 def service(name): return bool(re.search(r'ServiceRecord\{[^}]*%s/\.%s\b' % (re.escape(P), name), sh('shell', 'dumpsys', 'activity', 'services', P)))
 
 
-def put_int(key, value, name='chlodnik'):
-    """Zmienia ustawienie zatrzymanej apki. Pisze do istniejącego pliku, więc właściciel i prawa zostają."""
+def autopilot(): return 'name="autopilot" value="true"' in prefs()
+
+
+def heal():
+    """Po połączeniu leczenie rusza samo, ale stukamy, gdyby czekało. Koniec to napis Gotowe i zapisane pilnowanie."""
+    end, last = time.time() + 300, 0
+    while time.time() < end:
+        x = ui()
+        t = texts(x)
+        if 'Gotowe' in t and autopilot(): return
+        if 'Nie dokończyłem' in t: fail('leczenie zakończone błędem: ' + ' | '.join(t))
+        if "isn't responding" in x: tap('^Wait$')
+        elif time.time() - last > 20:
+            for s, (x1, y1, x2, y2) in nodes(x):
+                if s == 'Ulecz telefon':
+                    sh('shell', 'input', 'tap', str((x1 + x2) // 2), str((y1 + y2) // 2)); last = time.time(); print('stuknięto', s, flush=True); break
+        time.sleep(1)
+    fail('leczenie nie skończyło się w 300 s')
+
+
+def hog():
+    """Grzałka uruchomiona i zostawiona w tle, jako ostatnio używana apka."""
+    sh('shell', 'am', 'start', '-W', '-n', H + '/.Hog'); time.sleep(3)
+    sh('shell', 'input', 'keyevent', 'KEYCODE_HOME'); time.sleep(2)
+
+
+def add_prefs(name, lines):
+    """Dopisuje ustawienia zatrzymanej apki. Plik dostaje właściciela katalogu, inaczej apka by go nie odczytała."""
     sh('shell', 'am', 'force-stop', P); time.sleep(1)
-    path, x = f'/data/data/{P}/shared_prefs/{name}.xml', prefs(name)
-    assert '</map>' in x, x
-    x = re.sub(r'\s*<int name="%s"[^>]*/>' % re.escape(key), '', x).replace('</map>', f'    <int name="{key}" value="{value}" />\n</map>')
-    with open('/tmp/prefs.xml', 'w') as f: f.write(x)
+    d = f'/data/data/{P}/shared_prefs'
+    x = prefs(name)
+    if '</map>' not in x: x = "<?xml version='1.0' encoding='utf-8' standalone='yes' ?>\n<map>\n</map>\n"
+    for l in lines: x = re.sub(r'\s*<\w+ name="%s"[^>]*/>' % re.escape(re.search(r'name="([^"]+)"', l).group(1)), '', x)
+    with open('/tmp/prefs.xml', 'w') as f: f.write(x.replace('</map>', '\n'.join(lines) + '\n</map>'))
     sh('push', '/tmp/prefs.xml', '/data/local/tmp/prefs.xml', check=True)
-    sh('shell', f"su 0 sh -c 'cat /data/local/tmp/prefs.xml > {path}; restorecon {path}'")
-    assert f'name="{key}" value="{value}"' in prefs(name), prefs(name)
+    sh('shell', f"su 0 sh -c 'cat /data/local/tmp/prefs.xml > {d}/{name}.xml; chown $(stat -c %u:%g {d}) {d}/{name}.xml; chmod 660 {d}/{name}.xml; chcon $(stat -c %C {d}) {d}/{name}.xml'")  # sam restorecon pomija dane apek
+    assert all(l in prefs(name) for l in lines), prefs(name)

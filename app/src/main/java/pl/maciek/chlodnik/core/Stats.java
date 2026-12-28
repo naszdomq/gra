@@ -31,6 +31,10 @@ public final class Stats {
     /** Time on battery since the last charge; 0 = unknown, so rates must not be computed. */
     public double hours;
     public double screenOnMin;
+    /** Usable-looking lines; few of them together with hours = 0 means an empty or cut dump. */
+    public int lines;
+    /** dumpsys gave up before the end, so the numbers are missing, not zero. */
+    public boolean timeout;
     public final Map<Integer, Uid> uids;
 
     private Stats(Map<Integer, Uid> m) { uids = m; }
@@ -47,6 +51,7 @@ public final class Stats {
     public static Stats parse(String s) {
         Map<Integer, Raw> raw = new LinkedHashMap<>();
         double batteryMs = -1, screenMs = -1;
+        int lines = 0;
         int n = s == null ? 0 : s.length();
         for (int a = 0; a < n; ) {
             int b = s.indexOf('\n', a);
@@ -63,6 +68,7 @@ public final class Stats {
             if (c2 < 0 || c2 + 2 >= to || s.charAt(c2 + 1) != 'l' || s.charAt(c2 + 2) != ',') continue;
             int uid = uid(s, c1 + 1, c2);
             if (uid < 0) continue;
+            lines++;
 
             List<String> f = split(s, c2 + 3, to); // f[0] = type, f[1..] = values
             String type = f.get(0);
@@ -87,7 +93,10 @@ public final class Stats {
             }
             if (read(type, f, r)) raw.put(uid, r);
         }
-        return finish(raw, batteryMs, screenMs);
+        Stats st = finish(raw, batteryMs, screenMs);
+        st.lines = lines;
+        st.timeout = s != null && s.contains("DUMP TIMEOUT");
+        return st;
     }
 
     /** Returns false when the line carried nothing usable. */

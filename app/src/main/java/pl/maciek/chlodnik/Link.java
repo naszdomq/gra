@@ -144,7 +144,7 @@ final class Link {
         Context app = c.getApplicationContext();
         WORK.execute(() -> {
             long now = android.os.SystemClock.elapsedRealtime();
-            if (ping(app) && !MethodsActivity.measuring) Tweaks.reapply(app);
+            if (ping(app)) Tweaks.reapply(app);
             if (!ping(app) && paired(app) && canSwitch(app) && (lastAuto == 0 || now - lastAuto > 120_000)
                     && !net(app).isEmpty() && net(app).equals(p(app).getString("net", ""))) {
                 lastAuto = now;

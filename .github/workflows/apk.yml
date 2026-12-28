@@ -26,11 +26,13 @@ jobs:
           set -o pipefail
           rm -rf wynik && mkdir wynik
           {
-            javac -encoding UTF-8 -d "$RUNNER_TEMP/t" app/src/main/java/pl/maciek/chlodnik/core/*.java test/T.java test/ThermalT.java test/PatchPlanT.java test/StatsT.java &&
+            javac -encoding UTF-8 -d "$RUNNER_TEMP/t" app/src/main/java/pl/maciek/chlodnik/core/*.java test/T.java test/ThermalT.java test/PatchPlanT.java test/StatsT.java test/PreventT.java test/HealthT.java &&
             java -cp "$RUNNER_TEMP/t" T &&
             java -cp "$RUNNER_TEMP/t" ThermalT &&
             java -cp "$RUNNER_TEMP/t" PatchPlanT &&
-            java -cp "$RUNNER_TEMP/t" StatsT
+            java -cp "$RUNNER_TEMP/t" StatsT &&
+            java -cp "$RUNNER_TEMP/t" PreventT &&
+            java -cp "$RUNNER_TEMP/t" HealthT
           } 2>&1 | tee wynik/budowa.txt
       - name: Budowa
         run: |
@@ -52,7 +54,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        name: [lte, full, metody, tarcza, latka]
+        name: [lte, full, latka]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
@@ -65,7 +67,7 @@ jobs:
       - name: Test na emulatorze
         uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: 35
+          api-level: ${{ matrix.name == 'latka' && 36 || 35 }}
           target: google_apis
           arch: x86_64
           profile: pixel_6
@@ -95,7 +97,7 @@ jobs:
           RUN: ${{ github.run_number }}
         run: |
           nowy="$RUNNER_TEMP/nowy"; mkdir -p "$nowy" "$RUNNER_TEMP/czesci"
-          for c in build lte full metody tarcza latka; do
+          for c in build lte full latka; do
             d="$RUNNER_TEMP/czesci/wynik-$c"
             [ -d "$d" ] || continue
             (cd "$d" && find . -type f -printf '%P\n') | while IFS= read -r f; do

@@ -21,6 +21,7 @@ import java.util.function.Consumer;
 
 import pl.maciek.chlodnik.core.Detective;
 import pl.maciek.chlodnik.core.Diagnoser;
+import pl.maciek.chlodnik.core.Health;
 
 /**
  * Czarna skrzynka: mały wpis przy zmianie stanu baterii, najwyżej raz na minutę. Sama nie budzi telefonu.
@@ -31,6 +32,9 @@ final class BlackBox {
     private static long lastT, lastBytes, ticksT;
     private static Map<String, long[]> ticks = new HashMap<>();
     private static final List<Detective.Row> RECENT = new ArrayList<>();
+
+    /** Ostatnie wpisy z tego uruchomienia, od najstarszego. Tylko wątek Link.WORK. */
+    static List<Detective.Row> recent() { return new ArrayList<>(RECENT); }
 
     private static File file(Context c) { return new File(c.getFilesDir(), "zapis.csv"); }
 
@@ -49,6 +53,9 @@ final class BlackBox {
         r.mobile = e.mobile;
         r.signal = e.signal;
         r.bright = e.brightness;
+        r.level = c.getSystemService(android.os.BatteryManager.class).getIntProperty(android.os.BatteryManager.BATTERY_PROPERTY_CAPACITY);
+        if (r.level < 0 || r.level > 100) r.level = -1;
+        r.net = net(c, r);
         long bytes = TrafficStats.getTotalRxBytes() + TrafficStats.getTotalTxBytes();
         if (lastT > 0 && bytes >= lastBytes && now > lastT) r.mbMin = (bytes - lastBytes) / 1048576.0 / ((now - lastT) / 60_000.0);
         String fg = r.screen ? Usage.foreground(c) : null;
@@ -63,6 +70,22 @@ final class BlackBox {
         RECENT.add(r);
         while (RECENT.size() > 20) RECENT.remove(0);
         return Detective.willReach(RECENT, 43, 8);
+    }
+
+    private static long netT;
+    private static String cell = "";
+
+    /** O rodzaj sieci komórkowej pytamy tylko ciepły telefon i najwyżej co 5 minut, żeby nie dokładać mu pracy. */
+    private static String net(Context c, Detective.Row r) {
+        if (!r.mobile) return Link.onWifi(c) ? "Wi-Fi" : "";
+        if (!Link.ready || r.temp < 37) return "";
+        if (r.t - netT > 5 * 60_000L || r.t < netT) try {
+            netT = r.t;
+            cell = Health.radio(Link.call(c, 8000, "dump", "telephony.registry")).net;
+        } catch (Exception e) {
+            cell = "";
+        }
+        return cell;
     }
 
     /** Zużycie procesora od poprzedniego wpisu: bez czekania, z liczników systemu. */
@@ -127,6 +150,8 @@ final class BlackBox {
         }
         t.renameTo(file(c));
     }
+
+    static List<Detective.Row> rows(Context c) { return read(c); }
 
     static Detective.Report report(Context c) {
         Detective.Report r = Detective.analyze(read(c), System.currentTimeMillis(), p -> Engine.label(c, p));

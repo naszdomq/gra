@@ -17,6 +17,9 @@ public final class Detective {
         public boolean screen, charging, wireless, mobile;
         public int signal = -1, bright = -1;
         public String app = "";
+        /** Rodzaj sieci (LTE, 5G, Wi-Fi), pusty = nieznany; poziom baterii w %, -1 = nieznany. */
+        public String net = "";
+        public int level = -1;
         /** pkg lub nazwa procesu -> % rdzenia od poprzedniego wpisu */
         public Map<String, Double> cpu = new HashMap<>();
 
@@ -26,7 +29,7 @@ public final class Detective {
              .append(screen ? 1 : 0).append(charging ? 1 : 0).append(wireless ? 1 : 0).append(mobile ? 1 : 0).append(';')
              .append(signal).append(';').append(bright).append(';').append(app).append(';');
             for (Map.Entry<String, Double> e : cpu.entrySet()) s.append(e.getKey().replaceAll("[;=,\n]", " ")).append('=').append(Math.round(e.getValue())).append(',');
-            return s.toString();
+            return s.append(';').append(net).append(';').append(level).toString();
         }
 
         public static Row parse(String l) {
@@ -47,6 +50,10 @@ public final class Detective {
                 for (String x : p[8].split(",")) {
                     int i = x.lastIndexOf('=');
                     if (i > 0) r.cpu.put(x.substring(0, i), Double.parseDouble(x.substring(i + 1)));
+                }
+                if (p.length > 10) { // starsze wpisy kończą się na procesorze
+                    r.net = p[9];
+                    r.level = Integer.parseInt(p[10]);
                 }
                 return r;
             } catch (RuntimeException e) {

@@ -1,0 +1,68 @@
+import pl.maciek.chlodnik.core.*;
+import java.util.*;
+
+public class PreventT {
+  static int bad = 0;
+  static void ok(boolean b, String m) { System.out.println((b ? "OK   " : "FAIL ") + m); if (!b) bad++; }
+  static final long M = 60_000;
+
+  static Detective.Row row(double min, String app, Object... cpu) {
+    var r = new Detective.Row(); r.t = 1_000_000 + (long) (min * M); r.app = app;
+    for (int i = 0; i < cpu.length; i += 2) r.cpu.put((String) cpu[i], ((Number) cpu[i + 1]).doubleValue());
+    return r;
+  }
+  /** Od początku co 30 s; zwraca minutę ostrzeżenia albo -1. */
+  static double run(Charge c, double from, double min, double t0, double slope, double watts, boolean screen) {
+    for (double m = 0; m <= min; m += 0.5) if (c.step((long) ((from + m) * M), true, screen, Math.round((t0 + slope * m) * 10) / 10.0, watts) >= 0) return m;
+    return -1;
+  }
+
+  public static void main(String[] x) {
+    // --- typy sieci ---
+    String play = "GPRS|EDGE|UMTS|HSDPA|HSUPA|HSPA|LTE|HSPA+|GSM|LTE_CA|NR";
+    long m = NetTypes.parse(play + "\n"), w = NetTypes.withoutNr(m);
+    ok(NetTypes.parse("GPRS|EDGE|UMTS|HSDPA|HSUPA|HSPA|HSPA+|GSM") == 50055, "zgodne z wartością z emulatora: 50055");
+    ok(m == (50055 | 1 << 12 | 1 << 18 | 1 << 19), "nazwy na bity");
+    ok(w == (m ^ 1 << 19) && w == NetTypes.parse(play.replace("|NR", "")), "znika tylko 5G");
+    ok(NetTypes.bits(NetTypes.LTE).equals("1000000000000") && Long.parseLong(NetTypes.bits(m), 2) == m, "zapis dwójkowy");
+    ok(NetTypes.withoutNr(w) == w, "bez 5G nic się nie zmienia");
+    for (String s : new String[]{null, "", " ", "UNKNOWN", "GSM|LTE|NB_IOT_NTN", "GSM|LTE|", "|GSM", "GSM|GSM", "gsm|lte", "GSM | LTE", "GSM|LTE\nWarning: x",
+        "No valid subscription found.", "java.lang.SecurityException: denied", "906119"}) ok(NetTypes.parse(s) == -1, "odrzucone: " + s);
+    ok(NetTypes.withoutNr(NetTypes.parse("NR")) == -1 && NetTypes.withoutNr(NetTypes.parse("LTE|NR")) == -1 && NetTypes.withoutNr(NetTypes.parse("GSM|UMTS|NR")) == -1 && NetTypes.withoutNr(-1) == -1, "bez LTE albo bez 2G i 3G nie ruszamy");
+    ok(NetTypes.safeBits(NetTypes.bits(m)) && NetTypes.safeBits(NetTypes.bits(w)), "moduł przyjmuje starą i nową wartość");
+    for (String b : new String[]{"", "0", "1000000000000", "10000000000000000000", "1".repeat(21), "12", "1;reboot", "-1"}) ok(!NetTypes.safeBits(b), "moduł odrzuca: " + b);
+
+    // --- ładowanie ---
+    ok(run(new Charge(false), 0, 30, 32, 0.4, 20, true) == 5, "szybkie ładowanie i 0,4° na minutę: ostrzeżenie w 5. minucie, przy 34°");
+    ok(run(new Charge(false), 0, 30, 29, 0.05, 20, true) < 0, "wolny wzrost: cisza");
+    ok(run(new Charge(false), 0, 30, 32, 0.4, 3, true) < 0, "słaby prąd: cisza");
+    ok(run(new Charge(false), 0, 30, 32, 0.4, Double.NaN, true) < 0, "nieznany prąd: cisza");
+    ok(run(new Charge(false), 0, 30, 32, 0.4, 20, false) < 0, "zgaszony ekran: cisza");
+    ok(run(new Charge(false), 0, 30, 38.2, 0.4, 20, true) < 0, "już gorący: od tego są inne ostrzeżenia");
+    ok(run(new Charge(false), 0, 30, 36, -0.1, 20, true) < 0, "stygnie: cisza");
+    var c = new Charge(false);
+    ok(run(c, 0, 10, 32, 0.4, 20, true) > 0 && c.told && run(c, 11, 10, 32, 0.4, 20, true) < 0, "raz na ładowanie");
+    c.step(22 * M, false, true, 30, 0);
+    ok(run(c, 23, 10, 32, 0.4, 20, true) < 0, "kabel poruszony na minutę: to samo ładowanie");
+    c.step(40 * M, false, true, 30, 0); c.step(44 * M, false, true, 30, 0);
+    ok(run(c, 46, 10, 32, 0.4, 20, true) > 0, "nowe ładowanie: wolno ostrzec znowu");
+    ok(run(new Charge(true), 0, 10, 32, 0.4, 20, true) < 0, "po śmierci procesu pamięta, że już ostrzegł");
+    ok(new Charge(false).step(0, true, true, 37.9, 30) < 0, "jeden odczyt to nie trend");
+
+    // --- zrywy ---
+    var l = new ArrayList<>(List.of(row(0, "chrome"), row(2, "chrome", "fb", 60, "chrome", 90), row(4, "", "fb", 40), row(6, "", "fb", 50, "sys", 30)));
+    var h = Runaway.find(l);
+    ok(h.size() == 1 && h.get(0).name.equals("fb") && Math.abs(h.get(0).cpu - 50) < 1e-9 && Math.abs(h.get(0).minutes - 6) < 1e-9, "zryw: średnia i czas");
+    ok(Runaway.find(l.subList(0, 3)).isEmpty(), "dwa wpisy to za mało");
+    ok(Runaway.find(List.of(row(0, ""), row(1, "", "fb", 90), row(2, "", "fb", 90), row(3, "", "fb", 90))).isEmpty(), "trzy minuty to za mało");
+    ok(Runaway.find(List.of(row(0, ""), row(2, "", "fb", 90), row(4, "", "fb", 10), row(6, "", "fb", 90), row(8, "", "fb", 90))).isEmpty(), "przerwa kasuje zryw");
+    ok(Runaway.find(List.of(row(0, ""), row(2, "", "fb", 90), row(4, "", "fb", 90), row(6, "", "fb", 90), row(8, ""))).isEmpty(), "zakończony zryw się nie liczy");
+    ok(Runaway.find(List.of(row(0, ""), row(2, "", "fb", 90), row(4, "fb", "fb", 90), row(6, "", "fb", 90), row(8, "", "fb", 90))).isEmpty(), "była na ekranie: to używanie, nie zryw");
+    h = Runaway.find(List.of(row(0, ""), row(2, "", "a", 30, "b", 80), row(4, "", "a", 30, "b", 80), row(6, "", "a", 30, "b", 80)));
+    ok(h.size() == 2 && h.get(0).name.equals("b"), "najmocniejszy pierwszy");
+    ok(Runaway.find(List.of()).isEmpty() && Runaway.find(List.of(row(0, "", "a", 99))).isEmpty(), "pusto i jeden wpis");
+    ok(Runaway.find(List.of(row(5, ""), row(4, "", "a", 99), row(3, "", "a", 99), row(2, "", "a", 99))).isEmpty(), "cofnięty zegar nie tworzy zrywu");
+    System.out.println(bad == 0 ? "WSZYSTKO OK" : "BLEDY: " + bad);
+    if (bad > 0) System.exit(1);
+  }
+}

@@ -20,26 +20,19 @@ final class Restore {
         return Settings.System.getInt(c.getContentResolver(), Settings.System.SCREEN_BRIGHTNESS, -1);
     }
 
-    /** Ustawia jasność na ułamek tej sprzed gry. Nigdy nie rozjaśnia i nie walczy z użytkownikiem. */
-    static synchronized void dim(Context c, double factor) {
-        if (!Settings.System.canWrite(c) || !Engine.prefs(c).getBoolean("dim", false)) return;
-        SharedPreferences p = p(c);
-        ContentResolver r = c.getContentResolver();
-        int now = brightness(c);
-        if (now <= 0 || p.getBoolean("hands", false)) return;
-        if (!p.contains("b")) p.edit().putInt("b", now).putInt("ours", now)
-                .putInt("mode", Settings.System.getInt(r, Settings.System.SCREEN_BRIGHTNESS_MODE, 0)).commit();
-        else if (Math.abs(now - p.getInt("ours", now)) > 2 && Settings.System.getInt(r, Settings.System.SCREEN_BRIGHTNESS_MODE, 0) == 0) {
-            p.edit().putBoolean("hands", true).commit(); // użytkownik sam zmienił jasność
-            return;
-        }
-        int base = p.getInt("b", now), v = Math.max(Math.min(base, maxBrightness() / 12), (int) Math.round(base * factor));
-        p.edit().putInt("ours", v).commit();
-        Settings.System.putInt(r, Settings.System.SCREEN_BRIGHTNESS_MODE, 0);
-        Settings.System.putInt(r, Settings.System.SCREEN_BRIGHTNESS, v);
+    /** Raz po aktualizacji z wersji 7: znikają opcje bez ekranu, a ich zmiany cofnie all(). */
+    static synchronized void upgrade(Context c) {
+        SharedPreferences s = Engine.prefs(c);
+        if (s.getInt("schema", 0) >= 8) return;
+        SharedPreferences.Editor e = s.edit().putInt("schema", 8);
+        for (String k : new String[]{"dim", "strong", "game", "test", "shield_game", "was_shield_game", "shield_sleep", "sleep_after_s", "vpn_no", "keep_ukryty", "keep_dane"}) e.remove(k);
+        if (!Patch.applied(c)) e.remove("keep_skany");
+        e.commit();
+        // Nie ma już osobnego przełącznika skanowania, więc odtąd cofa je łatka.
+        c.getSharedPreferences("latka", Context.MODE_PRIVATE).edit().remove("skany_user").commit();
     }
 
-    /** Wołać z wątku roboczego. */
+    /** Wołać z wątku roboczego. Jasność, limit klatek i 60 Hz zmieniała tylko wersja 7, tu już tylko wracają. */
     static synchronized void all(Context c) {
         SharedPreferences p = p(c);
         if (p.contains("b") && Settings.System.canWrite(c)) {
@@ -48,7 +41,14 @@ final class Restore {
             Settings.System.putInt(r, Settings.System.SCREEN_BRIGHTNESS_MODE, p.getInt("mode", 0));
             p.edit().remove("b").remove("ours").remove("mode").remove("hands").commit();
         }
-        rest(c);
+        if (p.contains("sync")) {
+            ContentResolver.setMasterSyncAutomatically(true);
+            p.edit().remove("sync").commit();
+        }
+        if (Engine.prefs(c).getBoolean("saver", false)) try { Engine.saverOff(c); } catch (Exception ignored) { }
+        Tweaks.release(c);
+        if (p.contains("idle")) idle(c);
+        if (p.contains("hz")) hz(c);
         String g = p.getString("game", null);
         if (g != null && Link.ping(c)) try {
             Link.call(c, 15_000, "gamereset", g);
@@ -58,17 +58,6 @@ final class Restore {
 
     /** Cofa zmiany, o ile nie trwa chłodzenie ani gra. */
     static void guarded(Context c) { if (!Cool.active(c) && !RecordService.running && pending(c)) all(c); }
-
-    /** Wszystko poza jasnością i grą. */
-    static synchronized void rest(Context c) {
-        if (p(c).contains("sync")) {
-            ContentResolver.setMasterSyncAutomatically(true);
-            p(c).edit().remove("sync").commit();
-        }
-        Tweaks.release(c);
-        if (p(c).contains("idle")) idle(c);
-        if (p(c).contains("hz")) hz(c);
-    }
 
     static void idle(Context c) {
         if (Link.ping(c)) try {
@@ -87,6 +76,7 @@ final class Restore {
 
     static boolean pending(Context c) {
         SharedPreferences p = p(c);
-        return p.contains("b") || p.contains("game") || p.contains("sync") || p.contains("idle") || p.contains("hz") || Tweaks.pending(c);
+        return p.contains("b") || p.contains("game") || p.contains("sync") || p.contains("idle") || p.contains("hz")
+                || Engine.prefs(c).getBoolean("saver", false) || Tweaks.pending(c);
     }
 }

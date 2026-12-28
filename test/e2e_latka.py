@@ -1,4 +1,4 @@
-"""Test łatki: kreator bez Wi-Fi, leczenie po sparowaniu, trwałość zmian i pełne cofnięcie."""
+"""Test łatki: kreator bez Wi-Fi, leczenie po sparowaniu, trwałość zmian i pełne cofnięcie w Ustawieniach."""
 import re, time
 import lib
 from lib import *
@@ -19,10 +19,7 @@ def g(key): return sh('shell', 'settings', 'get', 'global', key).strip()
 def settings(): return [g(k) for k in SET]
 def restricted(): return sorted(set(re.findall(r'^[\w.]+$', sh('shell', 'cmd', 'appops', 'query-op', BG, 'ignore').replace('No operations.', ''), re.M)))
 def listed(): return bool(re.search(r'\b%s\b' % re.escape(P), sh('shell', 'dumpsys', 'deviceidle', 'whitelist')))
-def autopilot(): return 'name="autopilot" value="true"' in prefs()
 def state(): return {'ustawienia': settings(), 'zgody': [op(P, o) for o in OWN], 'bateria': listed(), 'w tle': restricted(), 'autopilot': autopilot()}
-def texts(x=None): return [t for t, _ in nodes(x or ui()) if t]
-def home(): sh('shell', 'input', 'keyevent', 'KEYCODE_HOME'); time.sleep(1); sh('shell', 'am', 'start', '-W', '-f', '0x14000000', '-n', P + '/.HomeActivity'); time.sleep(1.5)
 def pid(): return sh('shell', 'pidof', H).strip()
 
 
@@ -36,11 +33,6 @@ def burn(sec=5):
     """Takty procesora zużyte przez grzałkę (pełny rdzeń to 100 na sekundę). 0, gdy jej nie ma."""
     a = ticks(); time.sleep(sec); b = ticks()
     return b[1] - (a[1] if a[0] == b[0] else 0) if b[0] else 0
-
-
-def hog():
-    sh('shell', 'am', 'start', '-W', '-n', H + '/.Hog'); time.sleep(3)
-    sh('shell', 'input', 'keyevent', 'KEYCODE_HOME'); time.sleep(2)
 
 
 def critical():
@@ -62,23 +54,6 @@ def patched(crit, when):
     assert not bad, (when, 'ograniczone ważne apki', bad)
 
 
-def heal():
-    """Leczenie rusza samo albo po stuknięciu. Koniec to napis Gotowe i zapisany autopilot."""
-    end, last = time.time() + 240, 0
-    while time.time() < end:
-        x = ui()
-        t = texts(x)
-        if any(re.search(r'^Gotowe\b', s) for s in t) and autopilot(): return
-        if 'Nie dokończyłem' in t: fail('leczenie zakończone błędem: ' + ' | '.join(t))
-        if "isn't responding" in x: tap('^Wait$')
-        elif time.time() - last > 20:
-            for s, (x1, y1, x2, y2) in nodes(x):
-                if re.search(HEAL, s):
-                    sh('shell', 'input', 'tap', str((x1 + x2) // 2), str((y1 + y2) // 2)); last = time.time(); print('stuknięto', s, flush=True); break
-        time.sleep(1)
-    fail('leczenie nie skończyło się w 240 s')
-
-
 def diag():
     print('=== DIAGNOSTYKA ===', flush=True)
     for name, f in [('ekran', texts), ('stan', state), ('grzałka', lambda: (pid(), burn(2), op(H, BG))), ('moduł', module), ('ustawienia apki', prefs),
@@ -98,9 +73,10 @@ def run():
 
     # --- kreator bez Wi-Fi ---
     home(); find(HEAL, tries=20); shot('1-start')
-    b = [t for t in texts() if re.search(HEAL, t)]
-    assert len(b) == 1, ('przycisków Ulecz telefon', len(b), texts())
-    tap(HEAL, after=2); shot('2-kreator-bez-wifi'); print('kreator bez Wi-Fi:', texts(), flush=True); no_crash()
+    assert len([t for t in texts() if re.search(HEAL, t)]) == 1, texts()
+    tap(HEAL, after=2); find('^Połącz się z Wi-Fi$'); shot('2-kreator-bez-wifi'); print('kreator bez Wi-Fi:', texts(), flush=True)
+    back(); find(HEAL)  # wstecz wraca na początek, a nie zamyka apki
+    tap(HEAL); no_crash()
 
     crit = critical(); before = state(); hog_before = op(H, BG)
     print('ważne apki:', crit, '| przed:', before, flush=True)
@@ -113,7 +89,7 @@ def run():
     if op(H, BG) != 'ignore':
         hog(); hot = burn(); print('grzałka przed leczeniem, takty w 5 s:', hot, flush=True)
         assert hot > 100, ('grzałka nie grzeje, test nic by nie sprawdził', hot, pid())
-    home(); shot('3-przed-leczeniem'); heal(); shot('4-gotowe'); print('wynik:', texts(), flush=True)
+    home(); shot('4-leczenie'); heal(); shot('5-gotowe'); print('wynik:', texts(), flush=True)
     patched(crit, 'po leczeniu:')
     cold = burn(); print('grzałka po leczeniu, takty w 5 s:', cold, 'pid:', pid(), flush=True)
     assert cold < 25, ('grzałka nadal grzeje', cold)
@@ -123,10 +99,10 @@ def run():
     sh('shell', 'am', 'force-stop', P); time.sleep(5); patched(crit, 'po zatrzymaniu apki:')
 
     # --- cofnięcie ---
-    home(); tap('(?i)^Cofnij łatkę$', tries=15, scroll=True, after=1.5); shot('5-potwierdzenie')
+    options(); shot('6-ustawienia'); tap('^Cofnij wszystkie zmiany$', tries=25, scroll=True, after=1.5); shot('7-potwierdzenie')
     x = ui(); t = texts(x); print('potwierdzenie:', t, flush=True)
-    assert any(re.search(r'(?i)^(anuluj|nie|zostaw)$', s) for s in t), ('brak pytania o potwierdzenie', t)
-    yes = [b for s, b in nodes(x) if re.search(r'(?i)^(cofnij( łatkę| wszystko)?|tak\b.*|ok)$', s)]
+    assert any(re.search(r'(?i)^zostaw$', s) for s in t), ('brak pytania o potwierdzenie', t)
+    yes = [b for s, b in nodes(x) if re.search(r'(?i)^cofnij$', s)]
     assert yes, ('brak przycisku potwierdzenia', t)
     x1, y1, x2, y2 = yes[-1]  # przyciski okienka są pod tytułem i treścią
     sh('shell', 'input', 'tap', str((x1 + x2) // 2), str((y1 + y2) // 2))
@@ -134,7 +110,7 @@ def run():
         # Zgoda "allow" i brak wpisu znaczą dla pracy w tle to samo, a grzałki nie ma już na liście ograniczonych.
         s = state()
         return all(s[k] == before[k] for k in ['ustawienia', 'w tle', 'bateria', 'autopilot']) and 'allow' not in s['zgody'] and op(H, BG) != 'ignore'
-    wait(restored, 90, 'przywrócenie wartości sprzed łatki'); shot('6-cofniete'); print('po cofnięciu:', state(), flush=True)
+    wait(restored, 90, 'przywrócenie wartości sprzed łatki'); find('^Wszystko cofnięte$', tries=30); shot('8-cofniete'); print('po cofnięciu:', state(), flush=True)
     no_crash()
     print('TEST ZALICZONY')
 

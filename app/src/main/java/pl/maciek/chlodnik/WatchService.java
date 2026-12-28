@@ -41,7 +41,7 @@ public class WatchService extends Service {
             ui.removeCallbacks(this);
             if (!Cool.active(WatchService.this)) {
                 // Strażnik wyłączony, a usługa żyła tylko na czas chłodzenia.
-                if (started && !starting && !Engine.prefs(WatchService.this).getBoolean("watch", false) && !Engine.prefs(WatchService.this).getBoolean("saver", false)) stopSelf();
+                if (started && !starting && !Engine.prefs(WatchService.this).getBoolean("watch", false)) stopSelf();
                 return;
             }
             Link.WORK.execute(() -> Cool.tick(WatchService.this));
@@ -51,7 +51,6 @@ public class WatchService extends Service {
 
     private final BroadcastReceiver battery = new BroadcastReceiver() {
         @Override public void onReceive(Context c, Intent i) {
-            if (i.getIntExtra(BatteryManager.EXTRA_PLUGGED, 0) != 0) Shield.drop(c, "sen");
             onTemp(i.getIntExtra(BatteryManager.EXTRA_TEMPERATURE, 0) / 10.0);
         }
     };
@@ -61,24 +60,12 @@ public class WatchService extends Service {
 
     private final ConnectivityManager.NetworkCallback wifi = new ConnectivityManager.NetworkCallback() {
         @Override public void onLinkPropertiesChanged(Network n, LinkProperties l) {
-            if (!Link.ready) Link.auto(WatchService.this, null);
+            if (!Link.ready) Link.auto(WatchService.this, () -> Link.WORK.execute(() -> Prevent.resume(WatchService.this)));
         }
     };
 
-    /** Cisza przy zgaszonym ekranie. Bez budzenia telefonu: liczy się czas, gdy i tak nie śpi. */
-    private final Runnable sleep = () -> {
-        if (getSystemService(PowerManager.class).isInteractive() || !Engine.prefs(this).getBoolean("shield_sleep", false)) return;
-        if (!getSystemService(android.os.BatteryManager.class).isCharging()) Shield.raise(this, "sen");
-    };
     private final BroadcastReceiver screen = new BroadcastReceiver() {
-        @Override public void onReceive(Context c, Intent i) {
-            ui.removeCallbacks(sleep);
-            if (Intent.ACTION_SCREEN_OFF.equals(i.getAction())) ui.postDelayed(sleep, Engine.prefs(c).getInt("sleep_after_s", 300) * 1000L);
-            else {
-                Shield.drop(c, "sen");
-                ui.postDelayed(play, 4000);
-            }
-        }
+        @Override public void onReceive(Context c, Intent i) { ui.postDelayed(play, 4000); }
     };
 
     /** Gra uruchomiona zwykłą ikoną też dostaje tryb gry. */
@@ -115,7 +102,7 @@ public class WatchService extends Service {
     @Override
     public void onCreate() {
         NotificationManager nm = getSystemService(NotificationManager.class);
-        NotificationChannel quiet = new NotificationChannel("watch", "Strażnik temperatury", NotificationManager.IMPORTANCE_MIN);
+        NotificationChannel quiet = new NotificationChannel("watch", "Pilnowanie telefonu", NotificationManager.IMPORTANCE_MIN);
         nm.createNotificationChannel(quiet);
         nm.createNotificationChannel(new NotificationChannel("alert", "Przegrzanie", NotificationManager.IMPORTANCE_DEFAULT));
         try {
@@ -125,10 +112,9 @@ public class WatchService extends Service {
         }
         getSystemService(PowerManager.class).addThermalStatusListener(getMainExecutor(), thermal);
         Link.refresh(this, () -> shown = Integer.MIN_VALUE);
+        Link.WORK.execute(() -> Prevent.resume(this)); // gdyby apka zginęła w połowie zmiany
         registerReceiver(battery, new IntentFilter(Intent.ACTION_BATTERY_CHANGED));
-        IntentFilter f = new IntentFilter(Intent.ACTION_SCREEN_OFF);
-        f.addAction(Intent.ACTION_SCREEN_ON);
-        registerReceiver(screen, f);
+        registerReceiver(screen, new IntentFilter(Intent.ACTION_SCREEN_ON));
         // Po restarcie telefonu moduł wraca sam, gdy tylko pojawi się znajome Wi-Fi.
         getSystemService(ConnectivityManager.class).registerNetworkCallback(
                 new NetworkRequest.Builder().addTransportType(NetworkCapabilities.TRANSPORT_WIFI).build(), wifi);
@@ -156,16 +142,16 @@ public class WatchService extends Service {
             });
         }
         String pkg = i == null ? null : i.getStringExtra("stop");
-        if (pkg != null) Engine.fix(this, Diagnoser.Fix.STOP, pkg,
+        if (pkg != null) Engine.stop(this, pkg,
                 r -> getSystemService(NotificationManager.class).notify(2, note("alert", "Gotowe", r.note, null)));
         return START_STICKY;
     }
 
     private void onTemp(double t) {
         ui.post(tick);
-        Engine.saverOffIfCool(this);
         if (Engine.prefs(this).getBoolean("watch", false)) Link.WORK.execute(() -> {
             if (BlackBox.record(this)) ui.post(this::soon);
+            Prevent.watch(this);
         });
         if (Math.round(t) != shown) {
             shown = (int) Math.round(t);
@@ -173,8 +159,7 @@ public class WatchService extends Service {
             getSystemService(NotificationManager.class).notify(1, note("watch",
                     String.format(new Locale("pl"), "Bateria %.0f°", t), Link.ready ? "" : "Bez pełnego dostępu: widzę temperaturę, ale nie apki", null));
         }
-        boolean hot = t >= Diagnoser.WARM
-                || !Tweaks.active(this, "goraczka") && getSystemService(PowerManager.class).getCurrentThermalStatus() >= PowerManager.THERMAL_STATUS_MODERATE;
+        boolean hot = t >= Diagnoser.WARM || getSystemService(PowerManager.class).getCurrentThermalStatus() >= PowerManager.THERMAL_STATUS_MODERATE;
         if (!hot) {
             alerted = "";
             return;
@@ -213,7 +198,7 @@ public class WatchService extends Service {
         warned = now;
         if (Cool.rested(this) && Engine.prefs(this).getBoolean("autocool", false)) { Cool.start(this, null); return; }
         Notification.Builder b = Notification.Builder.recoverBuilder(this, note("alert", "Telefon szybko się nagrzewa",
-                "Za kilka minut może przekroczyć 43°. Mogę go teraz przychłodzić.", null));
+                "Za kilka minut może przekroczyć 43°. Mogę zatrzymać to, co grzeje w tle.", null));
         b.addAction(new Notification.Action.Builder(null, "Schłodź teraz", PendingIntent.getService(this, 9,
                 new Intent(this, WatchService.class).putExtra("cool", true), PendingIntent.FLAG_IMMUTABLE)).build());
         getSystemService(NotificationManager.class).notify(2, b.build());
@@ -237,7 +222,6 @@ public class WatchService extends Service {
         ui.removeCallbacksAndMessages(null);
         unregisterReceiver(battery);
         unregisterReceiver(screen);
-        Shield.drop(this, "sen");
         getSystemService(ConnectivityManager.class).unregisterNetworkCallback(wifi);
         getSystemService(PowerManager.class).removeThermalStatusListener(thermal);
     }

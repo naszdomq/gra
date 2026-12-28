@@ -16,32 +16,24 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-import pl.maciek.chlodnik.core.Lab;
-
 /**
  * Ukryte metody: przełączniki Androida, których nie ma w ustawieniach. Każda zapisuje poprzedni stan, sprawdza,
  * czy telefon ją przyjął, i umie się cofnąć. Wszystko wołać z wątku roboczego.
  */
 final class Tweaks {
     static final class Tweak {
-        final String id, name, what;
-        /** Można zostawić na stałe. */
-        final boolean keep;
-        Tweak(String i, String n, String w, boolean k) { id = i; name = n; what = w; keep = k; }
+        final String id, name;
+        Tweak(String i, String n) { id = i; name = n; }
     }
 
+    /** Używane są już tylko „skany” i „cisza”. Reszta zostaje, żeby dało się cofnąć zmiany z wersji 7. */
     static final Tweak[] ALL = {
-            new Tweak("ukryty", "Cichy tryb procesora", "Włącza niskie zużycie w sterowniku procesora i ogranicza tło, ale bez ciemnego motywu i ściemniania.", true),
-            new Tweak("dane", "Uśpienie modemu", "Blokuje dane apkom w tle, żeby modem LTE mógł odpoczywać. Powiadomienia z części apek mogą się spóźniać, a hotspot trzeba włączać po wyłączeniu tej metody.", true),
-            new Tweak("skany", "Koniec ukrytego skanowania", "Wyłącza szukanie Wi-Fi i Bluetooth, które działa nawet przy wyłączonych przełącznikach. Lokalizacja w budynkach może być mniej dokładna.", true),
-            new Tweak("goraczka", "Wczesny alarm", "Mówi Androidowi, że telefon już jest ciepły. System sam wstrzymuje wtedy zadania w tle, zanim naprawdę się zagrzeje.", false),
-            new Tweak("cisza", "Cisza radiowa", "Odcina internet wszystkim zbędnym apkom, zostają gra, komunikatory i muzyka. Używana tylko w trybie gry.", false),
+            new Tweak("ukryty", "Cichy tryb procesora"),
+            new Tweak("dane", "Uśpienie modemu"),
+            new Tweak("skany", "Koniec ukrytego skanowania"),
+            new Tweak("goraczka", "Wczesny alarm"),
+            new Tweak("cisza", "Cisza radiowa"),
     };
-
-    static Tweak get(String id) {
-        for (Tweak t : ALL) if (t.id.equals(id)) return t;
-        return null;
-    }
 
     private static SharedPreferences p(Context c) { return Restore.p(c); }
 
@@ -50,14 +42,10 @@ final class Tweaks {
     static boolean active(Context c, String id) { return p(c).contains("t_" + id); }
     static boolean kept(Context c, String id) { return Engine.prefs(c).getBoolean("keep_" + id, false); }
 
-    /** Zmierzony wynik: "werdykt;waty;procent" albo null. */
+    /** Wynik pomiaru z wersji 7: "werdykt;waty;procent" albo null. */
     static String[] result(Context c, String id) {
         String s = Engine.prefs(c).getString("m_" + id, null);
         return s == null ? null : s.split(";");
-    }
-
-    static void save(Context c, String id, Lab.Gain g) {
-        Engine.prefs(c).edit().putString("m_" + id, g.verdict + ";" + g.watts + ";" + g.percent()).apply();
     }
 
     /** Nie używamy metod, które na tym telefonie nie pomogły. */
@@ -143,26 +131,11 @@ final class Tweaks {
     private static final String[] TALK = {"com.whatsapp", "org.telegram", "org.thoughtcrime", "com.facebook.orca", "com.discord", "com.viber",
             "com.microsoft.teams", "com.skype", "com.google.android.apps.messaging", "com.google.android.apps.tachyon", "com.google.android.dialer", "com.snapchat"};
 
-    /** Przy zgaszonym ekranie zostają też poczta, muzyka i bezpieczeństwo. */
+    /** Poczta, muzyka, zdrowie i bezpieczeństwo. */
     private static final String[] NIGHT = {"com.google.android.gm", "com.microsoft.office.outlook", "ch.protonmail", "com.samsung.android.email", "me.bluemail",
             "com.spotify", "com.tidal", "deezer.", "com.google.android.apps.youtube.music", "com.soundcloud", "com.google.android.apps.maps", "com.waze",
             "pl.neptis.yanosik", "com.sec.android.app.shealth", "com.google.android.apps.fitness", "com.google.android.apps.wearables", "com.garmin", "com.heytap.health",
             "com.google.android.apps.adm", "com.google.android.apps.authenticator2", "com.azure.authenticator", "com.life360", "com.google.android.calendar"};
-
-    /** Dla tarczy bez pełnego dostępu: nie widzimy, co gra w tle, więc oszczędzamy wszystko, co ma teraz sesję multimediów lub rozmowę. */
-    static List<String> needless(Context c, boolean sleep) {
-        Set<String> spare = new HashSet<>();
-        android.media.AudioManager am = c.getSystemService(android.media.AudioManager.class);
-        boolean sound = am.isMusicActive() || am.getMode() != android.media.AudioManager.MODE_NORMAL;
-        if (sleep || sound) spare.addAll(startsWith(c, NIGHT));
-        String front = Usage.foreground(c);
-        // Przy zgaszonym ekranie dźwięk może pochodzić z ostatnio używanej apki, np. przeglądarki z filmem.
-        if (front != null && (!sleep || sound)) spare.add(front);
-        if (Link.ready) try {
-            for (pl.maciek.chlodnik.core.Diagnoser.App a : Engine.quick(c).apps) if (a.pkg != null && a.adj <= 250) spare.add(a.pkg);
-        } catch (Exception ignored) { }
-        return candidates(c, spare);
-    }
 
     /** Apki, których łatka nigdy nie rusza: system, banki, zdrowie, budziki, zegarki, klucze, VPN, dom, urzędy, przesyłki. */
     private static final String[] NEVER = {
@@ -203,12 +176,6 @@ final class Tweaks {
         return false;
     }
 
-    private static Set<String> startsWith(Context c, String[] pre) {
-        Set<String> s = new HashSet<>();
-        for (ApplicationInfo a : c.getPackageManager().getInstalledApplications(0)) for (String p : pre) if (a.packageName.startsWith(p)) s.add(a.packageName);
-        return s;
-    }
-
     /** Apki, które w czasie gry nie potrzebują internetu. */
     private static List<String> noisy(Context c) throws Exception {
         Set<String> spare = new HashSet<>();
@@ -219,10 +186,13 @@ final class Tweaks {
         return candidates(c, spare);
     }
 
-    static List<String> candidates(Context c, Set<String> also) {
+    /** Apki, których użytkownik zabronił ruszać. */
+    static Set<String> keep(Context c) { return new HashSet<>(Engine.prefs(c).getStringSet("shield_keep", new HashSet<>())); }
+
+    private static List<String> candidates(Context c, Set<String> also) {
         Set<String> spare = new HashSet<>(Engine.guards(c));
         spare.addAll(also);
-        spare.addAll(Engine.prefs(c).getStringSet("shield_keep", new HashSet<>())); // wybrane przez użytkownika
+        spare.addAll(keep(c));
         if (RecordService.game != null) spare.add(RecordService.game);
         spare.add(c.getPackageName());
         PackageManager pm = c.getPackageManager();

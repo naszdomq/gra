@@ -13,10 +13,17 @@ public final class PatchPlan {
     public String pkg, label;
     public int unusedDays = -1;                       // dni od ostatniego użycia, -1 = nie wiadomo
     public double screenMin7, mah, wakeMin, cpuMin;   // ekran: 7 dni; reszta: od ładowania
+    public double fgMin = Double.NaN;                 // ekran w tym samym czasie co statystyki, NaN = nie wiadomo
     public boolean guarded, talk, keep, active, game, system;
+    public String shield;                             // dlaczego jest chroniona, do dziennika
   }
 
-  public static final class Step { public String pkg, label, why; public Action action; }
+  public static final class Step {
+    public String pkg, label, why;
+    public Action action;
+    /** Statystyki pokazują jakąkolwiek lub dużą pracę w tle, a nie samo nieużywanie. */
+    public boolean any, heavy;
+  }
 
   static final int MAX = 40;
   /** Progi na godzinę statystyk, już po odjęciu pracy, którą tłumaczy ekran: {czuwanie min, procesor min, mAh}. */
@@ -51,23 +58,31 @@ public final class PatchPlan {
 
   private static final class Hit { Step s; double score; int unused; }
 
-  public static List<Step> plan(List<App> apps, double hours) {
+  public static List<Step> plan(List<App> apps, double hours) { return plan(apps, hours, new HashMap<>()); }
+
+  /** skipped: pakiet -> dlaczego nic z nim nie robimy. */
+  public static List<Step> plan(List<App> apps, double hours, Map<String, String> skipped) {
     List<Step> out = new ArrayList<>();
     if (apps == null) return out;
     // ta sama aplikacja dwa razy: ochrona jednego wpisu chroni wszystkie
     Set<String> off = new HashSet<>();
-    for (App a : apps) if (a != null && a.pkg != null && (a.guarded || a.talk || a.keep || a.active)) off.add(a.pkg);
+    for (App a : apps) if (a != null && a.pkg != null && (a.guarded || a.talk || a.keep || a.active)) {
+      off.add(a.pkg);
+      skipped.put(a.pkg, a.shield != null ? a.shield : a.guarded ? "część systemu" : a.keep ? "wybrana przez Ciebie" : a.talk ? "potrzebna" : "teraz w użyciu");
+    }
     Map<String, Hit> best = new HashMap<>();
     for (App a : apps) {
       if (a == null || a.pkg == null || a.pkg.trim().isEmpty() || off.contains(a.pkg)) continue;
-      Hit h = judge(a, hours);
-      if (h == null) continue;
+      double[] x = new double[3];
+      Hit h = judge(a, hours, x);
+      if (h == null) { skipped.put(a.pkg, idle(a, hours, x)); continue; }
       Hit old = best.get(a.pkg);
       if (old == null || ORDER.compare(h, old) < 0) best.put(a.pkg, h);
     }
     List<Hit> l = new ArrayList<>(best.values());
     l.sort(ORDER);
-    for (Hit h : l) { if (out.size() == MAX) break; out.add(h.s); }
+    for (Hit h : l) if (out.size() < MAX) out.add(h.s); else skipped.put(h.s.pkg, "ponad limit " + MAX + " apek naraz");
+    for (Step s : out) skipped.remove(s.pkg);
     return out;
   }
 
@@ -77,19 +92,29 @@ public final class PatchPlan {
     return c != 0 ? c : a.s.pkg.compareTo(b.s.pkg);
   };
 
-  private static Hit judge(App a, double hours) {
-    boolean stats = hours >= 1 && !Double.isInfinite(hours);   // NaN też odpada
+  /** Od tylu godzin statystyk liczymy cokolwiek na godzinę. */
+  public static boolean enough(double hours) { return hours >= 1 && !Double.isInfinite(hours); } // NaN też odpada
+
+  private static String idle(App a, double hours, double[] x) {
+    String s = a.unusedDays >= 0 ? ", ostatnio używana " + (a.unusedDays == 0 ? "dziś" : a.unusedDays + " dni temu") : "";
+    return (enough(hours) ? String.format(Locale.ROOT, "mało pracy w tle: na godzinę %.1f min procesora, %.1f min czuwania, %.1f mAh", x[1], x[0], x[2])
+                          : "za mało danych z baterii") + s;
+  }
+
+  /** x: praca w tle na godzinę {czuwanie, procesor, mAh}. */
+  private static Hit judge(App a, double hours, double[] x) {
+    boolean stats = enough(hours);
     boolean screenKnown = a.screenMin7 >= 0 && !Double.isInfinite(a.screenMin7);
     double screen = screenKnown ? a.screenMin7 : 0;
     int unused = a.unusedDays < 0 ? -1 : a.unusedDays;
     if (unused > 7 && screen >= 1) unused = -1;                // dane sobie przeczą
     boolean known = unused >= 0 && screenKnown;
 
-    // Zakładamy na korzyść aplikacji, że cały jej ekran z tygodnia przypadł na okres statystyk.
-    double[] x = new double[3], raw = {a.wakeMin, a.cpuMin, a.mah};
+    double[] raw = {a.wakeMin, a.cpuMin, a.mah};
     double score = 0; int top = 0;
     if (stats) {
-      double fg = Math.min(screen, hours * 60);
+      // Bez dokładnego czasu zakładamy na korzyść aplikacji, że cały ekran z tygodnia przypadł na okres statystyk.
+      double fg = Math.min(a.fgMin >= 0 ? a.fgMin : screen, hours * 60);
       double[] per = a.game ? PER_SCREEN_GAME : PER_SCREEN;
       for (int i = 0; i < 3; i++) {
         double v = raw[i] > 0 && !Double.isInfinite(raw[i]) ? raw[i] : 0;
@@ -112,7 +137,7 @@ public final class PatchPlan {
     Hit h = new Hit();
     h.score = any ? score : 0; h.unused = unused;
     h.s = new Step();
-    h.s.pkg = a.pkg; h.s.action = act;
+    h.s.pkg = a.pkg; h.s.action = act; h.s.any = any; h.s.heavy = heavy;
     h.s.label = a.label == null || a.label.trim().isEmpty() ? a.pkg : a.label;
     h.s.why = why(unused, known, any, top, x[top] * (stats ? hours : 0));
     return h;

@@ -17,8 +17,6 @@
     <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" tools:ignore="QueryAllPackagesPermission"/>
     <application android:label="Chłodnik" android:icon="@mipmap/ic_launcher"
         android:allowBackup="false" android:theme="@style/App">
-        <activity android:name=".MainActivity" android:exported="true" android:launchMode="singleTask" android:configChanges="uiMode|orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden">
-        </activity>
         <activity android:name=".HomeActivity" android:exported="true" android:launchMode="singleTop" android:configChanges="uiMode|orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
@@ -26,6 +24,8 @@
             </intent-filter>
         </activity>
         <activity android:name=".HealActivity" android:exported="false" android:launchMode="singleTop" android:configChanges="uiMode|orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden"/>
+        <activity android:name=".HeatActivity" android:exported="false" android:configChanges="uiMode|orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden"/>
+        <activity android:name=".SettingsActivity" android:exported="false" android:configChanges="uiMode|orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden"/>
         <service android:name=".WatchService" android:exported="false" android:foregroundServiceType="specialUse">
             <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
                 android:value="Monitoring device temperature and stopping overheating apps"/>
@@ -36,14 +36,8 @@
                 <action android:name="android.intent.action.MY_PACKAGE_REPLACED"/>
             </intent-filter>
         </receiver>
-        <activity android:name=".MethodsActivity" android:exported="false" android:screenOrientation="portrait" android:configChanges="uiMode|orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden"/>
-        <activity android:name=".TestActivity" android:exported="false" android:screenOrientation="portrait" android:configChanges="uiMode|orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden"/>
         <service android:name=".RecordService" android:exported="false" android:foregroundServiceType="specialUse">
-            <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE" android:value="Recording device temperature while playing"/>
-        </service>
-        <service android:name=".Shield" android:exported="false" android:permission="android.permission.BIND_VPN_SERVICE">
-            <intent-filter><action android:name="android.net.VpnService"/></intent-filter>
-            <meta-data android:name="android.net.VpnService.SUPPORTS_ALWAYS_ON" android:value="false"/>
+            <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE" android:value="Watching device temperature while a game is running"/>
         </service>
         <service android:name=".PairService" android:exported="false" android:foregroundServiceType="specialUse">
             <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE" android:value="Pairing with wireless debugging"/>

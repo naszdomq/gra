@@ -21,12 +21,13 @@ import java.util.regex.Pattern;
  * Przyjmuje wyłącznie polecenia z listy poniżej, nie dowolne komendy.
  */
 public final class Daemon {
-    public static final String VERSION = "7";
+    public static final String VERSION = "8";
     private static final Pattern PKG = Pattern.compile("[A-Za-z]\\w*(\\.\\w+)+");
     private static final Pattern COMPONENT = Pattern.compile("[\\w.]+/[\\w.$]+");
     private static final Set<String> DUMPS = new HashSet<>(Arrays.asList(
             "activity activities", "thermalservice", "power", "location", "jobscheduler", "media.camera",
-            "tethering", "batterystats --usage", "batterystats", "batterystats -c", "telephony.registry"));
+            "tethering", "batterystats --usage", "batterystats", "batterystats -c", "telephony.registry",
+            "cpuinfo", "battery"));
 
     public static void main(String[] a) throws Exception {
         byte[] key = Wire.unhex(System.getenv("CHLODNIK_KEY"));
@@ -157,6 +158,7 @@ public final class Daemon {
         }
     }
 
+    private static final Pattern OP = Pattern.compile("RUN_ANY_IN_BACKGROUND: (\\w+)");
     private static final String ME = "pl.maciek.chlodnik";
     private static final String[] OWN = {"GET_USAGE_STATS", "WRITE_SETTINGS"};
 
@@ -197,23 +199,35 @@ public final class Daemon {
             case "dump":
                 if (!DUMPS.contains(c[1])) throw new Exception("niedozwolone");
                 // Historia baterii bywa większa niż limit odczytu i zasłoniłaby same statystyki.
-                if (c[1].equals("batterystats -c")) return exec("sh", "-c", "dumpsys batterystats -c | grep -E '^[0-9]+,[0-9]+,l,'");
+                if (c[1].equals("batterystats -c")) return exec("sh", "-c", "dumpsys -t 40 batterystats -c | grep -E '^[0-9]+,[0-9]+,l,|DUMP TIMEOUT'");
                 return exec(("dumpsys " + c[1]).split(" "));
+            case "raport": // stałe odczyty do raportu, bez żadnych zmian w telefonie
+                switch (c[1]) {
+                    case "bateria": return exec("sh", "-c", "dumpsys -t 20 batterystats -c | grep -E '^[0-9]+,[0-9]+,l,(bt|m|dc|pwi|cpu|st|fg|awl|wl|wua|jb|kwl|wr|sgt|dct),|DUMP TIMEOUT'");
+                    case "kubelki": return exec("am", "get-standby-bucket");
+                    case "wstrzymane": return exec("cmd", "appops", "query-op", "RUN_ANY_IN_BACKGROUND", "ignore");
+                    case "zwolnione": return exec("cmd", "deviceidle", "whitelist");
+                    default: throw new Exception("niedozwolone");
+                }
             case "gpu": return read("/sys/class/kgsl/kgsl-3d0/gpu_busy_percentage");
             case "kill": return exec("am", "kill", pkg(c[1]));
-            case "killall": return exec("am", "kill-all");
             case "stop": return exec("am", "force-stop", pkg(c[1]));
             case "start":
                 if (!COMPONENT.matcher(c[1]).matches()) throw new Exception("zła nazwa");
                 return exec("am", "start", "-n", c[1]);
-            case "gameset": {
-                // Oficjalny tryb gier Androida: 60 klatek i 80% rozdzielczości. Nie dotyka samej gry.
-                String help = exec("cmd", "game", "help"), p = pkg(c[1]);
-                boolean custom = help.contains("custom");
-                exec("cmd", "game", "set", "--mode", custom ? "4" : "2", "--downscale", "0.8", "--fps", "60", p);
-                exec("cmd", "game", "mode", custom ? "custom" : "performance", p);
-                return exec("cmd", "game", "list-configs", p);
+            case "siec": { // dozwolone typy sieci dla jednej karty SIM
+                if (!c[2].matches("[0-3]")) throw new Exception("zła karta");
+                if (c[1].equals("czytaj")) return exec("cmd", "phone", "get-allowed-network-types-for-users", "-s", c[2]);
+                if (!c[1].equals("ustaw") || !NetTypes.safeBits(c[3])) throw new Exception("zła wartość");
+                return exec("cmd", "phone", "set-allowed-network-types-for-users", "-s", c[2], c[3]);
             }
+            case "dns": { // tylko prywatny DNS; "null" = usuń wpis
+                boolean mode = c[1].equals("mode");
+                if (!mode && !c[1].equals("specifier") || !c[2].matches(mode ? "off|opportunistic|hostname|null" : "[a-zA-Z0-9][a-zA-Z0-9.-]{0,252}|null")) throw new Exception("zła wartość");
+                String k = "private_dns_" + c[1];
+                return c[2].equals("null") ? exec("settings", "delete", "global", k) : exec("settings", "put", "global", k, c[2]);
+            }
+            // Limit klatek włączała tylko wersja 7. Tu już tylko go zdejmujemy.
             case "gamereset":
                 exec("cmd", "game", "mode", "standard", pkg(c[1]));
                 return exec("cmd", "game", "reset", c[1]);
@@ -237,9 +251,12 @@ public final class Daemon {
             case "patchread": return bucket(pkg(c[1])) + " " + mode(pkg(c[1]));
             case "patchset": {
                 String p = pkg(c[1]);
-                if (c[2].matches("active|working_set|frequent|rare|restricted")) exec("am", "set-standby-bucket", p, c[2]);
-                if (c[3].matches("allow|ignore|default")) exec("cmd", "appops", "set", p, "RUN_ANY_IN_BACKGROUND", c[3]);
-                return bucket(p) + " " + mode(p);
+                String err = "";
+                if (c[2].matches("active|working_set|frequent|rare|restricted")) err += exec("am", "set-standby-bucket", p, c[2]);
+                if (c[3].matches("allow|ignore|default")) err += exec("cmd", "appops", "set", p, "RUN_ANY_IN_BACKGROUND", c[3]);
+                err = err.trim().replaceAll("\\s+", " ");
+                // Druga linia: co odpowiedział telefon, gdy odmówił.
+                return bucket(p) + " " + mode(p) + "\n" + err.substring(0, Math.min(120, err.length()));
             }
             case "background":
                 exec("am", "set-standby-bucket", pkg(c[1]), c[2].equals("1") ? "active" : "restricted");
@@ -259,19 +276,27 @@ public final class Daemon {
     private static String bucket(String p) throws Exception {
         String s = exec("am", "get-standby-bucket", p).trim();
         switch (s) {
+            case "10": return "active";
             case "20": return "working_set";
             case "30": return "frequent";
             case "40": return "rare";
             case "45": return "restricted";
             case "50": return "rare"; // nigdy nieużywana; tego kubełka nie da się ustawić ręcznie
             case "5": return "exempted"; // zwolnionej apki nie przenosimy z powrotem ręcznie, system robi to sam
-            default: return "active";
+            default: throw new Exception("nieznany kubełek: " + s.substring(0, Math.min(80, s.length())));
         }
     }
 
     private static String mode(String p) throws Exception {
-        String s = exec("cmd", "appops", "get", p, "RUN_ANY_IN_BACKGROUND");
-        return s.contains("ignore") ? "ignore" : s.contains("RUN_ANY_IN_BACKGROUND: allow") ? "allow" : "default";
+        String uid = "default";
+        for (String l : exec("cmd", "appops", "get", p, "RUN_ANY_IN_BACKGROUND").split("\n")) {
+            java.util.regex.Matcher m = OP.matcher(l);
+            if (!m.find()) continue;
+            String v = m.group(1).matches("allow|ignore") ? m.group(1) : "default";
+            if (!l.startsWith("Uid mode")) return v; // wpis apki jest ważniejszy niż wspólny
+            uid = v;
+        }
+        return uid;
     }
 
     private static String pkg(String p) throws Exception {

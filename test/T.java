@@ -24,10 +24,6 @@ public class T {
 
     ok(Lab.unit(900000)==1&&Lab.unit(420)==2&&Lab.unit(20000)==0,"jednostka pradu");
     ok(Math.abs(Lab.watts(3000,1,4)-0.012)<1e-9,"maly prad to nie 12 W");
-    var A=Collections.nCopies(30,1.0);var B=Collections.nCopies(30,3.0);var C=Collections.nCopies(30,0.4);
-    var j=Lab.judge(A,B,A,C,A); ok(j.get(0).startsWith("!")&&j.get(1).startsWith("!")&&!j.get(2).startsWith("!"),"proba: ekran i siec "+j);
-    j=Lab.judge(A,A,A,A,A); ok(j.stream().noneMatch(q->q.startsWith("!")),"proba: nic nie odstaje");
-    j=Lab.judge(B,B,B,List.of(),List.of()); ok(j.stream().anyMatch(q->q.contains("pracuje w środku")),"proba: praca w srodku");
     var ld=new Lab.Ladder(); ok(ld.step(39.5,0)==0&&ld.step(39.5,61000)==1&&ld.step(38.5,70000)==1&&ld.step(37,80000)==1&&ld.step(37,261000)==0,"stopnie chlodzenia");
     ok(new Lab.Ladder().step(45.2,0)==4,"45 stopni od razu");
     var rc=new Lab.Rec(); for(int k=0;k<200;k++) rc.add(k*5000L,36+k*0.03,5,"WR",false,true,1,50);
@@ -35,12 +31,6 @@ public class T {
     var gm=a("gra",150,700,false,false,false);gm.game=true; e.temp=41; ok(!Diagnoser.diagnose(e,List.of(gm)).get(0).auto,"gry nie zamyka sam");
     ok(!Diagnoser.diagnose(e,List.of(a("x",60,700,false,false,false))).get(0).auto,"swiezo opuszczonej nie zamyka sam");
     var cy=new Diagnoser.Env();cy.temp=41;cy.cycles=1500;cy.health=2; ok(Diagnoser.diagnose(cy,List.of()).get(0).title.contains("Nie widzę"),"cykle nie sa wina");
-    var w3=Collections.nCopies(16,3.0);var w25=Collections.nCopies(16,2.5);var w32=Collections.nCopies(16,3.2);
-    var gg=Lab.gain(List.of(w3,w3),List.of(w25,w25),List.of(w3,w3)); ok(gg.verdict==1&&gg.percent()==17,"metoda dziala");
-    ok(Lab.gain(List.of(w3,w3),List.of(w25,w32),List.of(w3,w3)).verdict==0,"raz lepiej raz gorzej = niepewne");
-    ok(Lab.gain(List.of(w3),List.of(w3),List.of(w3)).verdict==0,"brak roznicy");
-    ok(Lab.gain(List.of(w3),List.of(Collections.nCopies(16,3.6)),List.of(w3)).verdict==-1,"metoda szkodzi");
-    ok(Lab.gain(List.of(w3),List.of(new ArrayList<Double>()),List.of(w3)).verdict==-2,"metoda bez danych");
     // czarna skrzynka: 5 nagrzań przy słabym zasięgu; komunikator otwarty tak samo często w spokoju
     var rows=new ArrayList<Detective.Row>(); long t0=0;
     for(int ep=0;ep<5;ep++){ for(int k=0;k<60;k++){var q=new Detective.Row();q.t=t0+=60000;q.temp=33;q.screen=k%2==0;q.app=q.screen?"com.czat":"";q.mobile=true;q.signal=3;q.watts=1.5;rows.add(q);}
