@@ -206,6 +206,7 @@ public class MainActivity extends Activity {
             busy = false;
             if (isDestroyed()) return;
             if (!on) coolNote = ended();
+            if (Engine.last != null) Engine.last.note = ""; // stary komunikat już nie jest prawdą
             coolShown = false; // podsumowanie już jest gotowe
             render();
             scroll.smoothScrollTo(0, 0);
@@ -302,6 +303,19 @@ public class MainActivity extends Activity {
         off(s);
         body.addView(s, k.gap(cooling ? 14 : 8));
         if (!cooling && !coolNote.isEmpty()) card(Ui.COLD).addView(k.text(coolNote, 16, Ui.TEXT, false));
+        boolean box = Engine.prefs(this).getBoolean("watch", false);
+        if (!box || !Usage.granted(this)) {
+            LinearLayout w = card(Ui.COLD);
+            w.addView(k.text(box ? "Pokaż mi, która apka jest na ekranie" : "Grzeje się tylko czasem?", 18, Ui.TEXT, true));
+            w.addView(k.text(box ? "Bez tej zgody czarna skrzynka zapisuje temperaturę, ale nie wie, czego wtedy używasz."
+                    : "Włącz czarną skrzynkę i używaj telefonu normalnie. Po około dobie porówna chwile grzania ze spokojnymi i wskaże winnych.", 15, Ui.DIM, false), k.gap(4));
+            w.addView(k.button(box ? "Zezwól na dostęp do użycia" : "Włącz czarną skrzynkę", false, v -> {
+                if (box) { allow(Settings.ACTION_USAGE_ACCESS_SETTINGS, false); return; }
+                Engine.prefs(this).edit().putBoolean("watch", true).apply();
+                guardOn();
+                ui.postDelayed(this::render, 400);
+            }), k.gap(12));
+        }
         if (r == null || r.env == null) return;
 
         boolean ready = Link.ready;
