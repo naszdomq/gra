@@ -51,6 +51,7 @@ final class Link {
     private static final String WIFI_ADB = "adb_wifi_enabled";
     static volatile boolean ready;
     private static long lastAuto;
+    private static int again;
 
     private static SharedPreferences p(Context c) { return c.getSharedPreferences("link", Context.MODE_PRIVATE); }
 
@@ -160,8 +161,11 @@ final class Link {
                 lastAuto = now;
                 try {
                     startModule(app);
+                    again = 0;
                 } catch (Exception e) {
                     android.util.Log.w("Chlodnik", "start samoczynny: " + e);
+                    // System pamięta stary adres debugowania do dwóch minut, więc wracamy po tym czasie, najwyżej trzy razy.
+                    if (again++ < 3) UI.postDelayed(() -> { if (!ready) auto(app, after); }, 150_000);
                 }
             }
             if (after != null) UI.post(after);
