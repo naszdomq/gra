@@ -294,6 +294,17 @@ final class Engine {
         r.causes = Diagnoser.diagnose(r.env, r.apps);
     }
 
+    /** Szybki pomiar samych apek, bez raportów systemu. */
+    static Report quick(Context c) throws Exception {
+        Report r = new Report();
+        r.env = env(c);
+        measure(c, r, 2000);
+        r.causes = Diagnoser.diagnose(r.env, r.apps);
+        return r;
+    }
+
+    static boolean protectedApp(Context c, String pkg) { return guards(c).contains(pkg) || systemOnly(c.getPackageManager(), pkg); }
+
     /** Lekki pomiar w trakcie gry: tylko procesor i grafika. */
     static void sampleInto(Context c, Lab.Rec rec) {
         try {
@@ -384,7 +395,7 @@ final class Engine {
 
     /** Wyłącza oszczędzanie, ale tylko jeśli włączyła je ta apka. */
     static void saverOffIfCool(Context c) {
-        if (!prefs(c).getBoolean("saver", false) || temp(c) > Diagnoser.COOL) return;
+        if (Cool.active(c) || !prefs(c).getBoolean("saver", false) || temp(c) > Diagnoser.COOL) return;
         prefs(c).edit().putBoolean("saver", false).apply();
         Context app = c.getApplicationContext();
         WORK.execute(() -> {

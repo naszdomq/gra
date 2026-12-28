@@ -35,6 +35,20 @@ public class T {
     var gm=a("gra",150,700,false,false,false);gm.game=true; e.temp=41; ok(!Diagnoser.diagnose(e,List.of(gm)).get(0).auto,"gry nie zamyka sam");
     ok(!Diagnoser.diagnose(e,List.of(a("x",60,700,false,false,false))).get(0).auto,"swiezo opuszczonej nie zamyka sam");
     var cy=new Diagnoser.Env();cy.temp=41;cy.cycles=1500;cy.health=2; ok(Diagnoser.diagnose(cy,List.of()).get(0).title.contains("Nie widzę"),"cykle nie sa wina");
+    // czarna skrzynka: 5 nagrzań przy słabym zasięgu; komunikator otwarty tak samo często w spokoju
+    var rows=new ArrayList<Detective.Row>(); long t0=0;
+    for(int ep=0;ep<5;ep++){ for(int k=0;k<60;k++){var q=new Detective.Row();q.t=t0+=60000;q.temp=33;q.screen=k%2==0;q.app=q.screen?"com.czat":"";q.mobile=true;q.signal=3;q.watts=1.5;rows.add(q);}
+      for(int k=0;k<20;k++){var q=new Detective.Row();q.t=t0+=60000;q.temp=33+k*0.4;q.screen=k%2==0;q.app=q.screen?"com.czat":"";q.mobile=true;q.signal=1;q.watts=4;q.cpu.put("com.zly",ep<3?55.0:0.0);rows.add(q);}
+      for(int k=0;k<20;k++){var q=new Detective.Row();q.t=t0+=60000;q.temp=40.6-k*0.38;q.screen=false;q.mobile=true;q.signal=3;q.watts=1;rows.add(q);} }
+    var back=new ArrayList<Detective.Row>(); for(var q:rows) back.add(Detective.Row.parse(q.line()));
+    var dr=Detective.analyze(back,t0,p->p); for(var q:dr.suspects) System.out.println("   ["+q.confidence+"] "+q.title+" | "+q.why);
+    ok(dr.episodes==5,"czarna skrzynka: nagrzania "+dr.episodes);
+    ok(dr.suspects.get(0).title.equals("Słaby zasięg")&&dr.suspects.get(0).confidence==3,"czarna skrzynka: winny zasieg");
+    ok(dr.suspects.stream().anyMatch(q->"com.zly".equals(q.pkg)&&q.fix==Diagnoser.Fix.STOP),"czarna skrzynka: apka w tle");
+    ok(dr.suspects.stream().noneMatch(q->q.title.contains("com.czat")),"czarna skrzynka: nie oskarza niewinnej");
+    ok(Detective.Row.parse("123;4")==null&&Detective.analyze(new ArrayList<>(),0,p->p).suspects.isEmpty(),"ucieta linia i pusty zapis");
+    ok(Detective.willReach(back.subList(60,79),43,8)&&!Detective.willReach(back.subList(40,55),43,8),"ostrzega przed czasem");
+    ok(ProcSampler.ticks().split("\n")[0].split("\t").length==4,"liczniki procesow");
     // moduł uprawnień: poprawny klucz, zły klucz, polecenie spoza listy
     byte[] key=new byte[32]; key[3]=7; byte[] bad=new byte[32]; int port=47999;
     var pb=new ProcessBuilder("java","-cp",System.getProperty("java.class.path"),"pl.maciek.chlodnik.core.Daemon",""+port,"/tmp/t").inheritIO();

@@ -79,6 +79,23 @@ public final class ProcSampler {
         return out;
     }
 
+    /** Liczniki wszystkich procesów w jednym odczycie, bez czekania. */
+    public static String ticks() {
+        StringBuilder s = new StringBuilder();
+        for (Map.Entry<Integer, long[]> e : snapshot().entrySet()) {
+            if (e.getValue()[0] < 50) continue; // poniżej pół sekundy pracy od startu
+            String dir = "/proc/" + e.getKey(), cmd = read(dir + "/cmdline");
+            int z = cmd.indexOf('\0');
+            String name = (z >= 0 ? cmd.substring(0, z) : cmd).trim();
+            if (name.isEmpty()) name = "[jądro]";
+            String uid = "-1";
+            for (String l : read(dir + "/status").split("\n")) if (l.startsWith("Uid:")) uid = l.substring(4).trim().split("\\s+")[0];
+            s.append(e.getKey()).append('.').append(e.getValue()[1]).append('\t').append(uid).append('\t').append(e.getValue()[0])
+             .append('\t').append(name.replaceAll("[\t\n]", " ")).append('\n');
+        }
+        return s.toString();
+    }
+
     public static String encode(List<Proc> l) {
         StringBuilder s = new StringBuilder();
         for (Proc p : l)

@@ -1,0 +1,31 @@
+name: Wydanie Chlodnika
+on:
+  push:
+    branches: [chlodnik]
+    paths: ['podpisany/Chlodnik.apk']
+permissions:
+  contents: write
+concurrency:
+  group: wydanie
+  cancel-in-progress: false
+
+jobs:
+  wydanie:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env: { GH_TOKEN: '${{ github.token }}' }
+    steps:
+      - uses: actions/checkout@v4
+      - name: Sprawdź podpis i wyrównanie
+        run: |
+          set -euo pipefail
+          bt=$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -1)
+          apk=podpisany/Chlodnik.apk
+          "$bt/apksigner" verify --verbose --print-certs --min-sdk-version 30 "$apk" | tee podpis.txt
+          grep -q "certificate SHA-256 digest: $(cat tools/odcisk.txt)" podpis.txt || { echo '::error::APK podpisany innym kluczem'; exit 1; }
+          "$bt/zipalign" -c -p 4 "$apk"
+          wersja=$("$bt/aapt2" dump badging "$apk" | sed -n "s/^package:.* versionName='\([0-9A-Za-z._-]*\)'.*/\1/p")
+          test -n "$wersja"
+          echo "WERSJA=$wersja" >> "$GITHUB_ENV"
+      - name: Wydanie
+        run: gh release create "chlodnik-v$WERSJA-${{ github.run_number }}" podpisany/Chlodnik.apk --target "$GITHUB_SHA" --title "Chłodnik $WERSJA" --notes "Pobierz Chlodnik.apk" --latest=false

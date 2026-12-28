@@ -1,0 +1,124 @@
+"""Wspólne narzędzia testów na emulatorze."""
+import os, re, subprocess, time
+P = 'pl.maciek.chlodnik'
+G = 'pl.test.hog.gra'
+prefix = ''
+
+
+def sh(*a, check=False):
+    r = subprocess.run(['adb', *a], capture_output=True, text=True, timeout=120)
+    if check and r.returncode: raise SystemExit(f'{a}: {r.stdout}{r.stderr}')
+    return r.stdout + r.stderr
+
+
+def shot(n):
+    with open(f'wynik/{prefix}{n}.png', 'wb') as f:
+        f.write(subprocess.run(['adb', 'exec-out', 'screencap', '-p'], capture_output=True).stdout)
+
+
+def fail(why):
+    shot('blad'); raise SystemExit(why)
+
+
+def ui():
+    # Stary zrzut kasujemy, żeby nieudany odczyt nie udawał aktualnego ekranu.
+    return sh('shell', 'rm -f /sdcard/u.xml; uiautomator dump /sdcard/u.xml >/dev/null 2>&1; cat /sdcard/u.xml')
+
+
+def wait(fn, sec, what):
+    end = time.time() + sec
+    while True:
+        r = fn()
+        if r: return r
+        if time.time() > end: fail('nie doczekałem się: ' + what)
+        time.sleep(0.5)
+
+
+def nodes(x):
+    for n in re.findall(r'<node [^>]*>', x):
+        t, b = re.search(r' text="([^"]*)"', n), re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', n)
+        if t and b: yield t.group(1), [int(v) for v in b.groups()]
+
+
+def down(): sh('shell', 'input', 'swipe', '500', '1500', '500', '900', '400')
+
+
+def find(rx, tries=8, scroll=False):
+    """Zwraca (tekst, granice) pierwszego pasującego elementu na ekranie."""
+    for _ in range(tries):
+        x = ui()
+        if "isn't responding" in x and rx != '^Wait$':  # zawieszony pulpit emulatora
+            tap('^Wait$'); x = ui()
+        for t, b in nodes(x):
+            if re.search(rx, t): return t, b
+        if scroll: down()
+        time.sleep(0.4 if scroll else 1)
+    fail('nie ma na ekranie: ' + rx)
+
+
+def tap(rx, tries=8, scroll=False, after=0.7):
+    t, (x1, y1, x2, y2) = find(rx, tries, scroll)
+    sh('shell', 'input', 'tap', str((x1 + x2) // 2), str((y1 + y2) // 2)); time.sleep(after)
+    print('stuknięto', t, flush=True)
+
+
+def app(fresh=False):
+    """fresh = wyjdź najpierw na pulpit, żeby apka na nowo odczytała zgody."""
+    if fresh: sh('shell', 'input', 'keyevent', 'KEYCODE_HOME'); time.sleep(1)
+    sh('shell', 'am', 'start', '-W', '-n', P + '/.MainActivity')
+    find('^Winowajcy$')
+
+
+def tab(name): tap(f'^{name}$')  # zakładka zawsze otwiera się od góry
+
+
+def idle():
+    """Teraz: poczekaj, aż skończy się bieżąca praca."""
+    tab('Teraz'); find('^(Znajdź przyczynę|Sprawdź ponownie)$', tries=40)
+
+
+def prefs(name='chlodnik'): return sh('shell', 'su', '0', 'cat', f'/data/data/{P}/shared_prefs/{name}.xml')
+def low(): return sh('shell', 'settings', 'get', 'global', 'low_power').strip()
+def bri(): return int(sh('shell', 'settings', 'get', 'system', 'screen_brightness').strip())
+def temp(t): sh('shell', 'dumpsys', 'battery', 'set', 'temp', str(t))
+
+
+def no_crash():
+    crash = [l for l in sh('logcat', '-d', '-b', 'crash').splitlines() if P in l]
+    assert not crash, crash
+
+
+def cpu_idle():
+    def read(): return [int(v) for v in sh('shell', 'head -1 /proc/stat').split()[1:9]]
+    try:
+        a = read(); time.sleep(3); b = read()
+        d = [y - x for x, y in zip(a, b)]
+        return (d[3] + d[4]) / max(1, sum(d)) > 0.7
+    except (ValueError, IndexError):
+        return False
+
+
+def begin(pre):
+    global prefix
+    prefix = pre
+    os.makedirs('wynik', exist_ok=True)
+    sh('wait-for-device')
+    wait(lambda: sh('shell', 'getprop', 'sys.boot_completed').strip() == '1', 120, 'rozruch')
+    sh('shell', 'settings', 'put', 'global', 'hide_error_dialogs', '1')
+    sh('shell', 'settings', 'put', 'global', 'heads_up_notifications_enabled', '0')  # nie zasłania przycisków
+    sh('shell', 'settings', 'put', 'system', 'screen_off_timeout', '1800000')
+    # Rozruch skończony, gdy procesor odpoczywa w dwóch pomiarach z rzędu. Najwyżej minuta, jak dawniej.
+    quiet, end = 0, time.time() + 60
+    while quiet < 2 and time.time() < end: quiet = quiet + 1 if cpu_idle() else 0
+    sh('logcat', '-c'); sh('logcat', '-b', 'crash', '-c')
+    for a in ['app/build/outputs/apk/release/app-release.apk', 'hog/build/outputs/apk/debug/hog-debug.apk', 'hog/build/outputs/apk/gra/hog-gra.apk']:
+        print(sh('install', '-r', a, check=True), flush=True)
+    sh('shell', 'pm', 'grant', P, 'android.permission.POST_NOTIFICATIONS')
+    sh('shell', 'dumpsys', 'deviceidle', 'whitelist', '+' + P)
+
+
+def ready():
+    """Zgody, kabel odłączony, stała jasność 200."""
+    for op in ['GET_USAGE_STATS', 'WRITE_SETTINGS']: sh('shell', 'appops', 'set', P, op, 'allow')
+    sh('shell', 'dumpsys', 'battery', 'unplug'); temp(250)
+    sh('shell', 'settings', 'put', 'system', 'screen_brightness_mode', '0'); sh('shell', 'settings', 'put', 'system', 'screen_brightness', '200')

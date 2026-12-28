@@ -1,16 +1,18 @@
 package pl.maciek.chlodnik;
 
 import android.app.Activity;
+import android.app.AlertDialog;
 import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
-import android.graphics.Typeface;
-import android.graphics.drawable.GradientDrawable;
+import android.content.pm.ApplicationInfo;
 import android.net.Uri;
 import android.os.BatteryManager;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.os.PowerManager;
 import android.provider.Settings;
 import android.view.Gravity;
@@ -20,21 +22,41 @@ import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.Switch;
 import android.widget.TextView;
+import android.widget.Toast;
 
+import java.text.SimpleDateFormat;
+import java.util.ArrayList;
+import java.util.Date;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Locale;
 
+import pl.maciek.chlodnik.core.Detective;
 import pl.maciek.chlodnik.core.Diagnoser;
 
 public class MainActivity extends Activity {
-    private static final int CARD = 0xFF2A2030, TEXT = 0xFFF7EEF2, DIM = 0xFFB9A8B4,
-            PINK = 0xFFF26B8A, COLD = 0xFF8FD3C1, WARMC = 0xFFF5B35C, HOTC = 0xFFFF6B4A;
+    private static final int NOW = 0, WHO = 1, GAME = 2, MORE = 3;
+    private static final String[] TABS = {"Teraz", "Winowajcy", "Gra", "Więcej"},
+            HEADS = {"", "Kto grzeje telefon", "Granie", "Ustawienia i dostęp"};
+    private static final int[] ICONS = {R.drawable.ic_tab_now, R.drawable.ic_tab_who, R.drawable.ic_tab_game, R.drawable.ic_tab_more};
+    private static final String HINT = "Jeśli przełącznik jest szary: Informacje o apce Chłodnik → trzy kropki → Zezwól na ustawienia z ograniczeniami.";
+    private static final String[] SURE = {"", "Pierwszy ślad", "Powtarza się", "Mocny trop"};
 
-    private TextView temp, state;
-    private Button check;
+    private final Handler ui = new Handler(Looper.getMainLooper());
+    private final TextView[] tabs = new TextView[4];
+    private Ui k;
+    private LinearLayout big, small, body;
+    private TextView temp, state, head, mini, coolLine;
+    private View sessionCard;
     private ScrollView scroll;
-    private LinearLayout body;
-    private boolean busy;
+    private int tab;
+    private double degrees;
+    private boolean busy, coolJob, checksOpen, coolShown, loading;
+    private String busyText = "", coolNote = "", linkError = "", shown = "";
+    private Detective.Report box;
+    private List<String> day = new ArrayList<>();
+    /** Pakiet i nazwa; null = jeszcze szukam. */
+    private List<String[]> games;
 
     private final BroadcastReceiver battery = new BroadcastReceiver() {
         @Override public void onReceive(Context c, Intent i) {
@@ -42,382 +64,695 @@ public class MainActivity extends Activity {
         }
     };
 
+    /** Chłodzenie, nagranie i badanie może zmienić też strażnik, więc co chwilę porównujemy stan. */
+    private final Runnable watchState = new Runnable() {
+        @Override public void run() {
+            ui.postDelayed(this, 3000);
+            if (!key().equals(shown)) render(); else coolLine();
+        }
+    };
+
     @Override
     protected void onCreate(Bundle b) {
         super.onCreate(b);
-        LinearLayout root = column();
-        root.setPadding(dp(20), dp(28), dp(20), dp(40));
-        temp = text("", 72, COLD, true);
-        state = text("", 17, DIM, false);
-        check = button("Znajdź przyczynę", true, v -> work(d -> Engine.check(this, false, d)));
-        root.addView(temp);
-        root.addView(state);
-        root.addView(check, gap(20));
-        body = column();
-        root.addView(body);
+        k = new Ui(this);
+        if (b != null) {
+            tab = b.getInt("tab");
+            checksOpen = b.getBoolean("checks");
+        }
+        LinearLayout page = k.column();
+        page.setPadding(k.dp(20), k.dp(24), k.dp(20), k.dp(32));
+        big = k.column();
+        temp = k.text("", 72, Ui.COLD, true);
+        state = k.text("", 17, Ui.DIM, false);
+        big.addView(temp);
+        big.addView(state);
+        small = new LinearLayout(this);
+        small.setGravity(Gravity.CENTER_VERTICAL);
+        head = k.text("", 26, Ui.TEXT, true);
+        head.setAccessibilityHeading(true);
+        mini = k.text("", 20, Ui.COLD, true);
+        small.addView(head, new LinearLayout.LayoutParams(0, -2, 1));
+        small.addView(mini);
+        body = k.column();
+        page.addView(big);
+        page.addView(small);
+        page.addView(body);
         scroll = new ScrollView(this);
-        scroll.addView(root);
-        setContentView(scroll);
-        if (Build.VERSION.SDK_INT >= 33) requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, 1);
+        scroll.addView(page);
+
+        LinearLayout bar = new LinearLayout(this);
+        bar.setBackgroundColor(Ui.CARD);
+        for (int i = 0; i < 4; i++) {
+            int n = i;
+            tabs[i] = k.tab(TABS[i], ICONS[i], v -> select(n));
+            bar.addView(tabs[i], new LinearLayout.LayoutParams(0, -2, 1));
+        }
+        LinearLayout root = k.column();
+        root.setFitsSystemWindows(true);
+        root.addView(scroll, new LinearLayout.LayoutParams(-1, 0, 1));
+        root.addView(bar);
+        setContentView(root);
+        getWindow().setNavigationBarColor(Ui.CARD);
+        if (b == null && Build.VERSION.SDK_INT >= 33) requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, 1);
+    }
+
+    @Override
+    protected void onSaveInstanceState(Bundle b) {
+        super.onSaveInstanceState(b);
+        b.putInt("tab", tab);
+        b.putBoolean("checks", checksOpen);
     }
 
     @Override
     protected void onStart() {
         super.onStart();
         registerReceiver(battery, new IntentFilter(Intent.ACTION_BATTERY_CHANGED));
-        if (Engine.prefs(this).getBoolean("watch", false)) WatchService.start(this);
-        if (!RecordService.running && Restore.pending(this)) Link.WORK.execute(() -> Restore.all(this));
+        boolean cooling = Cool.active(this);
+        // Podczas chłodzenia strażnik pilnuje, kiedy je zakończyć.
+        if (cooling || Engine.prefs(this).getBoolean("watch", false)) WatchService.start(this);
+        if (!cooling && !RecordService.running && Restore.pending(this)) restore();
         render();
-        Link.auto(this, this::render);
+        ui.postDelayed(watchState, 3000);
+        Link.auto(this, () -> { if (!isDestroyed()) render(); });
+        findGames();
+        if (tab == WHO) loadBox();
+    }
+
+    private void restore() {
+        Context app = getApplicationContext();
+        Link.WORK.execute(() -> { if (!Cool.active(app)) Restore.all(app); }); // strażnik mógł właśnie zacząć chłodzić
     }
 
     @Override
     protected void onStop() {
+        ui.removeCallbacks(watchState);
         unregisterReceiver(battery);
         super.onStop();
     }
 
     private void showTemp(double t) {
-        temp.setText(String.format(new Locale("pl"), "%.1f°", t));
-        temp.setTextColor(t >= Diagnoser.HOT ? HOTC : t >= Diagnoser.WARM ? WARMC : COLD);
+        degrees = t;
+        temp.setText(Ui.deg(t));
+        temp.setTextColor(Ui.heat(t));
+        temp.setContentDescription("Bateria ma " + Ui.deg(t));
+        mini.setText(Ui.deg(t));
+        mini.setTextColor(Ui.heat(t));
+        mini.setContentDescription("Bateria ma " + Ui.deg(t));
         state.setText(t >= Diagnoser.HOT ? "Bateria jest gorąca" : t >= Diagnoser.WARM ? "Bateria jest za ciepła" : "Temperatura baterii w normie");
+        coolLine();
     }
+
+    private void select(int n) {
+        tab = n;
+        render();
+        scroll.scrollTo(0, 0);
+        if (n == WHO) loadBox();
+    }
+
+    // --- praca w tle ---
 
     private interface Job { void run(Engine.Done d); }
 
-    private void work(Job j) {
-        if (busy) return;
-        busy = true;
-        check.setEnabled(false);
-        check.setText(Link.ready ? "Badam telefon, ok. 15 s…" : "Sprawdzam podstawy…");
+    /** Badania i naprawy pokazują wynik w zakładce Teraz. stay = zostań tutaj, wynik tylko w dymku. */
+    private void work(String label, boolean stay, Job j) {
+        if (!begin(label, false)) return;
+        if (!stay) select(NOW);
         j.run(r -> {
             busy = false;
             if (isDestroyed()) return;
-            check.setEnabled(true);
-            check.setText("Sprawdź ponownie");
+            render();
+            if (!stay) scroll.smoothScrollTo(0, 0);
+            else if (r != null && !r.note.isEmpty()) toast(r.note);
+        });
+    }
+
+    private boolean begin(String label, boolean cool) {
+        if (busy) {
+            toast("Chwila, kończę poprzednią czynność");
+            return false;
+        }
+        busy = true;
+        coolJob = cool;
+        busyText = label;
+        render();
+        return true;
+    }
+
+    private void cool(boolean on) {
+        if (!begin(on ? "Chłodzę telefon…" : "Przywracam ustawienia…", true)) return;
+        coolNote = "";
+        Runnable done = () -> {
+            busy = false;
+            if (isDestroyed()) return;
+            if (!on) coolNote = ended();
+            coolShown = false; // podsumowanie już jest gotowe
             render();
             scroll.smoothScrollTo(0, 0);
+        };
+        if (on) Cool.start(this, done); else Cool.stop(this, done);
+    }
+
+    private String ended() {
+        long min = Math.max(1, (System.currentTimeMillis() - Cool.since(this)) / 60_000);
+        String back = RecordService.running ? "Jasność wróci po zakończeniu gry lub nagrania."
+                : Restore.pending(this) || Engine.prefs(this).getBoolean("saver", false)
+                ? "Części ustawień jeszcze nie przywróciłem. Zrobię to, gdy wróci pełny dostęp."
+                : "Ustawienia wróciły do poprzednich.";
+        return "Koniec chłodzenia. " + Ui.deg(Cool.startTemp(this)) + " → " + Ui.deg(degrees) + " w " + min + " min. " + back;
+    }
+
+    private void loadBox() {
+        if (loading) return;
+        loading = true;
+        Context app = getApplicationContext();
+        BlackBox.load(app, r -> {
+            loading = false;
+            box = r;
+            if (!isDestroyed() && tab == WHO) render();
         });
+        new Thread(() -> {
+            List<String> l;
+            try { l = Usage.suspects(app); } catch (RuntimeException e) { return; }
+            ui.post(() -> {
+                if (isDestroyed() || l.equals(day)) return;
+                day = l;
+                if (tab == WHO) render();
+            });
+        }).start();
+    }
+
+    private void findGames() {
+        Context app = getApplicationContext();
+        new Thread(() -> {
+            List<String[]> l = new ArrayList<>();
+            for (ApplicationInfo a : app.getPackageManager().getInstalledApplications(0))
+                if ((a.category == ApplicationInfo.CATEGORY_GAME || a.packageName.startsWith("com.riotgames."))
+                        && app.getPackageManager().getLaunchIntentForPackage(a.packageName) != null)
+                    l.add(new String[]{a.packageName, Engine.label(app, a.packageName)});
+            ui.post(() -> {
+                games = l;
+                if (!isDestroyed() && tab == GAME) render();
+            });
+        }).start();
+    }
+
+    // --- rysowanie ---
+
+    private String key() {
+        return Cool.active(this) + "|" + Cool.steps(this).size() + "|" + RecordService.running + "|" + RecordService.gameLabel + "|" + Link.ready
+                + "|" + System.identityHashCode(Engine.last);
     }
 
     private void render() {
+        shown = key();
+        boolean cooling = Cool.active(this);
+        if (coolShown && !cooling && !busy) coolNote = ended(); // strażnik zakończył sam
+        if (cooling && !coolShown) coolNote = "";
+        coolShown = cooling;
+        coolLine = null;
+        sessionCard = null;
+        big.setVisibility(tab == NOW ? View.VISIBLE : View.GONE);
+        small.setVisibility(tab == NOW ? View.GONE : View.VISIBLE);
+        head.setText(HEADS[tab]);
+        for (int i = 0; i < 4; i++) Ui.select(tabs[i], i == tab);
         body.removeAllViews();
-        boolean ready = Link.ready;
+        if (busy && tab != NOW) body.addView(k.text(busyText, 15, Ui.WARM, false), k.gap(10));
+        if (tab == NOW) now(cooling); else if (tab == WHO) who(); else if (tab == GAME) game(); else more();
+    }
+
+    private LinearLayout card(int border) {
+        LinearLayout l = k.card(border);
+        body.addView(l, k.gap(14));
+        return l;
+    }
+
+    // --- Teraz ---
+
+    private void now(boolean cooling) {
         Engine.Report r = Engine.last;
-        if (r != null) {
-            long age = (System.currentTimeMillis() - r.time) / 60_000;
-            if (age >= 5) body.addView(text("Wynik sprzed " + age + " min. Sprawdź ponownie.", 14, WARMC, false), gap(14));
-            if (!r.env.measured) {
-                LinearLayout q = card(WARMC);
-                q.addView(text("To tylko podstawy, apek nie zmierzyłem", 18, TEXT, true));
-                q.addView(text("Bez pełnego dostępu Android tego nie pokazuje. Dokładniej sprawdzisz testem 5 minut albo nagraniem. Oba działają na LTE.", 15, DIM, false), gap(4));
-            }
-            if (!r.note.isEmpty()) card(COLD).addView(text(r.note, 16, TEXT, false));
-            if (r.causes.isEmpty()) {
-                LinearLayout c = card(0);
-                c.addView(text(r.env.measured ? "Nic teraz nie grzeje telefonu" : "Nie widzę przyczyny", 19, TEXT, true));
-                if (r.env.measured) c.addView(text("Sprawdź w chwili, gdy telefon jest ciepły, albo włącz strażnika.", 15, DIM, false));
-            }
-            for (int i = 0; i < Math.min(4, r.causes.size()); i++) cause(r.causes.get(i), i == 0, ready, r.env.measured);
-            if (!r.apps.isEmpty()) {
-                LinearLayout c = card(0);
-                c.addView(text("Co pracuje teraz", 17, TEXT, true));
-                c.addView(text("100% to jeden pełny rdzeń procesora", 13, DIM, false));
-                for (int i = 0; i < Math.min(6, r.apps.size()); i++) {
-                    Diagnoser.App a = r.apps.get(i);
-                    c.addView(text(Math.round(a.cpu) + "%   " + a.label + (a.foreground ? " (na ekranie)" : ""), 15, TEXT, false), gap(6));
-                }
-            }
+        if (cooling) coolCard();
+        else {
+            Button b = k.button(busy && coolJob ? busyText : "Schłodź teraz", true, v -> cool(true));
+            off(b);
+            body.addView(b, k.gap(20));
         }
-        String test = Engine.prefs(this).getString("test", ""), session = Engine.prefs(this).getString("session", "");
-        if (!session.isEmpty()) report("Raport z nagrania", session);
-        if (!test.isEmpty()) report("Wynik testu 5 minut", test);
-        game();
-        LinearLayout lab = card(0);
-        lab.addView(text("Szukaj bez Wi-Fi", 19, TEXT, true));
-        lab.addView(text("Test mierzy, ile prądu bierze ekran, sieć i reszta telefonu. Nagranie sprawdza zwykłe używanie, np. przeglądarkę.", 15, DIM, false), gap(4));
-        lab.addView(button("Test 5 minut", false, v -> startActivity(new Intent(this, TestActivity.class))), gap(12));
-        if (!RecordService.running) lab.addView(button("Nagrywaj, co grzeje", false, v -> { RecordService.start(this, null); body.postDelayed(this::render, 500); }), gap(4));
-        else if (RecordService.gameLabel == null) lab.addView(button("Zakończ nagranie", true, v -> stopRecord()), gap(4));
-        if (!Usage.granted(this)) need(lab, "Zezwól na dostęp do użycia, żebym wiedział, która apka jest na ekranie i co działa w tle.", Settings.ACTION_USAGE_ACCESS_SETTINGS, false);
-        if (!ready) setup();
-        if (r != null && !r.env.measured && !r.usage.isEmpty()) {
-            LinearLayout u = card(0);
-            u.addView(text("Co działało w tle przez dobę", 17, TEXT, true));
-            u.addView(text("To podejrzani, nie dowód. Nieużywaną apkę zatrzymaj w ustawieniach.", 13, DIM, false));
-            for (String x : r.usage) u.addView(text(x, 15, TEXT, false), gap(6));
-            u.addView(button("Otwórz listę apek", false, v -> open(new Intent(Settings.ACTION_MANAGE_APPLICATIONS_SETTINGS))), gap(12));
-        }
-        if (r != null && r.env.measured && !r.usage.isEmpty()) {
-            LinearLayout u = card(0);
-            u.addView(text("Co zużyło prąd od ostatniego ładowania", 17, TEXT, true));
-            u.addView(text("Szacunek Androida. Pokazuje też to, co grzało wcześniej.", 13, DIM, false));
-            for (String x : r.usage) u.addView(text(x, 15, TEXT, false), gap(6));
-        }
-        if (r != null) {
-            LinearLayout u = card(0);
-            u.addView(text("Wszystko, co sprawdziłem", 17, TEXT, true));
-            for (Diagnoser.Check k : r.checks) {
-                TextView t = text((k.state == 1 ? "✓  " : k.state == 0 ? "!  " : "–  ") + k.name + ": " + k.value, 15,
-                        k.state == 0 ? WARMC : k.state == 1 ? TEXT : DIM, false);
-                u.addView(t, gap(6));
-            }
-            if (ready) u.addView(button("Zamknij wszystko w tle", false, v -> work(d -> Engine.killAll(this, d))), gap(14));
-        }
-        LinearLayout c = card(0);
-        c.addView(toggle("Strażnik temperatury", "watch", false, on -> {
-            if (on) {
-                WatchService.start(this);
-                if (!getSystemService(PowerManager.class).isIgnoringBatteryOptimizations(getPackageName()))
-                    open(new Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, Uri.parse("package:" + getPackageName())));
-            } else stopService(new Intent(this, WatchService.class));
-        }));
-        c.addView(text("Od 39° sam szuka winnego.", 14, DIM, false));
-        c.addView(toggle("Sam zamykaj winne apki w tle", "autofix", true, on -> { }), gap(12));
-        c.addView(text("Nie rusza telefonu, SMS-ów, budzika, muzyki, gier ani apki, której używasz. Wymaga pełnego dostępu.", 14, DIM, false));
+        Button s = k.button(busy && !coolJob ? busyText : r == null ? "Znajdź przyczynę" : "Sprawdź ponownie", false,
+                v -> work(Link.ready ? "Badam telefon, ok. 15 s…" : "Sprawdzam podstawy…", false, d -> Engine.check(this, false, d)));
+        off(s);
+        body.addView(s, k.gap(cooling ? 14 : 8));
+        if (!cooling && !coolNote.isEmpty()) card(Ui.COLD).addView(k.text(coolNote, 16, Ui.TEXT, false));
+        if (r == null || r.env == null) return;
 
-        for (String pkg : Engine.prefs(this).getStringSet("restricted", new HashSet<>())) {
-            LinearLayout x = card(0);
-            x.addView(text(Engine.label(this, pkg) + " jest ograniczona w tle", 15, TEXT, false));
-            x.addView(button("Cofnij", false, v -> work(d -> Engine.restrict(this, pkg, false, d))), gap(8));
+        boolean ready = Link.ready;
+        long age = (System.currentTimeMillis() - r.time) / 60_000;
+        if (age >= 5) body.addView(k.text("Wynik sprzed " + age + " min. Sprawdź ponownie.", 14, Ui.WARM, false), k.gap(14));
+        if (!r.env.measured) {
+            LinearLayout q = card(Ui.WARM);
+            q.addView(k.text("To tylko podstawy, apek nie zmierzyłem", 18, Ui.TEXT, true));
+            q.addView(k.text("Bez pełnego dostępu Android tego nie pokazuje. Dokładniej sprawdzisz testem 5 minut albo nagraniem w zakładce Winowajcy. Oba działają na LTE.", 15, Ui.DIM, false), k.gap(4));
         }
-        String log = Engine.prefs(this).getString("log", "");
-        if (!log.isEmpty()) {
-            LinearLayout x = card(0);
-            x.addView(text("Historia", 17, TEXT, true));
-            x.addView(text(log, 14, DIM, false), gap(6));
+        if (!r.note.isEmpty()) card(Ui.COLD).addView(k.text(r.note, 16, Ui.TEXT, false));
+        if (r.causes.isEmpty()) {
+            LinearLayout c = card(0);
+            c.addView(k.text(r.env.measured ? "Nic teraz nie grzeje telefonu" : "Nie widzę przyczyny", 19, Ui.TEXT, true));
+            if (r.env.measured) c.addView(k.text("Sprawdź w chwili, gdy telefon jest ciepły, albo włącz czarną skrzynkę w zakładce Winowajcy.", 15, Ui.DIM, false), k.gap(4));
         }
+        for (int i = 0; i < Math.min(4, r.causes.size()); i++) cause(r.causes.get(i), i == 0, ready, r.env.measured);
+        if (!r.apps.isEmpty()) {
+            LinearLayout c = card(0);
+            c.addView(k.text("Co pracuje teraz", 17, Ui.TEXT, true));
+            c.addView(k.text("100% to jeden pełny rdzeń procesora", 13, Ui.DIM, false));
+            for (int i = 0; i < Math.min(6, r.apps.size()); i++) {
+                Diagnoser.App a = r.apps.get(i);
+                c.addView(k.text(Math.round(a.cpu) + "%   " + a.label + (a.foreground ? " (na ekranie)" : ""), 15, Ui.TEXT, false), k.gap(6));
+            }
+        }
+        checks(r);
     }
 
-    private void report(String title, String s) {
-        String[] l = s.split("\n");
-        LinearLayout c = card(COLD);
-        c.addView(text(title, 19, TEXT, true));
-        c.addView(text(l[0], 13, DIM, false));
-        for (int i = 1; i < l.length; i++) if (l[i].length() > 1) {
-            boolean w = l[i].startsWith("!");
-            c.addView(text((w ? "!  " : "") + l[i].substring(1), 15, w ? WARMC : TEXT, false), gap(8));
-        }
+    private void off(Button b) {
+        if (!busy) return;
+        b.setEnabled(false);
+        b.setAlpha(0.6f);
     }
 
-    private void need(LinearLayout c, String why, String action, boolean pkg) {
-        c.addView(text(why + " Jeśli przełącznik jest szary: Informacje o apce Chłodnik → trzy kropki → Zezwól na ustawienia z ograniczeniami.", 14, WARMC, false), gap(12));
-        c.addView(button("Zezwól", false, v -> open(pkg ? new Intent(action, Uri.parse("package:" + getPackageName())) : new Intent(action))), gap(6));
-    }
-
-    private void stopRecord() {
-        startService(new Intent(this, RecordService.class).putExtra("stop", true));
-        body.postDelayed(() -> { render(); scroll.smoothScrollTo(0, 0); }, 1500);
-    }
-
-    private void game() {
-        LinearLayout c = card(PINK);
-        c.addView(text("Tryb gry", 22, TEXT, true));
-        java.util.List<android.content.pm.ApplicationInfo> games = new java.util.ArrayList<>();
-        for (android.content.pm.ApplicationInfo a : getPackageManager().getInstalledApplications(0))
-            if ((a.category == android.content.pm.ApplicationInfo.CATEGORY_GAME || a.packageName.startsWith("com.riotgames."))
-                    && getPackageManager().getLaunchIntentForPackage(a.packageName) != null) games.add(a);
-        if (games.isEmpty()) {
-            c.addView(text("Nie widzę żadnej gry na tym telefonie.", 15, DIM, false), gap(4));
+    private void coolCard() {
+        LinearLayout c = card(Ui.COLD);
+        List<String> steps = Cool.steps(this);
+        c.addView(k.text("Chłodzenie trwa", 19, Ui.TEXT, true));
+        coolLine = k.text("", 17, Ui.COLD, true);
+        c.addView(coolLine, k.gap(4));
+        coolLine();
+        if (steps.isEmpty()) {
+            c.addView(k.text("Zmieniam ustawienia, to potrwa chwilę.", 15, Ui.DIM, false), k.gap(8));
             return;
         }
-        String saved = Engine.prefs(this).getString("game", ""), g = null;
-        for (android.content.pm.ApplicationInfo a : games) if (a.packageName.equals(saved)) g = saved;
-        if (g == null) for (android.content.pm.ApplicationInfo a : games) if (a.packageName.contains("wildrift")) g = a.packageName;
-        if (g == null) g = games.get(0).packageName;
-        String pick = g;
-        if (RecordService.running && RecordService.gameLabel != null) {
-            c.addView(text("Trwa: " + RecordService.gameLabel, 16, TEXT, false), gap(4));
-            c.addView(button("Zakończ i pokaż raport", true, v -> stopRecord()), gap(12));
-            return;
-        }
-        c.addView(text("Ściemnia ekran, gdy bateria się nagrzewa, ostrzega przed przegrzaniem i po grze mówi, co grzało. Potem przywraca ustawienia.", 15, DIM, false), gap(4));
-        c.addView(button("Graj: " + Engine.label(this, pick), true, v -> play(pick)), gap(12));
-        if (games.size() > 1) c.addView(button("Wybierz inną grę", false, v -> {
-            String[] n = new String[games.size()];
-            for (int i = 0; i < n.length; i++) n[i] = Engine.label(this, games.get(i).packageName);
-            new android.app.AlertDialog.Builder(this).setItems(n, (d, i) -> {
-                Engine.prefs(this).edit().putString("game", games.get(i).packageName).apply();
-                render();
-            }).show();
-        }), gap(4));
-        if (Link.ready) {
-            c.addView(toggle("60 klatek i 80% rozdzielczości", "strong", false, on -> { }), gap(12));
-            c.addView(text("Chłodzi najmocniej. Używa trybu gier Androida i nie rusza plików gry, ale Riot nigdzie tego wprost nie zatwierdza. Najbezpieczniej ustawić to samo w opcjach gry.", 14, DIM, false));
-        }
-        if (!Settings.System.canWrite(this)) need(c, "Zezwól na zmianę ustawień, żebym mógł ściemniać ekran.", Settings.ACTION_MANAGE_WRITE_SETTINGS, true);
+        for (String s : steps) c.addView(k.text(s, 15, Ui.TEXT, false), k.gap(8));
+        c.addView(k.text("Ustawienia przywrócę, gdy telefon ostygnie, najpóźniej po około 25 minutach.", 13, Ui.DIM, false), k.gap(10));
+        Button b = k.button("Zakończ chłodzenie", true, v -> cool(false));
+        off(b);
+        c.addView(b, k.gap(12));
     }
 
-    private void play(String g) {
-        if (busy) return;
-        busy = true;
-        Link.WORK.execute(() -> {
-            String err = RecordService.strong(this, g);
-            runOnUiThread(() -> {
-                busy = false;
-                if (!err.isEmpty()) android.widget.Toast.makeText(this, err, android.widget.Toast.LENGTH_LONG).show();
-                RecordService.start(this, g);
-                Intent i = getPackageManager().getLaunchIntentForPackage(g);
-                if (i != null) open(i);
-            });
-        });
+    private void coolLine() {
+        if (coolLine == null || !Cool.active(this)) return;
+        String s = Ui.deg(Cool.startTemp(this)) + " → " + Ui.deg(degrees) + ", " + Math.max(0, (System.currentTimeMillis() - Cool.since(this)) / 60_000) + " min";
+        if (!s.contentEquals(coolLine.getText())) coolLine.setText(s);
+    }
+
+    private void checks(Engine.Report r) {
+        if (r.checks.isEmpty()) return;
+        LinearLayout u = card(0);
+        int bad = 0;
+        for (Diagnoser.Check x : r.checks) if (x.state == 0) bad++;
+        u.addView(k.expander("Wszystko, co sprawdziłem", checksOpen, v -> { checksOpen = !checksOpen; render(); }));
+        u.addView(k.text("Pozycje: " + r.checks.size() + ", do uwagi: " + bad, 13, Ui.DIM, false));
+        if (checksOpen) for (Diagnoser.Check x : r.checks) {
+            TextView t = k.text((x.state == 1 ? "✓  " : x.state == 0 ? "!  " : "–  ") + x.name + ": " + x.value, 15,
+                    x.state == 0 ? Ui.WARM : x.state == 1 ? Ui.TEXT : Ui.DIM, false);
+            t.setContentDescription((x.state == 1 ? "W porządku. " : x.state == 0 ? "Uwaga. " : "") + x.name + ": " + x.value);
+            u.addView(t, k.gap(6));
+        }
     }
 
     private void cause(Diagnoser.Cause x, boolean first, boolean ready, boolean measured) {
-        LinearLayout c = card(first ? PINK : 0);
-        if (first) c.addView(text(measured ? "Najbardziej prawdopodobna przyczyna" : "Możliwy trop", 13, PINK, true));
-        c.addView(text(x.title, first ? 22 : 18, TEXT, true));
-        c.addView(text(x.why, 15, DIM, false), gap(4));
-        switch (x.fix) {
+        LinearLayout c = card(first ? Ui.PINK : 0);
+        if (first) c.addView(k.text(measured ? "Najbardziej prawdopodobna przyczyna" : "Możliwy trop", 13, Ui.PINK, true));
+        c.addView(k.text(x.title, first ? 22 : 18, Ui.TEXT, true));
+        c.addView(k.text(x.why, 15, Ui.DIM, false), k.gap(4));
+        fix(c, x.fix, x.pkg, first, ready);
+    }
+
+    /** Przyciski naprawy, wspólne dla przyczyn z badania i podejrzanych z czarnej skrzynki. */
+    private void fix(LinearLayout c, Diagnoser.Fix f, String pkg, boolean first, boolean ready) {
+        if (f == null) return;
+        switch (f) {
             case STOP:
-                c.addView(button("Zatrzymaj", first, v -> work(d -> Engine.fix(this, x.fix, x.pkg, d))), gap(12));
-                int n = Engine.prefs(this).getInt("n:" + x.pkg, 0);
-                c.addView(button(n >= 2 ? "Ogranicz na stałe (winna już " + n + " razy)" : "Ogranicz w tle na stałe", false,
-                        v -> work(d -> Engine.restrict(this, x.pkg, true, d))), gap(4));
-                break;
             case RESTART_APP:
-                c.addView(button("Uruchom przeglądarkę na nowo", first, v -> work(d -> Engine.fix(this, x.fix, x.pkg, d))), gap(12));
+                if (pkg == null) break;
+                if (!ready) {
+                    c.addView(k.button("Otwórz ustawienia apki", first, v -> open(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:" + pkg)))), k.gap(12));
+                    c.addView(k.text("Tam naciśnij „Wymuś zatrzymanie”.", 13, Ui.DIM, false), k.gap(4));
+                } else if (f == Diagnoser.Fix.RESTART_APP) {
+                    c.addView(k.button("Uruchom przeglądarkę na nowo", first, v -> work("Uruchamiam na nowo i mierzę…", false, d -> Engine.fix(this, f, pkg, d))), k.gap(12));
+                } else {
+                    c.addView(k.button("Zatrzymaj", first, v -> work("Zatrzymuję i mierzę jeszcze raz…", false, d -> Engine.fix(this, f, pkg, d))), k.gap(12));
+                    int n = Engine.prefs(this).getInt("n:" + pkg, 0);
+                    c.addView(k.button(n >= 2 ? "Ogranicz na stałe (winna już " + n + " razy)" : "Ogranicz w tle na stałe", false,
+                            v -> work("Ograniczam apkę…", false, d -> Engine.restrict(this, pkg, true, d))), k.gap(4));
+                }
                 break;
             case SAVER:
-                if (ready) c.addView(button("Włącz tryb chłodzenia", first, v -> work(d -> Engine.fix(this, x.fix, null, d))), gap(12));
+                if (ready) c.addView(k.button("Włącz tryb chłodzenia", first, v -> work("Włączam i mierzę jeszcze raz…", false, d -> Engine.fix(this, f, null, d))), k.gap(12));
                 break;
             case WIFI:
-                c.addView(button("Przełącz na Wi-Fi", first, v -> open(new Intent(Settings.Panel.ACTION_WIFI))), gap(12));
+                c.addView(k.button("Przełącz na Wi-Fi", first, v -> open(new Intent(Settings.Panel.ACTION_WIFI))), k.gap(12));
                 break;
             case BRIGHTNESS:
-                c.addView(button("Ustawienia ekranu", first, v -> open(new Intent(Settings.ACTION_DISPLAY_SETTINGS))), gap(12));
+                c.addView(k.button("Ustawienia ekranu", first, v -> open(new Intent(Settings.ACTION_DISPLAY_SETTINGS))), k.gap(12));
                 break;
             case LOCATION:
-                c.addView(button("Ustawienia lokalizacji", first, v -> open(new Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS))), gap(12));
+                c.addView(k.button("Ustawienia lokalizacji", first, v -> open(new Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS))), k.gap(12));
                 break;
             case HOTSPOT:
             case NETWORK:
-                c.addView(button("Ustawienia sieci", first, v -> open(new Intent(Settings.ACTION_WIRELESS_SETTINGS))), gap(12));
+                c.addView(k.button("Ustawienia sieci", first, v -> open(new Intent(Settings.ACTION_WIRELESS_SETTINGS))), k.gap(12));
                 break;
             case BATTERY:
-                c.addView(button("Ustawienia baterii", first, v -> open(new Intent(Intent.ACTION_POWER_USAGE_SUMMARY))), gap(12));
+                c.addView(k.button("Ustawienia baterii", first, v -> open(new Intent(Intent.ACTION_POWER_USAGE_SUMMARY))), k.gap(12));
                 break;
             default:
         }
     }
 
+    // --- Winowajcy ---
+
+    private void who() {
+        boolean watch = Engine.prefs(this).getBoolean("watch", false);
+        if (box != null && Ui.Chart.any(box.temps)) {
+            LinearLayout c = card(0);
+            c.addView(k.text("Temperatura z 24 godzin", 17, Ui.TEXT, true));
+            c.addView(new Ui.Chart(this, box.temps), k.gap(8));
+            c.addView(k.text("Przerwa w linii to brak zapisu.", 13, Ui.DIM, false), k.gap(6));
+        }
+        if (box == null) card(0).addView(k.text("Czytam zapis czarnej skrzynki…", 15, Ui.DIM, false));
+        else if (box.suspects.isEmpty()) {
+            LinearLayout c = card(0);
+            c.addView(k.text("Jeszcze nie mam podejrzanych", 19, Ui.TEXT, true));
+            c.addView(k.text((watch ? "Używaj telefonu normalnie przez około dobę." : "Włącz czarną skrzynkę i używaj telefonu normalnie przez około dobę.")
+                    + " Porównam chwile, w których się grzał, ze spokojnymi.", 15, Ui.DIM, false), k.gap(4));
+            if (!box.status.isEmpty()) c.addView(k.text(box.status, 14, Ui.DIM, false), k.gap(8));
+        } else {
+            if (!box.status.isEmpty()) body.addView(k.text(box.status, 14, Ui.DIM, false), k.gap(14));
+            for (int i = 0; i < box.suspects.size(); i++) suspect(box.suspects.get(i), i == 0);
+        }
+
+        LinearLayout g = card(0);
+        g.addView(k.toggle("Czarna skrzynka i strażnik", "watch", false, on -> {
+            if (on) guardOn();
+            else if (!Cool.active(this)) stopService(new Intent(this, WatchService.class)); // przy chłodzeniu usługa sama się zamknie
+            ui.postDelayed(this::render, 400);
+        }));
+        g.addView(k.text("Zapisuje temperaturę i to, co wtedy działało. Od 39° sam szuka winnego. Zapis zostaje w telefonie.", 14, Ui.DIM, false), k.gap(2));
+
+        LinearLayout lab = card(0);
+        lab.addView(k.text("Sprawdź dokładniej, także na LTE", 19, Ui.TEXT, true));
+        lab.addView(k.text("Test mierzy, ile prądu bierze ekran, sieć i reszta telefonu. Nagranie sprawdza zwykłe używanie, np. przeglądarkę.", 15, Ui.DIM, false), k.gap(4));
+        lab.addView(k.button("Test 5 minut", false, v -> startActivity(new Intent(this, TestActivity.class))), k.gap(12));
+        if (!RecordService.running) lab.addView(k.button("Nagrywaj, co grzeje", false, v -> {
+            RecordService.start(this, null);
+            ui.postDelayed(this::render, 500);
+        }), k.gap(4));
+        else if (RecordService.gameLabel == null) lab.addView(k.button("Zakończ nagranie", true, v -> stopRecord()), k.gap(4));
+        if (!Usage.granted(this)) need(lab, "Zezwól na dostęp do użycia, żebym wiedział, która apka jest na ekranie i co działa w tle.", Settings.ACTION_USAGE_ACCESS_SETTINGS, false);
+
+        String session = Engine.prefs(this).getString("session", ""), test = Engine.prefs(this).getString("test", "");
+        if (!session.isEmpty() && !ofGame(session)) report("Raport z nagrania", session);
+        if (!test.isEmpty()) report("Wynik testu 5 minut", test);
+
+        Engine.Report r = Engine.last;
+        if (r != null && r.env != null && r.env.measured && !r.usage.isEmpty()) {
+            LinearLayout u = card(0);
+            u.addView(k.text("Co zużyło prąd od ostatniego ładowania", 17, Ui.TEXT, true));
+            u.addView(k.text("Szacunek Androida. Pokazuje też to, co grzało wcześniej.", 13, Ui.DIM, false));
+            for (String x : r.usage) u.addView(k.text(x, 15, Ui.TEXT, false), k.gap(6));
+        }
+        if (!day.isEmpty()) {
+            LinearLayout u = card(0);
+            u.addView(k.text("Co działało w tle przez dobę", 17, Ui.TEXT, true));
+            u.addView(k.text("To podejrzani, nie dowód. Nieużywaną apkę zatrzymaj w ustawieniach.", 13, Ui.DIM, false));
+            for (String x : day) u.addView(k.text(x, 15, Ui.TEXT, false), k.gap(6));
+            u.addView(k.button("Otwórz listę apek", false, v -> open(new Intent(Settings.ACTION_MANAGE_APPLICATIONS_SETTINGS))), k.gap(12));
+        }
+    }
+
+    private static String sure(int c) { return SURE[Math.max(1, Math.min(3, c))]; }
+
+    private void suspect(Detective.Suspect s, boolean first) {
+        LinearLayout c = card(first ? Ui.PINK : 0);
+        c.addView(k.text(sure(s.confidence), 13, s.confidence >= 3 ? Ui.PINK : s.confidence == 2 ? Ui.WARM : Ui.DIM, true));
+        c.addView(k.text(s.title, first ? 22 : 18, Ui.TEXT, true));
+        if (s.why != null && !s.why.isEmpty()) c.addView(k.text(s.why, 15, Ui.DIM, false), k.gap(4));
+        if (s.advice != null && !s.advice.isEmpty()) c.addView(k.text(s.advice, 15, Ui.TEXT, false), k.gap(8));
+        fix(c, s.fix, s.pkg, first, Link.ready);
+    }
+
+    private void guardOn() {
+        WatchService.start(this);
+        if (!getSystemService(PowerManager.class).isIgnoringBatteryOptimizations(getPackageName()))
+            open(new Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, Uri.parse("package:" + getPackageName())));
+    }
+
+    /** RecordService dopisuje nazwę gry po dacie, w pierwszej linii. */
+    private static boolean ofGame(String session) { return session.split("\n")[0].contains("  "); }
+
+    private LinearLayout report(String title, String s) {
+        String[] l = s.split("\n");
+        LinearLayout c = card(Ui.COLD);
+        c.addView(k.text(title, 19, Ui.TEXT, true));
+        c.addView(k.text(l[0], 13, Ui.DIM, false));
+        for (int i = 1; i < l.length; i++) if (l[i].length() > 1) {
+            boolean w = l[i].startsWith("!");
+            c.addView(k.text((w ? "!  " : "") + l[i].substring(1), 15, w ? Ui.WARM : Ui.TEXT, false), k.gap(8));
+        }
+        if (title.startsWith("Raport")) sessionCard = c;
+        return c;
+    }
+
+    private void need(LinearLayout c, String why, String action, boolean pkg) {
+        c.addView(k.text(why + " " + HINT, 14, Ui.WARM, false), k.gap(12));
+        c.addView(k.button("Zezwól", false, v -> allow(action, pkg)), k.gap(6));
+    }
+
+    private void allow(String action, boolean pkg) {
+        open(pkg ? new Intent(action, Uri.parse("package:" + getPackageName())) : new Intent(action));
+    }
+
+    private void stopRecord() {
+        startService(new Intent(this, RecordService.class).putExtra("stop", true));
+        waitForReport(20);
+    }
+
+    private void waitForReport(int left) {
+        ui.postDelayed(() -> {
+            if (isDestroyed()) return;
+            if (RecordService.running && left > 0) { waitForReport(left - 1); return; }
+            render();
+            View c = sessionCard;
+            if (c != null) scroll.post(() -> scroll.smoothScrollTo(0, body.getTop() + c.getTop() - k.dp(12)));
+        }, 500);
+    }
+
+    // --- Gra ---
+
+    private void game() {
+        LinearLayout c = card(Ui.PINK);
+        c.addView(k.text("Tryb gry", 22, Ui.TEXT, true));
+        if (RecordService.running && RecordService.gameLabel != null) {
+            c.addView(k.text("Trwa: " + RecordService.gameLabel, 16, Ui.TEXT, false), k.gap(4));
+            c.addView(k.button("Zakończ i pokaż raport", true, v -> stopRecord()), k.gap(12));
+        } else if (games == null) c.addView(k.text("Szukam gier…", 15, Ui.DIM, false), k.gap(4));
+        else if (games.isEmpty()) c.addView(k.text("Nie widzę żadnej gry na tym telefonie.", 15, Ui.DIM, false), k.gap(4));
+        else pick(c);
+        String session = Engine.prefs(this).getString("session", "");
+        if (!session.isEmpty() && ofGame(session)) report("Raport z gry", session);
+    }
+
+    private void pick(LinearLayout c) {
+        String saved = Engine.prefs(this).getString("game", "");
+        String[] g = null;
+        for (String[] a : games) if (a[0].equals(saved)) g = a;
+        if (g == null) for (String[] a : games) if (a[0].contains("wildrift")) g = a;
+        if (g == null) g = games.get(0);
+        String pkg = g[0];
+        List<String[]> all = games;
+        c.addView(k.text("Ściemnia ekran, gdy bateria się nagrzewa, ostrzega przed przegrzaniem i po grze mówi, co grzało. Potem przywraca ustawienia.", 15, Ui.DIM, false), k.gap(4));
+        c.addView(k.button("Graj: " + g[1], true, v -> play(pkg)), k.gap(12));
+        if (all.size() > 1) c.addView(k.button("Wybierz inną grę", false, v -> {
+            String[] n = new String[all.size()];
+            for (int i = 0; i < n.length; i++) n[i] = all.get(i)[1];
+            new AlertDialog.Builder(this).setItems(n, (d, i) -> {
+                Engine.prefs(this).edit().putString("game", all.get(i)[0]).apply();
+                render();
+            }).show();
+        }), k.gap(4));
+        if (Link.ready) {
+            c.addView(k.toggle("60 klatek i 80% rozdzielczości", "strong", false, on -> { }), k.gap(12));
+            c.addView(k.text("Chłodzi najmocniej. Używa trybu gier Androida i nie rusza plików gry, ale Riot nigdzie tego wprost nie zatwierdza. Najbezpieczniej ustawić to samo w opcjach gry.", 14, Ui.DIM, false));
+        }
+        if (!Settings.System.canWrite(this)) need(c, "Zezwól na zmianę ustawień, żebym mógł ściemniać ekran.", Settings.ACTION_MANAGE_WRITE_SETTINGS, true);
+    }
+
+    private void play(String g) {
+        if (!begin("Przygotowuję grę…", false)) return;
+        Context app = getApplicationContext();
+        Link.WORK.execute(() -> {
+            String err = RecordService.strong(app, g);
+            ui.post(() -> {
+                busy = false;
+                if (!err.isEmpty()) toast(err);
+                if (isDestroyed()) return;
+                RecordService.start(this, g);
+                Intent i = getPackageManager().getLaunchIntentForPackage(g);
+                if (i != null) open(i);
+                render();
+            });
+        });
+    }
+
+    // --- Więcej ---
+
+    private void more() {
+        if (Link.ready) {
+            LinearLayout c = card(Ui.COLD);
+            c.addView(k.text("Pełny dostęp działa", 19, Ui.TEXT, true));
+            c.addView(k.text("Mierzę każdą apkę i mogę zamykać te, które grzeją.", 15, Ui.DIM, false), k.gap(4));
+        } else setup();
+
+        LinearLayout a = card(0);
+        a.addView(k.toggle("Sam zamykaj winne apki w tle", "autofix", true, on -> { }));
+        a.addView(k.text("Nie rusza telefonu, SMS-ów, budzika, muzyki, gier ani apki, której używasz. Wymaga pełnego dostępu i strażnika.", 14, Ui.DIM, false));
+        a.addView(autocool(), k.gap(12));
+        a.addView(k.text("Robi to samo co „Schłodź teraz” i potem przywraca ustawienia. Włącza też strażnika.", 14, Ui.DIM, false));
+
+        boolean usage = Usage.granted(this), write = Settings.System.canWrite(this);
+        LinearLayout p = card(0);
+        p.addView(k.text("Zgody", 17, Ui.TEXT, true));
+        permission(p, "Dostęp do użycia", "Pokazuje, która apka jest na ekranie i co działa w tle.", usage, Settings.ACTION_USAGE_ACCESS_SETTINGS, false);
+        permission(p, "Zmiana ustawień", "Pozwala ściemniać ekran i potem przywrócić jasność.", write, Settings.ACTION_MANAGE_WRITE_SETTINGS, true);
+        if (!usage || !write) p.addView(k.text(HINT, 14, Ui.WARM, false), k.gap(12));
+
+        if (Link.ready) {
+            LinearLayout z = card(0);
+            z.addView(k.text("Apki w tle", 17, Ui.TEXT, true));
+            z.addView(k.text("Zamyka te, które nic teraz nie robią.", 14, Ui.DIM, false), k.gap(2));
+            z.addView(k.button("Zamknij wszystko w tle", false, v -> work("Zamykam apki i mierzę…", false, d -> Engine.killAll(this, d))), k.gap(12));
+        }
+        for (String pkg : Engine.prefs(this).getStringSet("restricted", new HashSet<>())) {
+            LinearLayout x = card(0);
+            x.addView(k.text(Engine.label(this, pkg) + " jest ograniczona w tle", 15, Ui.TEXT, false));
+            x.addView(k.button("Cofnij", false, v -> work("Zdejmuję ograniczenie…", true, d -> Engine.restrict(this, pkg, false, d))), k.gap(8));
+        }
+        LinearLayout s = card(0);
+        s.addView(k.text("Raport", 17, Ui.TEXT, true));
+        s.addView(k.text("Temperatura, model telefonu, podejrzani i ostatnie badanie. Ty wybierasz, komu go wysłać.", 14, Ui.DIM, false), k.gap(2));
+        s.addView(k.button("Udostępnij raport", false, v -> share()), k.gap(12));
+
+        String log = Engine.prefs(this).getString("log", "");
+        if (!log.isEmpty()) {
+            LinearLayout x = card(0);
+            x.addView(k.text("Historia", 17, Ui.TEXT, true));
+            x.addView(k.text(log, 14, Ui.DIM, false), k.gap(6));
+        }
+    }
+
+    private Switch autocool() {
+        return k.toggle("Chłodź sam od 41°", "autocool", false, on -> {
+            // Temperatury pilnuje strażnik, bez niego ten przełącznik nic by nie robił.
+            if (!on || Engine.prefs(this).getBoolean("watch", false)) return;
+            Engine.prefs(this).edit().putBoolean("watch", true).apply();
+            guardOn();
+        });
+    }
+
+    private void permission(LinearLayout c, String name, String why, boolean ok, String action, boolean pkg) {
+        c.addView(k.text(name + (ok ? ": zezwolono" : ": brak zgody"), 16, ok ? Ui.COLD : Ui.WARM, true), k.gap(12));
+        c.addView(k.text(why, 14, Ui.DIM, false));
+        if (ok) return;
+        Button b = k.button("Zezwól", false, v -> allow(action, pkg));
+        b.setContentDescription("Zezwól: " + name);
+        c.addView(b, k.gap(6));
+    }
+
     private void setup() {
-        LinearLayout c = card(WARMC);
-        c.addView(text("Pełny dostęp (dokładniejszy)", 19, TEXT, true));
+        LinearLayout c = card(Ui.WARM);
+        c.addView(k.text("Pełny dostęp (dokładniejszy)", 19, Ui.TEXT, true));
         if (Link.paired(this)) {
-            c.addView(text("Telefon jest już sparowany. Po restarcie połącz się na chwilę z Wi-Fi lub hotspotem i naciśnij Uruchom.", 15, DIM, false), gap(4));
-            c.addView(button("Uruchom", true, v -> work(d -> Link.WORK.execute(() -> {
-                String err = null;
-                try {
-                    Link.startModule(this);
-                } catch (Throwable e) {
-                    android.util.Log.e("Chlodnik", "start", e);
-                    err = "Nie udało się. Sprawdź, czy działa Wi-Fi i czy Debugowanie bezprzewodowe jest włączone.";
-                }
-                String msg = err;
-                runOnUiThread(() -> {
-                    if (msg != null) state.setText(msg);
-                    d.done(null);
-                });
-            }))), gap(12));
-            c.addView(button("Sparuj od nowa", false, v -> pair()), gap(4));
+            c.addView(k.text("Telefon jest już sparowany. Po restarcie połącz się na chwilę z Wi-Fi lub hotspotem i naciśnij Uruchom.", 15, Ui.DIM, false), k.gap(4));
+            if (!linkError.isEmpty()) c.addView(k.text(linkError, 15, Ui.WARM, false), k.gap(8));
+            Button b = k.button("Uruchom", true, v -> startModule());
+            off(b);
+            c.addView(b, k.gap(12));
+            c.addView(k.button("Sparuj od nowa", false, v -> pair()), k.gap(4));
             return;
         }
-        c.addView(text("Widzi każdą apkę i sam ją zamyka. Na chwilę potrzebne jest Wi-Fi: wystarczy hotspot z innego telefonu, potem wracasz na LTE. Po restarcie telefonu trzeba to włączyć ponownie, ale już bez kodu.\n\n"
+        c.addView(k.text("Widzi każdą apkę i sam zamyka te, które grzeją. Na chwilę potrzebne jest Wi-Fi: wystarczy hotspot z innego telefonu, potem wracasz na LTE. Po restarcie telefonu trzeba to włączyć ponownie, ale już bez kodu.\n\n"
                 + "1. Ustawienia → Informacje o urządzeniu → Wersja: stuknij 7 razy w numer kompilacji.\n"
                 + "2. Wróć tu i naciśnij Połącz. Otworzą się Opcje programisty.\n"
                 + "3. Włącz i otwórz Debugowanie bezprzewodowe, potem „Sparuj urządzenie za pomocą kodu”.\n"
-                + "4. Rozwiń powiadomienie Chłodnika i wpisz tam 6 cyfr.", 15, DIM, false), gap(4));
-        c.addView(button("Połącz", true, v -> pair()), gap(12));
+                + "4. Rozwiń powiadomienie Chłodnika i wpisz tam 6 cyfr.", 15, Ui.DIM, false), k.gap(4));
+        c.addView(k.button("Połącz", true, v -> pair()), k.gap(12));
+    }
+
+    private void startModule() {
+        linkError = "";
+        Context app = getApplicationContext();
+        work("Uruchamiam pełny dostęp, do 40 s…", true, d -> Link.WORK.execute(() -> {
+            String err = "";
+            try {
+                Link.startModule(app);
+            } catch (Throwable e) {
+                android.util.Log.e("Chlodnik", "start", e);
+                err = "Nie udało się. Sprawdź, czy działa Wi-Fi i czy Debugowanie bezprzewodowe jest włączone.";
+            }
+            String msg = err;
+            ui.post(() -> {
+                linkError = msg;
+                d.done(null);
+            });
+        }));
     }
 
     private void pair() {
         if (!Link.onWifi(this)) {
-            android.widget.Toast.makeText(this, "Najpierw połącz się z Wi-Fi albo z hotspotem innego telefonu", android.widget.Toast.LENGTH_LONG).show();
+            toast("Najpierw połącz się z Wi-Fi albo z hotspotem innego telefonu");
             open(new Intent(Settings.Panel.ACTION_WIFI));
             return;
         }
         PairService.start(this);
-        android.os.Bundle b = new android.os.Bundle();
+        Bundle b = new Bundle();
         b.putString(":settings:fragment_args_key", "toggle_adb_wireless");
         open(new Intent(Settings.ACTION_APPLICATION_DEVELOPMENT_SETTINGS)
                 .putExtra(":settings:fragment_args_key", "toggle_adb_wireless").putExtra(":settings:show_fragment_args", b));
     }
 
+    // --- raport ---
+
+    private void share() {
+        BlackBox.load(getApplicationContext(), b -> {
+            if (isDestroyed()) return;
+            Intent i = new Intent(Intent.ACTION_SEND).setType("text/plain")
+                    .putExtra(Intent.EXTRA_SUBJECT, "Raport z Chłodnika").putExtra(Intent.EXTRA_TEXT, summary(b));
+            open(Intent.createChooser(i, "Udostępnij raport"));
+        });
+    }
+
+    private String summary(Detective.Report b) {
+        StringBuilder s = new StringBuilder("Raport z Chłodnika\n");
+        s.append("Telefon: ").append(Build.MODEL).append(", Android ").append(Build.VERSION.RELEASE).append('\n');
+        s.append("Temperatura baterii: ").append(Ui.deg(Engine.temp(this))).append('\n');
+        s.append("Pełny dostęp: ").append(Link.ready ? "tak" : "nie").append('\n');
+        s.append("\nCzarna skrzynka\n").append(b.status).append('\n');
+        for (Detective.Suspect x : b.suspects) s.append("- ").append(sure(x.confidence)).append(": ").append(x.title).append(". ").append(x.why).append('\n');
+        Engine.Report r = Engine.last;
+        if (r == null || r.env == null) return s.append("\nOstatnie badanie: jeszcze nie było.\n").toString();
+        s.append("\nOstatnie badanie, ").append(new SimpleDateFormat("d.MM HH:mm", Locale.ROOT).format(new Date(r.time))).append('\n');
+        if (!r.env.measured) s.append("Tylko podstawy, bez pomiaru apek.\n");
+        if (r.causes.isEmpty()) s.append("Bez wskazanej przyczyny.\n");
+        for (Diagnoser.Cause x : r.causes) s.append("- ").append(x.title).append(". ").append(x.why).append('\n');
+        s.append("\nSprawdzone\n");
+        for (Diagnoser.Check x : r.checks) s.append(x.state == 0 ? "! " : "- ").append(x.name).append(": ").append(x.value).append('\n');
+        return s.toString();
+    }
+
+    private void toast(String s) { Toast.makeText(this, s, Toast.LENGTH_LONG).show(); }
+
     private void open(Intent i) {
         try {
             startActivity(i);
         } catch (RuntimeException e) {
-            state.setText("Nie udało się otworzyć tego ekranu");
+            toast("Nie udało się otworzyć tego ekranu");
         }
-    }
-
-    // --- drobne klocki widoku ---
-    private int dp(int v) { return Math.round(v * getResources().getDisplayMetrics().density); }
-
-    private LinearLayout column() {
-        LinearLayout l = new LinearLayout(this);
-        l.setOrientation(LinearLayout.VERTICAL);
-        return l;
-    }
-
-    private LinearLayout.LayoutParams gap(int top) {
-        LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(-1, -2);
-        p.topMargin = dp(top);
-        return p;
-    }
-
-    private LinearLayout card(int border) {
-        LinearLayout l = column();
-        l.setPadding(dp(18), dp(16), dp(18), dp(16));
-        GradientDrawable g = new GradientDrawable();
-        g.setColor(CARD);
-        g.setCornerRadius(dp(18));
-        if (border != 0) g.setStroke(dp(2), border);
-        l.setBackground(g);
-        body.addView(l, gap(14));
-        return l;
-    }
-
-    private TextView text(String s, int sp, int color, boolean bold) {
-        TextView t = new TextView(this);
-        t.setText(s);
-        t.setTextSize(sp);
-        t.setTextColor(color);
-        if (bold) t.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
-        return t;
-    }
-
-    private Button button(String s, boolean main, View.OnClickListener l) {
-        Button b = new Button(this);
-        b.setText(s);
-        b.setAllCaps(false);
-        b.setTextSize(16);
-        b.setMinHeight(dp(52));
-        b.setGravity(Gravity.CENTER);
-        b.setTextColor(main ? 0xFF2A0B15 : TEXT);
-        b.setStateListAnimator(null);
-        GradientDrawable g = new GradientDrawable();
-        g.setCornerRadius(dp(14));
-        g.setColor(main ? PINK : 0xFF3A2D42);
-        b.setBackground(g);
-        b.setOnClickListener(l);
-        return b;
-    }
-
-    private interface OnSet { void set(boolean on); }
-
-    private Switch toggle(String s, String key, boolean def, OnSet l) {
-        Switch w = new Switch(this);
-        w.setText(s);
-        w.setTextSize(17);
-        w.setTextColor(TEXT);
-        w.setMinHeight(dp(48));
-        w.setChecked(Engine.prefs(this).getBoolean(key, def));
-        w.setOnCheckedChangeListener((v, on) -> {
-            Engine.prefs(this).edit().putBoolean(key, on).apply();
-            l.set(on);
-        });
-        return w;
     }
 }

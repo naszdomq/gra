@@ -48,6 +48,7 @@ final class Restore {
             Settings.System.putInt(r, Settings.System.SCREEN_BRIGHTNESS_MODE, p.getInt("mode", 0));
             p.edit().remove("b").remove("ours").remove("mode").remove("hands").commit();
         }
+        rest(c);
         String g = p.getString("game", null);
         if (g != null && Link.ping(c)) try {
             Link.call(c, 15_000, "gamereset", g);
@@ -55,5 +56,33 @@ final class Restore {
         } catch (Exception ignored) { }
     }
 
-    static boolean pending(Context c) { return p(c).contains("b") || p(c).contains("game"); }
+    /** Wszystko poza jasnością i grą. */
+    static void rest(Context c) {
+        if (p(c).contains("sync")) {
+            ContentResolver.setMasterSyncAutomatically(true);
+            p(c).edit().remove("sync").commit();
+        }
+        if (p(c).contains("idle")) idle(c);
+        if (p(c).contains("hz")) hz(c);
+    }
+
+    static void idle(Context c) {
+        if (Link.ping(c)) try {
+            Link.call(c, 15_000, "idle", "0");
+            p(c).edit().remove("idle").commit();
+        } catch (Exception ignored) { }
+    }
+
+    static void hz(Context c) {
+        String[] old = p(c).getString("hz", "").split(" ");
+        if (old.length == 2 && Link.ping(c)) try {
+            Link.call(c, 15_000, "refresh", old[0], "keep");
+            p(c).edit().remove("hz").commit();
+        } catch (Exception ignored) { }
+    }
+
+    static boolean pending(Context c) {
+        SharedPreferences p = p(c);
+        return p.contains("b") || p.contains("game") || p.contains("sync") || p.contains("idle") || p.contains("hz");
+    }
 }

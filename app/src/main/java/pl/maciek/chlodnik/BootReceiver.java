@@ -8,6 +8,7 @@ public class BootReceiver extends BroadcastReceiver {
     @Override
     public void onReceive(Context c, Intent i) {
         Context app = c.getApplicationContext();
+        app.getSharedPreferences("chlodzenie", Context.MODE_PRIVATE).edit().putBoolean("on", false).apply();
         if (Restore.pending(app)) Link.WORK.execute(() -> Restore.all(app));
         if (Engine.prefs(c).getBoolean("watch", false)) WatchService.start(c);
     }

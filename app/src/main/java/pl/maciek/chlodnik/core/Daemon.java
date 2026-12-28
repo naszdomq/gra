@@ -19,7 +19,7 @@ import java.util.regex.Pattern;
  * Przyjmuje wyłącznie polecenia z listy poniżej, nie dowolne komendy.
  */
 public final class Daemon {
-    public static final String VERSION = "3";
+    public static final String VERSION = "4";
     private static final Pattern PKG = Pattern.compile("[A-Za-z]\\w*(\\.\\w+)+");
     private static final Pattern COMPONENT = Pattern.compile("[\\w.]+/[\\w.$]+");
     private static final Set<String> DUMPS = new HashSet<>(Arrays.asList(
@@ -51,6 +51,20 @@ public final class Daemon {
         switch (c[0]) {
             case "ping": return VERSION;
             case "sample": return ProcSampler.encode(ProcSampler.sample(Math.min(20_000, Long.parseLong(c[1]))));
+            case "ticks": return ProcSampler.ticks();
+            case "idle":
+                return c[1].equals("1") ? exec("cmd", "deviceidle", "force-idle", "deep") : exec("cmd", "deviceidle", "unforce");
+            case "refresh": {
+                // Bez argumentów: odczyt "szczyt minimum". Z dwoma: zapis, "keep" = nie ruszaj, "null" = usuń.
+                String[] k = {"peak_refresh_rate", "min_refresh_rate"};
+                if (c.length < 3) return exec("settings", "get", "system", k[0]).trim() + " " + exec("settings", "get", "system", k[1]).trim();
+                for (int i = 0; i < 2; i++) {
+                    String v = c[i + 1];
+                    if (v.equals("null")) exec("settings", "delete", "system", k[i]);
+                    else if (v.matches("\\d{1,3}(\\.\\d+)?|Infinity")) exec("settings", "put", "system", k[i], v);
+                }
+                return "";
+            }
             case "dump":
                 if (!DUMPS.contains(c[1])) throw new Exception("niedozwolone");
                 return exec(("dumpsys " + c[1]).split(" "));
