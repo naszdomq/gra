@@ -1,0 +1,51 @@
+package pl.maciek.sluchacz;
+
+import android.content.Context;
+import android.content.Intent;
+import android.content.SharedPreferences;
+import android.content.pm.ShortcutInfo;
+import android.content.pm.ShortcutManager;
+import android.graphics.drawable.Icon;
+import java.util.ArrayList;
+import java.util.List;
+
+/** To, co aplikacja pamięta na telefonie. */
+final class Store {
+    static SharedPreferences prefs(Context c) { return c.getSharedPreferences("ulubieni", Context.MODE_PRIVATE); }
+    private static List<String> list(Context c, String key) {
+        List<String> l = new ArrayList<>();
+        for (String s : prefs(c).getString(key, "").split("\n")) if (!s.isEmpty()) l.add(s);
+        return l;
+    }
+    static List<String> favs(Context c) { return list(c, "lista"); }
+    static List<String> recent(Context c) { return list(c, "ostatni"); }
+    static void toggle(Context c, String u) {
+        if (u.isEmpty()) return;
+        List<String> l = favs(c);
+        if (!l.remove(u)) l.add(u);
+        prefs(c).edit().putString("lista", String.join("\n", l)).apply();
+        load(c);
+    }
+    static void heard(Context c, String u) {
+        List<String> l = recent(c);
+        if (u.isEmpty() || (!l.isEmpty() && l.get(0).equals(u))) return;
+        l.remove(u); l.add(0, u);
+        while (l.size() > 6) l.remove(l.size() - 1);
+        prefs(c).edit().putString("ostatni", String.join("\n", l)).apply();
+    }
+    static boolean on(Context c, String key) { return prefs(c).getBoolean(key, false); }
+
+    /** Odświeża listę dla odtwarzacza i skróty pod przytrzymaniem ikony. */
+    static void load(Context c) {
+        List<String> l = favs(c);
+        State.favs = l;
+        try {
+            List<ShortcutInfo> s = new ArrayList<>();
+            for (String u : l.subList(0, Math.min(4, l.size())))
+                s.add(new ShortcutInfo.Builder(c, u).setShortLabel("@" + u).setIcon(Icon.createWithResource(c, R.mipmap.ic))
+                        .setIntent(new Intent(c, MainActivity.class).setAction(MainActivity.LISTEN).putExtra("target", u)).build());
+            c.getSystemService(ShortcutManager.class).setDynamicShortcuts(s);
+        } catch (RuntimeException e) { State.log("skróty: " + e); }
+    }
+    private Store() {}
+}

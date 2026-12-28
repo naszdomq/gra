@@ -6,52 +6,100 @@ import java.util.List;
 
 /** Ciągły dźwięk live'a. Po zerwaniu połączenia sam łączy się ponownie. */
 final class LiveAudio implements Closeable {
+    static final String NEXT = "*next";
     static long step = 1500; // skracane w testach
     private final String target;
+    private final int gen;
     private String user;
     private HttpURLConnection conn;
     private FlvAudio flv;
     private byte[] frame; private int pos;
-    private int config = -1;
+    private int config = -1, fails;
+    private long since;
     private volatile boolean closed;
 
-    LiveAudio(String target) { this.target = target; }
-    String user() { return user; }
+    LiveAudio(String target, int gen) { this.target = target; this.gen = gen; }
+    LiveAudio(String target) { this(target, State.gen.get()); }
 
     void open() throws IOException { connect(); }
+
+    /** Fałsz, gdy użytkownik włączył już coś innego. */
+    private boolean mine() { return !closed && gen == State.gen.get(); }
+    private void check() throws IOException { if (!mine()) throw new InterruptedIOException("nieaktualne"); }
+    private void say(String s) { if (mine()) State.say(s, false); }
+    private static long now() { return System.nanoTime() / 1_000_000; }
 
     private void connect() throws IOException {
         IOException last = null;
         int answered = 0;
-        for (int t = 0; t < 40; t++) {
-            if (closed) throw new InterruptedIOException();
-            if (t > 0) sleep(Math.min(step * t, step * 10));
+        long begin = now(), offline = 0;
+        // krótkie, urywane połączenia liczą się jako porażki, żeby nie pukać do TikToka bez przerwy
+        if (since > 0 && now() - since > step * 14) fails = 0;
+        while (true) {
+            check();
+            if (fails > 0) sleep(Math.min(step * fails, step * 10));
+            fails++;
+            boolean had = State.heard;
             try {
-                State.status = t == 0 && config < 0 ? "Łączę…" : "Łączę ponownie…";
-                if (user == null) { user = Resolver.user(target); State.user = user; State.log("nick: " + user); }
-                List<String> urls = Resolver.streams(user);
+                if (offline == 0) say(had ? "Łączę ponownie…" : "Łączę…");
+                if (user == null) {
+                    user = NEXT.equals(target) ? next() : Resolver.user(target);
+                    check();
+                    State.user = user; State.log("nick: " + user);
+                }
+                Info[] about = new Info[1];
+                List<String> urls = Resolver.streams(user, about);
+                check();
+                if (about[0] != null) State.info = about[0];
                 answered++;
                 for (String u : urls) {
-                    if (closed) throw new InterruptedIOException();
-                    try { start(u); State.status = "Gra"; return; }
+                    check();
+                    try { start(u); say("Gra"); return; }
                     catch (ConfigChanged e) { throw e; }
-                    catch (IOException e) { last = e; drop(); State.log("strumień " + u + ": " + e); }
+                    catch (IOException e) { check(); last = e; drop(); State.log("strumień " + u + ": " + e); }
                 }
             } catch (ConfigChanged e) { State.log("zmiana formatu dźwięku"); throw e;
-            } catch (LiveException e) { State.log(e.getMessage()); throw e;
-            } catch (InterruptedIOException e) {
-                if (closed || Thread.currentThread().isInterrupted()) throw e;
-                last = e; State.log("czas minął: " + e);
+            } catch (LiveException.Offline e) {
+                // zerwany live często wraca, więc jeszcze chwilę czekamy
+                if (!had) { State.log(e.getMessage()); throw e; }
+                if (offline == 0) offline = now();
+                if (now() - offline > step * 120) { State.log("koniec live'a"); throw e; }
+                say("Live się przerwał. Czekam, może wróci…"); last = e;
+            } catch (LiveException e) {
+                State.log(e.getMessage());
+                if (!had) throw e;
+                last = e;
             } catch (IOException e) {
-                last = e; State.log("próba " + (t + 1) + ": " + e);
-                String m = String.valueOf(e.getMessage());
-                if (m.startsWith("TikTok")) answered++;
+                if (!mine() || Thread.currentThread().isInterrupted()) throw e;
+                last = e; State.log("próba " + fails + ": " + e);
+                if (String.valueOf(e.getMessage()).startsWith("TikTok")) answered++;
             }
-            if (answered >= 5) break; // internet działa, ale TikTok konsekwentnie nie daje dźwięku
+            long took = now() - begin;
+            if (!had && answered >= 5) throw new LiveException("TikTok nie wydał dźwięku. Wyślij raport Claude'owi.");
+            if (took > step * (had ? 1200 : 120)) // 30 minut albo 3 minuty
+                throw new LiveException("Brak połączenia z internetem" + (last == null ? "" : " lub TikTokiem"));
         }
-        throw new LiveException(answered >= 5
-                ? "TikTok nie wydał dźwięku. Wyślij raport Claude'owi."
-                : "Brak połączenia z internetem" + (last == null ? "" : " lub TikTokiem"));
+    }
+
+    /** Pierwszy ulubiony, który teraz nadaje, licząc od następnego po ostatnio słuchanym. */
+    private String next() throws IOException {
+        say("Szukam, kto z ulubionych nadaje…");
+        List<String> l = State.favs;
+        int at = l.indexOf(State.skip), n = l.size();
+        IOException net = null; int ok = 0;
+        for (int k = 1; k <= n; k++) {
+            String u = l.get(((at + k) % n + n) % n);
+            if (u.equals(State.skip)) continue;
+            check();
+            try { if (Resolver.info(u).live) return u; ok++; }
+            catch (LiveException e) { ok++; }
+            catch (IOException e) { check(); net = e; }
+            sleep(step / 5);
+        }
+        if (ok == 0 && net != null) throw net;
+        // nikogo innego nie ma: wracamy do tego, kto grał
+        try { if (!State.skip.isEmpty() && Resolver.info(State.skip).live) return State.skip; } catch (LiveException e) { /* też nie nadaje */ }
+        throw new LiveException("Nikt inny z ulubionych teraz nie nadaje");
     }
 
     private void start(String url) throws IOException {
@@ -59,23 +107,31 @@ final class LiveAudio implements Closeable {
         conn.setRequestProperty("Referer", "https://www.tiktok.com/");
         int code = conn.getResponseCode();
         if (code != 200) throw new IOException("kod " + code);
-        State.sawVideo = false;
+        if (mine()) State.sawVideo = false;
         flv = new FlvAudio(conn.getInputStream());
         byte[] f = flv.next();
+        check();
         State.log("gra: " + url);
-        if (config >= 0 && config != flv.config()) { config = flv.config(); drop(); throw new ConfigChanged(); }
+        since = now();
+        same();
         config = flv.config(); frame = f; pos = 0;
+        State.heard = true;
+    }
+    private void same() throws IOException {
+        if (config >= 0 && config != flv.config()) { drop(); throw new ConfigChanged(); }
     }
 
     int read(byte[] b, int off, int len) throws IOException {
         if (len == 0) return 0;
         while (frame == null || pos == frame.length) {
-            if (closed) throw new InterruptedIOException();
+            check();
             try {
                 if (flv == null) throw new EOFException();
                 frame = flv.next(); pos = 0;
+                same();
+            } catch (ConfigChanged e) { throw e;
             } catch (IOException e) {
-                if (closed) throw e;
+                check();
                 State.log("przerwa: " + e);
                 drop(); frame = null;
                 connect();
@@ -90,10 +146,11 @@ final class LiveAudio implements Closeable {
     private void sleep(long ms) throws IOException {
         try { Thread.sleep(ms); }
         catch (InterruptedException e) { Thread.currentThread().interrupt(); throw new InterruptedIOException(); }
+        check();
     }
     private void drop() { flv = null; HttpURLConnection c = conn; conn = null; if (c != null) c.disconnect(); }
     @Override public void close() { closed = true; drop(); }
 
-    /** Dźwięk po przerwie ma inny format, więc odtwarzacz musi zacząć od nowa. */
+    /** Dźwięk ma nagle inny format, więc odtwarzacz musi zacząć od nowa. */
     static final class ConfigChanged extends IOException { }
 }

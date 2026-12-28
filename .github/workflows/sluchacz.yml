@@ -8,7 +8,7 @@ concurrency: { group: sluchacz, cancel-in-progress: true }
 jobs:
   apk:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
@@ -18,7 +18,7 @@ jobs:
       - name: Testy dzwieku
         run: |
           rm -rf wynik; mkdir wynik; set -o pipefail
-          javac -encoding UTF-8 -d t app/src/main/java/pl/maciek/sluchacz/{State,Json,LiveException,Resolver,FlvAudio,LiveAudio}.java test/pl/maciek/sluchacz/*.java
+          javac -encoding UTF-8 -d t app/src/main/java/pl/maciek/sluchacz/{State,Info,Json,LiveException,Resolver,FlvAudio,LiveAudio}.java test/pl/maciek/sluchacz/*.java
           (cd test && timeout 60 java -cp ../t pl.maciek.sluchacz.T && timeout 60 java -cp ../t pl.maciek.sluchacz.C) 2>&1 | tee wynik/testy.txt
           timeout 240 java -cp t pl.maciek.sluchacz.Zywy 2>&1 | tee wynik/zywy.txt || true
       - name: Budowa
@@ -37,7 +37,7 @@ jobs:
           profile: pixel_6
           cores: 4
           ram-size: 4096M
-          script: bash -c 'set -o pipefail; timeout 15m python3 -u test/e2e.py 2>&1 | tee wynik/e2e.txt'
+          script: bash -c 'set -o pipefail; timeout 22m python3 -u test/e2e.py 2>&1 | tee wynik/e2e.txt'
       - name: Zapisz wynik
         if: always()
         run: |

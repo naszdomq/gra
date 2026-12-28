@@ -59,17 +59,17 @@ final class Resolver {
     }
 
     /** Adresy od najlżejszego. Rzuca LiveException, gdy twórca nie nadaje. */
-    static List<String> streams(String user) throws IOException {
+    static List<String> streams(String user, Info[] about) throws IOException {
         String page = base + "/@" + URLEncoder.encode(user, "UTF-8") + "/live";
         List<String> out = new ArrayList<>();
         Object room = null; Long status = null; IOException net = null;
         try {
-            Object j = Json.parse(get(base + "/api-live/user/room?aid=1988&sourceType=54&staleTime=600000&uniqueId="
-                    + URLEncoder.encode(user.toLowerCase(Locale.ROOT), "UTF-8"), page));
+            Object j = Json.parse(get(api(user), page, true));
             State.log("api: kod=" + Json.get(j, "statusCode") + " " + Json.get(j, "message"));
             if (String.valueOf(Json.get(j, "message")).contains("user_not_found"))
                 throw new LiveException("Nie ma takiego nicku: @" + user);
             room = Json.get(j, "data", "user", "roomId");
+            if (about != null) about[0] = info(j, user);
             status = num(Json.get(j, "data", "liveRoom", "status"));
             State.log("api: status=" + status);
             if (status != null && status == 4) throw offline(user);
@@ -79,7 +79,7 @@ final class Resolver {
         } catch (IllegalArgumentException e) { State.log("api: odpowiedź to nie JSON"); }
 
         if (out.isEmpty()) try {
-            String html = get(page, base + "/");
+            String html = get(page, base + "/", true);
             Matcher m = Pattern.compile("<script[^>]*application/json[^>]*>(.*?)</script>", Pattern.DOTALL).matcher(html);
             while (m.find()) try {
                 Object j = Json.parse(m.group(1));
@@ -94,7 +94,7 @@ final class Resolver {
         } catch (IOException e) { net = e; State.log("strona: " + e); }
 
         if (out.isEmpty() && room != null && !room.equals("")) try {
-            Object j = Json.parse(get(webcast + "/webcast/room/info/?aid=1988&room_id=" + room, page));
+            Object j = Json.parse(get(webcast + "/webcast/room/info/?aid=1988&room_id=" + room, page, true));
             Long st = num(Json.get(j, "data", "status"));
             State.log("pokój: kod=" + Json.get(j, "status_code") + " status=" + st);
             if (st != null && st == 4) throw offline(user);
@@ -113,7 +113,44 @@ final class Resolver {
         throw new IOException("TikTok nie podał adresu live'a");
     }
 
-    private static LiveException offline(String u) { return new LiveException("@" + u + " teraz nie nadaje"); }
+    private static String api(String user) throws IOException {
+        return base + "/api-live/user/room?aid=1988&sourceType=54&staleTime=600000&uniqueId="
+                + URLEncoder.encode(user.toLowerCase(Locale.ROOT), "UTF-8");
+    }
+    /** Szybki podgląd jednym zapytaniem, bez konta. */
+    static Info info(String user) throws IOException {
+        Object j;
+        try { j = Json.parse(get(api(user), base + "/@" + URLEncoder.encode(user, "UTF-8") + "/live", false)); }
+        catch (IllegalArgumentException e) { throw new IOException("TikTok odpowiedział czymś dziwnym"); }
+        if (String.valueOf(Json.get(j, "message")).contains("user_not_found"))
+            throw new LiveException("Nie ma takiego nicku: @" + user);
+        if (Json.get(j, "data") == null) throw new IOException("TikTok nie podał danych");
+        return info(j, user);
+    }
+    private static String str(Object o) { return o instanceof String ? (String) o : ""; }
+    private static Info info(Object j, String user) {
+        Info n = new Info();
+        Object u = Json.get(j, "data", "user"), l = Json.get(j, "data", "liveRoom");
+        n.user = user;
+        n.nick = str(Json.get(u, "nickname"));
+        n.avatar = str(Json.get(u, "avatarMedium"));
+        if (n.avatar.isEmpty()) n.avatar = str(Json.get(u, "avatarThumb"));
+        n.title = str(Json.get(l, "title")).trim();
+        n.cover = str(Json.get(l, "coverUrl"));
+        Long st = num(Json.get(l, "status")), v = num(Json.get(l, "liveRoomStats", "userCount")), t = num(Json.get(l, "startTime"));
+        n.live = st != null && st == 2; n.viewers = v == null ? 0 : v; n.since = t == null ? 0 : t;
+        try { // obraz do podglądu: najlżejszy w H.264, bo tylko taki czyta odtwarzacz FLV
+            Object d = Json.get(Json.parse(str(Json.get(l, "streamData", "pull_data", "stream_data"))), "data");
+            for (String q : new String[]{"ld", "sd", "hd", "uhd", "origin"}) {
+                String f = str(Json.get(d, q, "main", "flv"));
+                if (f.isEmpty() || str(Json.get(d, q, "main", "sdk_params")).contains("h265")) continue;
+                n.video = base.startsWith("https") ? f.replaceFirst("^http:", "https:") : f; break;
+            }
+        } catch (IllegalArgumentException e) { /* bez obrazu */ }
+        return n;
+    }
+
+    private static LiveException offline(String u) { return new LiveException.Offline("@" + u + " teraz nie nadaje"); }
     private static Long num(Object o) { return o instanceof Number ? (Long) ((Number) o).longValue() : null; }
 
     private static void collect(Object j, List<String> out) {
@@ -167,11 +204,11 @@ final class Resolver {
         c.setRequestProperty("Accept-Language", "pl-PL,pl;q=0.9,en;q=0.8");
         return c;
     }
-    private static String get(String url, String referer) throws IOException {
+    private static String get(String url, String referer, boolean account) throws IOException {
         HttpURLConnection c = open(url);
         c.setRequestProperty("Referer", referer);
         // sesja trafia tylko do TikToka, nigdy do serwerów strumienia ani pod inne adresy
-        String ck = url.startsWith(base + "/") || url.startsWith(webcast + "/") ? cookies.get() : null;
+        String ck = account && (url.startsWith(base + "/") || url.startsWith(webcast + "/")) ? cookies.get() : null;
         if (ck != null && !ck.isEmpty()) { c.setInstanceFollowRedirects(false); c.setRequestProperty("Cookie", ck); }
         try {
             int code = c.getResponseCode();

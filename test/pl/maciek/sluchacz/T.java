@@ -5,9 +5,9 @@ public class T {
   static void ck(boolean b,String n){System.out.println((b?"OK   ":"FAIL ")+n);}
   static void send(HttpExchange x,int c,byte[] b)throws IOException{x.sendResponseHeaders(c,b.length==0?-1:b.length);if(b.length>0)x.getResponseBody().write(b);x.close();}
   static String esc(String s){return s.replace("\\","\\\\").replace("\"","\\\"");}
-  static byte[] run(String t)throws IOException{LiveAudio l=new LiveAudio(t);l.open();ByteArrayOutputStream o=new ByteArrayOutputStream();byte[] b=new byte[777];
+  static byte[] run(String t)throws IOException{State.heard=false;LiveAudio l=new LiveAudio(t);l.open();ByteArrayOutputStream o=new ByteArrayOutputStream();byte[] b=new byte[777];
     try{while(true)o.write(b,0,l.read(b,0,777));}catch(LiveException e){System.out.println("     koniec: "+e.getMessage());}return o.toByteArray();}
-  static String err(String t){try{new LiveAudio(t).open();return "brak";}catch(IOException e){return e.getClass().getSimpleName()+": "+e.getMessage();}}
+  static String err(String t){State.heard=false;try{new LiveAudio(t).open();return "brak";}catch(IOException e){return e.getClass().getSimpleName()+": "+e.getMessage();}}
   public static void main(String[] a)throws Exception{
     HttpServer s=HttpServer.create(new InetSocketAddress("127.0.0.1",0),0); String B="http://127.0.0.1:"+s.getAddress().getPort();
     s.createContext("/",x->{String p=x.getRequestURI().toString();
@@ -16,6 +16,7 @@ public class T {
       String room="{\"status\":"+(hits++>=2?4:2)+",\"streamData\":{\"pull_data\":{\"stream_data\":\""+esc(sd)+"\"}}}";
       if(p.startsWith("/api-live")){
         if(mode==3){send(x,200,"{\"statusCode\":19881007,\"message\":\"user_not_found\"}".getBytes());return;}
+        if(mode==7){boolean on=p.contains("uniqueId=zyje");send(x,200,("{\"statusCode\":0,\"data\":{\"user\":{\"nickname\":\"N\"},\"liveRoom\":{\"status\":"+(on?2:4)+",\"title\":\"Tytuł\",\"startTime\":1,\"liveRoomStats\":{\"userCount\":12345},\"streamData\":{\"pull_data\":{\"stream_data\":\""+esc(sd)+"\"}}}}}").getBytes("UTF-8"));return;}
         if(mode==4){send(x,200,"<html>captcha</html>".getBytes());return;}
         if(mode==5){send(x,200,"{\"statusCode\":0,\"data\":{\"user\":{\"roomId\":\"7\"},\"liveRoom\":{\"status\":2}}}".getBytes());return;}
         if(mode==6&&hits==1)ao="b.flv";
@@ -29,6 +30,10 @@ public class T {
     for(int m:new int[]{1,2,4}){mode=m;hits=0;byte[] o=run("jan");Files.write(Paths.get("o"+m+".aac"),o);ck(o.length>10000,"tryb "+m+" bajtów "+o.length+" obraz="+State.sawVideo);}
     mode=3;hits=0;System.out.println(err("jan")); mode=5;System.out.println(err("jan")); mode=1;hits=9;System.out.println(err("jan"));
     System.out.println(err("https://evil.example/x")); System.out.println(err("coś dziwnego !!"));
-    mode=6;hits=0;ao="a.flv";LiveAudio l=new LiveAudio("jan");l.open();try{byte[] b=new byte[999];while(true)l.read(b,0,999);}catch(IOException e){ck(e instanceof LiveAudio.ConfigChanged,"zmiana formatu "+e);}
+    State.heard=false;mode=6;hits=0;ao="a.flv";LiveAudio l=new LiveAudio("jan");l.open();try{byte[] b=new byte[999];while(true)l.read(b,0,999);}catch(IOException e){ck(e instanceof LiveAudio.ConfigChanged,"zmiana formatu "+e);}
+    mode=7; Info n=Resolver.info("zyje"); ck(n.live&&n.viewers==12345&&n.title.equals("Tytuł")&&n.video.contains("v.flv")&&n.meta().contains("12 tys."),"podgląd: "+n.meta()); ck(!Resolver.info("spi").live,"podgląd: nie nadaje");
+    State.favs=Arrays.asList("spi","gral","tez_spi","zyje"); State.skip="gral"; State.heard=false; LiveAudio z=new LiveAudio(LiveAudio.NEXT); z.open(); ck(State.user.equals("zyje"),"następny ulubiony: "+State.user);
+    State.gen.incrementAndGet(); State.status="nowy"; try{byte[] b=new byte[9999];while(true)z.read(b,0,9999);}catch(InterruptedIOException e){ck(State.status.equals("nowy"),"stare połączenie milknie");}
+    State.favs=Arrays.asList("spi","gral"); State.heard=false; ck(err(LiveAudio.NEXT).contains("Nikt inny"),"nikt nie nadaje");
     ck(!State.report().contains("x=1"),"raport bez parametrów"); s.stop(0); System.exit(0);
   }}
