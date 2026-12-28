@@ -21,7 +21,7 @@ import java.util.regex.Pattern;
  * Przyjmuje wyłącznie polecenia z listy poniżej, nie dowolne komendy.
  */
 public final class Daemon {
-    public static final String VERSION = "8.1";
+    public static final String VERSION = "8.3";
     private static final Pattern PKG = Pattern.compile("[A-Za-z]\\w*(\\.\\w+)+");
     private static final Set<String> DUMPS = new HashSet<>(Arrays.asList(
             "activity activities", "thermalservice", "power", "location", "jobscheduler", "media.camera",
@@ -216,12 +216,30 @@ public final class Daemon {
                     // Tylko nazwy apek i stan odtwarzania, bez tytułów.
                     case "dzwiek": return exec("sh", "-c", "dumpsys power | grep \"'Audio\"; echo ==; dumpsys media_session | grep -oE 'package=[A-Za-z0-9_.]+|PlaybackState .state=[A-Z_]*[(]?[0-9]+'");
                     case "przod": return exec("sh", "-c", "dumpsys activity activities | grep -m1 -iE 'ResumedActivity[:=]'");
+                    case "zamrazanie": return exec("sh", "-c", "echo cached_apps_freezer=$(settings get global cached_apps_freezer); echo flaga=$(device_config get activity_manager_native_boot use_freezer); dumpsys activity cao | grep -iE 'freezer|Apps frozen' | head -12");
+                    // Kto zmusza system do pracy: nakładki na ekran, ułatwienia dostępu, okienka, czujniki, szukanie Bluetooth. Same nazwy apek.
+                    case "ukryte": return exec("sh", "-c", "echo '#dostepnosc'; settings get secure enabled_accessibility_services; echo '#okna'; dumpsys window windows | grep -E 'Window #|ty=|isVisible=|isOnScreen='"
+                            + "; echo '#okienka'; dumpsys activity activities | grep -E '[*] Task.*mode=(pinned|freeform)'; echo '#czujniki'; dumpsys sensorservice | grep -E '[|] uid [0-9]+|status: active'"
+                            + "; echo '#bluetooth'; dumpsys bluetooth_manager | grep -E '[(]Registered[)]|LE scans' | head -60; echo '#skladanie'; dumpsys SurfaceFlinger | grep -oE '[|] +(DEVICE|CLIENT) +[|]' | sort | uniq -c");
+                    case "watki": return exec("sh", "-c", "top -H -b -q -n 2 -d 3 -m 12 -o %CPU,CMD -p $(pidof system_server)");
                     case "kubelki": return exec("am", "get-standby-bucket");
                     case "wstrzymane": return exec("cmd", "appops", "query-op", "RUN_ANY_IN_BACKGROUND", "ignore");
                     case "zwolnione": return exec("cmd", "deviceidle", "whitelist");
                     default: throw new Exception("niedozwolone");
                 }
             case "gpu": return read("/sys/class/kgsl/kgsl-3d0/gpu_busy_percentage");
+            case "zamroz": { // tylko proces, który Android sam odłożył do pamięci; budzi go każde otwarcie apki albo powiadomienie
+                if (!Frost.name(c[1])) throw new Exception("niedozwolone");
+                String pids = exec("pidof", c[1]).trim();
+                if (!pids.matches("\\d+")) return "brak procesu";
+                String adj = read("/proc/" + pids + "/oom_score_adj").trim();
+                if (!adj.matches("\\d+") || Integer.parseInt(adj) < Frost.CACHED) return "zajęta " + adj;
+                return exec("am", "freeze", c[1]);
+            }
+            case "zamrazarka": // przełącznik „Wstrzymuj działanie apek w pamięci" z Opcji programisty, działa po restarcie
+                if (!c[1].matches("enabled|disabled|device_default")) throw new Exception("niedozwolone");
+                return exec("settings", "put", "global", "cached_apps_freezer", c[1]) + exec("settings", "get", "global", "cached_apps_freezer");
+            case "pauza": return exec("cmd", "media_session", "dispatch", "pause");
             case "kill": return exec("am", "kill", pkg(c[1]));
             case "stop": return exec("am", "force-stop", pkg(c[1]));
             case "siec": { // dozwolone typy sieci dla jednej karty SIM

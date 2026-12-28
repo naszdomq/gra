@@ -65,6 +65,26 @@ assert not alive() and 'cichy dźwięk: zatrzymana' in prefs('zapobieganie'), 'n
 assert not lock(), 'dźwięk nadal otwarty'
 assert 'cichy dźwięk' in report()
 
+# --- zamrażarka: apka odłożona do pamięci, której telefon nie zamroził, staje w miejscu, a po otwarciu działa dalej ---
+def ticks():
+    f = sh('shell', f'cat /proc/{alive()}/stat').rsplit(')', 1)
+    return int(f[1].split()[11]) + int(f[1].split()[12]) if len(f) == 2 else 0
+def burn5(): a = ticks(); time.sleep(5); return ticks() - a
+def adj(): return int(sh('shell', f'cat /proc/{alive()}/oom_score_adj').strip() or -1)
+sh('shell', 'am', 'force-stop', H); temp(300); hog(); n0 = prefs('zapobieganie').count('|pl.test.hog|')
+for a in ['com.android.settings/.Settings', f'{P}/.HomeActivity']: sh('shell', 'am', 'start', '-n', a); time.sleep(2)  # żeby nie była poprzednio używaną
+thaw(); wait(lambda: thaw() and adj() >= 900, 150, 'odłożenie grzałki do pamięci'); time.sleep(12); thaw()
+pid0, hot = alive(), burn5(); print('w pamięci, a pracuje: takty w 5 s', hot, 'adj', adj(), flush=True); assert hot > 100, hot
+end = time.time() + 240; k = 0
+while burn5() > 25 and time.time() < end: k += 1; temp(300 + k % 2); time.sleep(8)
+print(re.findall('name="mroz.*', prefs('zapobieganie')), 'takty po:', burn5(), 'pid', pid0, alive(), flush=True)
+assert alive() == pid0 and burn5() < 25 and 'mroz_n' in prefs('zapobieganie'), 'nie zamroził'
+sh('shell', 'am', 'start', '-W', '-n', f'{H}/.Hog'); time.sleep(3); assert alive() == pid0 and burn5() > 100, 'nie obudził się po otwarciu'
+print('obudzony po otwarciu, ten sam proces', flush=True); sh('shell', 'am', 'force-stop', H)
+for name, cmd in {'okna': 'dumpsys window windows', 'czujniki': 'dumpsys sensorservice', 'bluetooth': 'dumpsys bluetooth_manager', 'cao': 'dumpsys activity cao', 'watki': 'top -H -b -q -n 2 -d 3 -m 12 -o %CPU,CMD -p $(pidof system_server)', 'sf': 'dumpsys SurfaceFlinger', 'zadania': 'dumpsys activity activities'}.items():
+    open(f'wynik/dump-{name}.txt', 'w').write(sh('shell', cmd)[:120000])
+r = report(); assert 'UKRYTE OBCIĄŻENIE' in r and 'Zamrażarka: ' in r and 'pl.test.hog' in r, r
+
 # --- „Schłodź teraz”: bez ściemniania, bez oszczędzania energii i z pełnym powrotem ---
 # Od 41° strażnik chłodzi też sam, więc najpierw kończymy to, co mógł zacząć.
 def cooling(): return 'name="on" value="true"' in prefs('chlodzenie')

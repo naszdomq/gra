@@ -33,6 +33,7 @@ import java.util.function.Consumer;
 import pl.maciek.chlodnik.core.Detective;
 import pl.maciek.chlodnik.core.Diagnoser;
 import pl.maciek.chlodnik.core.Dumps;
+import pl.maciek.chlodnik.core.Frost;
 import pl.maciek.chlodnik.core.Health;
 import pl.maciek.chlodnik.core.Lab;
 import pl.maciek.chlodnik.core.ProcSampler;
@@ -132,6 +133,8 @@ final class Reporter {
     }
 
     /** Odczyt z modułu; bez pełnego dostępu pusty, bez wpisu o błędzie. */
+    private String ice = "";
+
     private String ask(String name, int sec, String... cmd) {
         if (!in.access) return "";
         String s = get(name, sec, "", () -> Link.call(c, Math.max(300, Math.min(sec * 1000, left())), cmd));
@@ -159,7 +162,7 @@ final class Reporter {
         stage = "Sprawdzam pełny dostęp";
         in.access = get("pełny dostęp", 9, false, () -> Link.ping(c));
         in.paired = Link.paired(c);
-        end = t0 + (in.access ? 38_000 : 13_000);
+        end = t0 + (in.access ? 48_000 : 13_000);
         Diagnoser.Env env = get("bateria i ekran", 4, null, () -> Engine.env(c));
         if (env != null) {
             if (env.temp > 0) in.temp = env.temp;
@@ -199,6 +202,8 @@ final class Reporter {
         List<String> spared = Health.packages(ask("apki zwolnione z oszczędzania", 4, "raport", "zwolnione"));
         List<Prevent.Rule> rules = get("zapobieganie", 8, new ArrayList<>(), () -> Prevent.rules(c));
         stage = "Czytam historię baterii";
+        String secret = ask("ukryte obciążenie", 8, "raport", "ukryte"), inside = ask("wątki systemu", 9, "raport", "watki");
+        ice = ask("zamrażanie apek", 5, "raport", "zamrazanie");
         String batText = ask("statystyki baterii", 22, "raport", "bateria");
         String usage = ask("zużycie apek", 10, "dump", "batterystats --usage");
         Health.Batt bat = get("odczyt statystyk", 4, new Health.Batt(), () -> Health.batt(batText));
@@ -211,7 +216,7 @@ final class Reporter {
         Health.Section verdict = new Health.Section("OCENA", 0, 99), change = new Health.Section("ZMIANA: poprzednio → teraz", 1, 5),
                 cpu = new Health.Section("PROCESOR TERAZ", 4, 10), power = new Health.Section("ZUŻYCIE OD OSTATNIEGO NAŁADOWANIA", 6, 10),
                 heat = new Health.Section("NAGRZANIA 48 H", 3, 16), patch = new Health.Section("ŁATKA", 5, 19),
-                prevent = new Health.Section("ZAPOBIEGANIE", 2, 14), log = new Health.Section("BŁĘDY I DZIENNIK", 7, 8);
+                prevent = new Health.Section("ZAPOBIEGANIE", 2, 17), hidden = new Health.Section("UKRYTE OBCIĄŻENIE", 1, 9), log = new Health.Section("BŁĘDY I DZIENNIK", 7, 8);
 
         in.skin = Health.heat(thermal, 3);
         // Zapis patrzy, czy sieć jest komórkowa; przy Wi-Fi rodzaj komórkowej nie ma znaczenia.
@@ -225,6 +230,12 @@ final class Reporter {
         section(cpu, () -> { synchronized (watts) { power(cpu, watts, thermal, radio); } });
         section(patch, () -> patch(patch, buckets, held, !heldText.isEmpty(), spared));
         section(prevent, () -> prevent(prevent, rules));
+        section(hidden, () -> {
+            for (String x : Health.hidden(secret, u -> who(u))) hidden.add(x);
+            String t = Health.threads(inside);
+            if (!t.isEmpty()) hidden.add(t);
+            if (hidden.lines.isEmpty()) hidden.add("brak danych" + (in.access ? "" : ", wymaga pełnego dostępu"));
+        });
         section(verdict, () -> {
             in.capacity = capacity(bat);
             in.guardOn = Engine.prefs(c).getBoolean("watch", false);
@@ -253,7 +264,7 @@ final class Reporter {
         for (String s : Health.compare(old, data)) change.add(s);
         if (was != null && was.matches("\\d{1,11}")) change.lines.add(0, "Poprzedni raport: " + Health.date(Long.parseLong(was) * 1000, ZONE) + ", wersja " + old.get("app"));
         section(log, () -> diary(log));
-        List<Health.Section> all = new ArrayList<>(java.util.Arrays.asList(verdict, change, cpu, power, heat, patch, prevent, log));
+        List<Health.Section> all = new ArrayList<>(java.util.Arrays.asList(verdict, change, cpu, hidden, power, heat, patch, prevent, log));
         long took = (SystemClock.elapsedRealtime() - t0) / 1000;
         r.text = Health.compose(head(now, rows, bat, took), all, data);
         try {
@@ -314,6 +325,7 @@ final class Reporter {
             l.uid = p.uid;
             l.adj = Math.min(l.adj, p.adj);
         }
+        in.cached = Frost.load(Frost.awake(procs));
         in.bgCpu = apps + sys + core;
         s.add("Próbka 10 s przy otwartym Chłodniku. Poza ekranem " + Math.round(in.bgCpu) + "%: apki " + Math.round(apps) + "%, system " + Math.round(sys)
                 + "%, jądro " + Math.round(core) + "%. Apka na ekranie: " + (front.isEmpty() ? "nieznana" : front) + (screen > 0 ? " " + Math.round(screen) + "%" : "")
@@ -324,7 +336,7 @@ final class Reporter {
             Load v = x.getValue();
             boolean kernel = x.getKey().startsWith("[");
             s.add(Health.n(v.cpu) + "% " + x.getKey() + " (" + (kernel ? "jądro" : x.getKey().split(":")[0].equals(front) ? "na ekranie"
-                    : v.uid % 100000 < 10000 ? Health.system(v.uid % 100000) : Health.state(v.adj)) + ")");
+                    : v.uid % 100000 < 10000 ? Health.system(v.uid % 100000) : Health.state(v.adj) + ", " + v.adj) + ")");
         }
         double[] min = new double[1];
         List<Health.Item> r = Health.cpuinfo(recent, min);
@@ -540,6 +552,15 @@ final class Reporter {
                 hits.add(Health.date(Long.parseLong(f[0]), ZONE) + " " + f[1] + " " + f[2] + "% przez " + f[3] + " min: " + f[4]);
         }
         s.add("Zrywy w tle złapane przez strażnika: " + (hits.isEmpty() ? "żadnych." : String.join("; ", hits)));
+        List<String> cold = new ArrayList<>();
+        for (String x : Prevent.frozen(c)) {
+            String[] f = x.split("\\|", 4);
+            if (f.length == 4 && f[0].matches("\\d{1,15}") && cold.size() < 6) cold.add(Health.date(Long.parseLong(f[0]), ZONE) + " " + f[1] + " " + f[2] + "% → " + f[3] + "%");
+        }
+        Boolean off = Frost.off(ice);
+        s.add("Zamrażarka: " + (cold.isEmpty() ? "jeszcze nic nie zamroziła" : String.join("; ", cold)) + ". Zamrażanie w samym Androidzie: " + (off == null ? "brak danych" : off ? "WYŁĄCZONE" : "włączone")
+                + (Prevent.frostSaid(c).isEmpty() ? "" : ". Ostatnia odpowiedź telefonu: " + Health.cut(Prevent.frostSaid(c), 80)));
+        if (!ice.trim().isEmpty()) s.add("Szczegóły zamrażania: " + Health.cut(ice.trim().replaceAll("\\s*\n\\s*", ", "), 260));
         List<String> l = new ArrayList<>();
         for (Tweaks.Tweak t : Tweaks.ALL) {
             String[] r = Tweaks.result(c, t.id);
@@ -607,6 +628,7 @@ final class Reporter {
         d.put("offdrain", in.offHours >= 1 ? Health.raw(in.offRate) : "");
         d.put("awake", Health.raw(in.awake * 100));
         d.put("onwatts", Health.raw(in.onWatts));
+        d.put("cached", Health.raw(in.cached));
         d.put("wake_min_h", Health.raw(in.wake));
         d.put("wake_pkg", in.wakeWho == null ? "" : in.wakeWho);
         d.put("off_h", Health.raw(b.offHours));

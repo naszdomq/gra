@@ -43,6 +43,8 @@ import java.util.regex.Pattern;
 import pl.maciek.chlodnik.core.Charge;
 import pl.maciek.chlodnik.core.Diagnoser;
 import pl.maciek.chlodnik.core.NetTypes;
+import pl.maciek.chlodnik.core.Frost;
+import pl.maciek.chlodnik.core.ProcSampler;
 import pl.maciek.chlodnik.core.Runaway;
 import pl.maciek.chlodnik.core.Silent;
 
@@ -85,6 +87,7 @@ final class Prevent {
                 new Rule("skany", "Koniec ukrytego skanowania", "Wyłączone Wi-Fi i Bluetooth nie szukają sieci, ale lokalizacja w budynkach może być mniej dokładna.", true),
                 new Rule("kompilacja", "Porządek po aktualizacji", "Po aktualizacji systemu przygotowuję apki przy zgaszonym ekranie, a nie wtedy, gdy ich używasz.", true),
                 new Rule("zryw", "Zatrzymywanie zrywów w tle", "Zatrzymuję apkę, która w tle mocno pracuje albo po cichu trzyma włączony dźwięk.", true),
+                new Rule("mroz", "Zamrażarka", "Apki zostawione w pamięci, które po cichu pracują, zatrzymuję w miejscu, a otwarcie od razu je budzi.", true),
                 new Rule("ladowanie", "Ostrzeżenie przy ładowaniu", "Dam cichy znak, gdy używanie telefonu na kablu ma go zagrzać powyżej 38°.", true),
                 new Rule("wydajnosc", "Tryb wysokiej wydajności", "W tym trybie procesor pracuje szybciej i mocniej się grzeje.", false),
                 new Rule("lte", "LTE zamiast 5G", "Modem nie szuka 5G, ale pobieranie może być wolniejsze.", false),
@@ -138,6 +141,13 @@ final class Prevent {
                 boolean on = Engine.prefs(c).getBoolean("autofix", true) && watch;
                 r.state = on ? State.ON : State.OFF;
                 r.detail = on && !ready ? "Włączone, ale bez pełnego dostępu nie widzę apek." : "";
+                return;
+            }
+            case "mroz": {
+                r.state = !p(c).getBoolean("mroz", true) || !watch ? State.OFF : refused ? State.UNSUPPORTED : State.ON;
+                int n = p(c).getInt("mroz_n", 0);
+                r.detail = r.state == State.UNSUPPORTED ? "Telefon nie przyjął tej zmiany." : r.state == State.OFF ? "" : !ready ? "Czeka na pełny dostęp."
+                        : p(c).getBoolean("mroz_restart", false) ? "Uruchom telefon ponownie, żeby Android też zaczął zamrażać apki." : n > 0 ? "Zamrożeń: " + n + "." : "";
                 return;
             }
             case "ladowanie":
@@ -218,7 +228,7 @@ final class Prevent {
     /** Tytuły zasad, które pilnują telefonu w tle. */
     static List<String> working(Context c) {
         List<String> l = new ArrayList<>();
-        for (String id : new String[]{"zryw", "ladowanie"}) try {
+        for (String id : new String[]{"mroz", "zryw", "ladowanie"}) try {
             Rule r = rule(id);
             state(c, r, Link.ready);
             if (r.state == State.ON) l.add(r.title.toLowerCase(new Locale("pl")));
@@ -258,6 +268,7 @@ final class Prevent {
                 case "kompilacja": p(c).edit().remove("komp_off").commit(); ok = true; break;
                 case "zryw": Engine.prefs(c).edit().putBoolean("autofix", true).commit(); ok = guard(c); break;
                 case "ladowanie": p(c).edit().putBoolean("ladowanie", true).commit(); ok = guard(c); break;
+                case "mroz": ok = frostOn(c); break;
                 case "lte": ok = lteOn(c); break;
                 case "dns": ok = dnsOn(c); break;
                 default: return fail(c, id, "To możesz zmienić tylko Ty, w ustawieniach telefonu.");
@@ -286,6 +297,7 @@ final class Prevent {
                 case "kompilacja": p(c).edit().putBoolean("komp_off", true).commit(); return true; // przygotowanym kodem i tak zarządza Android
                 case "zryw": Engine.prefs(c).edit().putBoolean("autofix", false).commit(); return true;
                 case "ladowanie": p(c).edit().putBoolean("ladowanie", false).commit(); return true;
+                case "mroz": return frostOff(c);
                 case "lte": return lteOff(c);
                 case "dns": return dnsOff(c);
                 default: return true;
@@ -314,9 +326,9 @@ final class Prevent {
     static boolean undoAll(Context c) {
         List<String> bad = new ArrayList<>();
         // Przełączniki "zryw" i "ladowanie" nie zmieniają telefonu, więc zostają.
-        for (String id : new String[]{"skany", "lte", "dns"}) if (!undo(c, id)) bad.add(rule(id).title);
+        for (String id : new String[]{"skany", "lte", "dns", "mroz"}) if (!undo(c, id)) bad.add(rule(id).title);
         // Cofnięcie wszystkiego to nie odmowa pojedynczej zasady, więc nowe leczenie zaczyna od zera.
-        p(c).edit().putBoolean("komp_off", true).remove("nie_skany").remove("nie_kompilacja").commit();
+        p(c).edit().putBoolean("komp_off", true).remove("nie_skany").remove("nie_kompilacja").remove("nie_mroz").commit();
         failed = bad;
         return bad.isEmpty();
     }
@@ -604,6 +616,7 @@ final class Prevent {
         Diagnoser.Env e = Engine.env(c);
         cable(c, e, screen, now);
         try { calm(c); } catch (Exception x) { android.util.Log.w("Chlodnik", "zrywy: " + x); }
+        try { frost(c, now); } catch (Exception x) { android.util.Log.w("Chlodnik", "zamrażarka: " + x); }
         try { hush(c, now); } catch (Exception x) { android.util.Log.w("Chlodnik", "ciche granie: " + x); }
         if (screen) offSince = 0;
         else if (offSince == 0) offSince = now;
@@ -688,13 +701,115 @@ final class Prevent {
                 : i.category == ApplicationInfo.CATEGORY_GAME ? "gra, nie ruszam" : !Engine.prefs(c).getBoolean("autofix", true) ? "zatrzymywanie jest wyłączone" : null;
     }
 
+    // --- zamrażarka ---
+
+    /** Gdy zamrażanie jest wyłączone w Opcjach programisty albo przez producenta, włączamy je z powrotem i pamiętamy stary stan. */
+    private static boolean frostOn(Context c) throws Exception {
+        p(c).edit().putBoolean("mroz", true).commit();
+        String now = Link.ready && !p(c).contains("mroz_old") ? call(c, 10_000, "raport", "zamrazanie") : "";
+        if (Boolean.TRUE.equals(Frost.off(now))) {
+            p(c).edit().putString("mroz_old", now.contains("cached_apps_freezer=disabled") ? "disabled" : "device_default").putInt("mroz_boot", Tweaks.boots(c)).putBoolean("mroz_restart", true).commit();
+            if (!call(c, 8000, "zamrazarka", "enabled").endsWith("enabled")) p(c).edit().remove("mroz_old").putBoolean("mroz_restart", false).commit();
+            else Engine.log(c, "Zamrażanie apek było wyłączone w telefonie, włączyłem je. Zadziała po ponownym uruchomieniu");
+        }
+        return guard(c);
+    }
+
+    private static boolean frostOff(Context c) {
+        p(c).edit().putBoolean("mroz", false).commit();
+        String old = p(c).getString("mroz_old", null);
+        if (old == null) return true;
+        try {
+            if (!call(c, 8000, "zamrazarka", old).endsWith(old)) return fail(c, "mroz", "Nie udało się przywrócić zamrażania. Sprawdź, czy pełny dostęp działa.");
+        } catch (Exception e) {
+            return fail(c, "mroz", "Nie udało się przywrócić zamrażania. Sprawdź, czy pełny dostęp działa.");
+        }
+        p(c).edit().remove("mroz_old").remove("mroz_restart").commit();
+        return true;
+    }
+
+    private static final Map<String, Integer> MISS = new HashMap<>();
+
+    private static List<ProcSampler.Proc> awake(Context c, Set<String> need) throws Exception {
+        List<ProcSampler.Proc> l = Frost.awake(ProcSampler.decode(call(c, 8000, "sample", "2000")));
+        // Android sam zamraża odłożone apki, więc gra też może stać. Komunikatory, zegarki i wybrane przez użytkownika zostają.
+        l.removeIf(x -> { String no = spare(c, Frost.pkg(x.name), need); return no != null && !no.startsWith("gra"); });
+        return l;
+    }
+
+    private static void frost(Context c, long now) throws Exception {
+        if (!Link.ready || !p(c).getBoolean("mroz", true) || p(c).getBoolean("nie_mroz", false) || !refusal(c, "mroz").isEmpty()) return;
+        if (p(c).getBoolean("mroz_restart", false) && p(c).getInt("mroz_boot", -1) != Tweaks.boots(c)) p(c).edit().putBoolean("mroz_restart", false).commit();
+        Set<String> need = Tweaks.needed(c);
+        List<ProcSampler.Proc> l = awake(c, need);
+        l.removeIf(x -> MISS.getOrDefault(x.name, 0) >= 3);
+        if (l.isEmpty()) return;
+        String said = "";
+        for (ProcSampler.Proc x : l) said = call(c, 8000, "zamroz", x.name);
+        Thread.sleep(1500);
+        Map<String, Double> left = new HashMap<>();
+        for (ProcSampler.Proc x : awake(c, need)) left.put(x.name, x.cpu);
+        List<String> log = new ArrayList<>(Arrays.asList(p(c).getString("mroz_log", "").split("\n")));
+        int n = 0;
+        for (ProcSampler.Proc x : l) {
+            boolean ok = !left.containsKey(x.name);
+            if (ok) n++;
+            MISS.merge(x.name, ok ? 0 : 1, (a, b) -> b == 0 ? 0 : a + b);
+            log.add(0, System.currentTimeMillis() + "|" + x.name + "|" + Math.round(x.cpu * 10) / 10.0 + "|" + (ok ? 0 : left.get(x.name)));
+        }
+        int all = p(c).getInt("mroz_n", 0);
+        if (all == 0 && n > 0) Engine.log(c, "Zamrażarka działa: " + Engine.label(c, Frost.pkg(l.get(0).name)) + " stoi w pamięci i nie zużywa procesora");
+        log.removeIf(String::isEmpty);
+        p(c).edit().putInt("mroz_n", all + n).putString("mroz_log", String.join("\n", log.subList(0, Math.min(40, log.size())))).putString("mroz_said", cut(said)).commit();
+    }
+
+    /** Ostatnie zamrożenia: czas|proces|% przed|% po. */
+    static List<String> frozen(Context c) {
+        List<String> l = new ArrayList<>(Arrays.asList(p(c).getString("mroz_log", "").split("\n")));
+        l.removeIf(String::isEmpty);
+        return l;
+    }
+
+    static String frostSaid(Context c) { return p(c).getString("mroz_said", ""); }
+
+    // --- wideo, którego nikt nie ogląda ---
+
+    private static final Map<String, Long> PAUSED = new HashMap<>();
+    private static String playing = "";
+    private static int seen;
+
+    /** TikTok i podobne grają dalej, gdy nie widać ich nigdzie, nawet w okienku: raz wciskamy pauzę. Kto naprawdę słucha, włączy je i wtedy nie ruszamy. */
+    private static void pause(Context c, Set<String> play, long now) throws Exception {
+        PAUSED.values().removeIf(t -> now - t > 6 * 3600_000L);
+        String pkg = play.size() == 1 ? play.iterator().next() : "";
+        if (!Tweaks.feed(pkg) || PAUSED.containsKey(pkg) || Tweaks.keep(c).contains(pkg) || !Engine.prefs(c).getBoolean("autofix", true)) { seen = 0; return; }
+        Engine.Report r = Engine.quick(c);
+        Diagnoser.App a = app(r, pkg);
+        // 0 = na ekranie, 100 = widać ją, choćby w małym okienku, 200 = tylko usługa
+        if (pkg.equals(r.top) || a == null || a.adj < 200) { seen = 0; return; }
+        if (!pkg.equals(playing)) { playing = pkg; seen = 0; }
+        if (++seen < 3) return;
+        seen = 0;
+        PAUSED.put(pkg, now);
+        call(c, 8000, "pauza");
+        Thread.sleep(2000);
+        boolean ok = !Silent.playing(call(c, 8000, "raport", "dzwiek")).contains(pkg);
+        Runaway.Hit h = new Runaway.Hit();
+        h.name = pkg;
+        h.cpu = a.cpu;
+        h.minutes = 3;
+        note(c, h, "granie w tle: " + (ok ? "pauza" : "nie przyjęła pauzy"));
+        if (ok) Engine.log(c, Engine.label(c, pkg) + " grał, choć nie było go widać, więc wcisnąłem pauzę");
+    }
+
     private static final Silent SILENT = new Silent();
     private static final Map<String, Long> TOLD = new HashMap<>();
 
     /** Apki, które trzymają dźwięk, choć nic nie odtwarzają: przez nie telefon nie zasypia. */
-    private static Set<String> quiet(Context c) throws Exception {
+    private static Set<String> quiet(Context c, Set<String> play) throws Exception {
         String[] s = call(c, 8000, "raport", "dzwiek").split("(?m)^==$", 2);
-        Set<String> out = new java.util.HashSet<>(), play = Silent.playing(s.length > 1 ? s[1] : "");
+        Set<String> out = new java.util.HashSet<>();
+        play.addAll(Silent.playing(s.length > 1 ? s[1] : ""));
         for (int uid : Silent.uids(s[0])) {
             String[] p = Engine.packages(c.getPackageManager(), uid);
             if (p != null && p.length == 1 && !play.contains(p[0]) && !p[0].equals(c.getPackageName())) out.add(p[0]);
@@ -704,7 +819,9 @@ final class Prevent {
 
     private static void hush(Context c, long now) throws Exception {
         if (!Link.ready) return;
-        Map<String, Long> hits = SILENT.step(now, quiet(c));
+        Set<String> play = new java.util.HashSet<>();
+        Map<String, Long> hits = SILENT.step(now, quiet(c, play));
+        pause(c, play, now);
         TOLD.values().removeIf(t -> now - t > 3600_000L);
         hits.keySet().removeIf(TOLD::containsKey);
         if (hits.isEmpty()) return;
@@ -728,7 +845,7 @@ final class Prevent {
             }
             call(c, 15_000, "kill", h.name);
             Thread.sleep(4000);
-            boolean ok = !quiet(c).contains(h.name);
+            boolean ok = !quiet(c, new java.util.HashSet<>()).contains(h.name);
             SILENT.forget(h.name);
             if (!ok) TOLD.put(h.name, now);
             note(c, h, "cichy dźwięk: " + (ok ? "zatrzymana" : "nie dała się zatrzymać"));

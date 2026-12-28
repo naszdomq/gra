@@ -88,6 +88,13 @@ public class PreventT {
     ok(q.step(4 * M, Set.of()).isEmpty() && q.step(5 * M, fb).isEmpty(), "przerwa zaczyna od nowa");
     ok(q.step(60 * M, fb).isEmpty() && q.step(61 * M, fb).isEmpty(), "po długiej dziurze zaczyna od nowa");
     q = new Silent(); q.step(0, fb); ok(q.step(10 * M, fb).isEmpty() && q.step(12 * M, fb).get("fb") == 12, "dwa spostrzeżenia to za mało");
+
+    // --- zamrażarka ---
+    var ps = ProcSampler.decode("10234\t905\t6.9\tcom.facebook.katana\n10234\t950\t2.0\tcom.facebook.katana:videoplayer\n10235\t200\t54\tcom.zhiliaoapp.musically\n1000\t-900\t14\tsystem_server\n10236\t700\t9\tcom.poprzednia\n10237\t990\t0.6\tcom.cicha\n0\t0\t9\t[kworker]\n1010250\t999\t1.5\tcom.klon\n");
+    var fr = Frost.awake(ps);
+    ok(fr.size() == 3 && fr.get(0).name.equals("com.facebook.katana") && Math.abs(Frost.load(fr) - 10.4) < 0.01, "kogo zamrozić " + fr.size());
+    ok(Frost.pkg("com.a:b").equals("com.a") && Frost.name("com.a.b:c_1") && !Frost.name("system_server") && !Frost.name("com.a; reboot") && !Frost.name("--sticky") && !Frost.name("com.a\nx.y"), "nazwy procesów");
+    ok(Boolean.TRUE.equals(Frost.off("cached_apps_freezer=disabled\nuse_freezer=true")) && Boolean.FALSE.equals(Frost.off("cached_apps_freezer=null\n  use_freezer=true")) && Frost.off("") == null, "stan zamrażania");
     System.out.println(bad == 0 ? "WSZYSTKO OK" : "BLEDY: " + bad);
     if (bad > 0) System.exit(1);
   }

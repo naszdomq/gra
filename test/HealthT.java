@@ -99,6 +99,15 @@ public class HealthT {
     var k3 = new Detective.Row(); k3.t = k1.t + 60_000; k3.temp = 32; k3.skin = 39.5;
     ok(Health.skin(List.of(k3, k2), 0, java.time.ZoneId.of("Europe/Warsaw")).size() == 2 && Health.skin(List.of(k2), 0, java.time.ZoneId.of("Europe/Warsaw")).get(1).contains("com.tt 85%") && Health.skin(List.of(), 0, java.time.ZoneId.of("UTC")).isEmpty(), "najcieplejsza obudowa");
 
+    var hid = Health.hidden("#dostepnosc\ncom.filtr/com.filtr.Usluga:com.b/.C\n#okna\n  Window #1 Window{a1 u0 StatusBar}:\n    mAttrs={(0,0)(fillx80) ty=STATUS_BAR}\n    isVisible=true\n"
+            + "  Window #2 Window{b2 u0 com.filtr}:\n    mAttrs={(0,0)(fillxfill) sim={adjust=pan} ty=APPLICATION_OVERLAY fmt=TRANSLUCENT}\n    isOnScreen=true\n    isVisible=true\n  Window #3 Window{c3 u0 com.ukryta}:\n    mAttrs={ty=APPLICATION_OVERLAY}\n    isVisible=false\n"
+            + "#okienka\n* Task{1f #9 type=standard A=10235:com.zhiliaoapp.musically U=0 visible=true mode=pinned translucent=false sz=1}\n#czujniki\n com.x.L | WakeLockRefCount 0 | uid 10135 | cache\n acc 0x1 | status: active | x\n gyro 0x2 | status: active | x\n"
+            + "#bluetooth\n com.huawei.health (Registered)\n  LE scans (started/stopped) : 12 / 11\n com.b (Registered)\n  LE scans : 0 / 0\n#skladanie\n  5 | DEVICE |\n  1 | CLIENT |\n", uu -> "app" + uu);
+    for (String hh : hid) System.out.println("     " + hh);
+    ok(hid.get(0).endsWith("com.b, com.filtr") && hid.get(1).endsWith(": com.filtr (cały ekran)") && hid.get(2).contains("musically obraz w obrazie") && hid.get(3).endsWith("app10135 2") && hid.get(4).endsWith("com.huawei.health 12") && hid.get(5).contains("1 CLIENT"), "ukryte obciążenie");
+    ok(Health.hidden("", uu -> "").isEmpty() && Health.hidden(null, uu -> "").isEmpty() && Health.hidden("#okna\n", uu -> "").size() == 6, "ukryte: brak danych");
+    ok(Health.threads("  50.0 stary\n  1.0 x\n  12.3 InputDispatcher\n   0.0 cichy\n").equals("Co robi system_server (wątki): InputDispatcher 12.3%") && Health.threads("").isEmpty(), "wątki systemu");
+
     // --- dziennik łatki ---
     var log = new StringBuilder("zla linia\n||\ncom.x|ODMOWA|telefon zostawił 10\n"); for (int n = 0; n < 60; n++) log.append("com.a" + n + "|SKIP|nieużywana od " + n + " dni\n");
     var w = Health.why(log.toString(), 25); ok(w.get(0).contains("61") && w.get(1).contains("60 x SKIP: nieużywana od N dni") && w.indexOf("Apki, które zużyły najwięcej, i co z nimi zrobiłem:") == 3 && w.get(4).contains("com.x | ODMOWA") && w.size() < 42, "powody łatki " + w.subList(0, 5));

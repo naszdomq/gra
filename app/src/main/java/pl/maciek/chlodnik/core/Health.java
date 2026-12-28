@@ -5,6 +5,10 @@ import java.time.ZoneId;
 import java.time.ZonedDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
+import java.util.Collection;
+import java.util.TreeMap;
+import java.util.TreeSet;
+import java.util.Set;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashMap;
@@ -67,6 +71,8 @@ public final class Health {
         public int refresh, bright = -1;
         public boolean access, paired, guard, guardOn, recordFresh;
         public boolean patched;
+        /** Procesor zużywany przez apki odłożone do pamięci: przy sprawnym zamrażaniu jest to zero. */
+        public double cached = Double.NaN;
         public int patchKept = -1, patchLost;
         public String patchError = "";
         /** Zasady zapobiegania: działa, nie działa choć powinna, czeka na użytkownika, nieobsługiwane, wyłączone do wyboru, czeka na warunki. */
@@ -82,6 +88,7 @@ public final class Health {
         boolean log = i.hot >= 0 && i.hours >= 1;
         l.add(new Check("hot", "Nagrzania w 48 h", !log ? V.BRAK : i.hot == 0 ? V.OK : i.hot > 3 || i.peak >= 42 ? V.ZLE : V.UWAGA,
                 i.hot < 0 ? "nie zmierzono" : i.hot + ", szczyt " + n(i.peak) + "°, zapis obejmuje " + n(i.hours) + " h", "od " + n(HOT_IN) + "°; źle: ponad 3 albo szczyt 42°"));
+        l.add(over("cached", "Praca apek, które powinny stać w pamięci", i.cached, 3, 10, "% rdzenia"));
         l.add(over("bgcpu", "Procesor poza ekranem", i.bgCpu, 60, 120, "% rdzenia"));
         if (Double.isNaN(i.offRate) || !(i.offHours >= 1)) l.add(new Check("offdrain", "Spadek baterii przy zgaszonym ekranie", V.BRAK,
                 Double.isNaN(i.offRate) ? "nie zmierzono" : "za mało czasu: " + n(i.offHours) + " h", "min. 1 h pomiaru"));
@@ -411,6 +418,75 @@ public final class Health {
         m = Pattern.compile("Thermal Status: (\\d+)").matcher(s);
         return String.join(", ", out) + (m.find() ? "; stan cieplny Androida " + m.group(1) + " z 6" : "")
                 + (s.contains("IsStatusOverride: true") ? " (ustawiony sztucznie, nieprawdziwy)" : "") + (dev.isEmpty() ? "" : "; hamulce: " + String.join(", ", dev));
+    }
+
+    private static List<String> block(String s, String name) {
+        List<String> l = new ArrayList<>();
+        boolean in = false;
+        for (String x : s.split("\n")) {
+            if (x.matches("#\\w+")) in = x.equals("#" + name);
+            else if (in && !x.trim().isEmpty()) l.add(x.trim());
+        }
+        return l;
+    }
+
+    private static String list(Collection<String> l) { return l.isEmpty() ? "brak" : cut(String.join(", ", l), 260); }
+
+    /** Kto zmusza sam system do pracy. Statystyki baterii tego nie pokazują, bo zapisują to na konto Androida. */
+    public static List<String> hidden(String raw, java.util.function.IntFunction<String> who) {
+        List<String> out = new ArrayList<>();
+        if (raw == null || !raw.contains("#okna")) return out;
+        Set<String> acc = new TreeSet<>(), over = new TreeSet<>(), small = new TreeSet<>();
+        for (String x : block(raw, "dostepnosc")) for (String y : x.split(":")) if (y.contains("/")) acc.add(y.split("/")[0]);
+        out.add("Ułatwienia dostępu (dostają każdy ruch na ekranie): " + list(acc));
+        String win = "", type = "";
+        boolean size = false;
+        for (String x : block(raw, "okna")) {
+            java.util.regex.Matcher w = java.util.regex.Pattern.compile("^Window #\\d+ Window\\{\\S+ \\S+ (.+?)\\}").matcher(x), t = java.util.regex.Pattern.compile("\\bty=(\\w+)").matcher(x);
+            if (w.find()) { win = w.group(1); type = ""; size = false; }
+            if (t.find()) { type = t.group(1); size = x.contains("(fillxfill)"); }
+            if (x.matches(".*\\b(isVisible|isOnScreen)=true.*") && type.matches("APPLICATION_OVERLAY|ACCESSIBILITY_OVERLAY|SYSTEM_OVERLAY|SYSTEM_ALERT|PHONE|2006|2038|2032")) over.add(win + (size ? " (cały ekran)" : ""));
+        }
+        out.add("Nakładki na ekranie (ekran składany podwójnie): " + list(over));
+        for (String x : block(raw, "okienka")) {
+            java.util.regex.Matcher m = java.util.regex.Pattern.compile("A=\\d+:(\\S+).*mode=(\\w+)").matcher(x);
+            if (m.find()) small.add(m.group(1) + " " + (m.group(2).equals("pinned") ? "obraz w obrazie" : "pływające okno") + (x.contains("visible=true") ? "" : ", niewidoczne"));
+        }
+        out.add("Małe okienka: " + list(small));
+        Map<String, Integer> sens = new TreeMap<>();
+        String now = "";
+        for (String x : block(raw, "czujniki")) {
+            java.util.regex.Matcher m = java.util.regex.Pattern.compile("\\| uid (\\d+)").matcher(x);
+            if (m.find()) now = who.apply(Integer.parseInt(m.group(1)));
+            else if (!now.isEmpty()) sens.merge(now, 1, Integer::sum);
+        }
+        List<String> l = new ArrayList<>();
+        sens.entrySet().stream().sorted((a, b) -> b.getValue() - a.getValue()).limit(8).forEach(e -> l.add(e.getKey() + " " + e.getValue()));
+        out.add("Czujniki włączone teraz (apka i liczba): " + list(l));
+        List<String> scan = new ArrayList<>();
+        now = "";
+        for (String x : block(raw, "bluetooth")) {
+            if (x.endsWith("(Registered)")) now = x.replace("(Registered)", "").trim();
+            java.util.regex.Matcher m = java.util.regex.Pattern.compile("LE scans[^:]*:\\s*(\\d+)").matcher(x);
+            if (m.find() && !now.isEmpty() && !m.group(1).equals("0")) { scan.add(now + " " + m.group(1)); now = ""; }
+        }
+        out.add("Szukanie urządzeń Bluetooth (apka i ile razy): " + list(scan));
+        List<String> sf = new ArrayList<>();
+        for (String x : block(raw, "skladanie")) sf.add(x.replaceAll("[| ]+", " ").trim());
+        out.add("Składanie obrazu (CLIENT = przez grafikę, drożej): " + list(sf));
+        return out;
+    }
+
+    /** Najbardziej zajęte wątki systemu z drugiego odczytu „top". */
+    public static String threads(String top) {
+        List<String> l = new ArrayList<>();
+        for (String x : (top == null ? "" : top).split("\n")) if (x.trim().matches("[\\d.]+\\s+\\S.*")) l.add(x.trim());
+        List<String> out = new ArrayList<>();
+        for (String x : l.subList(l.size() / 2, l.size())) {
+            String[] f = x.split("\\s+", 2);
+            if (Double.parseDouble(f[0]) >= 0.6 && out.size() < 8) out.add(cut(f[1], 30) + " " + f[0] + "%");
+        }
+        return out.isEmpty() ? "" : "Co robi system_server (wątki): " + String.join(", ", out);
     }
 
     /** Wątki jądra różnią się numerkami, więc łączymy je po nazwie. */
