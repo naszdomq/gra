@@ -14,7 +14,18 @@ public class Hog extends android.app.Activity {
                     .setAudioFormat(new android.media.AudioFormat.Builder().setSampleRate(44100).setEncoding(android.media.AudioFormat.ENCODING_PCM_16BIT)
                             .setChannelMask(android.media.AudioFormat.CHANNEL_OUT_MONO).build()).build();
             a.play();
-            Thread q = new Thread(() -> { byte[] zero = new byte[8820]; while (true) a.write(zero, 0, zero.length); });
+            // --ez sesja true: jak odtwarzacz, który słucha przycisku pauzy
+            if (getIntent().getBooleanExtra("sesja", false)) {
+                android.media.session.MediaSession m = new android.media.session.MediaSession(getApplicationContext(), "grzałka");
+                android.media.session.PlaybackState.Builder p = new android.media.session.PlaybackState.Builder().setActions(
+                        android.media.session.PlaybackState.ACTION_PAUSE | android.media.session.PlaybackState.ACTION_PLAY | android.media.session.PlaybackState.ACTION_PLAY_PAUSE);
+                m.setPlaybackState(p.setState(android.media.session.PlaybackState.STATE_PLAYING, 0, 1).build());
+                m.setCallback(new android.media.session.MediaSession.Callback() {
+                    @Override public void onPause() { a.pause(); m.setPlaybackState(p.setState(android.media.session.PlaybackState.STATE_PAUSED, 0, 0).build()); }
+                });
+                m.setActive(true);
+            }
+            Thread q = new Thread(() -> { byte[] zero = new byte[8820]; while (true) if (a.write(zero, 0, zero.length) <= 0) android.os.SystemClock.sleep(100); });
             q.setDaemon(true);
             q.start();
             return;

@@ -84,5 +84,19 @@ tap('^Ulecz$'); find('^Połącz się z Wi-Fi$'); assert 'Krok 1 z 2' in texts(),
 tap('^Pomiń$'); find('^Pełny dostęp jest wyłączony$'); tap('^Pomiń$'); find('^Pełny dostęp włączysz w Ustawieniach')
 home(); find('^Pełny dostęp włączysz w Ustawieniach'); assert 'Co jest nie tak' not in texts(), texts()
 options(); find('^Włącz pełny dostęp$'); shot('8b-ustawienia')
+
+# --- słuchanie przy zgaszonym ekranie: nikt go nie przerywa, a wyłącznik do snu działa dopiero po swoim czasie ---
+options(); find('^Wyłącznik do snu', tries=25, scroll=True); shot('9-wylacznik'); assert 'name="sen" value="true"' not in prefs()
+tap('^Wyłącznik do snu'); wait(lambda: 'name="sen" value="true"' in prefs(), 10, 'zapis wyłącznika')
+add_prefs('chlodnik', ['<int name="sen_min" value="4" />', '<boolean name="watch" value="true" />']); temp(300); home()
+sh('shell', 'am', 'force-stop', H); sh('shell', 'am', 'start', '-W', '-n', f'{H}/.Hog', '--ez', 'cisza', 'true', '--ez', 'sesja', 'true'); time.sleep(3)
+def plays(): return bool(re.search(r'package=pl\.test\.hog[\s\S]*?state=PlaybackState \{state=(PLAYING\()?3', sh('shell', 'dumpsys', 'media_session')))
+assert plays(), sh('shell', 'dumpsys', 'media_session')[:5000]
+sh('shell', 'input', 'keyevent', 'HOME'); sh('shell', 'input', 'keyevent', 'SLEEP'); t0 = time.time(); early = None; k = 0
+while plays() and time.time() - t0 < 600:
+    k += 1; temp(300 + k % 2); sh('shell', 'am', 'unfreeze', '--sticky', H); time.sleep(20)
+took = time.time() - t0; print('dźwięk przy zgaszonym ekranie grał sekund:', round(took), flush=True)
+sh('shell', 'input', 'keyevent', 'WAKEUP')
+assert 200 < took < 590 and 'Wyłącznik do snu: wcisnąłem pauzę' in prefs(), prefs()
 no_crash()
 print('TEST ZALICZONY')

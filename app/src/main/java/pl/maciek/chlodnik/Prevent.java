@@ -616,6 +616,7 @@ final class Prevent {
         Diagnoser.Env e = Engine.env(c);
         cable(c, e, screen, now);
         try { calm(c); } catch (Exception x) { android.util.Log.w("Chlodnik", "zrywy: " + x); }
+        try { doze(c, screen, now); } catch (Exception x) { android.util.Log.w("Chlodnik", "wyłącznik do snu: " + x); }
         try { frost(c, now); } catch (Exception x) { android.util.Log.w("Chlodnik", "zamrażarka: " + x); }
         try { hush(c, now); } catch (Exception x) { android.util.Log.w("Chlodnik", "ciche granie: " + x); }
         if (screen) offSince = 0;
@@ -772,34 +773,25 @@ final class Prevent {
 
     static String frostSaid(Context c) { return p(c).getString("mroz_said", ""); }
 
-    // --- wideo, którego nikt nie ogląda ---
+    // --- wyłącznik do snu ---
 
-    private static final Map<String, Long> PAUSED = new HashMap<>();
-    private static String playing = "";
-    private static int heard;
+    private static int slept;
 
-    /** TikTok i podobne grają dalej, gdy nie widać ich nigdzie, nawet w okienku: raz wciskamy pauzę. Kto naprawdę słucha, włączy je i wtedy nie ruszamy. */
-    private static void pause(Context c, Set<String> play, long now) throws Exception {
-        PAUSED.values().removeIf(t -> now - t > 6 * 3600_000L);
-        String pkg = play.size() == 1 ? play.iterator().next() : "";
-        if (!Tweaks.feed(pkg) || PAUSED.containsKey(pkg) || Tweaks.keep(c).contains(pkg) || !Engine.prefs(c).getBoolean("autofix", true)) { heard = 0; return; }
-        Engine.Report r = Engine.quick(c);
-        Diagnoser.App a = app(r, pkg);
-        // 0 = na ekranie, 100 = widać ją, choćby w małym okienku, 200 = tylko usługa
-        if (pkg.equals(r.top) || a == null || a.adj < 200) { heard = 0; return; }
-        if (!pkg.equals(playing)) { playing = pkg; heard = 0; }
-        if (++heard < 3) return;
-        heard = 0;
-        PAUSED.put(pkg, now);
-        call(c, 8000, "pauza");
-        Thread.sleep(2000);
-        boolean ok = !Silent.playing(call(c, 8000, "raport", "dzwiek")).contains(pkg);
-        Runaway.Hit h = new Runaway.Hit();
-        h.name = pkg;
-        h.cpu = a.cpu;
-        h.minutes = 3;
-        note(c, h, "granie w tle: " + (ok ? "pauza" : "nie przyjęła pauzy"));
-        if (ok) Engine.log(c, Engine.label(c, pkg) + " grał, choć nie było go widać, więc wcisnąłem pauzę");
+    /** Ktoś zasnął przy muzyce albo TikToku: po godzinie ze zgaszonym ekranem raz wciskamy pauzę. Tylko gdy sam to włączył. */
+    private static void doze(Context c, boolean screen, long now) throws Exception {
+        if (screen) { slept = 0; return; }
+        SharedPreferences q = Engine.prefs(c);
+        android.media.AudioManager a = c.getSystemService(android.media.AudioManager.class);
+        if (!q.getBoolean("sen", false) || slept >= 3 || offSince == 0 || now - offSince < q.getInt("sen_min", 60) * 60_000L
+                || a.getMode() != android.media.AudioManager.MODE_NORMAL || !a.isMusicActive()) return;
+        slept++;
+        for (int k : new int[]{android.view.KeyEvent.ACTION_DOWN, android.view.KeyEvent.ACTION_UP})
+            a.dispatchMediaKeyEvent(new android.view.KeyEvent(k, android.view.KeyEvent.KEYCODE_MEDIA_PAUSE));
+        Thread.sleep(3000);
+        if (a.isMusicActive() && Link.ready) { call(c, 8000, "pauza"); Thread.sleep(3000); }
+        boolean ok = !a.isMusicActive();
+        if (ok || slept == 3) Engine.log(c, ok ? "Wyłącznik do snu: wcisnąłem pauzę" : "Wyłącznik do snu: apka nie przyjęła pauzy");
+        if (ok) slept = 3;
     }
 
     private static final Silent SILENT = new Silent();
@@ -821,7 +813,6 @@ final class Prevent {
         if (!Link.ready) return;
         Set<String> play = new java.util.HashSet<>();
         Map<String, Long> hits = SILENT.step(now, quiet(c, play));
-        pause(c, play, now);
         TOLD.values().removeIf(t -> now - t > 3600_000L);
         hits.keySet().removeIf(TOLD::containsKey);
         if (hits.isEmpty()) return;

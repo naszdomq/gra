@@ -100,6 +100,8 @@ public class SettingsActivity extends Activity {
         guard.addView(needsGuard("Sam zamykaj winne apki", "Nie ruszam apki, której używasz, ani muzyki i nawigacji.", "autofix", true, on));
         guard.addView(k.line());
         guard.addView(needsGuard("Chłodź sam od 41°", "Robię to samo co „Schłodź teraz”, a potem wszystko przywracam.", "autocool", false, on));
+        guard.addView(k.line());
+        guard.addView(needsGuard("Wyłącznik do snu", "Godzinę po zgaszeniu ekranu wciskam pauzę, żeby TikTok albo muzyka nie grały do rana.", "sen", false, on));
     }
 
     /** Bez pilnowania w tle ten przełącznik nic by nie robił, więc jest wtedy nieaktywny. */
