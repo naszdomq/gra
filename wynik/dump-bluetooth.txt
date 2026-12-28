@@ -5,8 +5,8 @@ Bluetooth Status
   name: sdk_gphone64_x86_64
 
 Enable log:
-  12-28 20:27:46.579 	Package [android] requested to [Enable]. 	Reason is SYSTEM_BOOT
-  12-28 20:30:02.531 	Package [android] requested to [Disable]. 	Reason is APPLICATION_REQUEST
+  12-28 21:29:39.513 	Package [android] requested to [Enable]. 	Reason is SYSTEM_BOOT
+  12-28 21:31:34.598 	Package [android] requested to [Disable]. 	Reason is APPLICATION_REQUEST
 
 Bluetooth crashed 0 times
 
@@ -218,7 +218,7 @@ AdapterProperties
   Bonded devices:
 
   Scan Mode Changes:
-    12-28 20:27:48.524 (uid/pid=1002/1137) SCAN_MODE_CONNECTABLE
+    12-28 21:29:40.722 (uid/pid=1002/1136) SCAN_MODE_CONNECTABLE
 sSnoopLogSettingAtEnable = EMPTY
 sDefaultSnoopLogSettingAtEnable = null
 
@@ -238,11 +238,11 @@ Enabled Profile Services:
 
 AdapterState:
  total records=5
- rec[0]: time=12-28 20:27:48.147 processed=OffState org=OffState dest=TurningBleOnState what=3(0x3) BLE_TURN_ON
- rec[1]: time=12-28 20:27:48.291 processed=TurningBleOnState org=TurningBleOnState dest=BleOnState what=7(0x7) BLE_STARTED
- rec[2]: time=12-28 20:27:48.300 processed=BleOnState org=BleOnState dest=TurningOnState what=1(0x1) USER_TURN_ON
- rec[3]: time=12-28 20:27:48.540 processed=TurningOnState org=TurningOnState dest=OnState what=5(0x5) BREDR_STARTED
- rec[4]: time=12-28 20:30:02.532 processed=<null> org=OnState dest=<null> what=4(0x4) BLE_TURN_OFF
+ rec[0]: time=12-28 21:29:40.416 processed=OffState org=OffState dest=TurningBleOnState what=3(0x3) BLE_TURN_ON
+ rec[1]: time=12-28 21:29:40.479 processed=TurningBleOnState org=TurningBleOnState dest=BleOnState what=7(0x7) BLE_STARTED
+ rec[2]: time=12-28 21:29:40.498 processed=BleOnState org=BleOnState dest=TurningOnState what=1(0x1) USER_TURN_ON
+ rec[3]: time=12-28 21:29:40.727 processed=TurningOnState org=TurningOnState dest=OnState what=5(0x5) BREDR_STARTED
+ rec[4]: time=12-28 21:31:34.599 processed=<null> org=OnState dest=<null> what=4(0x4) BLE_TURN_OFF
 curState=OnState
 
 SilenceDeviceManager:
@@ -268,13 +268,13 @@ GATT Scanner Map
 
   com.google.uid.shared:10143
   LE scans (started/stopped)                                  : 1 / 1
-  Scan time in ms (active/suspend/total)                      : 116704 / 0 / 116704
-  Scan time with mode in ms (Opp/LowPower/Balanced/LowLatency/AmbientDiscovery):116704 / 0 / 0 / 0 / 0
+  Scan time in ms (active/suspend/total)                      : 105132 / 0 / 105132
+  Scan time with mode in ms (Opp/LowPower/Balanced/LowLatency/AmbientDiscovery):105132 / 0 / 0 / 0 / 0
   Scan mode counter (Opp/LowPower/Balanced/LowLatency/AmbientDiscovery):1 / 0 / 0 / 0 / 0
   Score                                                       : 0
   Total number of results                                     : 0
   Last 1 scans                                                :
-    12-28 20:28:05 - 116704ms Opp Filter 0 results (1) CB Regular Scan
+    12-28 21:29:49 - 105132ms Opp Filter 0 results (1) CB Regular Scan
       └ Scan Config: [ ScanMode=OPPORTUNISTIC, callbackType=ALL_MATCHES ]
       └ BluetoothLeScanFilter [ ServiceDataUuid=0000fe2c-0000-1000-8000-00805f9b34fb ServiceData=[-4, 18, -114] ]
       └ BluetoothLeScanFilter [ ServiceUuid=0000fe2c-0000-1000-8000-00805f9b34fb ]
@@ -295,7 +295,7 @@ GATT Server Map
   Score                                                       : 0
   Total number of results                                     : 0
   Application ID                     : 6
-  UUID                               : 495d9646-f008-4af5-94f4-fa4ef54d92cb
+  UUID                               : 01489a6d-5ef1-41e1-a245-84ea822f5c97
   Connections: 0
 
 GATT Handle Map
@@ -343,17 +343,17 @@ Profile: AvrcpTargetService:
   AVRCP version: 1.5
   List of MediaControllers: size=1
   <Active>   Media Player 1: com.google.android.googlequicksearchbox
-    MediaController (com.google.android.googlequicksearchbox@b05bd27) null, null, null
+    MediaController (com.google.android.googlequicksearchbox@65ef25d) null, null, null
     Current Data:
       Song: { mediaId="currsong" title="Not Provided" artist="" album="" duration=0 trackPosition=1/1 image=null }
-      PlayState: PlaybackState {state=NONE(0), position=0, buffered position=0, speed=0.0, updated=36085, actions=2616839, custom actions=[], active item id=-1, error=null}
+      PlayState: PlaybackState {state=NONE(0), position=0, buffered position=0, speed=0.0, updated=28609, actions=2616839, custom actions=[], active item id=-1, error=null}
       Queue: size=1
         { mediaId="currsong" title="Not Provided" artist="" album="" duration=0 trackPosition=1/1 image=null }
     BTAudio Playback State change Event:
   
   List of Browsers: size=0
   BTAudio Active Player Events:
-    12-28 20:27:53.538 setActivePlayer(): setting player to com.google.android.googlequicksearchbox
+    12-28 21:29:43.878 setActivePlayer(): setting player to com.google.android.googlequicksearchbox
   
   BTAudio Audio Playback State Events:
   
@@ -395,7 +395,7 @@ Profile: BluetoothMapService
   mRemoteDevice: null
   sRemoteDeviceName: null
   mState: 0
-  mAppObserver: com.android.bluetooth.map.BluetoothMapAppObserver@43d9bd4
+  mAppObserver: com.android.bluetooth.map.BluetoothMapAppObserver@533b7d2
   mIsWaitingAuthorization: false
   mRemoveTimeoutMsg: false
   mPermission: 0
@@ -435,22 +435,22 @@ Media Control Service instance list:
 		CurrentPlaybackState = INACTIVE
 
 MediaControlGattService instance (CCID= 1) event log:
-  12-28 20:27:48.490 Initializing
-  12-28 20:27:48.491 initGattService: uuid= 00001849-0000-1000-8000-00805f9b34fb
-  12-28 20:27:48.524 setInitialCharacteristicValues
-  12-28 20:27:48.524 updateMediaStateChar: state= INACTIVE(0x00)
-  12-28 20:27:48.524 updatePlayerNameChar: name= ''
-  12-28 20:27:48.534 updateTrackTitleChar: title= ''
-  12-28 20:27:48.538 updateTrackDurationChar: durationMs= -1, duration= -1
-  12-28 20:27:48.540 updateTrackPositionChar: positionMs= -1, position= -1
-  12-28 20:27:48.541 updatePlaybackSpeedChar: intSpeed=0, speed= 1.0
-  12-28 20:27:48.541 updateSeekingSpeedChar: intSpeed=0, speed= 1.0
-  12-28 20:27:48.541 updatePlayingOrderSupportedChar: order= 1
-  12-28 20:27:48.542 updatePlayingOrderChar: order= SINGLE_ONCE
-  12-28 20:27:48.543 updateSupportedOpcodesChar: opcodes= 0x181f (PLAY | PAUSE | FAST_REWIND | FAST_FORWARD | STOP | PREVIOUS_TRACK | NEXT_TRACK)
+  12-28 21:29:40.693 Initializing
+  12-28 21:29:40.693 initGattService: uuid= 00001849-0000-1000-8000-00805f9b34fb
+  12-28 21:29:40.720 setInitialCharacteristicValues
+  12-28 21:29:40.720 updateMediaStateChar: state= INACTIVE(0x00)
+  12-28 21:29:40.722 updatePlayerNameChar: name= ''
+  12-28 21:29:40.724 updateTrackTitleChar: title= ''
+  12-28 21:29:40.724 updateTrackDurationChar: durationMs= -1, duration= -1
+  12-28 21:29:40.727 updateTrackPositionChar: positionMs= -1, position= -1
+  12-28 21:29:40.728 updatePlaybackSpeedChar: intSpeed=0, speed= 1.0
+  12-28 21:29:40.730 updateSeekingSpeedChar: intSpeed=0, speed= 1.0
+  12-28 21:29:40.730 updatePlayingOrderSupportedChar: order= 1
+  12-28 21:29:40.736 updatePlayingOrderChar: order= SINGLE_ONCE
+  12-28 21:29:40.740 updateSupportedOpcodesChar: opcodes= 0x181f (PLAY | PAUSE | FAST_REWIND | FAST_FORWARD | STOP | PREVIOUS_TRACK | NEXT_TRACK)
 
 MediaControlProfile event log:
-  12-28 20:27:48.490 Register MediaControlGattService instance ccid= 1, features= 
+  12-28 21:29:40.692 Register MediaControlGattService instance ccid= 1, features= 
 			PLAYER_NAME(BIT 1)
 			TRACK_CHANGED(BIT 4)
 			TRACK_TITLE(BIT 5)
@@ -472,7 +472,7 @@ MediaControlProfile event log:
 			SEEKING_SPEED(BIT 9)
 			PLAYING_ORDER(BIT 15)
 			MEDIA_CONTROL_POINT_OPCODES_SUPPORTED(BIT 19)
-  12-28 20:27:48.524 onServiceInstanceRegistered: status= OK
+  12-28 21:29:40.720 onServiceInstanceRegistered: status= OK
 
 
 Profile: BluetoothOppService
@@ -544,18 +544,18 @@ AVDTP Stack State:
 
 Socket Events: 
   Time        	Address          	State             	Role              	Channel   	Type     	ServerName
-  20:27:48.470	00:00:00:00:00:00	STATE_LISTENING   	ROLE_LISTEN      	-2         	RFCOMM	
-  20:27:48.472	00:00:00:00:00:00	STATE_LISTENING   	ROLE_LISTEN      	4         	RFCOMM	
-  20:27:48.481	00:00:00:00:00:00	STATE_LISTENING   	ROLE_LISTEN      	-2         	RFCOMM	
-  20:27:48.481	00:00:00:00:00:00	STATE_LISTENING   	ROLE_LISTEN      	-2         	L2CAP	
-  20:27:48.486	00:00:00:00:00:00	STATE_LISTENING   	ROLE_LISTEN      	-2         	L2CAP	
-  20:27:48.507	00:00:00:00:00:00	STATE_LISTENING   	ROLE_LISTEN      	5         	RFCOMM	
-  20:27:48.507	00:00:00:00:00:00	STATE_LISTENING   	ROLE_LISTEN      	4097         	L2CAP	
-  20:27:48.507	00:00:00:00:00:00	STATE_LISTENING   	ROLE_LISTEN      	4099         	L2CAP	
-  20:27:48.573	00:00:00:00:00:00	STATE_LISTENING   	ROLE_LISTEN      	-2         	RFCOMM	
-  20:27:48.573	00:00:00:00:00:00	STATE_LISTENING   	ROLE_LISTEN      	6         	RFCOMM	
-  20:27:48.574	00:00:00:00:00:00	STATE_LISTENING   	ROLE_LISTEN      	-2         	L2CAP	
-  20:27:48.574	00:00:00:00:00:00	STATE_LISTENING   	ROLE_LISTEN      	4101         	L2CAP	
+  21:29:40.655	00:00:00:00:00:00	STATE_LISTENING   	ROLE_LISTEN      	-2         	RFCOMM	
+  21:29:40.655	00:00:00:00:00:00	STATE_LISTENING   	ROLE_LISTEN      	4         	RFCOMM	
+  21:29:40.658	00:00:00:00:00:00	STATE_LISTENING   	ROLE_LISTEN      	-2         	L2CAP	
+  21:29:40.660	00:00:00:00:00:00	STATE_LISTENING   	ROLE_LISTEN      	4097         	L2CAP	
+  21:29:40.697	00:00:00:00:00:00	STATE_LISTENING   	ROLE_LISTEN      	-2         	RFCOMM	
+  21:29:40.698	00:00:00:00:00:00	STATE_LISTENING   	ROLE_LISTEN      	-2         	L2CAP	
+  21:29:40.719	00:00:00:00:00:00	STATE_LISTENING   	ROLE_LISTEN      	5         	RFCOMM	
+  21:29:40.721	00:00:00:00:00:00	STATE_LISTENING   	ROLE_LISTEN      	4099         	L2CAP	
+  21:29:40.754	00:00:00:00:00:00	STATE_LISTENING   	ROLE_LISTEN      	-2         	RFCOMM	
+  21:29:40.755	00:00:00:00:00:00	STATE_LISTENING   	ROLE_LISTEN      	6         	RFCOMM	
+  21:29:40.756	00:00:00:00:00:00	STATE_LISTENING   	ROLE_LISTEN      	-2         	L2CAP	
+  21:29:40.756	00:00:00:00:00:00	STATE_LISTENING   	ROLE_LISTEN      	4101         	L2CAP	
 
 
 AVRCP Target Native Service: 0 devices
@@ -567,9 +567,9 @@ BTA_GATTC_CB state BTA_GATTC_STATE_ENABLED
  ->bg_track (BTA_GATTC_KNOWN_SR_MAX=255)
   -- used: 0
  ->cl_rcb (BTA_GATTC_CL_MAX=32)
-  client_if: 3  app uuids: a44828e6-b67e-c803-cf2f-5da1bc7ca279  clcb_num: 0
-  client_if: 4  app uuids: 20dfc436-0e9b-c482-9768-b90d9d60d398  clcb_num: 0
-  client_if: 5  app uuids: 96c81d7e-8a32-4dd9-ab48-919655d4a5d9  clcb_num: 0
+  client_if: 3  app uuids: 3540cb38-a3c9-d314-62b1-0417ce76c27a  clcb_num: 0
+  client_if: 4  app uuids: d7340964-75e1-7947-e169-d9520723ac11  clcb_num: 0
+  client_if: 5  app uuids: c4fc5d77-52d5-01b6-2422-2d983c79b8a7  clcb_num: 0
   -- used: 3
  ->clcb (BTA_GATTC_CLCB_MAX=512)
   -- used: 0
@@ -584,10 +584,10 @@ Bluetooth Wakelock Statistics:
   Acquired/released count        : 1 / 1
   Acquired/released error count  : 0 / 0
   Last acquire/release error code: 0 / 0
-  Last acquired time (ms)        : 22
-  Acquired time min/max/avg (ms) : 22 / 22 / 22
-  Total acquired time (ms)       : 22
-  Total run time (ms)            : 761213
+  Last acquired time (ms)        : 18
+  Acquired time min/max/avg (ms) : 18 / 18 / 18
+  Total acquired time (ms)       : 18
+  Total run time (ms)            : 738835
 
 Bluetooth Alarms Statistics:
   Total Alarms: 0
@@ -656,26 +656,26 @@ shim::acl Shadow le accept list              size:0   controller_max_size:16
 shim::acl Shadow le address resolution list  size:0   controller_max_size:16
  ----- shim::legacy::l2cap -----
  ----- shim::legacy::btm -----
-shim::legacy::btm  2026-12-28 20:27:48.245 Initialized btm history
-shim::legacy::btm  2026-12-28 20:27:48.381 RFCOMM Server started           : ff:ff:ff:ff:ff:ff handle:2 scn:2 dlci:4 mtu:256
-shim::legacy::btm  2026-12-28 20:27:48.381 RFCOMM Server started           : ff:ff:ff:ff:ff:ff handle:3 scn:3 dlci:6 mtu:256
-shim::legacy::btm  2026-12-28 20:27:48.382 RFCOMM Server started           : ff:ff:ff:ff:ff:ff handle:4 scn:2 dlci:4 mtu:256
-shim::legacy::btm  2026-12-28 20:27:48.382 RFCOMM Server started           : ff:ff:ff:ff:ff:ff handle:5 scn:3 dlci:6 mtu:256
-shim::legacy::btm  2026-12-28 20:27:48.382 RFCOMM Server started           : ff:ff:ff:ff:ff:ff handle:6 scn:2 dlci:4 mtu:256
-shim::legacy::btm  2026-12-28 20:27:48.382 RFCOMM Server started           : ff:ff:ff:ff:ff:ff handle:7 scn:3 dlci:6 mtu:256
-shim::legacy::btm  2026-12-28 20:27:48.382 RFCOMM Server started           : ff:ff:ff:ff:ff:ff handle:8 scn:2 dlci:4 mtu:256
-shim::legacy::btm  2026-12-28 20:27:48.382 RFCOMM Server started           : ff:ff:ff:ff:ff:ff handle:9 scn:3 dlci:6 mtu:256
-shim::legacy::btm  2026-12-28 20:27:48.382 RFCOMM Server started           : ff:ff:ff:ff:ff:ff handle:10 scn:2 dlci:4 mtu:256
-shim::legacy::btm  2026-12-28 20:27:48.382 RFCOMM Server started           : ff:ff:ff:ff:ff:ff handle:11 scn:3 dlci:6 mtu:256
-shim::legacy::btm  2026-12-28 20:27:48.382 RFCOMM Server started           : ff:ff:ff:ff:ff:ff handle:12 scn:2 dlci:4 mtu:256
-shim::legacy::btm  2026-12-28 20:27:48.382 RFCOMM Server started           : ff:ff:ff:ff:ff:ff handle:13 scn:3 dlci:6 mtu:256
-shim::legacy::btm  2026-12-28 20:27:48.422 PAN    Registered               : 00:00:00:00:00:00 
-shim::legacy::btm  2026-12-28 20:27:48.422 PAN    Role change              : 00:00:00:00:00:00 role:0x5
-shim::legacy::btm  2026-12-28 20:27:48.472 RFCOMM Server started           : ff:ff:ff:ff:ff:ff handle:14 scn:4 dlci:8 mtu:990
-shim::legacy::btm  2026-12-28 20:27:48.507 RFCOMM Server started           : ff:ff:ff:ff:ff:ff handle:15 scn:5 dlci:10 mtu:990
-shim::legacy::btm  2026-12-28 20:27:48.524 SCAN   Classic updated          : 00:00:00:00:00:00 inquiry_scan_enable:F page_scan_enable:F
-shim::legacy::btm  2026-12-28 20:27:48.524 SCAN   Classic updated          : 00:00:00:00:00:00 inquiry_scan_enable:F page_scan_enable:T
-shim::legacy::btm  2026-12-28 20:27:48.573 RFCOMM Server started           : ff:ff:ff:ff:ff:ff handle:16 scn:6 dlci:12 mtu:990
+shim::legacy::btm  2026-12-28 21:29:40.440 Initialized btm history
+shim::legacy::btm  2026-12-28 21:29:40.578 RFCOMM Server started           : ff:ff:ff:ff:ff:ff handle:2 scn:2 dlci:4 mtu:256
+shim::legacy::btm  2026-12-28 21:29:40.579 RFCOMM Server started           : ff:ff:ff:ff:ff:ff handle:3 scn:3 dlci:6 mtu:256
+shim::legacy::btm  2026-12-28 21:29:40.579 RFCOMM Server started           : ff:ff:ff:ff:ff:ff handle:4 scn:2 dlci:4 mtu:256
+shim::legacy::btm  2026-12-28 21:29:40.579 RFCOMM Server started           : ff:ff:ff:ff:ff:ff handle:5 scn:3 dlci:6 mtu:256
+shim::legacy::btm  2026-12-28 21:29:40.579 RFCOMM Server started           : ff:ff:ff:ff:ff:ff handle:6 scn:2 dlci:4 mtu:256
+shim::legacy::btm  2026-12-28 21:29:40.579 RFCOMM Server started           : ff:ff:ff:ff:ff:ff handle:7 scn:3 dlci:6 mtu:256
+shim::legacy::btm  2026-12-28 21:29:40.579 RFCOMM Server started           : ff:ff:ff:ff:ff:ff handle:8 scn:2 dlci:4 mtu:256
+shim::legacy::btm  2026-12-28 21:29:40.579 RFCOMM Server started           : ff:ff:ff:ff:ff:ff handle:9 scn:3 dlci:6 mtu:256
+shim::legacy::btm  2026-12-28 21:29:40.579 RFCOMM Server started           : ff:ff:ff:ff:ff:ff handle:10 scn:2 dlci:4 mtu:256
+shim::legacy::btm  2026-12-28 21:29:40.579 RFCOMM Server started           : ff:ff:ff:ff:ff:ff handle:11 scn:3 dlci:6 mtu:256
+shim::legacy::btm  2026-12-28 21:29:40.579 RFCOMM Server started           : ff:ff:ff:ff:ff:ff handle:12 scn:2 dlci:4 mtu:256
+shim::legacy::btm  2026-12-28 21:29:40.579 RFCOMM Server started           : ff:ff:ff:ff:ff:ff handle:13 scn:3 dlci:6 mtu:256
+shim::legacy::btm  2026-12-28 21:29:40.655 RFCOMM Server started           : ff:ff:ff:ff:ff:ff handle:14 scn:4 dlci:8 mtu:990
+shim::legacy::btm  2026-12-28 21:29:40.674 PAN    Registered               : 00:00:00:00:00:00 
+shim::legacy::btm  2026-12-28 21:29:40.674 PAN    Role change              : 00:00:00:00:00:00 role:0x5
+shim::legacy::btm  2026-12-28 21:29:40.719 RFCOMM Server started           : ff:ff:ff:ff:ff:ff handle:15 scn:5 dlci:10 mtu:990
+shim::legacy::btm  2026-12-28 21:29:40.722 SCAN   Classic updated          : 00:00:00:00:00:00 inquiry_scan_enable:F page_scan_enable:F
+shim::legacy::btm  2026-12-28 21:29:40.722 SCAN   Classic updated          : 00:00:00:00:00:00 inquiry_scan_enable:F page_scan_enable:T
+shim::legacy::btm  2026-12-28 21:29:40.754 RFCOMM Server started           : ff:ff:ff:ff:ff:ff handle:16 scn:6 dlci:12 mtu:990
  ----- Filtering as Developer -----
 {
   title: "----- Gd Dumpsys ------",
@@ -793,14 +793,14 @@ shim::legacy::btm  2026-12-28 20:27:48.573 RFCOMM Server started           : ff:
     released_error_count: 0,
     last_acquire_error_code: 0,
     last_release_error_code: 0,
-    last_acquired_timestamp_millis: 275,
-    last_released_timestamp_millis: 30631,
-    last_interval_millis: 275,
-    max_interval_millis: 275,
-    min_interval_millis: 275,
-    avg_interval_millis: 275,
-    total_interval_millis: 275,
-    total_time_since_reset_millis: 761860
+    last_acquired_timestamp_millis: 286,
+    last_released_timestamp_millis: 25064,
+    last_interval_millis: 286,
+    max_interval_millis: 286,
+    min_interval_millis: 286,
+    avg_interval_millis: 286,
+    total_interval_millis: 286,
+    total_time_since_reset_millis: 739278
   },
   shim_dumpsys_data: {
     title: "----- Shim Dumpsys -----",
