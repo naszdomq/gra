@@ -1,4 +1,4 @@
-OK   pomiar petli 1 rdzen = 102.5%
+OK   pomiar petli 1 rdzen = 101.9%
 OK   winny w tle przed przegladarka
 OK   ciezka strona, bez auto
 OK   muzyki nie zamyka sam
@@ -8,20 +8,12 @@ OK   brak winnego
 OK   chlodny = brak przyczyn
 OK   jednostka pradu
 OK   maly prad to nie 12 W
-OK   proba: ekran i siec [!Jasny ekran dokłada około 2,0 W. To dużo, więc jasność mocno wpływa na grzanie., !Sieć i apki, które z niej korzystają, dokładają około 0,6 W. To mocny trop, zwłaszcza na LTE i 5G.,  Spoczynkowy pobór to około 0,4 W i wygląda zwyczajnie.]
-OK   proba: nic nie odstaje
-OK   proba: praca w srodku
 OK   stopnie chlodzenia
 OK   45 stopni od razu
-OK   raport z gry [ Czas: 17 min. Bateria: 36,0° na początku, najwyżej 42,0°. 39° po 8 min., !Słaby zasięg przez 100% czasu z siecią komórkową. Modem grzeje wtedy dodatkowo. Zmień miejsce albo użyj Wi-Fi.,  WR: około 5,0 W., !Najwięcej ciepła idzie z samej gry. Pomoże 60 zamiast 90/120 klatek, niższa rozdzielczość i niższe efekty w ustawieniach gry. Przy dużym upale ustaw 30 klatek.,  Bez pełnego dostępu widzę łączny pobór, ale nie to, ile pracuje każda apka w tle.]
+OK   raport z gry [ Czas: 17 min. Bateria: 36,0° na początku, najwyżej 42,0°. 39° po 8 min., !Słaby zasięg przez 100% czasu z siecią komórkową. Modem grzeje wtedy dodatkowo. Zmień miejsce albo użyj Wi-Fi.,  WR: około 5,0 W., !Najwięcej ciepła idzie z samej gry, a nie z apek w tle.,  Bez pełnego dostępu widzę łączny pobór, ale nie to, ile pracuje każda apka w tle.]
 OK   gry nie zamyka sam
 OK   swiezo opuszczonej nie zamyka sam
 OK   cykle nie sa wina
-OK   metoda dziala
-OK   raz lepiej raz gorzej = niepewne
-OK   brak roznicy
-OK   metoda szkodzi
-OK   metoda bez danych
    [3] Słaby zasięg | Przy 5 z 5 nagrzań, średnio +7,6°. Podczas nagrzewania 100% czasu, poza nim 1%.
    [2] com.zly pracuje w tle | Przy 3 z 5 nagrzań, średnio +7,6°. Podczas nagrzewania 60% czasu, poza nim 1%.
 OK   czarna skrzynka: nagrzania 5
@@ -107,6 +99,15 @@ OK   zużycie tłumaczy ekran -> null
 OK   gra: zużycie tłumaczy granie -> null
 OK   często używana, dużo tła: tylko rzadziej -> SLOW (przez ok. 300 min nie dawała telefonowi zasnąć poza czasem na ekranie)
 OK   to samo zużycie w 48 h to mało -> null
+OK   ekran z tygodnia zasłania pracę w tle -> null
+OK   ale w tym czasie nie była na ekranie, a jest często używana -> SLOW (zajmowała procesor przez ok. 400 min poza czasem na ekranie)
+OK   to samo, mało używana -> SLEEP (zajmowała procesor przez ok. 400 min poza czasem na ekranie)
+OK   dokładny ekran tłumaczy zużycie -> null
+OK   nieznany dokładny czas: jak dawniej -> null
+OK   krok mówi, czy są dowody
+OK   powód: mało pracy w tle: na godzinę 0.1 min procesora, 0.0 min czuwania, 0.0 mAh, ostatnio używana 2 dni temu
+OK   powód ochrony
+OK   powód: za mało danych z baterii, ostatnio używana dziś
 OK   systemowa bez mocnego dowodu -> null
 OK   systemowa z mocnym dowodem -> SLOW (nieużywana od 90 dni, a pracowała w tle)
 OK   systemowa, krótkie statystyki -> null
@@ -170,6 +171,7 @@ OK   Podróżnik mocny dowód -> SLOW (przez ok. 300 min nie dawała telefonowi 
 OK   Podróżnik 60 dni -> SLEEP (nieużywana od 60 dni)
 OK   "ing" w środku słowa to nie bank -> SLEEP (nieużywana od 45 dni)
 OK   limit 40
+OK   ponad limit też ma powód
 OK   najmocniejsze dowody pierwsze
 OK   wynik nie zależy od kolejności danych
 OK   dowód przed samym nieużywaniem, potem dłużej nieużywane
@@ -188,6 +190,8 @@ OK   mAh = 123.4 (ma być 123.4)
 OK   wakelocki w tle = 45.0 (ma być 45.0)
 OK   cpu = 30.0 (ma być 30.0)
 OK   na ekranie = 15.0 (ma być 15.0)
+OK   liczba linii 20
+OK   przerwany zrzut
 OK   dane komorkowe = 5.0 (ma być 5.0)
 OK   gps = 9.0 (ma być 9.0)
 OK   drugi uzytkownik osobno = 7.5 (ma być 7.5)
@@ -217,8 +221,168 @@ OK   nic z: 9,5,l,sr,-10000
 OK   nic z: 9,5,l,nt,0x1p3,1
 OK   uciety w kazdym miejscu, z obu stron
 OK   20000 uszkodzonych zrzutow
-OK   3 MB w 24 ms
-OK   3 MB w jednej linii w 11 ms
+OK   3 MB w 16 ms
+OK   3 MB w jednej linii w 7 ms
+WSZYSTKO OK
+OK   zgodne z wartością z emulatora: 50055
+OK   nazwy na bity
+OK   znika tylko 5G
+OK   zapis dwójkowy
+OK   bez 5G nic się nie zmienia
+OK   odrzucone: null
+OK   odrzucone: 
+OK   odrzucone:  
+OK   odrzucone: UNKNOWN
+OK   odrzucone: GSM|LTE|NB_IOT_NTN
+OK   odrzucone: GSM|LTE|
+OK   odrzucone: |GSM
+OK   odrzucone: GSM|GSM
+OK   odrzucone: gsm|lte
+OK   odrzucone: GSM | LTE
+OK   odrzucone: GSM|LTE
+Warning: x
+OK   odrzucone: No valid subscription found.
+OK   odrzucone: java.lang.SecurityException: denied
+OK   odrzucone: 906119
+OK   bez LTE albo bez 2G i 3G nie ruszamy
+OK   moduł przyjmuje starą i nową wartość
+OK   moduł odrzuca: 
+OK   moduł odrzuca: 0
+OK   moduł odrzuca: 1000000000000
+OK   moduł odrzuca: 10000000000000000000
+OK   moduł odrzuca: 111111111111111111111
+OK   moduł odrzuca: 12
+OK   moduł odrzuca: 1;reboot
+OK   moduł odrzuca: -1
+OK   szybkie ładowanie i 0,4° na minutę: ostrzeżenie w 5. minucie, przy 34°
+OK   wolny wzrost: cisza
+OK   słaby prąd: cisza
+OK   nieznany prąd: cisza
+OK   zgaszony ekran: cisza
+OK   już gorący: od tego są inne ostrzeżenia
+OK   stygnie: cisza
+OK   raz na ładowanie
+OK   kabel poruszony na minutę: to samo ładowanie
+OK   nowe ładowanie: wolno ostrzec znowu
+OK   po śmierci procesu pamięta, że już ostrzegł
+OK   jeden odczyt to nie trend
+OK   zryw: średnia i czas
+OK   dwa wpisy to za mało
+OK   trzy minuty to za mało
+OK   przerwa kasuje zryw
+OK   zakończony zryw się nie liczy
+OK   była na ekranie: to używanie, nie zryw
+OK   najmocniejszy pierwszy
+OK   pusto i jeden wpis
+OK   cofnięty zegar nie tworzy zrywu
+WSZYSTKO OK
+OK   bez pomiaru: BRAK DANYCH | Temperatura baterii teraz: nie zmierzono [uwaga 38, źle 42]
+OK   bez pomiaru: BRAK DANYCH | Temperatura obudowy teraz: nie zmierzono [uwaga 40, źle 44]
+OK   bez pomiaru: BRAK DANYCH | Nagrzania w 48 h: nie zmierzono [od 38,5°; źle: ponad 3 albo szczyt 42°]
+OK   bez pomiaru: BRAK DANYCH | Procesor poza ekranem: nie zmierzono [uwaga 60, źle 120]
+OK   bez pomiaru: BRAK DANYCH | Spadek baterii przy zgaszonym ekranie: nie zmierzono [min. 1 h pomiaru]
+OK   bez pomiaru: BRAK DANYCH | Czuwanie bez snu przy zgaszonym ekranie: nie zmierzono [uwaga 10, źle 30]
+OK   bez pomiaru: BRAK DANYCH | Pobór przy włączonym ekranie: nie zmierzono [min. 5 wpisów]
+OK   bez pomiaru: BRAK DANYCH | Najdłuższa blokada uśpienia: nie zmierzono [uwaga 6, źle 20]
+OK   bez pomiaru: BRAK DANYCH | Sieć: nie zmierzono [uwaga: zasięg 2/4 lub słaby przez 30% czasu; źle: 0-1/4]
+OK   bez pomiaru: BRAK DANYCH | Ładowanie: nie zmierzono [uwaga: bezprzewodowe albo kabel przy 38°]
+OK   bez pomiaru: BRAK DANYCH | Zużycie baterii: cykle brak, pojemność brak, stan wg Androida: brak [uwaga 1000 cykli lub 80%, źle 70%]
+OK   bez pomiaru: BRAK DANYCH | Ekran: odświeżanie: brak, jasność brak [sam fakt, nie oceniam]
+OK   bez pomiaru: BRAK DANYCH | Zapobieganie: brak listy zasad
+OK   38 to już uwaga
+OK   37,9 dobrze
+OK   42 źle
+OK   złe na początku
+OK   spadek z 0,4 h niczego nie dowodzi
+OK   spadek 9%/h
+OK   4 wpisy to za mało
+OK   połowa pojemności to pewnie jedno ogniwo, nie awaria
+OK   65% pojemności
+OK   1170 cykli
+OK   zasięg nieznany
+OK   zasięg 1/4
+OK   teraz dobrze, ale często słabo
+OK   chłodny kabel
+OK   indukcja
+OK   łatka, stan nieznany
+OK   łatka bez żadnej apki
+OK   łatka trzyma
+OK   łatka z błędem
+OK   zasady działają
+OK   zasada nie weszła
+OK   zła tablica zasad
+OK   zero nagrzań z 12 minut to brak danych
+OK   zero nagrzań z 40 h
+OK   liczby po polsku
+OK   godziny = 5.0 (ma być 5.0)
+OK   czuwanie = 0.25 (ma być 0.25)
+OK   bez ekranu = 4.0 (ma być 4.0)
+OK   radio = 60.0 (ma być 60.0)
+OK   słaby zasięg = 0.4 (ma być 0.4)
+OK   lte = 0.8 (ma być 0.8)
+OK   5G = 0.2 (ma być 0.2)
+OK   pojemność z uAh = 4400.0 (ma być 4400.0)
+OK   głęboki sen = 70.0 (ma być 70.0)
+OK   blokada w tle, bez konta: *sync*/com.fb.provider
+OK   nazwa z przecinkami
+OK   jądro i wybudzenia
+OK   budziki i zadania
+OK   ucięty zrzut widać
+OK   nic z: null
+OK   nic z: 
+OK   nic z: 
+OK   nic z: 9,0,l,
+OK   nic z: 9,0,l,bt
+OK   nic z: 9,0,l,bt,,,,
+OK   nic z: 9,0,l,bt,0,-5,1
+OK   nic z: 9,0,l,dct,1,2
+OK   nic z: 9,0,l,sgt,x
+OK   nic z: 9,0,l,kwl,"
+OK   nic z: 9,0,l,kwl,"a"
+OK   nic z: 9,0,l,wr,"a",1
+OK   nic z: 9,1,l,wua,
+OK   nic z: 9,1,l,wua,x
+OK   nic z: 9,1,l,jb,"",
+OK   nic z: 9,99999999999,l,cpu,1
+OK   nic z: Can't find service
+OK   podział zużycia na ekran i tło
+OK   brak raportu zużycia
+OK   LTE, historia nie myli
+OK   5G i nieznana
+OK   sieć: brak danych
+OK   kubełki {com.a.b=45, com.c.d=10}
+OK   listy pakietów
+OK   procesor z ostatnich minut
+OK   procesor: pusto
+OK   procesor 46,3°, obudowa 33,4°; stan cieplny Androida 2 z 6 (ustawiony sztucznie, nieprawdziwy); hamulce: cpu0=3
+OK   czujniki: brak
+OK   nazwy procesów
+OK   1.01 02:18, 40 min, 35° → 41° o 02:28; ładowanie 100% czasu, ekran 100%; na ekranie: com.gra 100%; sieć: LTE 100%, zasięg 1/4; pobór brak; procesor: com.gra 150%
+OK   bez nagrzań
+OK   jeden samotny wpis
+OK   uszkodzona temperatura nie przerywa
+OK   linia temperatury: [1.01 00:00 | 30 . 40+ .]
+OK   linia: pusto
+OK   spadek z zapisu, bez skoków i braków = 1.0 (ma być 1.0)
+OK   godziny spadku = 2.0 (ma być 2.0)
+OK   spadek: brak danych
+OK   nowy wpis: 420;36.50;;0.00;1100;-1;-1;com.a;x y z=12,;5G z LTE;64
+OK   stary wpis nadal czytelny
+OK   powody łatki [Rozpatrzone apki: 61. Ile razy który powód:,   60 x SKIP: nieużywana od N dni,   1 x ODMOWA: telefon zostawił N, Apki (pakiet | decyzja | powód), najpierw odmowy i zmiany:,   com.x | ODMOWA | telefon zostawił 10]
+OK   odmowy na początku [Rozpatrzone apki: 4. Ile razy który powód:,   1 x zwolniona: x,   1 x odmowa: y,   1 x chroniona: ,   1 x odmowa: z, Apki (pakiet | decyzja | powód), najpierw odmowy i zmiany:,   a.e | odmowa | z,   a.c | odmowa | y,   a.d | chroniona | ,   a.b | zwolniona | x]
+OK   powody: pusto
+OK   zakryte: [ukryte] [ukryte]; [ukryte]; [ukryte] [ukryte] [ukryte] [ukryte] [ukryte] [ukryte]
+OK   zwykły tekst bez zmian
+OK   długość przy 0: 87
+OK   długość przy 5: 7725
+OK   zwięzłość ucina, ale sekcja zostaje
+OK   długość przy 400: 7793
+OK   twardy limit przy absurdalnych danych
+OK   blok danych: śmieci
+OK   porównanie [bateria teraz 33,1° → 28,4°; procesor poza ekranem 121% → brak, Nowe uwagi: radio:ZLE, Zniknęły uwagi: bgcpu:ZLE]
+OK   pierwszy raport i liczby surowe
+OK   4000 uszkodzonych zrzutów bez wyjątku
+OK   3 MB w 192 ms
 WSZYSTKO OK
 To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.10.2/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
 Daemon will be stopped at the end of the build 
@@ -238,14 +402,14 @@ Daemon will be stopped at the end of the build
 > Task :app:mergeReleaseNativeLibs
 > Task :hog:parseDebugLocalResources FROM-CACHE
 > Task :hog:createDebugCompatibleScreenManifests
-> Task :app:checkReleaseDuplicateClasses
-> Task :app:javaPreCompileRelease FROM-CACHE
 > Task :hog:extractDeepLinksDebug FROM-CACHE
 > Task :hog:processDebugMainManifest FROM-CACHE
+> Task :app:javaPreCompileRelease FROM-CACHE
 > Task :hog:processDebugManifest FROM-CACHE
-> Task :app:generateReleaseResValues FROM-CACHE
 > Task :hog:processDebugManifestForPackage FROM-CACHE
 > Task :hog:processDebugResources FROM-CACHE
+> Task :app:checkReleaseDuplicateClasses
+> Task :app:generateReleaseResValues FROM-CACHE
 > Task :app:checkReleaseAarMetadata
 
 > Task :app:stripReleaseDebugSymbols
@@ -254,16 +418,13 @@ Unable to strip the following libraries, packaging them as they are: libconscryp
 > Task :app:mapReleaseSourceSetPaths
 > Task :app:extractReleaseNativeSymbolTables FROM-CACHE
 > Task :app:mergeReleaseNativeDebugMetadata NO-SOURCE
-> Task :app:generateReleaseResources FROM-CACHE
-> Task :app:mergeReleaseResources FROM-CACHE
-> Task :app:packageReleaseResources FROM-CACHE
-> Task :app:parseReleaseLocalResources FROM-CACHE
+> Task :app:generateReleaseResources
+> Task :app:packageReleaseResources
 > Task :app:createReleaseCompatibleScreenManifests
 > Task :app:extractDeepLinksRelease FROM-CACHE
-> Task :app:processReleaseMainManifest FROM-CACHE
-> Task :app:processReleaseManifest FROM-CACHE
-> Task :app:processReleaseManifestForPackage FROM-CACHE
-> Task :app:processReleaseResources FROM-CACHE
+> Task :app:parseReleaseLocalResources
+> Task :app:mergeReleaseResources
+> Task :app:processReleaseMainManifest
 > Task :hog:compileDebugJavaWithJavac FROM-CACHE
 > Task :hog:mergeDebugShaders
 > Task :hog:compileDebugShaders NO-SOURCE
@@ -276,19 +437,35 @@ Unable to strip the following libraries, packaging them as they are: libconscryp
 > Task :hog:mergeExtDexDebug FROM-CACHE
 > Task :hog:mergeLibDexDebug FROM-CACHE
 > Task :hog:dexBuilderDebug FROM-CACHE
+> Task :hog:mergeDebugJavaResource
 > Task :hog:mergeProjectDexDebug FROM-CACHE
 > Task :hog:mergeDebugJniLibFolders
-> Task :hog:mergeDebugJavaResource
 > Task :hog:mergeDebugNativeLibs NO-SOURCE
 > Task :hog:stripDebugDebugSymbols NO-SOURCE
+> Task :app:processReleaseManifest
+> Task :app:desugarReleaseFileDependencies FROM-CACHE
+> Task :app:mergeReleaseStartupProfile
+> Task :app:mergeExtDexRelease FROM-CACHE
+> Task :app:mergeReleaseArtProfile
+> Task :app:mergeReleaseShaders
+> Task :app:compileReleaseShaders NO-SOURCE
+> Task :app:processReleaseManifestForPackage
+> Task :app:generateReleaseAssets UP-TO-DATE
+> Task :app:mergeReleaseAssets
+> Task :app:compressReleaseAssets FROM-CACHE
+> Task :app:extractReleaseVersionControlInfo
+> Task :app:processReleaseJavaRes NO-SOURCE
+> Task :app:processReleaseResources
+> Task :app:collectReleaseDependencies
+> Task :app:mergeReleaseJavaResource
 > Task :hog:validateSigningDebug
 > Task :hog:writeDebugAppMetadata
 > Task :hog:writeDebugSigningConfigVersions
 > Task :hog:preGraBuild UP-TO-DATE
 > Task :hog:mergeGraNativeDebugMetadata NO-SOURCE
 > Task :hog:javaPreCompileGra FROM-CACHE
-> Task :hog:checkGraAarMetadata
 > Task :hog:generateGraResValues FROM-CACHE
+> Task :hog:checkGraAarMetadata
 > Task :hog:mapGraSourceSetPaths
 > Task :hog:generateGraResources FROM-CACHE
 > Task :hog:mergeGraResources FROM-CACHE
@@ -302,6 +479,9 @@ Unable to strip the following libraries, packaging them as they are: libconscryp
 > Task :hog:processGraResources FROM-CACHE
 > Task :hog:compileGraJavaWithJavac FROM-CACHE
 > Task :hog:mergeGraShaders
+> Task :hog:packageDebug
+> Task :hog:createDebugApkListingFileRedirect
+> Task :hog:assembleDebug
 > Task :hog:compileGraShaders NO-SOURCE
 > Task :hog:generateGraAssets UP-TO-DATE
 > Task :hog:mergeGraAssets
@@ -318,9 +498,6 @@ Unable to strip the following libraries, packaging them as they are: libconscryp
 > Task :hog:mergeGraNativeLibs NO-SOURCE
 > Task :hog:stripGraDebugSymbols NO-SOURCE
 > Task :hog:validateSigningGra
-> Task :hog:packageDebug
-> Task :hog:createDebugApkListingFileRedirect
-> Task :hog:assembleDebug
 > Task :hog:writeGraAppMetadata
 > Task :hog:writeGraSigningConfigVersions
 > Task :hog:packageGra
@@ -332,31 +509,18 @@ Note: Some input files use or override a deprecated API.
 Note: Recompile with -Xlint:deprecation for details.
 
 > Task :app:dexBuilderRelease
-> Task :app:desugarReleaseFileDependencies FROM-CACHE
-> Task :app:mergeReleaseStartupProfile
-> Task :app:mergeExtDexRelease FROM-CACHE
-> Task :app:mergeReleaseArtProfile
 > Task :app:mergeReleaseGlobalSynthetics FROM-CACHE
-> Task :app:mergeReleaseShaders
-> Task :app:compileReleaseShaders NO-SOURCE
-> Task :app:generateReleaseAssets UP-TO-DATE
-> Task :app:mergeReleaseAssets
-> Task :app:compressReleaseAssets FROM-CACHE
-> Task :app:extractReleaseVersionControlInfo
-> Task :app:processReleaseJavaRes NO-SOURCE
-> Task :app:optimizeReleaseResources FROM-CACHE
-> Task :app:collectReleaseDependencies
 > Task :app:sdkReleaseDependencyData
 > Task :app:validateSigningRelease
 > Task :app:writeReleaseAppMetadata
+> Task :app:optimizeReleaseResources
 > Task :app:writeReleaseSigningConfigVersions
-> Task :app:mergeReleaseJavaResource
 > Task :app:mergeDexRelease
 > Task :app:compileReleaseArtProfile
 > Task :app:packageRelease
 > Task :app:createReleaseApkListingFileRedirect
 > Task :app:assembleRelease
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798428771878.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798456917121.json
 
-BUILD SUCCESSFUL in 24s
-103 actionable tasks: 50 executed, 53 from cache
+BUILD SUCCESSFUL in 16s
+103 actionable tasks: 59 executed, 44 from cache

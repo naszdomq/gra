@@ -7,46 +7,122 @@ Success
 Performing Streamed Install
 Success
 
-stuknięto Wait
-stuknięto Gra
-stuknięto Więcej
-stuknięto Winowajcy
-stuknięto Teraz
-stuknięto Więcej
-stuknięto Ściemniaj też ekran
-stuknięto Teraz
-stuknięto Znajdź przyczynę
-stuknięto Wszystko, co sprawdziłem
-stuknięto Teraz
-stuknięto Schłodź teraz
-jasność w chłodzeniu 100
-stuknięto Zakończ chłodzenie
-stuknięto Winowajcy
-stuknięto Czarna skrzynka i strażnik
-stuknięto Czarna skrzynka i strażnik
-stuknięto Teraz
-stuknięto Winowajcy
-stuknięto Winowajcy
-stuknięto Więcej
-stuknięto Udostępnij raport
-stuknięto Zacznij
-stuknięto Wróć
-stuknięto Winowajcy
-stuknięto Gra
-stuknięto Graj: Grzałka testowa
-jasność w grze 160
-jasność przy 41,5° 140
-stuknięto Gra
-stuknięto Zakończ i pokaż raport
-jasność po grze 200
-<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
-<map>
-    <boolean name="dim" value="true" />
-    <int name="unit" value="1" />
-    <string name="test">28.12 03:39&#10; Jasność ekranu prawie nie zmienia poboru.&#10; Tryb samolotowy prawie nic nie zmienił, więc sieć raczej nie jest winna.&#10;!Przy ciemnym ekranie i bez sieci telefon nadal bierze około 4,5 W. Coś pracuje w środku: apka w tle albo system. Która dokładnie, pokaże pełny dostęp.</string>
-    <string name="log">28.12 03:40  Grzałka testowa 1 min, najwyżej 41,5°&#10;28.12 03:37  Chłodzenie: 38,0° → 38,0° w 1 min. Zakończone ręcznie.&#10;28.12 03:37  Chłodzenie od 38,0°</string>
-    <boolean name="watch" value="false" />
-    <string name="session">28.12 03:40  Grzałka testowa&#10; Czas: 1 min. Bateria: 41,5° na początku, najwyżej 41,5°.&#10; Grzałka testowa: około 4,5 W.&#10;!Najwięcej ciepła idzie z samej gry. Pomoże 60 zamiast 90/120 klatek, niższa rozdzielczość i niższe efekty w ustawieniach gry. Przy dużym upale ustaw 30 klatek.&#10; Bez pełnego dostępu widzę łączny pobór, ale nie to, ile pracuje każda apka w tle.</string>
-</map>
+start: ['25,0°', 'Temperatura baterii w normie', 'Telefon się grzeje?', 'Znajdę apki, które grzeją w tle, i je uspokoję.&#10;Ich powiadomienia mogą się spóźniać.&#10;Nadam sobie dostęp do użycia i pracy w tle.&#10;Wszystko cofniesz jednym przyciskiem.&#10;&#10;Najpierw łączymy się raz, w 3 krokach.', 'Ulecz telefon', 'Wyślij raport', 'Co grzało', 'Ustawienia']
+stuknięto Co grzało
+stuknięto Ustawienia
+stuknięto Wybierz apki
+stuknięto Grzałka testowa
+stuknięto ZAPISZ
+stuknięto Wyślij raport
+RAPORT CHŁODNIKA, wersja 8.0, format 2
+W środku: pomiary telefonu, nazwy pakietów apek i dziennik Chłodnika. Bez kont, nazw sieci, numerów, położenia i treści powiadomień.
+Dla Claude'a: „brak” znaczy, że nie zmierzono, a nie zero. Procent procesora: 100% = jeden rdzeń. Progi OCENY są przyjęte z doświadczenia, nie z danych producenta. Waty pochodzą z licznika baterii i przy dwóch ogniwach mogą być zaniżone.
+Data: 28.12 11:26 (pomiar 4 s)
+Telefon: Google sdk_gphone64_x86_64, Android 15, sdk_gphone64_x86_64-userdebug 15 AE3A.240806.043 12960925 dev-keys, poprawki zabezpieczeń 2024-09-05
+Od włączenia telefonu: 2 min. Od ostatniego wpisu z ładowaniem: brak w zapisie. Statystyki baterii obejmują: brak
+Pełny dostęp: nie, więc brakuje procesora, blokad i stanu apek
 
+== OCENA ==
+ŹLE | Pełny dostęp: nigdy nie sparowany
+ŹLE | Strażnik i zapis temperatury: wyłączony [zapis młodszy niż 60 min]
+UWAGA | Łatka: nie założona [uwaga: 0 apek albo coś puściło]
+BRAK DANYCH | Temperatura obudowy teraz: nie zmierzono [uwaga 40, źle 44]
+BRAK DANYCH | Nagrzania w 48 h: nie zmierzono [od 38,5°; źle: ponad 3 albo szczyt 42°]
+BRAK DANYCH | Procesor poza ekranem: nie zmierzono [uwaga 60, źle 120]
+BRAK DANYCH | Spadek baterii przy zgaszonym ekranie: nie zmierzono [min. 1 h pomiaru]
+BRAK DANYCH | Czuwanie bez snu przy zgaszonym ekranie: nie zmierzono [uwaga 10, źle 30]
+BRAK DANYCH | Pobór przy włączonym ekranie: nie zmierzono [min. 5 wpisów]
+BRAK DANYCH | Najdłuższa blokada uśpienia: nie zmierzono [uwaga 6, źle 20]
+BRAK DANYCH | Zapobieganie: działa 0, nie działa choć powinna 0, czeka na użytkownika 0, telefon nie obsługuje 1, do wyboru i wyłączone 4, czeka na warunki 2 [uwaga: coś nie działa albo czeka na użytkownika]
+OK | Temperatura baterii teraz: 25° [uwaga 38, źle 42]
+OK | Sieć: komórkowa (typ nieznany), zasięg 4/4 [uwaga: zasięg 2/4 lub słaby przez 30% czasu; źle: 0-1/4]
+OK | Ładowanie: nie ładuje się [uwaga: bezprzewodowe albo kabel przy 38°]
+OK | Zużycie baterii: cykle 10, pojemność brak, stan wg Androida: dobry [uwaga 1000 cykli lub 80%, źle 70%]
+OK | Ekran: 60 Hz, jasność 78% [sam fakt, nie oceniam]
+
+== PROCESOR TERAZ ==
+Pomiar procesora: brak, wymaga pełnego dostępu
+Pobór teraz: 4,5 W. Czujniki: brak. Sygnał komórkowy: typ nieznany
+
+== ZUŻYCIE OD OSTATNIEGO NAŁADOWANIA ==
+Brak statystyk baterii, wymagają pełnego dostępu.
+
+== NAGRZANIA 48 H ==
+Czarna skrzynka jest pusta, bo strażnik jest wyłączony.
+
+== ŁATKA ==
+Łatka nie była jeszcze uruchomiona.
+Apki ograniczone przez łatkę: żadna.
+Dziennik decyzji łatki: brak. Powstanie przy następnym uruchomieniu łatki.
+
+== ZAPOBIEGANIE ==
+WYŁĄCZONA (do wyboru) | skany | Koniec ukrytego skanowania | Do zmiany potrzebny jest pełny dostęp.
+CZEKA NA WARUNKI | kompilacja | Porządek po aktualizacji | Czeka na zgaszony ekran i chłodną baterię. Potrzebny jest też pełny dostęp.
+WYŁĄCZONA (do wyboru) | zryw | Zatrzymywanie zrywów w tle
+CZEKA NA WARUNKI | ladowanie | Ostrzeżenie przy ładowaniu | Czeka na włączenie pilnowania w tle.
+TELEFON NIE OBSŁUGUJE | wydajnosc | Tryb wysokiej wydajności | Telefon nie mówi, czy ten tryb działa. Możesz to sprawdzić w ustawieniach baterii.
+WYŁĄCZONA (do wyboru) | lte | LTE zamiast 5G | Do zmiany potrzebny jest pełny dostęp.
+WYŁĄCZONA (do wyboru) | dns | Mniej reklam w przeglądarce | Do zmiany potrzebny jest pełny dostęp.
+Zrywy w tle złapane przez strażnika: żadnych.
+Prywatny DNS: brak odczytu. Ustawienia producenta związane z wydajnością: brak
+
+== BŁĘDY I DZIENNIK ==
+Błędy przy zbieraniu raportu: brak.
+Dziennik apki jest pusty.
+
+== DANE ==
+fmt=2
+app=8.0
+t=1798457168
+android=15
+access=0
+bad=2
+warn=1
+ok=5
+temp=25
+skin=
+peak48=
+hot48=
+log_h=0
+bgcpu=
+offdrain=
+awake=
+onwatts=
+wake_min_h=
+mobile=1
+net=
+signal=4
+weak_pct=
+radio_min_h=
+charging=0
+cycles=10
+stats_h=
+hz=60
+guard=0
+patch=0
+patch_kept=0
+patch_lost=0
+rules_on=0
+rules_failed=0
+watts_now=4.5
+rule_skany=OFF
+rule_kompilacja=OFF
+rule_zryw=OFF
+rule_ladowanie=OFF
+rule_wydajnosc=UNSUPPORTED
+rule_lte=OFF
+rule_dns=OFF
+cap_counter=
+cap_learned=
+notok=access:ZLE,guard:ZLE,patch:UWAGA,skin:BRAK,hot:BRAK,bgcpu:BRAK,offdrain:BRAK,awake:BRAK,onwatts:BRAK,wakelock:BRAK,rules:BRAK
+
+stuknięto Co grzało
+stuknięto Ustawienia
+stuknięto Ulecz telefon
+stuknięto Co grzało
+stuknięto Ustawienia
+stuknięto Pilnuj telefonu w tle&#10;Zapisuję temperaturę i szukam tego, co grzeje.
+stuknięto Co grzało
+stuknięto Ustawienia
+stuknięto Pilnuj telefonu w tle&#10;Zapisuję temperaturę i szukam tego, co grzeje.
 TEST ZALICZONY

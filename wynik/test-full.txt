@@ -7,8 +7,8 @@ Success
 Performing Streamed Install
 Success
 
-stuknięto Więcej
-stuknięto Połącz
+stuknięto Ulecz telefon
+stuknięto Otwórz debugowanie
 stuknięto Wireless debugging
 stuknięto Use wireless debugging
 stuknięto Always allow on this network
@@ -16,81 +16,181 @@ stuknięto Allow
 stuknięto Pair device with pairing code
 kod odczytany
 stuknięto Wpisz kod
-modul:  4329 u0_a209      pl.maciek.chlodnik          pl.maciek.chlodnik
- 4882 shell        chlodnik_modul              chlodnik_modul
- 4946 shell        sh                          sh -c ps -A -o PID,USER,NAME,ARGS | grep chlodnik
- 4949 shell        grep                        grep chlodnik
+modul:  4416 u0_a209      pl.maciek.chlodnik          pl.maciek.chlodnik
+ 4981 shell        chlodnik_modul              chlodnik_modul
+ 5047 shell        sh                          sh -c ps -A -o PID,USER,NAME,ARGS | grep chlodnik
+ 5050 shell        grep                        grep chlodnik
 
-stuknięto Więcej
-stuknięto Więcej
-stuknięto Ściemniaj też ekran
-stuknięto Teraz
-stuknięto Znajdź przyczynę
-stuknięto Wszystko, co sprawdziłem
-stuknięto Winowajcy
-stuknięto Czarna skrzynka i strażnik
+ekran główny: ['25,0°', 'Temperatura baterii w normie', 'Schłodź teraz', 'Wszystko pilnuję', 'Wyślij raport', 'Co grzało', 'Ustawienia']
+stuknięto Wyślij raport
+RAPORT CHŁODNIKA, wersja 8.0, format 2
+W środku: pomiary telefonu, nazwy pakietów apek i dziennik Chłodnika. Bez kont, nazw sieci, numerów, położenia i treści powiadomień.
+Dla Claude'a: „brak” znaczy, że nie zmierzono, a nie zero. Procent procesora: 100% = jeden rdzeń. Progi OCENY są przyjęte z doświadczenia, nie z danych producenta. Waty pochodzą z licznika baterii i przy dwóch ogniwach mogą być zaniżone.
+Data: 28.12 11:26 (pomiar 11 s)
+Telefon: Google sdk_gphone64_x86_64, Android 15, sdk_gphone64_x86_64-userdebug 15 AE3A.240806.043 12960925 dev-keys, poprawki zabezpieczeń 2024-09-05
+Od włączenia telefonu: 2 min. Od ostatniego wpisu z ładowaniem: brak w zapisie. Statystyki baterii obejmują: 0 h na baterii (za mało na wnioski)
+Pełny dostęp: tak, moduł 8
+
+== OCENA ==
+UWAGA | Łatka: założona, trzyma apek: 0, puściło: 0 [uwaga: 0 apek albo coś puściło]
+BRAK DANYCH | Nagrzania w 48 h: 0, szczyt 25°, zapis obejmuje 0 h [od 38,5°; źle: ponad 3 albo szczyt 42°]
+BRAK DANYCH | Spadek baterii przy zgaszonym ekranie: nie zmierzono [min. 1 h pomiaru]
+BRAK DANYCH | Czuwanie bez snu przy zgaszonym ekranie: nie zmierzono [uwaga 10, źle 30]
+BRAK DANYCH | Pobór przy włączonym ekranie: za mało wpisów: 1 [min. 5 wpisów]
+BRAK DANYCH | Najdłuższa blokada uśpienia: nie zmierzono [uwaga 6, źle 20]
+OK | Temperatura baterii teraz: 25° [uwaga 38, źle 42]
+OK | Temperatura obudowy teraz: 30,8° [uwaga 40, źle 44]
+OK | Procesor poza ekranem: 5,7% rdzenia [uwaga 60, źle 120]
+OK | Sieć: Wi-Fi [uwaga: zasięg 2/4 lub słaby przez 30% czasu; źle: 0-1/4]
+OK | Ładowanie: nie ładuje się [uwaga: bezprzewodowe albo kabel przy 38°]
+OK | Zużycie baterii: cykle 10, pojemność odczyt 3000 mAh nie pasuje do 5400, może to jedno z dwóch ogniw, stan wg Androida: dobry [uwaga 1000 cykli lub 80%, źle 70%]
+OK | Ekran: 60 Hz, jasność 78% [sam fakt, nie oceniam]
+OK | Pełny dostęp: działa
+OK | Strażnik i zapis temperatury: działa [zapis młodszy niż 60 min]
+OK | Zapobieganie: działa 4, nie działa choć powinna 0, czeka na użytkownika 0, telefon nie obsługuje 1, do wyboru i wyłączone 1, czeka na warunki 1 [uwaga: coś nie działa albo czeka na użytkownika]
+
+== PROCESOR TERAZ ==
+Próbka 10 s przy otwartym Chłodniku. Poza ekranem 6%: apki 0%, system 5%, jądro 1%. Apka na ekranie: pl.maciek.chlodnik. Sam Chłodnik z modułem: 0% (nie wliczam).
+Pobór teraz: 4,5 W. Czujniki: obudowa 30,8°; stan cieplny Androida 0 z 6; hamulce: test cooling device=100. Sygnał komórkowy: HSPA, -44 dBm
+Wcześniej wg Androida (średnia z 0,8 min): system_server 44%, com.google.android.gms.persistent 37%, com.google.android.inputmethod.latin 15%, com.google.android.gms 11%, com.google.android.as 7,7%, logcat 6,8%
+2,9% system_server (system Android)
+1,1% android.hardware.sensors-service.multihal (system Android)
+1,1% [kworker] (jądro)
+0,6% android.hardware.graphics.composer3-service.ranchu (system Android)
+
+== ZUŻYCIE OD OSTATNIEGO NAŁADOWANIA ==
+Ekran włączony 1 min, głęboki sen 0 min, ubyło: z ekranem 0%, bez ekranu 0%. Czas w sieci: LTE brak, 5G brak (5G z LTE bywa liczone jako LTE).
+
+== NAGRZANIA 48 H ==
+Najwyższa temperatura baterii co 30 min. „+” ładowanie, „.” brak wpisu (zwykle telefon spał):
+28.12 06:00 | . . . . . . . . . . 25
+Nie było chwili powyżej 38,5°.
+
+== ŁATKA ==
+Ostatnie uruchomienie: 28.12 11:26. Procesor poza ekranem 31% → 20% (krótkie pomiary, sam spadek nie dowodzi, że to zasługa łatki).
+Nie ograniczyłem żadnej apki. Od ostatniego ładowania jest za mało danych o pracy apek. Sprawdzę je jeszcze raz sam, gdy się zbiorą. Mniejsza praca w tle w tym pomiarze nie wynika z ograniczenia apek. Działa teraz: zatrzymywanie zrywów w tle, ostrzeżenie przy ładowaniu. Najczęściej używane apki przygotuję, gdy zgasisz ekran.
+Weszło: Ukryte skanowanie Wi-Fi i Bluetooth. Zostało: brak
+Przy ostatnim planie było za mało statystyk baterii. Strażnik powtórzy plan sam, gdy zbierze 3 h.
+Apki ograniczone przez łatkę: żadna.
+Kubełki 3 zainstalowanych apek: zwolniona 1, nigdy nieużywana 2. Uśpione bez udziału łatki (przez system lub użytkownika): 0. Z zakazem pracy w tle: brak. Zwolnione z oszczędzania: 1.
+Liczniki: apki: zwykle=3 chronione=1 uzycie=tak
+Liczniki: statystyki: godz=0.0 linie=532 uid=73 przerwane=nie
+Liczniki: plan: uspij=0 rzadziej=0
+Liczniki: wynik: {}
+Liczniki: kubelki zwyklych: {5=1, 50=2}
+Rozpatrzone apki: 3. Ile razy który powód:
+  2 x bez_zmian: za mało danych z baterii, ostatnio używana dziś
+  1 x chroniona: telefon, SMS, klawiatura, pulpit albo powiadomienia
+Apki (pakiet | decyzja | powód), najpierw odmowy i zmiany:
+  pl.test.hog.gra | bez_zmian | za mało danych z baterii, ostatnio używana dziś
+  pl.test.hog | bez_zmian | za mało danych z baterii, ostatnio używana dziś
+  pl.maciek.chlodnik | chroniona | telefon, SMS, klawiatura, pulpit albo powiadomienia
+
+== ZAPOBIEGANIE ==
+DZIAŁA | skany | Koniec ukrytego skanowania | zmienił to Chłodnik
+CZEKA NA WARUNKI | kompilacja | Porządek po aktualizacji | Czeka na zgaszony ekran i chłodną baterię.
+DZIAŁA | zryw | Zatrzymywanie zrywów w tle
+DZIAŁA | ladowanie | Ostrzeżenie przy ładowaniu
+TELEFON NIE OBSŁUGUJE | wydajnosc | Tryb wysokiej wydajności | Telefon nie mówi, czy ten tryb działa. Możesz to sprawdzić w ustawieniach baterii.
+DZIAŁA | lte | LTE zamiast 5G | 5G było już wyłączone.
+WYŁĄCZONA (do wyboru) | dns | Mniej reklam w przeglądarce
+Zrywy w tle złapane przez strażnika: żadnych.
+Prywatny DNS: brak odczytu. Ustawienia producenta związane z wydajnością: secure adaptive_charging_visible=1, secure charging_sounds_enabled=1, secure charging_vibration_enabled=1, secure incompatible_charger_warning_disabled=0, secure low_power_warning_acknowledged=1, global alt_bypass_wifi_requirement_time_millis=0, global battery_charging_state_enforce_level=-1, global battery_charging_state_update_delay=-1, glob…
+
+== BŁĘDY I DZIENNIK ==
+Błędy przy zbieraniu raportu: brak.
+28.12 11:26  Łatka założona, zmian: 1
+28.12 11:26  Pilnowanie włączone
+
+== DANE ==
+fmt=2
+app=8.0
+t=1798457192
+android=15
+access=1
+bad=0
+warn=1
+ok=10
+temp=25
+skin=30.8
+peak48=25
+hot48=0
+log_h=0
+bgcpu=5.7
+offdrain=
+awake=
+onwatts=4.5
+wake_min_h=
+mobile=0
+net=Wi-Fi
+signal=4
+weak_pct=
+radio_min_h=
+charging=0
+cycles=10
+stats_h=0.03
+hz=60
+guard=1
+patch=1
+patch_kept=0
+patch_lost=0
+rules_on=4
+rules_failed=0
+watts_now=4.5
+bucket45_system=0
+bg_blocked=
+rule_skany=ON
+rule_kompilacja=OFF
+rule_zryw=ON
+rule_ladowanie=ON
+rule_wydajnosc=UNSUPPORTED
+rule_lte=ON
+rule_dns=OFF
+cap_counter=
+cap_learned=3000
+notok=patch:UWAGA,hot:BRAK,offdrain:BRAK,awake:BRAK,onwatts:BRAK,wakelock:BRAK
+
+stuknięto Co grzało
+stuknięto Zmierz jeszcze raz
 oom_adj grzałki 700
 
 <?xml version='1.0' encoding='utf-8' standalone='yes' ?>
 <map>
-    <boolean name="dim" value="true" />
+    <int name="schema" value="8" />
+    <string name="log">28.12 11:30  Uspokoiłem: Grzałka testowa (99% → 0%)&#10;28.12 11:27  42,1°: Grzałka testowa grzeje w tle&#10;28.12 11:27  Chłodzenie od 42,1°&#10;28.12 11:26  Łatka założona, zmian: 1&#10;28.12 11:26  Pilnowanie włączone</string>
+    <boolean name="autopilot" value="true" />
+    <boolean name="was_autocool" value="false" />
+    <boolean name="autogame" value="true" />
+    <boolean name="autocool" value="true" />
     <int name="unit" value="1" />
-    <string name="rentgen">secure charging_sounds_enabled=1&#10;secure charging_vibration_enabled=1&#10;secure incompatible_charger_warning_disabled=0&#10;secure low_power_warning_acknowledged=1&#10;global alt_bypass_wifi_requirement_time_millis=0&#10;global battery_charging_state_enforce_level=-1&#10;global battery_charging_state_update_delay=-1&#10;global ble_scan_low_power_interval_ms=1400&#10;global ble_scan_low_power_window_ms=140&#10;global low_power=0&#10;global wifi_power_save=120&#10;global zram_enabled=1&#10;    </string>
-    <int name="n:pl.test.hog" value="1" />
+    <string name="rentgen">secure adaptive_charging_visible=1&#10;secure charging_sounds_enabled=1&#10;secure charging_vibration_enabled=1&#10;secure incompatible_charger_warning_disabled=0&#10;secure low_power_warning_acknowledged=1&#10;global alt_bypass_wifi_requirement_time_millis=0&#10;global battery_charging_state_enforce_level=-1&#10;global battery_charging_state_update_delay=-1&#10;global ble_scan_low_power_interval_ms=1400&#10;global ble_scan_low_power_window_ms=140&#10;global low_power=0&#10;global wifi_power_save=120&#10;global zram_enabled=1</string>
     <boolean name="watch" value="true" />
-    <string name="log">28.12 03:42  Uspokoiłem: Grzałka testowa (100% → 0%)&#10;28.12 03:38  42,1°: Grzałka testowa grzeje w tle</string>
+    <boolean name="was_autofix" value="true" />
+    <boolean name="was_watch" value="false" />
+    <boolean name="autofix" value="true" />
+    <int name="n:pl.test.hog" value="1" />
+    <boolean name="was_autogame" value="true" />
+    <boolean name="keep_skany" value="true" />
 </map>
  grzałka pid: 
-stuknięto Teraz
-stuknięto Włącz tryb chłodzenia
-stuknięto Teraz
-oszczędzanie wyłączone po ostygnięciu
-stuknięto Teraz
+stuknięto Zakończ chłodzenie
 stuknięto Schłodź teraz
-chłodzenie: jasność 100 oszczędzanie 1
 stuknięto Zakończ chłodzenie
 <?xml version='1.0' encoding='utf-8' standalone='yes' ?>
 <map>
     <float name="temp" value="38.0" />
-    <long name="ended" value="1798429363377" />
+    <long name="ended" value="1798457469643" />
     <float name="endTemp" value="38.0" />
-    <string name="steps">Ściemniłem ekran o połowę&#10;Wstrzymałem synchronizację kont&#10;Zwolniłem pamięć z nieużywanych apek&#10;Cichy tryb procesora: włączone&#10;Uśpienie modemu: włączone&#10;Koniec ukrytego skanowania: włączone&#10;Wczesny alarm: włączone&#10;Zwolniłem procesor oszczędzaniem energii&#10;Uśpiłem pracę apek w tle</string>
+    <string name="steps">Wstrzymałem synchronizację kont&#10;Uśpiłem pracę apek w tle</string>
     <boolean name="on" value="false" />
-    <long name="since" value="1798429352370" />
+    <long name="since" value="1798457461618" />
 </map>
  <?xml version='1.0' encoding='utf-8' standalone='yes' ?>
 <map>
     <int name="boot" value="1" />
+    <string name="t_skany">0,null,1</string>
 </map>
 
-stuknięto Teraz
-stuknięto Więcej
-stuknięto Zamknij wszystko w tle
-stuknięto Teraz
-stuknięto Gra
-stuknięto 60 klatek i 80% rozdzielczości
-stuknięto Gra
-stuknięto Graj: Grzałka testowa
-tryb gier: pl.test.hog.gra interventions: 
-[Name:pl.test.hog.gra Modes: {4=[Game Mode:4,Scaling:0.8,Use Angle:false,Fps:60,Loading Boost Duration:-1]}]
-
-stuknięto Gra
-stuknięto Zakończ i pokaż raport
-<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
-<map>
-    <int name="unit" value="1" />
-    <boolean name="strong" value="true" />
-    <string name="rentgen">secure charging_sounds_enabled=1&#10;secure charging_vibration_enabled=1&#10;secure incompatible_charger_warning_disabled=0&#10;secure low_power_warning_acknowledged=1&#10;global alt_bypass_wifi_requirement_time_millis=0&#10;global battery_charging_state_enforce_level=-1&#10;global battery_charging_state_update_delay=-1&#10;global ble_scan_low_power_interval_ms=1400&#10;global ble_scan_low_power_window_ms=140&#10;global low_power=0&#10;global low_power_sticky=0&#10;global wifi_power_save=120&#10;global zram_enabled=1&#10;    </string>
-    <boolean name="watch" value="true" />
-    <string name="log">28.12 03:43  Zamknąłem apki w tle, które nic teraz nie robią.&#10;28.12 03:42  Chłodzenie: 38,0° → 38,0° w 1 min. Zakończone ręcznie.&#10;28.12 03:42  Chłodzenie od 38,0°&#10;28.12 03:42  Telefon ostygł, wyłączam tryb chłodzenia.&#10;28.12 03:42  Tryb chłodzenia włączony. Wyłączę go, gdy bateria spadnie do 36,5°.&#10;28.12 03:42  Uspokoiłem: Grzałka testowa (100% → 0%)&#10;28.12 03:38  42,1°: Grzałka testowa grzeje w tle</string>
-    <string name="session">28.12 03:43  Grzałka testowa&#10; Nagranie było za krótkie. Potrzeba przynajmniej minuty, a najlepiej 10.</string>
-    <boolean name="saver" value="false" />
-    <boolean name="dim" value="true" />
-    <int name="n:pl.test.hog" value="1" />
-</map>
-
-po grze: pl.test.hog.gra interventions: 
- No intervention found for package pl.test.hog.gra
-
+stuknięto Włącz
 moduł wrócił sam
 TEST ZALICZONY
