@@ -1,4 +1,4 @@
-OK   pomiar petli 1 rdzen = 102.3%
+OK   pomiar petli 1 rdzen = 101.9%
 OK   winny w tle przed przegladarka
 OK   ciezka strona, bez auto
 OK   muzyki nie zamyka sam
@@ -62,136 +62,136 @@ Daemon will be stopped at the end of the build
 > Task :app:preReleaseBuild UP-TO-DATE
 > Task :hog:preDebugBuild UP-TO-DATE
 > Task :hog:mergeDebugNativeDebugMetadata NO-SOURCE
-> Task :app:mergeReleaseJniLibFolders
+> Task :hog:javaPreCompileDebug FROM-CACHE
+> Task :hog:generateDebugResValues FROM-CACHE
 > Task :hog:checkDebugAarMetadata
-> Task :hog:javaPreCompileDebug
-> Task :hog:generateDebugResValues
 > Task :hog:mapDebugSourceSetPaths
-> Task :hog:generateDebugResources
-> Task :hog:mergeDebugResources
-> Task :hog:packageDebugResources
+> Task :hog:generateDebugResources FROM-CACHE
+> Task :hog:mergeDebugResources FROM-CACHE
+> Task :app:mergeReleaseJniLibFolders
+> Task :hog:packageDebugResources FROM-CACHE
+> Task :hog:parseDebugLocalResources FROM-CACHE
 > Task :hog:createDebugCompatibleScreenManifests
-> Task :hog:extractDeepLinksDebug
-> Task :hog:parseDebugLocalResources
-> Task :hog:processDebugMainManifest
-> Task :hog:processDebugManifest
-> Task :hog:mergeDebugShaders
-> Task :hog:processDebugManifestForPackage
-> Task :app:mergeReleaseNativeLibs
+> Task :hog:extractDeepLinksDebug FROM-CACHE
+> Task :hog:processDebugMainManifest FROM-CACHE
+> Task :hog:processDebugManifest FROM-CACHE
+> Task :hog:processDebugManifestForPackage FROM-CACHE
 > Task :app:javaPreCompileRelease FROM-CACHE
+> Task :app:mergeReleaseNativeLibs
+> Task :hog:processDebugResources FROM-CACHE
 > Task :app:checkReleaseDuplicateClasses
 > Task :app:generateReleaseResValues FROM-CACHE
+> Task :app:checkReleaseAarMetadata
 
 > Task :app:stripReleaseDebugSymbols
 Unable to strip the following libraries, packaging them as they are: libconscrypt_jni.so, libspake2.so.
 
-> Task :app:checkReleaseAarMetadata
 > Task :app:mapReleaseSourceSetPaths
-> Task :app:generateReleaseResources
-> Task :app:extractReleaseNativeSymbolTables
+> Task :app:extractReleaseNativeSymbolTables FROM-CACHE
 > Task :app:mergeReleaseNativeDebugMetadata NO-SOURCE
-> Task :app:packageReleaseResources
+> Task :app:generateReleaseResources FROM-CACHE
+> Task :app:mergeReleaseResources FROM-CACHE
+> Task :app:packageReleaseResources FROM-CACHE
+> Task :app:parseReleaseLocalResources FROM-CACHE
 > Task :app:createReleaseCompatibleScreenManifests
-> Task :app:extractDeepLinksRelease
-> Task :app:parseReleaseLocalResources
+> Task :app:extractDeepLinksRelease FROM-CACHE
+> Task :app:processReleaseMainManifest
+> Task :hog:compileDebugJavaWithJavac FROM-CACHE
+> Task :hog:mergeDebugShaders
 > Task :hog:compileDebugShaders NO-SOURCE
 > Task :hog:generateDebugAssets UP-TO-DATE
 > Task :hog:mergeDebugAssets
-> Task :hog:compressDebugAssets
+> Task :hog:compressDebugAssets FROM-CACHE
 > Task :hog:processDebugJavaRes NO-SOURCE
-> Task :app:mergeReleaseResources
 > Task :hog:checkDebugDuplicateClasses
-> Task :app:processReleaseMainManifest
-> Task :hog:desugarDebugFileDependencies
+> Task :hog:desugarDebugFileDependencies FROM-CACHE
+> Task :hog:mergeExtDexDebug FROM-CACHE
+> Task :hog:mergeLibDexDebug FROM-CACHE
 > Task :app:processReleaseManifest
-> Task :app:processReleaseManifestForPackage
-> Task :hog:mergeExtDexDebug
-> Task :hog:mergeDebugJavaResource
+> Task :hog:dexBuilderDebug FROM-CACHE
+> Task :hog:mergeProjectDexDebug FROM-CACHE
+> Task :app:desugarReleaseFileDependencies FROM-CACHE
 > Task :hog:mergeDebugJniLibFolders
+> Task :app:mergeReleaseStartupProfile
 > Task :hog:mergeDebugNativeLibs NO-SOURCE
 > Task :hog:stripDebugDebugSymbols NO-SOURCE
-> Task :hog:mergeLibDexDebug
-> Task :hog:processDebugResources
-> Task :app:desugarReleaseFileDependencies
-> Task :app:mergeReleaseStartupProfile
-> Task :hog:validateSigningDebug
-> Task :hog:compileDebugJavaWithJavac
+> Task :hog:mergeDebugJavaResource
+> Task :app:mergeExtDexRelease FROM-CACHE
+> Task :app:mergeReleaseArtProfile
+> Task :app:mergeReleaseShaders
+> Task :app:compileReleaseShaders NO-SOURCE
+> Task :app:generateReleaseAssets UP-TO-DATE
+> Task :app:mergeReleaseAssets
+> Task :app:compressReleaseAssets FROM-CACHE
+> Task :app:extractReleaseVersionControlInfo
+> Task :app:processReleaseJavaRes NO-SOURCE
+> Task :app:processReleaseManifestForPackage
+> Task :app:collectReleaseDependencies
 > Task :app:processReleaseResources
-> Task :hog:dexBuilderDebug
+> Task :app:sdkReleaseDependencyData
+> Task :app:mergeReleaseJavaResource
+> Task :hog:validateSigningDebug
 > Task :hog:writeDebugAppMetadata
 > Task :hog:writeDebugSigningConfigVersions
 > Task :hog:preGraBuild UP-TO-DATE
 > Task :hog:mergeGraNativeDebugMetadata NO-SOURCE
 > Task :hog:javaPreCompileGra FROM-CACHE
+> Task :hog:checkGraAarMetadata
 > Task :hog:generateGraResValues FROM-CACHE
 > Task :hog:mapGraSourceSetPaths
-> Task :hog:generateGraResources
-> Task :hog:mergeGraResources
-> Task :hog:packageGraResources
+> Task :hog:generateGraResources FROM-CACHE
+> Task :hog:mergeGraResources FROM-CACHE
+> Task :hog:packageGraResources FROM-CACHE
 > Task :hog:parseGraLocalResources FROM-CACHE
 > Task :hog:createGraCompatibleScreenManifests
-> Task :hog:extractDeepLinksGra
-> Task :hog:processGraMainManifest
-> Task :hog:processGraManifest
-> Task :hog:checkGraAarMetadata
-> Task :hog:mergeProjectDexDebug
-> Task :hog:processGraManifestForPackage
+> Task :hog:extractDeepLinksGra FROM-CACHE
+> Task :hog:processGraMainManifest FROM-CACHE
+> Task :hog:processGraManifest FROM-CACHE
+> Task :hog:processGraManifestForPackage FROM-CACHE
+> Task :hog:processGraResources FROM-CACHE
+> Task :hog:compileGraJavaWithJavac FROM-CACHE
 > Task :hog:mergeGraShaders
 > Task :hog:compileGraShaders NO-SOURCE
 > Task :hog:generateGraAssets UP-TO-DATE
 > Task :hog:mergeGraAssets
 > Task :hog:compressGraAssets FROM-CACHE
-> Task :hog:packageDebug
-> Task :hog:processGraResources
-> Task :hog:createDebugApkListingFileRedirect
-> Task :hog:assembleDebug
-> Task :hog:compileGraJavaWithJavac FROM-CACHE
 > Task :hog:checkGraDuplicateClasses
 > Task :hog:desugarGraFileDependencies FROM-CACHE
 > Task :hog:mergeExtDexGra FROM-CACHE
 > Task :hog:processGraJavaRes NO-SOURCE
 > Task :hog:mergeGraJavaResource
 > Task :hog:mergeLibDexGra FROM-CACHE
-> Task :hog:dexBuilderGra
+> Task :hog:dexBuilderGra FROM-CACHE
 > Task :hog:mergeProjectDexGra FROM-CACHE
 > Task :hog:mergeGraJniLibFolders
 > Task :hog:mergeGraNativeLibs NO-SOURCE
 > Task :hog:stripGraDebugSymbols NO-SOURCE
 > Task :hog:validateSigningGra
+> Task :hog:packageDebug
+> Task :hog:createDebugApkListingFileRedirect
+> Task :hog:assembleDebug
 > Task :hog:writeGraAppMetadata
 > Task :hog:writeGraSigningConfigVersions
 > Task :hog:packageGra
 > Task :hog:createGraApkListingFileRedirect
 > Task :hog:assembleGra
-> Task :app:mergeExtDexRelease
 
 > Task :app:compileReleaseJavaWithJavac
 Note: Some input files use or override a deprecated API.
 Note: Recompile with -Xlint:deprecation for details.
 
 > Task :app:dexBuilderRelease
-> Task :app:mergeReleaseArtProfile
-> Task :app:mergeReleaseGlobalSynthetics
-> Task :app:mergeReleaseShaders
-> Task :app:compileReleaseShaders NO-SOURCE
-> Task :app:generateReleaseAssets UP-TO-DATE
-> Task :app:mergeReleaseAssets
-> Task :app:compressReleaseAssets
-> Task :app:extractReleaseVersionControlInfo
-> Task :app:processReleaseJavaRes NO-SOURCE
-> Task :app:collectReleaseDependencies
-> Task :app:optimizeReleaseResources
-> Task :app:sdkReleaseDependencyData
+> Task :app:mergeReleaseGlobalSynthetics FROM-CACHE
 > Task :app:validateSigningRelease
 > Task :app:writeReleaseAppMetadata
 > Task :app:writeReleaseSigningConfigVersions
-> Task :app:mergeReleaseJavaResource
+> Task :app:optimizeReleaseResources
 > Task :app:mergeDexRelease
 > Task :app:compileReleaseArtProfile
 > Task :app:packageRelease
 > Task :app:createReleaseApkListingFileRedirect
 > Task :app:assembleRelease
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798418413646.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798419094701.json
 
-BUILD SUCCESSFUL in 59s
-103 actionable tasks: 92 executed, 11 from cache
+BUILD SUCCESSFUL in 15s
+103 actionable tasks: 55 executed, 48 from cache

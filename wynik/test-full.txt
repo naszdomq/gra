@@ -16,10 +16,10 @@ stuknięto Allow
 stuknięto Pair device with pairing code
 kod odczytany
 stuknięto Wpisz kod
-modul:  4250 u0_a209      pl.maciek.chlodnik          pl.maciek.chlodnik
- 4800 shell        chlodnik_modul              chlodnik_modul
- 4869 shell        sh                          sh -c ps -A -o PID,USER,NAME,ARGS | grep chlodnik
- 4872 shell        grep                        grep chlodnik
+modul:  4406 u0_a209      pl.maciek.chlodnik          pl.maciek.chlodnik
+ 4959 shell        chlodnik_modul              chlodnik_modul
+ 5027 shell        sh                          sh -c ps -A -o PID,USER,NAME,ARGS | grep chlodnik
+ 5030 shell        grep                        grep chlodnik
 
 stuknięto Więcej
 stuknięto Teraz
@@ -34,7 +34,7 @@ oom_adj grzałki 700
     <int name="unit" value="1" />
     <int name="n:pl.test.hog" value="1" />
     <boolean name="watch" value="true" />
-    <string name="log">28.12 00:48  Uspokoiłem: Grzałka testowa (100% → 0%)&#10;28.12 00:45  42,1°: Grzałka testowa grzeje w tle</string>
+    <string name="log">28.12 00:59  Uspokoiłem: Grzałka testowa (100% → 0%)&#10;28.12 00:56  42,1°: Grzałka testowa grzeje w tle</string>
 </map>
  grzałka pid: 
 stuknięto Teraz
@@ -45,4 +45,43 @@ stuknięto Teraz
 stuknięto Schłodź teraz
 chłodzenie: jasność 100 oszczędzanie 1
 stuknięto Zakończ chłodzenie
-nie ma na ekranie: ^Koniec chłodzenia
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <float name="temp" value="38.0" />
+    <long name="ended" value="1798419627060" />
+    <string name="steps">Ściemniłem ekran o połowę&#10;Wstrzymałem synchronizację kont&#10;Zwolniłem pamięć z nieużywanych apek&#10;Zwolniłem procesor oszczędzaniem energii&#10;Uśpiłem pracę apek w tle</string>
+    <boolean name="on" value="false" />
+    <long name="since" value="1798419619331" />
+</map>
+ <?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map />
+
+stuknięto Teraz
+stuknięto Więcej
+stuknięto Zamknij wszystko w tle
+stuknięto Teraz
+stuknięto Gra
+stuknięto 60 klatek i 80% rozdzielczości
+stuknięto Gra
+stuknięto Graj: Grzałka testowa
+tryb gier: pl.test.hog.gra interventions: 
+[Name:pl.test.hog.gra Modes: {4=[Game Mode:4,Scaling:0.8,Use Angle:false,Fps:60,Loading Boost Duration:-1]}]
+
+stuknięto Gra
+stuknięto Zakończ i pokaż raport
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <int name="unit" value="1" />
+    <boolean name="strong" value="true" />
+    <boolean name="watch" value="true" />
+    <string name="log">28.12 01:00  Zamknąłem apki w tle, które nic teraz nie robią.&#10;28.12 01:00  Chłodzenie: 38,0° → 38,0° w 1 min. Zakończone ręcznie.&#10;28.12 01:00  Chłodzenie od 38,0°&#10;28.12 01:00  Telefon ostygł, wyłączam tryb chłodzenia.&#10;28.12 01:00  Tryb chłodzenia włączony. Wyłączę go, gdy bateria spadnie do 36,5°.&#10;28.12 00:59  Uspokoiłem: Grzałka testowa (100% → 0%)&#10;28.12 00:56  42,1°: Grzałka testowa grzeje w tle</string>
+    <string name="session">28.12 01:01  Grzałka testowa&#10; Nagranie było za krótkie. Potrzeba przynajmniej minuty, a najlepiej 10.</string>
+    <boolean name="saver" value="false" />
+    <int name="n:pl.test.hog" value="1" />
+</map>
+
+po grze: pl.test.hog.gra interventions: 
+ No intervention found for package pl.test.hog.gra
+
+moduł wrócił sam
+TEST ZALICZONY
