@@ -1,4 +1,4 @@
-OK   pomiar petli 1 rdzen = 102.3%
+OK   pomiar petli 1 rdzen = 102.1%
 OK   winny w tle przed przegladarka
 OK   ciezka strona, bez auto
 OK   muzyki nie zamyka sam
@@ -82,10 +82,148 @@ OK   stare dane = bez prognozy
 OK   gorsze oddawanie wykryte 10/10
 OK   gorace otoczenie wykryte 10/10
 OK   falszywe alarmy 0/10
+OK   chroniona nr 0 -> null
+OK   chroniona nr 1 -> null
+OK   chroniona nr 2 -> null
+OK   chroniona nr 3 -> null
+OK   duplikat: ochrona wygrywa
+OK   34 dni i tło -> SLEEP (nieużywana od 34 dni, a pracowała w tle)
+OK   tekst z tłem
+OK   tekst bez dowodu nie zmyśla tła
+OK   30 dni bez dowodu -> SLEEP (nieużywana od 30 dni)
+OK   14 dni i ślad pracy -> SLEEP (nieużywana od 14 dni, a pracowała w tle)
+OK   gra 14 dni i ślad pracy -> SLEEP (nieużywana od 14 dni, a pracowała w tle)
+OK   29 dni bez dowodu -> SLOW (nieużywana od 29 dni)
+OK   13 dni, słaby dowód -> SLOW (nieużywana od 13 dni, a pracowała w tle)
+OK   7 dni -> SLOW (nieużywana od 7 dni)
+OK   6 dni bez dowodu -> null
+OK   dużo czuwania, mało ekranu -> SLEEP (przez ok. 115 min nie dawała telefonowi zasnąć poza czasem na ekranie)
+OK   dużo procesora, mało ekranu -> SLEEP (zajmowała procesor przez ok. 50 min poza czasem na ekranie)
+OK   dużo baterii, mało ekranu -> SLEEP (zużyła ok. 350 mAh baterii poza czasem na ekranie)
+OK   umiarkowane czuwanie -> SLOW (przez ok. 20 min nie dawała telefonowi zasnąć poza czasem na ekranie)
+OK   umiarkowany procesor -> SLOW (zajmowała procesor przez ok. 10 min poza czasem na ekranie)
+OK   umiarkowana bateria -> SLOW (zużyła ok. 50 mAh baterii poza czasem na ekranie)
+OK   zużycie tłumaczy ekran -> null
+OK   gra: zużycie tłumaczy granie -> null
+OK   często używana, dużo tła: tylko rzadziej -> SLOW (przez ok. 300 min nie dawała telefonowi zasnąć poza czasem na ekranie)
+OK   to samo zużycie w 48 h to mało -> null
+OK   systemowa bez mocnego dowodu -> null
+OK   systemowa z mocnym dowodem -> SLOW (nieużywana od 90 dni, a pracowała w tle)
+OK   systemowa, krótkie statystyki -> null
+OK   nieznane użycie, umiarkowany dowód -> null
+OK   nieznane użycie, mocny dowód -> SLOW (przez ok. 300 min nie dawała telefonowi zasnąć, a nie wiadomo, kiedy była używana)
+OK   40 dni, ale ekran w tym tygodniu: sprzeczne -> null
+OK   ekran NaN, umiarkowany dowód -> null
+OK   ekran NaN, mocny dowód -> SLOW (przez ok. 300 min nie dawała telefonowi zasnąć, a nie wiadomo, kiedy była używana)
+OK   ekran NaN, 40 dni -> SLEEP (nieużywana od 40 dni)
+OK   statystyki 0.9: dowody pominięte -> null
+OK   statystyki 0.9: 20 dni -> SLOW (nieużywana od 20 dni)
+OK   statystyki 0.9: 31 dni -> SLEEP (nieużywana od 31 dni)
+OK   statystyki 0.0: dowody pominięte -> null
+OK   statystyki 0.0: 20 dni -> SLOW (nieużywana od 20 dni)
+OK   statystyki 0.0: 31 dni -> SLEEP (nieużywana od 31 dni)
+OK   statystyki -3.0: dowody pominięte -> null
+OK   statystyki -3.0: 20 dni -> SLOW (nieużywana od 20 dni)
+OK   statystyki -3.0: 31 dni -> SLEEP (nieużywana od 31 dni)
+OK   statystyki NaN: dowody pominięte -> null
+OK   statystyki NaN: 20 dni -> SLOW (nieużywana od 20 dni)
+OK   statystyki NaN: 31 dni -> SLEEP (nieużywana od 31 dni)
+OK   statystyki Infinity: dowody pominięte -> null
+OK   statystyki Infinity: 20 dni -> SLOW (nieużywana od 20 dni)
+OK   statystyki Infinity: 31 dni -> SLEEP (nieużywana od 31 dni)
+OK   statystyki równo 1 h -> SLEEP (przez ok. 30 min nie dawała telefonowi zasnąć poza czasem na ekranie)
+OK   mBank 45 dni -> SLOW (nieużywana od 45 dni, a pracowała w tle)
+OK   mBank mocny dowód -> SLOW (przez ok. 300 min nie dawała telefonowi zasnąć poza czasem na ekranie)
+OK   mBank 60 dni -> SLEEP (nieużywana od 60 dni)
+OK   IKO 45 dni -> SLOW (nieużywana od 45 dni, a pracowała w tle)
+OK   IKO mocny dowód -> SLOW (przez ok. 300 min nie dawała telefonowi zasnąć poza czasem na ekranie)
+OK   IKO 60 dni -> SLEEP (nieużywana od 60 dni)
+OK   Moje ING 45 dni -> SLOW (nieużywana od 45 dni, a pracowała w tle)
+OK   Moje ING mocny dowód -> SLOW (przez ok. 300 min nie dawała telefonowi zasnąć poza czasem na ekranie)
+OK   Moje ING 60 dni -> SLEEP (nieużywana od 60 dni)
+OK   Auth 45 dni -> SLOW (nieużywana od 45 dni, a pracowała w tle)
+OK   Auth mocny dowód -> SLOW (przez ok. 300 min nie dawała telefonowi zasnąć poza czasem na ekranie)
+OK   Auth 60 dni -> SLEEP (nieużywana od 60 dni)
+OK   mObywatel 45 dni -> SLOW (nieużywana od 45 dni, a pracowała w tle)
+OK   mObywatel mocny dowód -> SLOW (przez ok. 300 min nie dawała telefonowi zasnąć poza czasem na ekranie)
+OK   mObywatel 60 dni -> SLEEP (nieużywana od 60 dni)
+OK   Zdrowie 45 dni -> SLOW (nieużywana od 45 dni, a pracowała w tle)
+OK   Zdrowie mocny dowód -> SLOW (przez ok. 300 min nie dawała telefonowi zasnąć poza czasem na ekranie)
+OK   Zdrowie 60 dni -> SLEEP (nieużywana od 60 dni)
+OK   Budzik 45 dni -> SLOW (nieużywana od 45 dni, a pracowała w tle)
+OK   Budzik mocny dowód -> SLOW (przez ok. 300 min nie dawała telefonowi zasnąć poza czasem na ekranie)
+OK   Budzik 60 dni -> SLEEP (nieużywana od 60 dni)
+OK   Tuya 45 dni -> SLOW (nieużywana od 45 dni, a pracowała w tle)
+OK   Tuya mocny dowód -> SLOW (przez ok. 300 min nie dawała telefonowi zasnąć poza czasem na ekranie)
+OK   Tuya 60 dni -> SLEEP (nieużywana od 60 dni)
+OK   Jakdojade 45 dni -> SLOW (nieużywana od 45 dni, a pracowała w tle)
+OK   Jakdojade mocny dowód -> SLOW (przez ok. 300 min nie dawała telefonowi zasnąć poza czasem na ekranie)
+OK   Jakdojade 60 dni -> SLEEP (nieużywana od 60 dni)
+OK   Bilety PKP 45 dni -> SLOW (nieużywana od 45 dni, a pracowała w tle)
+OK   Bilety PKP mocny dowód -> SLOW (przez ok. 300 min nie dawała telefonowi zasnąć poza czasem na ekranie)
+OK   Bilety PKP 60 dni -> SLEEP (nieużywana od 60 dni)
+OK   Spotify 45 dni -> SLOW (nieużywana od 45 dni, a pracowała w tle)
+OK   Spotify mocny dowód -> SLOW (przez ok. 300 min nie dawała telefonowi zasnąć poza czasem na ekranie)
+OK   Spotify 60 dni -> SLEEP (nieużywana od 60 dni)
+OK   Podróżnik 45 dni -> SLOW (nieużywana od 45 dni, a pracowała w tle)
+OK   Podróżnik mocny dowód -> SLOW (przez ok. 300 min nie dawała telefonowi zasnąć poza czasem na ekranie)
+OK   Podróżnik 60 dni -> SLEEP (nieużywana od 60 dni)
+OK   "ing" w środku słowa to nie bank -> SLEEP (nieużywana od 45 dni)
+OK   limit 40
+OK   najmocniejsze dowody pierwsze
+OK   wynik nie zależy od kolejności danych
+OK   dowód przed samym nieużywaniem, potem dłużej nieużywane
+OK   duplikat raz
+OK   null
+OK   pusta lista
+OK   null, pusta aplikacja, pusty pakiet
+OK   NaN w dowodach -> null
+OK   nieskończoność i ujemne -> null
+OK   NaN nie zasłania dobrego dowodu -> SLEEP (zajmowała procesor przez ok. 60 min poza czasem na ekranie)
+OK   brak nazwy -> pakiet
+OK   czas na baterii = 10.0 (ma być 10.0)
+OK   ekran = 120.0 (ma być 120.0)
+OK   uidy, bez ekranu i sieci [10123, 1010123, 1000]
+OK   mAh = 123.4 (ma być 123.4)
+OK   wakelocki w tle = 45.0 (ma być 45.0)
+OK   cpu = 30.0 (ma być 30.0)
+OK   na ekranie = 15.0 (ma być 15.0)
+OK   dane komorkowe = 5.0 (ma być 5.0)
+OK   gps = 9.0 (ma być 9.0)
+OK   drugi uzytkownik osobno = 7.5 (ma być 7.5)
+OK   drugi uzytkownik cpu = 1.0 (ma być 1.0)
+OK   awl ma pierwszenstwo = 42.0 (ma być 42.0)
+OK   przecinki w nazwie = 8.0 (ma być 8.0)
+OK   stary format bez bp = 3.0 (ma być 3.0)
+OK   CRLF = 30.0 (ma być 30.0)
+OK   suma wakelockow ucieta = 600.0 (ma być 600.0)
+OK   fg uciete = 600.0 (ma być 600.0)
+OK   cpu uciete = 6000.0 (ma być 6000.0)
+OK   absurdalne mAh pominiete = 0.0 (ma być 0.0)
+OK   nic z: 
+OK   nic z: 
+OK   nic z: null
+OK   nic z: Can't find service: batterystats
+OK   nic z: 9,0,l
+OK   nic z: 9,0,l,
+OK   nic z: 9,,l,wl,a
+OK   nic z: 9,5,l,pwi
+OK   nic z: 9,5,l,wl,p,p,p,p
+OK   nic z: 9,5,l,cpu,NaN,1
+OK   nic z: 9,5,l,cpu,-5,1
+OK   nic z: 9,99999999999,l,cpu,1,1
+OK   nic z: 9,5,l,cpu,1-2,1
+OK   nic z: 9,5,l,sr,-10000
+OK   nic z: 9,5,l,nt,0x1p3,1
+OK   uciety w kazdym miejscu, z obu stron
+OK   20000 uszkodzonych zrzutow
+OK   3 MB w 25 ms
+OK   3 MB w jednej linii w 12 ms
+WSZYSTKO OK
 To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.10.2/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
 Daemon will be stopped at the end of the build 
-> Task :app:preBuild UP-TO-DATE
 > Task :hog:preBuild UP-TO-DATE
+> Task :app:preBuild UP-TO-DATE
 > Task :hog:preDebugBuild UP-TO-DATE
 > Task :app:preReleaseBuild UP-TO-DATE
 > Task :hog:mergeDebugNativeDebugMetadata NO-SOURCE
@@ -94,26 +232,26 @@ Daemon will be stopped at the end of the build
 > Task :hog:checkDebugAarMetadata
 > Task :hog:mapDebugSourceSetPaths
 > Task :hog:generateDebugResources FROM-CACHE
-> Task :app:mergeReleaseJniLibFolders
 > Task :hog:mergeDebugResources FROM-CACHE
 > Task :hog:packageDebugResources FROM-CACHE
-> Task :app:mergeReleaseNativeLibs
 > Task :hog:parseDebugLocalResources FROM-CACHE
 > Task :hog:createDebugCompatibleScreenManifests
 > Task :hog:extractDeepLinksDebug FROM-CACHE
 > Task :hog:processDebugMainManifest FROM-CACHE
 > Task :hog:processDebugManifest FROM-CACHE
 > Task :hog:processDebugManifestForPackage FROM-CACHE
-> Task :app:checkReleaseDuplicateClasses
-> Task :app:javaPreCompileRelease FROM-CACHE
 > Task :hog:processDebugResources FROM-CACHE
+> Task :app:mergeReleaseJniLibFolders
+> Task :app:javaPreCompileRelease FROM-CACHE
+> Task :app:mergeReleaseNativeLibs
+> Task :app:checkReleaseDuplicateClasses
+> Task :app:checkReleaseAarMetadata
 > Task :app:generateReleaseResValues FROM-CACHE
 
 > Task :app:stripReleaseDebugSymbols
 Unable to strip the following libraries, packaging them as they are: libconscrypt_jni.so, libspake2.so.
 
 > Task :app:mapReleaseSourceSetPaths
-> Task :app:checkReleaseAarMetadata
 > Task :app:extractReleaseNativeSymbolTables FROM-CACHE
 > Task :app:mergeReleaseNativeDebugMetadata NO-SOURCE
 > Task :app:generateReleaseResources FROM-CACHE
@@ -122,10 +260,7 @@ Unable to strip the following libraries, packaging them as they are: libconscryp
 > Task :app:parseReleaseLocalResources FROM-CACHE
 > Task :app:createReleaseCompatibleScreenManifests
 > Task :app:extractDeepLinksRelease FROM-CACHE
-> Task :app:processReleaseMainManifest FROM-CACHE
-> Task :app:processReleaseManifest FROM-CACHE
-> Task :app:processReleaseManifestForPackage FROM-CACHE
-> Task :app:processReleaseResources FROM-CACHE
+> Task :app:processReleaseMainManifest
 > Task :hog:compileDebugJavaWithJavac FROM-CACHE
 > Task :hog:mergeDebugShaders
 > Task :hog:compileDebugShaders NO-SOURCE
@@ -138,19 +273,36 @@ Unable to strip the following libraries, packaging them as they are: libconscryp
 > Task :hog:mergeExtDexDebug FROM-CACHE
 > Task :hog:mergeLibDexDebug FROM-CACHE
 > Task :hog:dexBuilderDebug FROM-CACHE
+> Task :hog:mergeDebugJavaResource
 > Task :hog:mergeProjectDexDebug FROM-CACHE
 > Task :hog:mergeDebugJniLibFolders
 > Task :hog:mergeDebugNativeLibs NO-SOURCE
 > Task :hog:stripDebugDebugSymbols NO-SOURCE
-> Task :hog:mergeDebugJavaResource
+> Task :app:processReleaseManifest
+> Task :app:desugarReleaseFileDependencies FROM-CACHE
+> Task :app:mergeReleaseStartupProfile
+> Task :app:mergeExtDexRelease FROM-CACHE
+> Task :app:processReleaseManifestForPackage
+> Task :app:mergeReleaseArtProfile
+> Task :app:mergeReleaseShaders
+> Task :app:compileReleaseShaders NO-SOURCE
+> Task :app:generateReleaseAssets UP-TO-DATE
+> Task :app:mergeReleaseAssets
+> Task :app:compressReleaseAssets FROM-CACHE
+> Task :app:extractReleaseVersionControlInfo
+> Task :app:processReleaseJavaRes NO-SOURCE
+> Task :app:collectReleaseDependencies
+> Task :app:processReleaseResources
+> Task :app:sdkReleaseDependencyData
+> Task :app:mergeReleaseJavaResource
 > Task :hog:validateSigningDebug
 > Task :hog:writeDebugAppMetadata
 > Task :hog:writeDebugSigningConfigVersions
 > Task :hog:preGraBuild UP-TO-DATE
 > Task :hog:mergeGraNativeDebugMetadata NO-SOURCE
 > Task :hog:javaPreCompileGra FROM-CACHE
-> Task :hog:generateGraResValues FROM-CACHE
 > Task :hog:checkGraAarMetadata
+> Task :hog:generateGraResValues FROM-CACHE
 > Task :hog:mapGraSourceSetPaths
 > Task :hog:generateGraResources FROM-CACHE
 > Task :hog:mergeGraResources FROM-CACHE
@@ -167,6 +319,9 @@ Unable to strip the following libraries, packaging them as they are: libconscryp
 > Task :hog:compileGraShaders NO-SOURCE
 > Task :hog:generateGraAssets UP-TO-DATE
 > Task :hog:mergeGraAssets
+> Task :hog:packageDebug
+> Task :hog:createDebugApkListingFileRedirect
+> Task :hog:assembleDebug
 > Task :hog:compressGraAssets FROM-CACHE
 > Task :hog:checkGraDuplicateClasses
 > Task :hog:desugarGraFileDependencies FROM-CACHE
@@ -176,9 +331,6 @@ Unable to strip the following libraries, packaging them as they are: libconscryp
 > Task :hog:mergeLibDexGra FROM-CACHE
 > Task :hog:dexBuilderGra FROM-CACHE
 > Task :hog:mergeProjectDexGra FROM-CACHE
-> Task :hog:packageDebug
-> Task :hog:createDebugApkListingFileRedirect
-> Task :hog:assembleDebug
 > Task :hog:mergeGraJniLibFolders
 > Task :hog:mergeGraNativeLibs NO-SOURCE
 > Task :hog:stripGraDebugSymbols NO-SOURCE
@@ -194,31 +346,17 @@ Note: Some input files use or override a deprecated API.
 Note: Recompile with -Xlint:deprecation for details.
 
 > Task :app:dexBuilderRelease
-> Task :app:desugarReleaseFileDependencies FROM-CACHE
-> Task :app:mergeReleaseStartupProfile
-> Task :app:mergeExtDexRelease FROM-CACHE
-> Task :app:mergeReleaseArtProfile
 > Task :app:mergeReleaseGlobalSynthetics FROM-CACHE
-> Task :app:mergeReleaseShaders
-> Task :app:compileReleaseShaders NO-SOURCE
-> Task :app:generateReleaseAssets UP-TO-DATE
-> Task :app:mergeReleaseAssets
-> Task :app:compressReleaseAssets FROM-CACHE
-> Task :app:extractReleaseVersionControlInfo
-> Task :app:processReleaseJavaRes NO-SOURCE
-> Task :app:optimizeReleaseResources FROM-CACHE
-> Task :app:collectReleaseDependencies
-> Task :app:sdkReleaseDependencyData
 > Task :app:validateSigningRelease
 > Task :app:writeReleaseAppMetadata
 > Task :app:writeReleaseSigningConfigVersions
-> Task :app:mergeReleaseJavaResource
+> Task :app:optimizeReleaseResources
 > Task :app:mergeDexRelease
 > Task :app:compileReleaseArtProfile
 > Task :app:packageRelease
 > Task :app:createReleaseApkListingFileRedirect
 > Task :app:assembleRelease
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798426011719.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798427914273.json
 
-BUILD SUCCESSFUL in 17s
-103 actionable tasks: 50 executed, 53 from cache
+BUILD SUCCESSFUL in 23s
+103 actionable tasks: 55 executed, 48 from cache
