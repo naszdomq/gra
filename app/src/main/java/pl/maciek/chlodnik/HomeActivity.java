@@ -83,6 +83,7 @@ public class HomeActivity extends Activity {
         @Override public void run() {
             ui.postDelayed(this, 1000);
             if (!known && ++waited > 5) known = true; // wątek roboczy bywa zajęty, nie każemy czekać bez końca
+            Patch.renew(getApplicationContext());
             if (Link.ready != asked) loadNeeds(); // część zasad widać dopiero z pełnym dostępem
             update();
         }
@@ -272,6 +273,8 @@ public class HomeActivity extends Activity {
         temp.setTextColor(Ui.heat(t));
         temp.setContentDescription("Bateria ma " + Ui.deg(t));
         set(state, t >= Diagnoser.HOT ? "Bateria jest gorąca" : t >= Diagnoser.WARM ? "Bateria jest za ciepła" : "Temperatura baterii w normie");
+        double skin = BlackBox.skin();
+        if (skin >= 38 && t < Diagnoser.WARM) set(state, "Bateria w normie, obudowa ma " + Math.round(skin) + "°");
     }
 
     /** Wstecz w trakcie łączenia wraca na ekran główny, zamiast zamykać apkę. */

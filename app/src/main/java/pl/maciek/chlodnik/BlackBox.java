@@ -20,6 +20,7 @@ import java.util.Map;
 import java.util.function.Consumer;
 
 import pl.maciek.chlodnik.core.Detective;
+import pl.maciek.chlodnik.core.Dumps;
 import pl.maciek.chlodnik.core.Diagnoser;
 import pl.maciek.chlodnik.core.Health;
 
@@ -34,6 +35,13 @@ final class BlackBox {
     private static final List<Detective.Row> RECENT = new ArrayList<>();
 
     /** Ostatnie wpisy z tego uruchomienia, od najstarszego. Tylko wątek Link.WORK. */
+    /** Świeża temperatura obudowy albo NaN. */
+    static double skin() {
+        List<Detective.Row> l = recent();
+        Detective.Row r = l.isEmpty() ? null : l.get(l.size() - 1);
+        return r == null || System.currentTimeMillis() - r.t > 3 * 60_000L ? Double.NaN : r.skin;
+    }
+
     static List<Detective.Row> recent() { return new ArrayList<>(RECENT); }
 
     private static File file(Context c) { return new File(c.getFilesDir(), "zapis.csv"); }
@@ -63,6 +71,7 @@ final class BlackBox {
         lastBytes = bytes;
         lastT = now;
         if (Link.ready) cpu(c, r);
+        if (Link.ready) try { r.skin = Dumps.heat(Link.call(c, 8000, "dump", "thermalservice"), 3); } catch (Exception ignored) { }
         try (FileOutputStream o = new FileOutputStream(file(c), true)) {
             o.write((r.line() + "\n").getBytes(StandardCharsets.UTF_8));
         } catch (Exception ignored) { }

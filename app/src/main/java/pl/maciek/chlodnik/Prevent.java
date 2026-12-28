@@ -608,6 +608,7 @@ final class Prevent {
         if (screen) offSince = 0;
         else if (offSince == 0) offSince = now;
         else if (now - offSince > 120_000) Link.POOL.execute(() -> compile(c));
+        Patch.renew(c);
         Patch.later(c, e);
     }
 

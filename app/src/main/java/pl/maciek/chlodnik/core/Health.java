@@ -696,6 +696,45 @@ public final class Health {
             {"rules_on", "działające zasady", ""}, {"bad", "ocen ŹLE", ""}, {"warn", "ocen UWAGA", ""}};
 
     /** „poprzednio → teraz" dla głównych liczb. */
+    /** Co przybyło od poprzedniego raportu. Średnie od ładowania jeszcze długo pokazują stary problem, a tu widać, czy zniknął. */
+    public static String since(Map<String, String> old, Map<String, String> now) {
+        double h0 = val(old, "stats_h"), h1 = val(now, "stats_h"), h = h1 - h0;
+        // Mniej godzin albo więcej, niż minęło: statystyki zaczęły się od nowa.
+        if (!(h >= 0.2) || !(h <= (val(now, "t") - val(old, "t")) / 3600 + 0.3)) return "";
+        List<String> l = new ArrayList<>();
+        String a = old.getOrDefault("wake_pkg", ""), b = now.getOrDefault("wake_pkg", "");
+        double w = val(now, "wake_min_h") * h1 - val(old, "wake_min_h") * h0;
+        if (!b.isEmpty() && (a.isEmpty() || a.equals(b)) && !Double.isNaN(w)) l.add("blokada uśpienia " + b + ": +" + Math.max(0, Math.round(w)) + " min");
+        double off = val(now, "off_h") - val(old, "off_h"), pct = val(now, "off_pct") - val(old, "off_pct");
+        if (off >= 0.2 && pct >= 0) l.add("zgaszony ekran " + n(off) + " h, ubyło " + n(pct) + "%");
+        return l.isEmpty() ? "" : "Tylko od poprzedniego raportu (" + n(h) + " h na baterii): " + String.join("; ", l) + ".";
+    }
+
+    private static double val(Map<String, String> m, String k) {
+        try { return Double.parseDouble(m.getOrDefault(k, "")); } catch (NumberFormatException e) { return Double.NaN; }
+    }
+
+    /** Trzy najcieplejsze chwile obudowy, co najmniej 20 minut od siebie, i co wtedy pracowało. */
+    public static List<String> skin(List<Detective.Row> rows, long since, java.time.ZoneId zone) {
+        List<Detective.Row> l = new ArrayList<>(), top = new ArrayList<>();
+        for (Detective.Row r : rows) if (r.t >= since && r.skin > 0) l.add(r);
+        l.sort((a, b) -> Double.compare(b.skin, a.skin));
+        for (Detective.Row r : l) {
+            boolean near = false;
+            for (Detective.Row x : top) near |= Math.abs(x.t - r.t) < 20 * 60_000L;
+            if (!near && top.size() < 3) top.add(r);
+        }
+        List<String> out = new ArrayList<>();
+        for (Detective.Row r : top) {
+            List<String> c = new ArrayList<>();
+            r.cpu.entrySet().stream().sorted((a, b) -> Double.compare(b.getValue(), a.getValue())).limit(3).forEach(x -> c.add(x.getKey() + " " + Math.round(x.getValue()) + "%"));
+            out.add("* " + date(r.t, zone) + " obudowa " + n(r.skin) + "°, bateria " + n(r.temp) + "°" + (r.charging ? ", ładowanie" : "") + (r.screen ? "" : ", ekran zgaszony")
+                    + "; na ekranie: " + (r.app.isEmpty() ? "brak danych" : r.app) + (c.isEmpty() ? "" : "; procesor: " + String.join(", ", c)));
+        }
+        if (!out.isEmpty()) out.add(0, "Najcieplejsza obudowa:");
+        return out;
+    }
+
     public static List<String> compare(Map<String, String> old, Map<String, String> now) {
         List<String> out = new ArrayList<>();
         if (old.isEmpty()) return out;

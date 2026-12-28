@@ -252,7 +252,8 @@ public class SettingsActivity extends Activity {
         end.removeAllViews();
         boolean any = Patch.applied(this) || !Engine.prefs(this).getStringSet("restricted", new HashSet<>()).isEmpty();
         for (Prevent.Rule r : l) any |= r.ours;
-        if (any) end.addView(k.button("Cofnij wszystkie zmiany", false, v -> open(new Intent(this, HealActivity.class).putExtra("undo", true))));
+        if (Patch.applied(this)) end.addView(k.button("Ulecz jeszcze raz", false, v -> HomeActivity.connect(this, true)), k.gap(0));
+        if (any) end.addView(k.button("Cofnij wszystkie zmiany", false, v -> open(new Intent(this, HealActivity.class).putExtra("undo", true))), k.gap(12));
     }
 
     // --- drobiazgi ---

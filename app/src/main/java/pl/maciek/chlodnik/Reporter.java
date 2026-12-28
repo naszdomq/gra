@@ -208,7 +208,7 @@ final class Reporter {
         List<Detective.Row> rows = get("czarna skrzynka", 5, new ArrayList<>(), () -> BlackBox.rows(c));
 
         stage = "Składam raport";
-        Health.Section verdict = new Health.Section("OCENA", 0, 99), change = new Health.Section("ZMIANA: poprzednio → teraz", 1, 4),
+        Health.Section verdict = new Health.Section("OCENA", 0, 99), change = new Health.Section("ZMIANA: poprzednio → teraz", 1, 5),
                 cpu = new Health.Section("PROCESOR TERAZ", 4, 10), power = new Health.Section("ZUŻYCIE OD OSTATNIEGO NAŁADOWANIA", 6, 10),
                 heat = new Health.Section("NAGRZANIA 48 H", 3, 16), patch = new Health.Section("ŁATKA", 5, 19),
                 prevent = new Health.Section("ZAPOBIEGANIE", 2, 14), log = new Health.Section("BŁĘDY I DZIENNIK", 7, 8);
@@ -248,7 +248,8 @@ final class Reporter {
             if (!skip.isEmpty()) verdict.add("Pominięte świadomie przez użytkownika (nie proponować ponownie): " + String.join(", ", skip));
         });
         keys(now, bat, checks, r);
-        String was = old.get("t");
+        String was = old.get("t"), fresh = Health.since(old, data);
+        if (!fresh.isEmpty()) change.add(fresh);
         for (String s : Health.compare(old, data)) change.add(s);
         if (was != null && was.matches("\\d{1,11}")) change.lines.add(0, "Poprzedni raport: " + Health.date(Long.parseLong(was) * 1000, ZONE) + ", wersja " + old.get("app"));
         section(log, () -> diary(log));
@@ -429,6 +430,7 @@ final class Reporter {
         show.sort((a, b) -> Double.compare(b.peak, a.peak));
         show = new ArrayList<>(show.subList(0, Math.min(8, show.size())));
         show.sort((a, b) -> Long.compare(b.start, a.start));
+        for (String x : Health.skin(rows, since, ZONE)) s.add(x);
         s.add("Najwyższa temperatura baterii co 30 min. „+” ładowanie, „.” brak wpisu (zwykle telefon spał):");
         for (String x : Health.tempLines(rows, now, 48, ZONE)) s.add(x);
         s.add(eps.isEmpty() ? "Nie było chwili powyżej 38,5°." : "Chwil powyżej 38,5°: " + eps.size() + (eps.size() > show.size() ? ", pokazuję 8 najgorętszych" : "") + ", od najnowszej. Procesor i ekran liczone od 15 min przed progiem:");
@@ -606,6 +608,9 @@ final class Reporter {
         d.put("awake", Health.raw(in.awake * 100));
         d.put("onwatts", Health.raw(in.onWatts));
         d.put("wake_min_h", Health.raw(in.wake));
+        d.put("wake_pkg", in.wakeWho == null ? "" : in.wakeWho);
+        d.put("off_h", Health.raw(b.offHours));
+        d.put("off_pct", Health.raw(b.offPct));
         d.put("mobile", in.netKnown ? in.mobile ? "1" : "0" : "");
         d.put("net", in.net);
         d.put("signal", in.signal < 0 ? "" : "" + in.signal);

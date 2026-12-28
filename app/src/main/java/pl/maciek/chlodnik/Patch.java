@@ -54,6 +54,22 @@ final class Patch {
     static String stage() { return stage; }
     static int percent() { return percent; }
 
+    private static volatile long tried;
+
+    /** Nowa wersja apki umie więcej, więc raz powtarza leczenie, na które użytkownik już się zgodził. Lekkie, można wołać często. */
+    static void renew(Context c) {
+        if (running || !Link.ready || !applied(c) || RecordService.running) return;
+        long updated = 0;
+        try { updated = c.getPackageManager().getPackageInfo(c.getPackageName(), 0).lastUpdateTime; } catch (PackageManager.NameNotFoundException ignored) { }
+        if (tried == updated || p(c).getLong("renewed", 0) == updated) return;
+        tried = updated;
+        Result r = last(c);
+        p(c).edit().putLong("renewed", updated).apply();
+        if (r != null && r.time >= updated) return;
+        Engine.log(c, "Nowa wersja Chłodnika, powtarzam leczenie");
+        run(c);
+    }
+
     private static void at(String s, int n) { stage = s; percent = n; }
 
     private static String call(Context c, String... cmd) throws Exception { return Link.call(c, 60_000, cmd).trim(); }

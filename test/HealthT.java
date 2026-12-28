@@ -90,6 +90,15 @@ public class HealthT {
     var p1 = Detective.Row.parse(n1.line()); ok(p1.net.equals("5G z LTE") && p1.level == 64 && p1.cpu.size() == 1, "nowy wpis: " + n1.line());
     var p0 = Detective.Row.parse("1766900000;33.10;1.50;0.00;1001;3;16;com.a;com.b=12,"); ok(p0 != null && p0.net.isEmpty() && p0.level == -1 && p0.cpu.get("com.b") == 12, "stary wpis nadal czytelny");
 
+    var w0 = Map.of("t", "1798466038", "stats_h", "17.74", "wake_min_h", "33.35", "off_h", "12.6", "off_pct", "35");
+    var w1 = Map.of("t", "1798470189", "stats_h", "18.77", "wake_min_h", "31.51", "wake_pkg", "com.facebook.katana", "off_h", "12.8", "off_pct", "37");
+    ok(Health.since(w0, w1).contains("com.facebook.katana: +0 min") && Health.since(w0, w1).contains("ubyło 2%"), "od poprzedniego: " + Health.since(w0, w1));
+    ok(Health.since(w1, w0).isEmpty() && Health.since(new HashMap<>(), w1).isEmpty() && Health.since(w0, Map.of("t", "1798470189", "stats_h", "90")).isEmpty(), "od poprzedniego: brak podstaw");
+    var k1 = new Detective.Row(); k1.t = 1798470000000L; k1.temp = 32; k1.skin = 39.7; k1.screen = true; k1.app = "a.b"; k1.cpu.put("com.tt", 85.0);
+    var k2 = Detective.Row.parse(k1.line()); ok(k2.skin == 39.7 && Double.isNaN(Detective.Row.parse(k1.line().substring(0, k1.line().lastIndexOf(';'))).skin), "obudowa w zapisie " + k1.line());
+    var k3 = new Detective.Row(); k3.t = k1.t + 60_000; k3.temp = 32; k3.skin = 39.5;
+    ok(Health.skin(List.of(k3, k2), 0, java.time.ZoneId.of("Europe/Warsaw")).size() == 2 && Health.skin(List.of(k2), 0, java.time.ZoneId.of("Europe/Warsaw")).get(1).contains("com.tt 85%") && Health.skin(List.of(), 0, java.time.ZoneId.of("UTC")).isEmpty(), "najcieplejsza obudowa");
+
     // --- dziennik łatki ---
     var log = new StringBuilder("zla linia\n||\ncom.x|ODMOWA|telefon zostawił 10\n"); for (int n = 0; n < 60; n++) log.append("com.a" + n + "|SKIP|nieużywana od " + n + " dni\n");
     var w = Health.why(log.toString(), 25); ok(w.get(0).contains("61") && w.get(1).contains("60 x SKIP: nieużywana od N dni") && w.indexOf("Apki, które zużyły najwięcej, i co z nimi zrobiłem:") == 3 && w.get(4).contains("com.x | ODMOWA") && w.size() < 42, "powody łatki " + w.subList(0, 5));

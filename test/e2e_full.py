@@ -96,5 +96,13 @@ wait(lambda: adb_wifi() == '0', 30, 'wyłączenie debugowania'); print('moduł w
 time.sleep(15); assert module(), 'moduł zginął po wyłączeniu debugowania'
 home(); find('^Schłodź teraz$'); find('^Pilnuję telefonu$'); shot('11-samoczynny')
 assert 'dostep' not in prefs(), prefs()  # pominięcie dotyczyło tylko tamtej utraty dostępu
+
+# --- po aktualizacji Chłodnika dostęp i leczenie wracają same ---
+def marks(k): return prefs().count(k)
+n = marks('Łatka założona'); print(sh('install', '-r', 'app/build/outputs/apk/release/app-release.apk', check=True), flush=True); t0 = time.time()
+home(); wait(lambda: marks('powtarzam leczenie') >= 1, 180, 'samoczynny początek leczenia po aktualizacji')
+wait(lambda: marks('Łatka założona') > n, 120, 'koniec leczenia po aktualizacji'); print('leczenie po aktualizacji, sekund:', round(time.time() - t0), flush=True)
+home(); find('^(Schłodź teraz|Pokaż postęp)$'); time.sleep(70); assert marks('powtarzam leczenie') == 1, prefs()
+options(); find('^Ulecz jeszcze raz$', tries=25, scroll=True); shot('12-ustawienia')
 no_crash()
 print('TEST ZALICZONY')
