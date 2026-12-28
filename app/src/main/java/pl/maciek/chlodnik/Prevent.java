@@ -711,13 +711,14 @@ final class Prevent {
         Engine.Report r = Engine.quick(c);
         for (Map.Entry<String, Long> x : hits.entrySet()) {
             Diagnoser.App a = app(r, x.getKey());
-            if (a != null && a.foreground) continue; // gra na ekranie
+            if (x.getKey().equals(r.top)) continue; // gra na ekranie
             Runaway.Hit h = new Runaway.Hit();
             h.name = x.getKey();
             h.cpu = a == null ? 0 : a.cpu;
             h.minutes = x.getValue();
             String no = spare(c, h.name, need);
-            if (no == null && (a == null || !a.idle())) no = "robi coś dla Ciebie, nie ruszam";
+            // Brak w pomiarze znaczy, że nie zużywa procesora. „am kill" i tak nie rusza apek widocznych ani odtwarzających.
+            if (no == null && a != null && !a.idle()) no = "robi coś dla Ciebie, nie ruszam";
             if (no == null && kills(c, h.name, "cichy dźwięk: ") >= 6) no = "wraca mimo zatrzymania";
             if (no != null) {
                 TOLD.put(h.name, now);
