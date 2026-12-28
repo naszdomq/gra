@@ -1,4 +1,4 @@
-OK   pomiar petli 1 rdzen = 102.6%
+OK   pomiar petli 1 rdzen = 103.7%
 OK   winny w tle przed przegladarka
 OK   ciezka strona, bez auto
 OK   muzyki nie zamyka sam
@@ -227,8 +227,8 @@ OK   nic z: 9,5,l,nt,0x1p3,1
 OK   gra na wierzchu przy zgaszonym ekranie nie jest na ekranie = 308.0 (ma być 308.0)
 OK   uciety w kazdym miejscu, z obu stron
 OK   20000 uszkodzonych zrzutow
-OK   3 MB w 27 ms
-OK   3 MB w jednej linii w 18 ms
+OK   3 MB w 18 ms
+OK   3 MB w jednej linii w 14 ms
 WSZYSTKO OK
 OK   zgodne z wartością z emulatora: 50055
 OK   nazwy na bity
@@ -419,12 +419,12 @@ OK   blok danych: śmieci
 OK   porównanie [bateria teraz 33,1° → 28,4°; procesor poza ekranem 121% → brak, Nowe uwagi: radio:ZLE, Zniknęły uwagi: bgcpu:ZLE]
 OK   pierwszy raport i liczby surowe
 OK   4000 uszkodzonych zrzutów bez wyjątku
-OK   3 MB w 377 ms
+OK   3 MB w 438 ms
 WSZYSTKO OK
 To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.10.2/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
 Daemon will be stopped at the end of the build 
-> Task :app:preBuild UP-TO-DATE
 > Task :hog:preBuild UP-TO-DATE
+> Task :app:preBuild UP-TO-DATE
 > Task :hog:preDebugBuild UP-TO-DATE
 > Task :app:preReleaseBuild UP-TO-DATE
 > Task :hog:mergeDebugNativeDebugMetadata NO-SOURCE
@@ -440,18 +440,18 @@ Daemon will be stopped at the end of the build
 > Task :hog:parseDebugLocalResources FROM-CACHE
 > Task :hog:createDebugCompatibleScreenManifests
 > Task :hog:extractDeepLinksDebug FROM-CACHE
-> Task :hog:processDebugMainManifest FROM-CACHE
 > Task :app:javaPreCompileRelease FROM-CACHE
+> Task :hog:processDebugMainManifest FROM-CACHE
 > Task :hog:processDebugManifest FROM-CACHE
 > Task :hog:processDebugManifestForPackage FROM-CACHE
-> Task :hog:processDebugResources FROM-CACHE
 > Task :app:checkReleaseDuplicateClasses
+> Task :hog:processDebugResources FROM-CACHE
 > Task :app:generateReleaseResValues FROM-CACHE
-> Task :app:checkReleaseAarMetadata
 
 > Task :app:stripReleaseDebugSymbols
 Unable to strip the following libraries, packaging them as they are: libconscrypt_jni.so, libspake2.so.
 
+> Task :app:checkReleaseAarMetadata
 > Task :app:mapReleaseSourceSetPaths
 > Task :app:extractReleaseNativeSymbolTables FROM-CACHE
 > Task :app:mergeReleaseNativeDebugMetadata NO-SOURCE
@@ -476,37 +476,14 @@ Unable to strip the following libraries, packaging them as they are: libconscryp
 > Task :hog:desugarDebugFileDependencies FROM-CACHE
 > Task :hog:mergeExtDexDebug FROM-CACHE
 > Task :hog:mergeLibDexDebug FROM-CACHE
-> Task :app:compileReleaseJavaWithJavac FROM-CACHE
-> Task :hog:mergeDebugJavaResource
 > Task :hog:dexBuilderDebug FROM-CACHE
 > Task :hog:mergeProjectDexDebug FROM-CACHE
 > Task :hog:mergeDebugJniLibFolders
-> Task :app:dexBuilderRelease FROM-CACHE
 > Task :hog:mergeDebugNativeLibs NO-SOURCE
 > Task :hog:stripDebugDebugSymbols NO-SOURCE
-> Task :app:desugarReleaseFileDependencies FROM-CACHE
-> Task :app:mergeReleaseStartupProfile
-> Task :app:mergeExtDexRelease FROM-CACHE
-> Task :app:mergeDexRelease FROM-CACHE
-> Task :app:mergeReleaseArtProfile
-> Task :app:mergeReleaseGlobalSynthetics FROM-CACHE
-> Task :app:compileReleaseArtProfile FROM-CACHE
-> Task :app:mergeReleaseShaders
-> Task :app:compileReleaseShaders NO-SOURCE
-> Task :app:generateReleaseAssets UP-TO-DATE
-> Task :app:mergeReleaseAssets
-> Task :app:compressReleaseAssets FROM-CACHE
-> Task :app:extractReleaseVersionControlInfo
-> Task :app:processReleaseJavaRes NO-SOURCE
-> Task :app:optimizeReleaseResources FROM-CACHE
-> Task :app:collectReleaseDependencies
-> Task :app:sdkReleaseDependencyData
-> Task :app:mergeReleaseJavaResource
+> Task :hog:mergeDebugJavaResource
 > Task :hog:validateSigningDebug
-> Task :app:validateSigningRelease
 > Task :hog:writeDebugAppMetadata
-> Task :app:writeReleaseAppMetadata
-> Task :app:writeReleaseSigningConfigVersions
 > Task :hog:writeDebugSigningConfigVersions
 > Task :hog:preGraBuild UP-TO-DATE
 > Task :hog:mergeGraNativeDebugMetadata NO-SOURCE
@@ -529,18 +506,15 @@ Unable to strip the following libraries, packaging them as they are: libconscryp
 > Task :hog:compileGraShaders NO-SOURCE
 > Task :hog:generateGraAssets UP-TO-DATE
 > Task :hog:mergeGraAssets
-> Task :hog:packageDebug
-> Task :hog:createDebugApkListingFileRedirect
-> Task :hog:assembleDebug
 > Task :hog:compressGraAssets FROM-CACHE
-> Task :app:packageRelease
 > Task :hog:checkGraDuplicateClasses
-> Task :app:createReleaseApkListingFileRedirect
-> Task :app:assembleRelease
 > Task :hog:desugarGraFileDependencies FROM-CACHE
 > Task :hog:mergeExtDexGra FROM-CACHE
 > Task :hog:processGraJavaRes NO-SOURCE
+> Task :hog:packageDebug
 > Task :hog:mergeGraJavaResource
+> Task :hog:createDebugApkListingFileRedirect
+> Task :hog:assembleDebug
 > Task :hog:mergeLibDexGra FROM-CACHE
 > Task :hog:dexBuilderGra FROM-CACHE
 > Task :hog:mergeProjectDexGra FROM-CACHE
@@ -553,7 +527,37 @@ Unable to strip the following libraries, packaging them as they are: libconscryp
 > Task :hog:packageGra
 > Task :hog:createGraApkListingFileRedirect
 > Task :hog:assembleGra
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798467629603.json
 
-BUILD SUCCESSFUL in 14s
-103 actionable tasks: 46 executed, 57 from cache
+> Task :app:compileReleaseJavaWithJavac
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :app:dexBuilderRelease
+> Task :app:desugarReleaseFileDependencies FROM-CACHE
+> Task :app:mergeReleaseStartupProfile
+> Task :app:mergeExtDexRelease FROM-CACHE
+> Task :app:mergeReleaseArtProfile
+> Task :app:mergeReleaseGlobalSynthetics FROM-CACHE
+> Task :app:mergeReleaseShaders
+> Task :app:compileReleaseShaders NO-SOURCE
+> Task :app:generateReleaseAssets UP-TO-DATE
+> Task :app:mergeReleaseAssets
+> Task :app:compressReleaseAssets FROM-CACHE
+> Task :app:extractReleaseVersionControlInfo
+> Task :app:processReleaseJavaRes NO-SOURCE
+> Task :app:optimizeReleaseResources FROM-CACHE
+> Task :app:collectReleaseDependencies
+> Task :app:sdkReleaseDependencyData
+> Task :app:validateSigningRelease
+> Task :app:writeReleaseAppMetadata
+> Task :app:writeReleaseSigningConfigVersions
+> Task :app:mergeReleaseJavaResource
+> Task :app:mergeDexRelease
+> Task :app:compileReleaseArtProfile
+> Task :app:packageRelease
+> Task :app:createReleaseApkListingFileRedirect
+> Task :app:assembleRelease
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798468756731.json
+
+BUILD SUCCESSFUL in 27s
+103 actionable tasks: 50 executed, 53 from cache
