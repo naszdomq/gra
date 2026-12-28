@@ -14,10 +14,10 @@ stuknięto Wybierz apki
 stuknięto Grzałka testowa
 stuknięto ZAPISZ
 stuknięto Wyślij raport
-RAPORT CHŁODNIKA, wersja 8.1, format 2
+RAPORT CHŁODNIKA, wersja 8.2, format 2
 W środku: pomiary telefonu, nazwy pakietów apek i dziennik Chłodnika. Bez kont, nazw sieci, numerów, położenia i treści powiadomień.
 Dla Claude'a: „brak” znaczy, że nie zmierzono, a nie zero. Procent procesora: 100% = jeden rdzeń. Progi OCENY są przyjęte z doświadczenia, nie z danych producenta. Waty pochodzą z licznika baterii i przy dwóch ogniwach mogą być zaniżone.
-Data: 28.12 14:44 (pomiar 4 s)
+Data: 28.12 15:10 (pomiar 4 s)
 Telefon: Google sdk_gphone64_x86_64, Android 15, sdk_gphone64_x86_64-userdebug 15 AE3A.240806.043 12960925 dev-keys, poprawki zabezpieczeń 2024-09-05
 Od włączenia telefonu: 2 min. Od ostatniego wpisu z ładowaniem: brak w zapisie. Statystyki baterii obejmują: brak
 Pełny dostęp: nie, więc brakuje procesora, blokad i stanu apek
@@ -35,7 +35,7 @@ BRAK DANYCH | Pobór przy włączonym ekranie: nie zmierzono [min. 5 wpisów]
 BRAK DANYCH | Najdłuższa blokada uśpienia: nie zmierzono [uwaga 6, źle 20]
 BRAK DANYCH | Zapobieganie: działa 0, nie działa choć powinna 0, czeka na użytkownika 0, telefon nie obsługuje 1, do wyboru i wyłączone 4, czeka na warunki 2 [uwaga: coś nie działa albo czeka na użytkownika]
 OK | Temperatura baterii teraz: 25° [uwaga 38, źle 42]
-OK | Sieć: bez sieci [uwaga: zasięg 2/4 lub słaby przez 30% czasu; źle: 0-1/4]
+OK | Sieć: komórkowa (typ nieznany), zasięg 4/4 [uwaga: zasięg 2/4 lub słaby przez 30% czasu; źle: 0-1/4]
 OK | Ładowanie: nie ładuje się [uwaga: bezprzewodowe albo kabel przy 38°]
 OK | Zużycie baterii: cykle 10, pojemność brak, stan wg Androida: dobry [uwaga 1000 cykli lub 80%, źle 70%]
 OK | Ekran: 60 Hz, jasność 78% [sam fakt, nie oceniam]
@@ -72,8 +72,8 @@ Dziennik apki jest pusty.
 
 == DANE ==
 fmt=2
-app=8.1
-t=1798469065
+app=8.2
+t=1798470644
 android=15
 access=0
 bad=2
@@ -89,7 +89,10 @@ offdrain=
 awake=
 onwatts=
 wake_min_h=
-mobile=0
+wake_pkg=
+off_h=
+off_pct=
+mobile=1
 net=
 signal=4
 weak_pct=

@@ -1,4 +1,4 @@
-OK   pomiar petli 1 rdzen = 103.7%
+OK   pomiar petli 1 rdzen = 102.7%
 OK   winny w tle przed przegladarka
 OK   ciezka strona, bez auto
 OK   muzyki nie zamyka sam
@@ -227,8 +227,8 @@ OK   nic z: 9,5,l,nt,0x1p3,1
 OK   gra na wierzchu przy zgaszonym ekranie nie jest na ekranie = 308.0 (ma być 308.0)
 OK   uciety w kazdym miejscu, z obu stron
 OK   20000 uszkodzonych zrzutow
-OK   3 MB w 18 ms
-OK   3 MB w jednej linii w 14 ms
+OK   3 MB w 13 ms
+OK   3 MB w jednej linii w 13 ms
 WSZYSTKO OK
 OK   zgodne z wartością z emulatora: 50055
 OK   nazwy na bity
@@ -403,8 +403,12 @@ OK   linia: pusto
 OK   spadek z zapisu, bez skoków i braków = 1.0 (ma być 1.0)
 OK   godziny spadku = 2.0 (ma być 2.0)
 OK   spadek: brak danych
-OK   nowy wpis: 420;36.50;;0.00;1100;-1;-1;com.a;x y z=12,;5G z LTE;64
+OK   nowy wpis: 420;36.50;;0.00;1100;-1;-1;com.a;x y z=12,;5G z LTE;64;
 OK   stary wpis nadal czytelny
+OK   od poprzedniego: Tylko od poprzedniego raportu (1 h na baterii): blokada uśpienia com.facebook.katana: +0 min; zgaszony ekran 0,2 h, ubyło 2%.
+OK   od poprzedniego: brak podstaw
+OK   obudowa w zapisie 1798470000;32.00;;0.00;1000;-1;-1;a.b;com.tt=85,;;-1;39.70
+OK   najcieplejsza obudowa
 OK   powody łatki [Rozpatrzone apki: 61. Ile razy który powód:,   60 x SKIP: nieużywana od N dni,   1 x ODMOWA: telefon zostawił N, Apki, które zużyły najwięcej, i co z nimi zrobiłem:,   com.x | ODMOWA | telefon zostawił 10]
 OK   odmowy na początku [Rozpatrzone apki: 4. Ile razy który powód:,   1 x zwolniona: x,   1 x odmowa: y,   1 x chroniona: ,   1 x odmowa: z, Apki, które zużyły najwięcej, i co z nimi zrobiłem:,   a.b | zwolniona | x,   a.c | odmowa | y,   a.d | chroniona | ,   a.e | odmowa | z, Apki (pakiet | decyzja | powód), najpierw odmowy i zmiany:,   a.e | odmowa | z,   a.c | odmowa | y,   a.d | chroniona | ,   a.b | zwolniona | x]
 OK   powody: pusto
@@ -419,18 +423,18 @@ OK   blok danych: śmieci
 OK   porównanie [bateria teraz 33,1° → 28,4°; procesor poza ekranem 121% → brak, Nowe uwagi: radio:ZLE, Zniknęły uwagi: bgcpu:ZLE]
 OK   pierwszy raport i liczby surowe
 OK   4000 uszkodzonych zrzutów bez wyjątku
-OK   3 MB w 438 ms
+OK   3 MB w 281 ms
 WSZYSTKO OK
 To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.10.2/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
 Daemon will be stopped at the end of the build 
-> Task :hog:preBuild UP-TO-DATE
 > Task :app:preBuild UP-TO-DATE
-> Task :hog:preDebugBuild UP-TO-DATE
+> Task :hog:preBuild UP-TO-DATE
 > Task :app:preReleaseBuild UP-TO-DATE
+> Task :hog:preDebugBuild UP-TO-DATE
 > Task :hog:mergeDebugNativeDebugMetadata NO-SOURCE
 > Task :hog:javaPreCompileDebug FROM-CACHE
-> Task :hog:generateDebugResValues FROM-CACHE
 > Task :hog:checkDebugAarMetadata
+> Task :hog:generateDebugResValues FROM-CACHE
 > Task :hog:mapDebugSourceSetPaths
 > Task :hog:generateDebugResources FROM-CACHE
 > Task :hog:mergeDebugResources FROM-CACHE
@@ -440,12 +444,12 @@ Daemon will be stopped at the end of the build
 > Task :hog:parseDebugLocalResources FROM-CACHE
 > Task :hog:createDebugCompatibleScreenManifests
 > Task :hog:extractDeepLinksDebug FROM-CACHE
-> Task :app:javaPreCompileRelease FROM-CACHE
 > Task :hog:processDebugMainManifest FROM-CACHE
 > Task :hog:processDebugManifest FROM-CACHE
 > Task :hog:processDebugManifestForPackage FROM-CACHE
 > Task :app:checkReleaseDuplicateClasses
 > Task :hog:processDebugResources FROM-CACHE
+> Task :app:javaPreCompileRelease FROM-CACHE
 > Task :app:generateReleaseResValues FROM-CACHE
 
 > Task :app:stripReleaseDebugSymbols
@@ -461,10 +465,7 @@ Unable to strip the following libraries, packaging them as they are: libconscryp
 > Task :app:parseReleaseLocalResources FROM-CACHE
 > Task :app:createReleaseCompatibleScreenManifests
 > Task :app:extractDeepLinksRelease FROM-CACHE
-> Task :app:processReleaseMainManifest FROM-CACHE
-> Task :app:processReleaseManifest FROM-CACHE
-> Task :app:processReleaseManifestForPackage FROM-CACHE
-> Task :app:processReleaseResources FROM-CACHE
+> Task :app:processReleaseMainManifest
 > Task :hog:compileDebugJavaWithJavac FROM-CACHE
 > Task :hog:mergeDebugShaders
 > Task :hog:compileDebugShaders NO-SOURCE
@@ -478,18 +479,33 @@ Unable to strip the following libraries, packaging them as they are: libconscryp
 > Task :hog:mergeLibDexDebug FROM-CACHE
 > Task :hog:dexBuilderDebug FROM-CACHE
 > Task :hog:mergeProjectDexDebug FROM-CACHE
+> Task :app:processReleaseManifest
 > Task :hog:mergeDebugJniLibFolders
 > Task :hog:mergeDebugNativeLibs NO-SOURCE
+> Task :app:desugarReleaseFileDependencies FROM-CACHE
 > Task :hog:stripDebugDebugSymbols NO-SOURCE
+> Task :app:mergeReleaseStartupProfile
+> Task :app:processReleaseManifestForPackage
 > Task :hog:mergeDebugJavaResource
+> Task :app:mergeExtDexRelease FROM-CACHE
+> Task :app:mergeReleaseArtProfile
+> Task :app:mergeReleaseShaders
+> Task :app:compileReleaseShaders NO-SOURCE
+> Task :app:generateReleaseAssets UP-TO-DATE
+> Task :app:mergeReleaseAssets
+> Task :app:compressReleaseAssets FROM-CACHE
+> Task :app:extractReleaseVersionControlInfo
+> Task :app:processReleaseJavaRes NO-SOURCE
+> Task :app:processReleaseResources
+> Task :app:mergeReleaseJavaResource
 > Task :hog:validateSigningDebug
 > Task :hog:writeDebugAppMetadata
 > Task :hog:writeDebugSigningConfigVersions
 > Task :hog:preGraBuild UP-TO-DATE
 > Task :hog:mergeGraNativeDebugMetadata NO-SOURCE
 > Task :hog:javaPreCompileGra FROM-CACHE
-> Task :hog:generateGraResValues FROM-CACHE
 > Task :hog:checkGraAarMetadata
+> Task :hog:generateGraResValues FROM-CACHE
 > Task :hog:mapGraSourceSetPaths
 > Task :hog:generateGraResources FROM-CACHE
 > Task :hog:mergeGraResources FROM-CACHE
@@ -511,10 +527,7 @@ Unable to strip the following libraries, packaging them as they are: libconscryp
 > Task :hog:desugarGraFileDependencies FROM-CACHE
 > Task :hog:mergeExtDexGra FROM-CACHE
 > Task :hog:processGraJavaRes NO-SOURCE
-> Task :hog:packageDebug
 > Task :hog:mergeGraJavaResource
-> Task :hog:createDebugApkListingFileRedirect
-> Task :hog:assembleDebug
 > Task :hog:mergeLibDexGra FROM-CACHE
 > Task :hog:dexBuilderGra FROM-CACHE
 > Task :hog:mergeProjectDexGra FROM-CACHE
@@ -523,6 +536,9 @@ Unable to strip the following libraries, packaging them as they are: libconscryp
 > Task :hog:stripGraDebugSymbols NO-SOURCE
 > Task :hog:validateSigningGra
 > Task :hog:writeGraAppMetadata
+> Task :hog:packageDebug
+> Task :hog:createDebugApkListingFileRedirect
+> Task :hog:assembleDebug
 > Task :hog:writeGraSigningConfigVersions
 > Task :hog:packageGra
 > Task :hog:createGraApkListingFileRedirect
@@ -533,31 +549,19 @@ Note: Some input files use or override a deprecated API.
 Note: Recompile with -Xlint:deprecation for details.
 
 > Task :app:dexBuilderRelease
-> Task :app:desugarReleaseFileDependencies FROM-CACHE
-> Task :app:mergeReleaseStartupProfile
-> Task :app:mergeExtDexRelease FROM-CACHE
-> Task :app:mergeReleaseArtProfile
 > Task :app:mergeReleaseGlobalSynthetics FROM-CACHE
-> Task :app:mergeReleaseShaders
-> Task :app:compileReleaseShaders NO-SOURCE
-> Task :app:generateReleaseAssets UP-TO-DATE
-> Task :app:mergeReleaseAssets
-> Task :app:compressReleaseAssets FROM-CACHE
-> Task :app:extractReleaseVersionControlInfo
-> Task :app:processReleaseJavaRes NO-SOURCE
-> Task :app:optimizeReleaseResources FROM-CACHE
 > Task :app:collectReleaseDependencies
+> Task :app:optimizeReleaseResources
 > Task :app:sdkReleaseDependencyData
 > Task :app:validateSigningRelease
 > Task :app:writeReleaseAppMetadata
 > Task :app:writeReleaseSigningConfigVersions
-> Task :app:mergeReleaseJavaResource
 > Task :app:mergeDexRelease
 > Task :app:compileReleaseArtProfile
 > Task :app:packageRelease
 > Task :app:createReleaseApkListingFileRedirect
 > Task :app:assembleRelease
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798468756731.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798470379120.json
 
-BUILD SUCCESSFUL in 27s
-103 actionable tasks: 50 executed, 53 from cache
+BUILD SUCCESSFUL in 21s
+103 actionable tasks: 55 executed, 48 from cache
