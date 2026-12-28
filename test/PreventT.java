@@ -17,7 +17,15 @@ public class PreventT {
     return -1;
   }
 
-  public static void main(String[] x) {
+  /** Moduł sprawdza polecenie, zanim cokolwiek uruchomi, więc odmowę widać też na komputerze. */
+  static boolean refused(String... c) throws Exception {
+    var h = Daemon.class.getDeclaredMethod("handle", String[].class);
+    h.setAccessible(true);
+    try { h.invoke(null, (Object) c); return false; }
+    catch (java.lang.reflect.InvocationTargetException e) { return String.valueOf(e.getCause().getMessage()).matches("niedozwolone|zła (nazwa|wartość|karta)"); }
+  }
+
+  public static void main(String[] x) throws Exception {
     // --- typy sieci ---
     String play = "GPRS|EDGE|UMTS|HSDPA|HSUPA|HSPA|LTE|HSPA+|GSM|LTE_CA|NR";
     long m = NetTypes.parse(play + "\n"), w = NetTypes.withoutNr(m);
@@ -31,6 +39,12 @@ public class PreventT {
     ok(NetTypes.withoutNr(NetTypes.parse("NR")) == -1 && NetTypes.withoutNr(NetTypes.parse("LTE|NR")) == -1 && NetTypes.withoutNr(NetTypes.parse("GSM|UMTS|NR")) == -1 && NetTypes.withoutNr(-1) == -1, "bez LTE albo bez 2G i 3G nie ruszamy");
     ok(NetTypes.safeBits(NetTypes.bits(m)) && NetTypes.safeBits(NetTypes.bits(w)), "moduł przyjmuje starą i nową wartość");
     for (String b : new String[]{"", "0", "1000000000000", "10000000000000000000", "1".repeat(21), "12", "1;reboot", "-1"}) ok(!NetTypes.safeBits(b), "moduł odrzuca: " + b);
+
+    // --- lista poleceń modułu ---
+    for (String[] c : new String[][]{{"sh", "id"}, {"start", "a.b/.C"}, {"killall"}, {"dump", "window"}, {"dump", "battery; id"}, {"raport", "x"}, {"tw", "x", "on"},
+        {"kill", "a.b;id"}, {"stop", "-a"}, {"kill", "--user"}, {"compile", "a.b c.d"}, {"cisza", "1", "a.b", "$(id).x"}, {"patchread", "a"}, {"patchset", "a.b|id", "rare", "keep"}, {"gamereset", "`id`"},
+        {"siec", "czytaj", "4"}, {"siec", "czytaj", "0;id"}, {"siec", "ustaw", "0", "1000000000000"}, {"siec", "kasuj", "0", w + ""},
+        {"dns", "mode", "on"}, {"dns", "specifier", "a.b;id"}, {"dns", "specifier", "-x"}, {"dns", "specifier", ""}, {"dns", "adb_enabled", "1"}}) ok(refused(c), "moduł odmawia: " + String.join(" ", c));
 
     // --- ładowanie ---
     ok(run(new Charge(false), 0, 30, 32, 0.4, 20, true) == 5, "szybkie ładowanie i 0,4° na minutę: ostrzeżenie w 5. minucie, przy 34°");

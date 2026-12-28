@@ -81,13 +81,13 @@ final class Prevent {
 
     private static List<Rule> all() {
         return Arrays.asList(
-                new Rule("skany", "Koniec ukrytego skanowania", "Wi-Fi i Bluetooth przestają szukać sieci, gdy są wyłączone. Lokalizacja w budynkach może być mniej dokładna.", true),
-                new Rule("kompilacja", "Porządek po aktualizacji", "Po aktualizacji systemu przygotowuję najczęściej używane apki przy zgaszonym ekranie, żeby procesor nie robił tego, gdy ich używasz.", true),
-                new Rule("zryw", "Zatrzymywanie zrywów w tle", "Gdy apka poza ekranem przez kilka minut mocno zajmuje procesor, zatrzymuję ją, zanim telefon się zagrzeje.", true),
-                new Rule("ladowanie", "Ostrzeżenie przy ładowaniu", "Raz na ładowanie dam cichy znak, jeśli używanie telefonu na kablu ma go zagrzać powyżej 38°.", true),
-                new Rule("wydajnosc", "Tryb wysokiej wydajności", "Ten tryb każe procesorowi pracować szybciej, więc telefon mocniej się grzeje.", false),
-                new Rule("lte", "LTE zamiast 5G", "Modem przestaje szukać 5G i zostaje przy LTE, za to pobieranie może być wolniejsze.", false),
-                new Rule("dns", "Mniej reklam w przeglądarce", "Reklamy nie wczytują się, więc strony mniej obciążają telefon, ale firma AdGuard widzi nazwy stron i serwerów, z którymi łączy się telefon.", false));
+                new Rule("skany", "Koniec ukrytego skanowania", "Wyłączone Wi-Fi i Bluetooth nie szukają sieci, ale lokalizacja w budynkach może być mniej dokładna.", true),
+                new Rule("kompilacja", "Porządek po aktualizacji", "Po aktualizacji systemu przygotowuję apki przy zgaszonym ekranie, a nie wtedy, gdy ich używasz.", true),
+                new Rule("zryw", "Zatrzymywanie zrywów w tle", "Zatrzymuję apkę, która przez kilka minut mocno pracuje w tle.", true),
+                new Rule("ladowanie", "Ostrzeżenie przy ładowaniu", "Dam cichy znak, gdy używanie telefonu na kablu ma go zagrzać powyżej 38°.", true),
+                new Rule("wydajnosc", "Tryb wysokiej wydajności", "W tym trybie procesor pracuje szybciej i mocniej się grzeje.", false),
+                new Rule("lte", "LTE zamiast 5G", "Modem nie szuka 5G, ale pobieranie może być wolniejsze.", false),
+                new Rule("dns", "Mniej reklam w przeglądarce", "Większość reklam się nie wczyta, ale firma AdGuard widzi, z jakimi stronami łączy się telefon.", false));
     }
 
     private static Rule rule(String id) {
@@ -110,6 +110,7 @@ final class Prevent {
                 r.detail = "Nie udało się teraz odczytać stanu.";
             }
         }
+        if (dnsSuspect(c, net(c))) Link.POOL.execute(() -> dnsCheck(c)); // ktoś otwiera apkę, bo nie ma internetu
         return l;
     }
 
@@ -172,7 +173,8 @@ final class Prevent {
                     if (!refused) r.refusal = cut(raw);
                     r.detail = "Telefon nie pozwala mi tego zmienić. Możesz to zrobić w ustawieniach sieci.";
                 } else if (r.state == State.ON && !r.ours) r.detail = "5G było już wyłączone.";
-                else if (r.state == State.OFF && r.ours) r.detail = "5G zostało włączone ponownie.";
+                else if (r.state == State.OFF && r.ours) r.detail = Integer.parseInt(j.split("\\|")[1]) == SubscriptionManager.getDefaultDataSubscriptionId()
+                        ? "5G zostało włączone ponownie." : "Działa na drugiej karcie SIM, a internet idzie teraz przez tę.";
                 return;
             }
             default: { // dns
@@ -183,6 +185,8 @@ final class Prevent {
                 else if (set && name != null) { r.state = State.UNSUPPORTED; r.detail = "Masz już ustawiony inny prywatny DNS (" + name + "), więc go nie ruszam."; }
                 else if (refused) { r.state = State.UNSUPPORTED; r.detail = "Telefon nie przyjął tej zmiany."; }
                 else if (!ready && !Link.canSwitch(c)) r.detail = need;
+                else if (p(c).contains("dns_sam")) r.detail = "Wyłączyłem to sam, bo serwer przestał odpowiadać i nie działał internet.";
+                if (r.state == State.ON && r.ours && !watch) r.detail = "Włącz pilnowanie w tle. Wtedy wyłączę to sam, gdy serwer przestanie odpowiadać.";
             }
         }
     }
@@ -245,6 +249,7 @@ final class Prevent {
 
     static synchronized boolean apply(Context c, String id) {
         busy = true;
+        p(c).edit().remove("nie_" + id).commit();
         try {
             boolean ok;
             switch (id) {
@@ -271,6 +276,7 @@ final class Prevent {
 
     static synchronized boolean undo(Context c, String id) {
         busy = true;
+        p(c).edit().putBoolean("nie_" + id, true).commit(); // ponowne leczenie nie włączy tego wbrew użytkownikowi
         try {
             switch (id) {
                 case "skany":
@@ -293,7 +299,8 @@ final class Prevent {
         List<String> out = new ArrayList<>();
         for (Rule r : all()) if (r.auto) {
             // Własne przełączniki użytkownika zostają, jak je ustawił.
-            boolean off = r.id.equals("ladowanie") && !p(c).getBoolean("ladowanie", true) || r.id.equals("zryw") && !Engine.prefs(c).getBoolean("autofix", true);
+            boolean off = r.id.equals("ladowanie") && !p(c).getBoolean("ladowanie", true) || r.id.equals("zryw") && !Engine.prefs(c).getBoolean("autofix", true)
+                    || p(c).getBoolean("nie_" + r.id, false);
             if (!off && apply(c, r.id)) try {
                 state(c, r, Link.ready);
                 if (r.state == State.ON) out.add(r.title);
@@ -307,16 +314,19 @@ final class Prevent {
         List<String> bad = new ArrayList<>();
         // Przełączniki "zryw" i "ladowanie" nie zmieniają telefonu, więc zostają.
         for (String id : new String[]{"skany", "lte", "dns"}) if (!undo(c, id)) bad.add(rule(id).title);
-        p(c).edit().putBoolean("komp_off", true).commit();
+        // Cofnięcie wszystkiego to nie odmowa pojedynczej zasady, więc nowe leczenie zaczyna od zera.
+        p(c).edit().putBoolean("komp_off", true).remove("nie_skany").remove("nie_kompilacja").commit();
         failed = bad;
         return bad.isEmpty();
     }
 
     /** Po śmierci apki w połowie próby: niesprawdzonej zmiany nie zostawiamy. */
     static void resume(Context c) {
-        if (busy) return;
-        if (trying(c, "lte")) undo(c, "lte");
-        if (trying(c, "dns")) undo(c, "dns");
+        if (busy || !trying(c, "lte") && !trying(c, "dns")) return;
+        synchronized (Prevent.class) { // próba mogła ruszyć przed chwilą i właśnie się udać, więc pytamy jeszcze raz
+            if (trying(c, "lte")) undo(c, "lte");
+            if (trying(c, "dns")) undo(c, "dns");
+        }
     }
 
     private static boolean trying(Context c, String id) { return p(c).getString(id, "").startsWith("próba|"); }
@@ -432,8 +442,9 @@ final class Prevent {
 
     // --- prywatny DNS: zapis "próba|" lub "jest|" + stary tryb|stara nazwa ---
 
+    /** "?" = telefon nie pozwala odczytać. To nie to samo co brak wpisu. */
     private static String get(Context c, String key) {
-        try { return Settings.Global.getString(c.getContentResolver(), key); } catch (SecurityException e) { return null; }
+        try { return Settings.Global.getString(c.getContentResolver(), key); } catch (SecurityException e) { return "?"; }
     }
 
     /** Własną zgodą, a gdy jej brak, przez moduł. Dzięki temu cofnięcie działa też bez pełnego dostępu. */
@@ -448,6 +459,7 @@ final class Prevent {
 
     private static boolean dnsOn(Context c) throws Exception {
         String mode = get(c, MODE), name = get(c, NAME);
+        if ("?".equals(mode) || "?".equals(name)) return refuse(c, "dns", "nie da się odczytać ustawienia"); // nie umiałbym tego potem cofnąć
         if ("hostname".equals(mode)) return DNS.equals(name) || fail(c, "dns", "Masz już ustawiony inny prywatny DNS, więc go nie ruszam.");
         if (!Link.canSwitch(c) && !Link.ping(c)) return fail(c, "dns", "Najpierw włącz pełny dostęp.");
         NetworkCapabilities n = net(c);
@@ -463,7 +475,7 @@ final class Prevent {
             boolean back = dnsOff(c);
             return fail(c, "dns", back ? "Strony nie otwierały się przez ten serwer, więc przywróciłem poprzednie ustawienie." : "Internet może nie działać. Wyłącz prywatny DNS w ustawieniach sieci.");
         }
-        p(c).edit().putString("dns", "jest" + j).commit();
+        p(c).edit().putString("dns", "jest" + j).remove("dns_sam").commit();
         Engine.log(c, "Włączyłem prywatny DNS, który blokuje reklamy");
         return true;
     }
@@ -471,8 +483,7 @@ final class Prevent {
     /** Do 10 sekund. Rzadko odwiedzane adresy, żeby odpowiedź nie przyszła z pamięci telefonu. */
     private static boolean resolves(Context c) throws InterruptedException {
         ConnectivityManager cm = c.getSystemService(ConnectivityManager.class);
-        List<String> hosts = new ArrayList<>(Arrays.asList("example.org", "iana.org", "ietf.org", "kernel.org", "gnu.org", "debian.org", "w3.org", "python.org"));
-        Collections.shuffle(hosts);
+        List<String> hosts = hosts();
         long end = SystemClock.elapsedRealtime() + 10_000;
         for (int i = 0; SystemClock.elapsedRealtime() < end; Thread.sleep(500)) {
             Network n = cm.getActiveNetwork();
@@ -482,6 +493,78 @@ final class Prevent {
             if (within(end - SystemClock.elapsedRealtime(), () -> n.getAllByName(host).length > 0)) return true;
         }
         return false;
+    }
+
+    private static List<String> hosts() {
+        List<String> l = new ArrayList<>(Arrays.asList("example.org", "iana.org", "ietf.org", "kernel.org", "gnu.org", "debian.org", "w3.org", "python.org"));
+        Collections.shuffle(l);
+        return l;
+    }
+
+    /** Nasz DNS jest włączony, a Android nie potwierdza internetu. Samo porównanie, można wołać z głównego wątku. */
+    static boolean dnsSuspect(Context c, NetworkCapabilities n) {
+        return n != null && p(c).getString("dns", "").startsWith("jest|") && n.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
+                && !n.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED) && !n.hasCapability(NetworkCapabilities.NET_CAPABILITY_CAPTIVE_PORTAL);
+    }
+
+    /** Internet działa: ostrzeżenie znika, a następna awaria może ostrzec od nowa. */
+    static void dnsFine(Context c) {
+        if (!p(c).contains("dns_znak")) return;
+        p(c).edit().remove("dns_znak").apply();
+        c.getSystemService(NotificationManager.class).cancel(22);
+    }
+
+    private static final AtomicBoolean CHECKING = new AtomicBoolean();
+
+    /**
+     * Gdy połączenie po samym adresie działa, a nazwy stron nie, winny jest serwer naszego DNS, więc go wyłączamy.
+     * Do pół minuty, wątek roboczy. Zwraca true, gdy trzeba sprawdzić jeszcze raz później.
+     */
+    static boolean dnsCheck(Context c) {
+        if (!CHECKING.compareAndSet(false, true)) return true;
+        try {
+            Network n = c.getSystemService(ConnectivityManager.class).getActiveNetwork();
+            if (n == null || !dnsSuspect(c, net(c)) || !DNS.equals(get(c, NAME)) || !"hostname".equals(get(c, MODE))) return false;
+            boolean link = false;
+            for (String ip : new String[]{"1.1.1.1", "8.8.8.8"}) link = link || within(5000, () -> {
+                try (Socket s = n.getSocketFactory().createSocket()) {
+                    s.connect(new InetSocketAddress(ip, 443), 4000);
+                    return true;
+                }
+            });
+            if (!link) return true; // nie działa cała sieć, więc to nie nasza sprawa
+            for (String host : hosts().subList(0, 2)) if (within(8000, () -> n.getAllByName(host).length > 0)) return true;
+            if (!dnsSuspect(c, net(c))) return false; // wróciło w trakcie sprawdzania
+            synchronized (Prevent.class) {
+                if (!p(c).getString("dns", "").startsWith("jest|")) return false;
+                if (undo(c, "dns")) {
+                    p(c).edit().putBoolean("dns_sam", true).commit();
+                    Engine.log(c, "Wyłączyłem blokowanie reklam, bo jego serwer przestał odpowiadać i nie działał internet");
+                    dnsNote(c, "Wyłączyłem blokowanie reklam", "Jego serwer przestał odpowiadać i przez to nie działał internet. Możesz je włączyć ponownie w ustawieniach Chłodnika.", new Intent(c, SettingsActivity.class));
+                    return false;
+                }
+            }
+            if (p(c).getBoolean("dns_znak", false)) return true; // jedno powiadomienie na awarię
+            p(c).edit().putBoolean("dns_znak", true).commit();
+            dnsNote(c, "Internet nie działa przez blokowanie reklam", "Serwer nie odpowiada, a telefon nie pozwala mi tego wyłączyć. Stuknij, znajdź „Prywatny DNS” i wybierz opcję automatyczną.",
+                    new Intent(Settings.ACTION_WIRELESS_SETTINGS));
+            return true;
+        } catch (InterruptedException e) {
+            return true;
+        } catch (RuntimeException e) {
+            android.util.Log.w("Chlodnik", "sprawdzanie DNS: " + e);
+            return true;
+        } finally {
+            CHECKING.set(false);
+        }
+    }
+
+    private static void dnsNote(Context c, String title, String text, Intent open) {
+        NotificationManager nm = c.getSystemService(NotificationManager.class);
+        nm.createNotificationChannel(new NotificationChannel("siec", "Kłopot z internetem", NotificationManager.IMPORTANCE_DEFAULT));
+        nm.notify(22, new Notification.Builder(c, "siec").setSmallIcon(R.drawable.ic_stat).setGroup("siec").setAutoCancel(true)
+                .setContentTitle(title).setContentText(text).setStyle(new Notification.BigTextStyle().bigText(text))
+                .setContentIntent(PendingIntent.getActivity(c, 22, open, PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT)).build());
     }
 
     private static boolean dnsOff(Context c) {

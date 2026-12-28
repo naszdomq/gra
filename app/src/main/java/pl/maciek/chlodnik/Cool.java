@@ -84,7 +84,7 @@ final class Cool {
             } catch (Exception ignored) { }
             if (!Tweaks.active(c, "skany") && Tweaks.on(c, "skany")) s.add("Wyłączyłem szukanie Wi-Fi i Bluetooth w tle");
             if (!game) try {
-                Restore.p(c).edit().putBoolean("idle", true).commit();
+                Restore.p(c).edit().putBoolean("idle", true).putInt("boot", Tweaks.boots(c)).commit();
                 if (Link.call(c, 15_000, "idle", "1").toLowerCase().contains("forced")) s.add("Uśpiłem pracę apek w tle");
                 else Restore.idle(c);
             } catch (Exception ignored) { }

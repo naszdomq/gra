@@ -100,7 +100,10 @@ final class Tweaks {
                 if (!call(c, silence("0", old)).contains("disabled")) return false;
             } else call(c, "tw", id, "off", old);
             // Telefon mógł odrzucić zapis: wtedy pamiętamy stary stan i próbujemy później.
-            if (id.equals("skany") && old.contains("1") && call(c, "tw", id, "check").equals("1")) return false;
+            if (id.equals("skany")) {
+                String[] o = old.split(","), n = call(c, "tw", id, "read").split(",");
+                for (int i = 0; i < n.length; i++) if (n[i].equals("0") && (i >= o.length || !o[i].equals("0"))) return false;
+            }
             p(c).edit().remove("t_" + id).commit();
             return true;
         } catch (Exception e) {
@@ -129,7 +132,8 @@ final class Tweaks {
     }
 
     private static final String[] TALK = {"com.whatsapp", "org.telegram", "org.thoughtcrime", "com.facebook.orca", "com.discord", "com.viber",
-            "com.microsoft.teams", "com.skype", "com.google.android.apps.messaging", "com.google.android.apps.tachyon", "com.google.android.dialer", "com.snapchat"};
+            "com.microsoft.teams", "com.skype", "com.google.android.apps.messaging", "com.google.android.apps.tachyon", "com.google.android.dialer", "com.snapchat",
+            "ch.threema", "org.thunderdog.challegram", "im.vector", "com.Slack", "com.google.android.apps.dynamite"};
 
     /** Poczta, muzyka, zdrowie i bezpieczeństwo. */
     private static final String[] NIGHT = {"com.google.android.gm", "com.microsoft.office.outlook", "ch.protonmail", "com.samsung.android.email", "me.bluemail",
@@ -209,7 +213,7 @@ final class Tweaks {
     }
 
     private static boolean shared(PackageManager pm, int uid) {
-        String[] s = pm.getPackagesForUid(uid);
+        String[] s = Engine.packages(pm, uid);
         return s == null || s.length > 1;
     }
 

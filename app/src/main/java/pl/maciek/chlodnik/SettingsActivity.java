@@ -28,7 +28,7 @@ import java.util.TreeSet;
 public class SettingsActivity extends Activity {
     private final Handler ui = new Handler(Looper.getMainLooper());
     private Ui k;
-    private LinearLayout guard, rules, end;
+    private LinearLayout access, guard, rules, end;
     private TextView kept;
     private boolean busy;
 
@@ -39,9 +39,13 @@ public class SettingsActivity extends Activity {
         LinearLayout page = k.column();
         page.setPadding(k.dp(24), k.dp(20), k.dp(24), k.dp(32));
         page.addView(k.header(this, "Ustawienia"));
+        access = k.column();
+        page.addView(access);
         guard = k.column();
         page.addView(guard, k.gap(12));
         rules = k.column();
+        rules.addView(k.heading("Zapobieganie"), k.gap(32));
+        rules.addView(k.text("Sprawdzam…", 17, Ui.DIM, false), k.gap(4));
         page.addView(rules);
         page.addView(k.heading("Apki, których nie ruszać"), k.gap(32));
         kept = k.text("", 17, Ui.DIM, false);
@@ -56,6 +60,7 @@ public class SettingsActivity extends Activity {
     @Override
     protected void onStart() {
         super.onStart();
+        showAccess();
         showGuard();
         showKept();
         load();
@@ -69,6 +74,16 @@ public class SettingsActivity extends Activity {
         }
     }
 
+    private void showAccess() {
+        access.removeAllViews();
+        if (Link.ready) return;
+        LinearLayout c = k.card(0);
+        c.addView(k.text("Pełny dostęp jest wyłączony", 18, Ui.TEXT, true));
+        c.addView(k.text("Bez niego nie widzę, które apki grzeją, i nie zmienię szarych opcji.", 16, Ui.DIM, false), k.gap(2));
+        c.addView(k.button("Włącz pełny dostęp", false, v -> HomeActivity.connect(this, false)), k.gap(12));
+        access.addView(c, k.gap(16));
+    }
+
     // --- pilnowanie ---
 
     private void showGuard() {
@@ -76,6 +91,7 @@ public class SettingsActivity extends Activity {
         boolean on = Engine.prefs(this).getBoolean("watch", false);
         guard.addView(k.toggle("Pilnuj telefonu w tle", "Zapisuję temperaturę i szukam tego, co grzeje.", on, now -> {
             set("watch", now);
+            HomeActivity.skip(this, "straznik", !now); // to wybór użytkownika, więc ekran główny o tym nie przypomina
             if (now) watch(); else if (!Cool.active(this)) stopService(new Intent(this, WatchService.class)); // przy chłodzeniu usługa sama się zamknie
             load(); // część zasad działa tylko z pilnowaniem w tle
             for (int i = 1; i < guard.getChildCount(); i++) Ui.enable(guard.getChildAt(i), now); // bez przebudowy, żeby TalkBack nie zgubił miejsca
@@ -120,6 +136,7 @@ public class SettingsActivity extends Activity {
             List<Prevent.Rule> all = l;
             ui.post(() -> {
                 if (isDestroyed() || busy) return;
+                showAccess();
                 showRules(all);
                 showEnd(all);
             });
@@ -129,7 +146,8 @@ public class SettingsActivity extends Activity {
     private void showRules(List<Prevent.Rule> all) {
         rules.removeAllViews();
         List<Prevent.Rule> l = new ArrayList<>(all);
-        l.removeIf(r -> r.id.equals("zryw")); // to samo co przełącznik „Sam zamykaj winne apki” wyżej
+        // „zryw” to przełącznik „Sam zamykaj winne apki” wyżej. Reszta: nie ma tu nic do zrobienia.
+        l.removeIf(r -> r.id.equals("zryw") || r.id.equals("wydajnosc") && r.state != Prevent.State.NEEDS_USER || r.state == Prevent.State.UNSUPPORTED && r.open == null);
         if (l.isEmpty()) return;
         rules.addView(k.heading("Zapobieganie"), k.gap(32));
         for (int i = 0; i < l.size(); i++) {
@@ -138,14 +156,19 @@ public class SettingsActivity extends Activity {
             // Dobry stan, którego nie ustawił Chłodnik i nie umie zmienić: tylko informacja.
             boolean fine = r.state == Prevent.State.ON && !r.ours && r.open != null;
             if (!fine && (r.state == Prevent.State.ON || r.state == Prevent.State.OFF)) {
-                rules.addView(k.toggle(r.title, join(r.why, r.detail), r.state == Prevent.State.ON, on -> flip(r, on)));
+                // Zadanie czekające na zgaszony ekran jest włączone, tylko jeszcze nie zrobione.
+                boolean yes = r.state == Prevent.State.ON || r.id.equals("kompilacja") && Prevent.compiling(this);
+                boolean locked = !Link.ready && r.detail.startsWith("Do zmiany potrzebny"); // o dostępie mówi już karta na górze
+                Switch w = k.toggle(r.title, locked ? r.why : join(r.why, r.detail), yes, on -> flip(r, on));
+                Ui.enable(w, !locked);
+                rules.addView(w);
                 continue;
             }
             boolean user = r.state == Prevent.State.NEEDS_USER;
             LinearLayout row = k.column();
             row.setPadding(0, k.dp(14), 0, k.dp(14));
             row.addView(k.text(r.title, 18, user || fine ? Ui.TEXT : Ui.DIM, false));
-            row.addView(k.text(user ? join(r.why, r.detail) : !r.detail.isEmpty() ? r.detail : fine ? r.why : "Ten telefon tego nie przyjmuje.", 15, fine ? Ui.COLD : Ui.DIM, false));
+            row.addView(k.text(user ? join(r.why, r.detail) : !r.detail.isEmpty() ? r.detail : fine ? r.why : "Ten telefon na to nie pozwala.", 16, fine ? Ui.COLD : Ui.DIM, false));
             if (!fine && r.open != null) {
                 Button b = k.button("Otwórz", false, v -> open(r.open));
                 b.setContentDescription("Otwórz: " + r.title);

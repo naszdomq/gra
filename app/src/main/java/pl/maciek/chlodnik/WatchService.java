@@ -19,7 +19,9 @@ import android.os.IBinder;
 import android.os.PowerManager;
 import android.os.SystemClock;
 
+import java.util.HashSet;
 import java.util.Locale;
+import java.util.Set;
 
 import pl.maciek.chlodnik.core.Diagnoser;
 
@@ -29,7 +31,10 @@ public class WatchService extends Service {
     private long lastCheck = -GAP;
     private boolean busy;
     private int shown = Integer.MIN_VALUE;
-    private String alerted = "";
+    /** Przyczyny zgłoszone od ostatniego ostygnięcia i czas ostatniego powiadomienia. */
+    private final Set<String> alerted = new HashSet<>();
+    private long alertT;
+    private boolean dead;
     private final android.os.Handler ui = new android.os.Handler(android.os.Looper.getMainLooper());
 
     /** started: było już polecenie; starting: chłodzenie właśnie się zaczyna i usługa nie może zniknąć. */
@@ -61,6 +66,33 @@ public class WatchService extends Service {
     private final ConnectivityManager.NetworkCallback wifi = new ConnectivityManager.NetworkCallback() {
         @Override public void onLinkPropertiesChanged(Network n, LinkProperties l) {
             if (!Link.ready) Link.auto(WatchService.this, () -> Link.WORK.execute(() -> Prevent.resume(WatchService.this)));
+        }
+    };
+
+    /** Nasz prywatny DNS działa na cały telefon. Gdy jego serwer zamilknie, nie ma internetu, więc pilnujemy tego bez odpytywania. */
+    private boolean dnsWait;
+    private final Runnable dns = () -> Link.POOL.execute(() -> {
+        boolean again = Prevent.dnsCheck(this);
+        ui.post(() -> { if (again && dnsWait && !dead) dnsLater(5 * 60_000L); });
+    });
+
+    private void dnsLater(long ms) {
+        ui.removeCallbacks(dns);
+        ui.postDelayed(dns, ms);
+    }
+
+    private final ConnectivityManager.NetworkCallback online = new ConnectivityManager.NetworkCallback() {
+        @Override public void onCapabilitiesChanged(Network n, NetworkCapabilities k) {
+            boolean bad = Prevent.dnsSuspect(WatchService.this, k);
+            if (!bad) {
+                ui.removeCallbacks(dns);
+                Prevent.dnsFine(WatchService.this);
+            } else if (!dnsWait) dnsLater(120_000);
+            dnsWait = bad;
+        }
+        @Override public void onLost(Network n) {
+            ui.removeCallbacks(dns);
+            dnsWait = false;
         }
     };
 
@@ -110,6 +142,7 @@ public class WatchService extends Service {
         } catch (IllegalStateException e) {
             stopSelf(); // system nie pozwolił wrócić z tła
         }
+        Restore.upgrade(this); // system potrafi wznowić usługę przed odbiornikiem aktualizacji
         getSystemService(PowerManager.class).addThermalStatusListener(getMainExecutor(), thermal);
         Link.refresh(this, () -> shown = Integer.MIN_VALUE);
         Link.WORK.execute(() -> Prevent.resume(this)); // gdyby apka zginęła w połowie zmiany
@@ -118,6 +151,7 @@ public class WatchService extends Service {
         // Po restarcie telefonu moduł wraca sam, gdy tylko pojawi się znajome Wi-Fi.
         getSystemService(ConnectivityManager.class).registerNetworkCallback(
                 new NetworkRequest.Builder().addTransportType(NetworkCapabilities.TRANSPORT_WIFI).build(), wifi);
+        getSystemService(ConnectivityManager.class).registerDefaultNetworkCallback(online, ui);
     }
 
     @Override
@@ -150,7 +184,11 @@ public class WatchService extends Service {
     private void onTemp(double t) {
         ui.post(tick);
         if (Engine.prefs(this).getBoolean("watch", false)) Link.WORK.execute(() -> {
-            if (BlackBox.record(this)) ui.post(this::soon);
+            try {
+                if (BlackBox.record(this)) ui.post(this::soon);
+            } catch (RuntimeException e) { // zapis nie może zabić strażnika
+                android.util.Log.w("Chlodnik", "czarna skrzynka: " + e);
+            }
             Prevent.watch(this);
         });
         if (Math.round(t) != shown) {
@@ -161,7 +199,10 @@ public class WatchService extends Service {
         }
         boolean hot = t >= Diagnoser.WARM || getSystemService(PowerManager.class).getCurrentThermalStatus() >= PowerManager.THERMAL_STATUS_MODERATE;
         if (!hot) {
-            alerted = "";
+            if (t < Diagnoser.WARM - 1.5) { // wahania wokół progu to nadal to samo grzanie
+                alerted.clear();
+                alertT = 0;
+            }
             return;
         }
         long now = SystemClock.elapsedRealtime();
@@ -182,8 +223,11 @@ public class WatchService extends Service {
                 text += r.causes.get(0).why;
                 if (r.causes.get(0).fix == Diagnoser.Fix.STOP) stop = r.causes.get(0).pkg;
             } else return;
-            if (title.equals(alerted)) return; // jedna przyczyna = jedno powiadomienie
-            alerted = title;
+            long at = SystemClock.elapsedRealtime();
+            // Jedna przyczyna = jedno powiadomienie, a różne przyczyny nie dzwonią na zmianę co 3 minuty.
+            if (alerted.contains(title) || alertT > 0 && at - alertT < 15 * 60_000L) return;
+            alerted.add(title);
+            alertT = at;
             if (r.note.isEmpty()) Engine.log(this, String.format(new Locale("pl"), "%.1f°: %s", r.env.temp, title));
             getSystemService(NotificationManager.class).notify(2, note("alert", title, text, stop));
         });
@@ -219,10 +263,12 @@ public class WatchService extends Service {
 
     @Override
     public void onDestroy() {
+        dead = true;
         ui.removeCallbacksAndMessages(null);
         unregisterReceiver(battery);
         unregisterReceiver(screen);
         getSystemService(ConnectivityManager.class).unregisterNetworkCallback(wifi);
+        getSystemService(ConnectivityManager.class).unregisterNetworkCallback(online);
         getSystemService(PowerManager.class).removeThermalStatusListener(thermal);
     }
 

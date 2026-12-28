@@ -68,7 +68,7 @@ final class Usage {
             s.close();
         } catch (Exception ignored) { }
         net.entrySet().stream().filter(x -> x.getKey() >= 10000).sorted((a, b) -> Long.compare(b.getValue(), a.getValue())).limit(4).forEach(x -> {
-            String[] p = c.getPackageManager().getPackagesForUid(x.getKey());
+            String[] p = Engine.packages(c.getPackageManager(), x.getKey());
             if (p != null && x.getValue() >= 20 << 20) out.add(Engine.label(c, p[0]) + ": " + (x.getValue() >> 20) + " MB przez LTE w tle");
         });
         return out;

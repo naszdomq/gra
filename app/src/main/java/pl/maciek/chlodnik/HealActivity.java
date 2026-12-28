@@ -24,6 +24,8 @@ import java.util.Locale;
  */
 public class HealActivity extends Activity {
     private static final int POLL = 300, GRACE = 2000, SLOW = 60_000, FOLD = 6;
+    /** Czas wyniku sprzed ostatniego leczenia, dopóki nowy nie został pokazany. */
+    private static final String WAIT = "czeka_wynik";
     private static final int WORK = 1, RESULT = 2, BROKEN = 3, UNDOING = 4, UNDONE = 5;
 
     // Cofanie też przeżywa zamknięcie ekranu. Pola statyczne nie trzymają aktywności.
@@ -58,7 +60,8 @@ public class HealActivity extends Activity {
             undone = -1;
             askUndo();
         } else if (b == null) {
-            if (!getIntent().getBooleanExtra("undo", false)) start(); // przy trwającym cofaniu tylko pokazuję postęp
+            if (getIntent().getBooleanExtra("show", false)) before = Engine.prefs(this).getLong(WAIT, -1); // tylko postęp albo gotowy wynik
+            else if (!getIntent().getBooleanExtra("undo", false)) start(); // przy trwającym cofaniu tylko pokazuję postęp
         } else {
             before = b.getLong("before", -1);
             doneOpen = b.getBoolean("done");
@@ -105,7 +108,15 @@ public class HealActivity extends Activity {
         idle = 0;
         shown = 0;
         doneOpen = leftOpen = false;
+        Engine.prefs(this).edit().putLong(WAIT, before).apply();
         if (!Patch.running()) Patch.run(getApplicationContext());
+    }
+
+    /** Leczenie się skończyło, a nikt jeszcze nie widział wyniku. */
+    static boolean waiting(Context c) {
+        if (Patch.running() || !Engine.prefs(c).contains(WAIT)) return false;
+        Patch.Result r = Patch.last(c);
+        return r != null && r.time != Engine.prefs(c).getLong(WAIT, -1);
     }
 
     private void poll() {
@@ -203,20 +214,22 @@ public class HealActivity extends Activity {
     private void resultView(Patch.Result r) {
         boolean failed = r.error != null && !r.error.isEmpty();
         int done = size(r.done), left = size(r.left);
+        Engine.prefs(this).edit().remove(WAIT).apply();
         clear(RESULT, failed ? "Nie dokończyłem" : "Gotowe");
 
         root.addView(k.text(failed ? r.error : r.headline != null && !r.headline.isEmpty() ? r.headline : headline(r, done, left), 20, failed ? Ui.WARM : done > 0 ? Ui.COLD : Ui.TEXT, true), k.gap(8));
         if (failed) {
-            root.addView(k.text(done > 0 ? "Zmiany z listy poniżej już działają." : "Nic nie zmieniłem w telefonie.", 17, Ui.DIM, false), k.gap(6));
+            root.addView(k.text(done > 0 ? "Zmiany z listy poniżej już działają." : "Żadnej apki teraz nie ograniczyłem.", 17, Ui.DIM, false), k.gap(6));
             if (Link.ready) root.addView(k.button("Spróbuj jeszcze raz", true, v -> again()), k.gap(16));
-            else root.addView(k.button("Wróć i włącz dostęp", true, v -> finish()), k.gap(16)); // ponawianie bez dostępu nic nie da
+            else root.addView(k.button("Włącz pełny dostęp", true, v -> HomeActivity.connect(this, true)), k.gap(16)); // ponawianie bez dostępu nic nie da
         }
         for (String x : r.info) root.addView(k.text(x, 17, Ui.DIM, false), k.gap(8));
-        if (known(r.cpuBefore) && known(r.cpuAfter)) cpu(r);
+        // Gdy niczego nie ograniczyłem, porównanie udawałoby mój wynik.
+        if (r.limited > 0 && known(r.cpuBefore) && known(r.cpuAfter)) cpu(r);
         if (done > 0 && r.wattsSure && known(r.wattsBefore) && known(r.wattsAfter)) watts(r);
         if (done > 0) section("Co zmieniłem", r.done, true);
         if (left > 0) section("Czego nie mogę zmienić sam", r.left, false);
-        if (!failed) root.addView(k.button("Gotowe", true, v -> finish()), k.gap(28));
+        if (!failed) root.addView(k.button("Zamknij", true, v -> finish()), k.gap(28));
     }
 
     static String headline(Patch.Result r, int done, int left) {
@@ -230,10 +243,9 @@ public class HealActivity extends Activity {
 
     private void cpu(Patch.Result r) {
         LinearLayout c = part("Praca procesora w tle");
-        // Gdy niczego nie ograniczyłem, spadek nie jest zasługą łatki.
-        boolean less = r.limited > 0 && lower(r.cpuBefore, r.cpuAfter), more = lower(r.cpuAfter, r.cpuBefore);
+        boolean less = lower(r.cpuBefore, r.cpuAfter), more = lower(r.cpuAfter, r.cpuBefore);
         pair(c, Math.round(r.cpuBefore) + "%", Math.round(r.cpuAfter) + "%", less);
-        c.addView(k.text((less || r.limited == 0 && lower(r.cpuBefore, r.cpuAfter) ? "" : more ? "Teraz jest wyższa. Tuż po zmianach telefon może jeszcze kończyć stare zadania. " : "Nie widać wyraźnej różnicy. ")
+        c.addView(k.text((less ? "" : more ? "Teraz jest wyższa. Tuż po zmianach telefon może jeszcze kończyć stare zadania. " : "Nie widać wyraźnej różnicy. ")
                 + "100% to jeden rdzeń zajęty bez przerwy.", 16, Ui.DIM, false), k.gap(6));
     }
 
@@ -351,10 +363,10 @@ public class HealActivity extends Activity {
             return;
         }
         long time = undone;
-        if (!Prevent.failed.isEmpty()) root.addView(k.text("Nie wróciło: " + String.join(", ", Prevent.failed) + ".", 18, Ui.WARM, false), k.gap(8));
+        if (!Prevent.failed.isEmpty()) root.addView(k.text("Nie cofnęło się: " + String.join(", ", Prevent.failed) + ".", 18, Ui.WARM, false), k.gap(8));
         root.addView(k.text(Link.ready ? "Spróbuj jeszcze raz. Jeśli to nie pomoże, włącz na chwilę w Opcjach programisty „Wyłącz monitorowanie uprawnień”."
-                : "Pełny dostęp jest wyłączony. Włącz go na ekranie głównym i cofnij jeszcze raz.", 18, Ui.DIM, false), k.gap(8));
-        root.addView(Link.ready ? k.button("Cofnij jeszcze raz", true, v -> undo(time)) : k.button("Zamknij", true, v -> finish()), k.gap(20));
+                : "Pełny dostęp jest wyłączony. Włącz go, a potem cofnij jeszcze raz.", 18, Ui.DIM, false), k.gap(8));
+        root.addView(Link.ready ? k.button("Cofnij jeszcze raz", true, v -> undo(time)) : k.button("Włącz pełny dostęp", true, v -> HomeActivity.connect(this, false)), k.gap(20));
     }
 
     // ---- drobiazgi ----

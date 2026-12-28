@@ -121,7 +121,7 @@ final class BlackBox {
             pm.getApplicationInfo(base, 0);
             return base;
         } catch (PackageManager.NameNotFoundException ignored) { }
-        String[] p = uid % 100000 >= 10000 ? pm.getPackagesForUid(uid) : null;
+        String[] p = uid % 100000 >= 10000 ? Engine.packages(pm, uid) : null;
         return p != null && p.length == 1 ? p[0] : base.substring(base.lastIndexOf('/') + 1).replace('.', '-');
     }
 

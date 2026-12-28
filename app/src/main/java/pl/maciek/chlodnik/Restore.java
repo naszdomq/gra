@@ -21,9 +21,9 @@ final class Restore {
     }
 
     /** Raz po aktualizacji z wersji 7: znikają opcje bez ekranu, a ich zmiany cofnie all(). */
-    static synchronized void upgrade(Context c) {
+    static void upgrade(Context c) {
         SharedPreferences s = Engine.prefs(c);
-        if (s.getInt("schema", 0) >= 8) return;
+        if (s.getInt("schema", 0) >= 8) return; // bez blokady: woła to główny wątek, a all() potrafi trwać długo
         SharedPreferences.Editor e = s.edit().putInt("schema", 8);
         for (String k : new String[]{"dim", "strong", "game", "test", "shield_game", "was_shield_game", "shield_sleep", "sleep_after_s", "vpn_no", "keep_ukryty", "keep_dane"}) e.remove(k);
         if (!Patch.applied(c)) e.remove("keep_skany");

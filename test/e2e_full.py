@@ -10,9 +10,9 @@ begin('full-'); ready()
 pair(); home(); heal(); shot('5-gotowe')
 
 # --- ekran główny po leczeniu ---
-home(); find('^Schłodź teraz$', tries=15); find('^(Wszystko pilnuję|Co jest nie tak)$', tries=15); shot('6-glowny')
+home(); find('^Schłodź teraz$', tries=15); find('^Pilnuję telefonu$', tries=15); shot('6-glowny')
 t = texts(); print('ekran główny:', t, flush=True)
-assert 'Pełny dostęp jest wyłączony' not in t and 'Leczenie trzeba powtórzyć' not in t and 'Nie pilnuję telefonu w tle' not in t, t
+assert 'Co jest nie tak' not in t and 'Pomiń' not in t, t
 assert 'name="watch" value="true"' in prefs(), prefs()
 
 # --- raport z pełnym dostępem ---
@@ -60,11 +60,14 @@ sh('shell', 'am', 'force-stop', P); home()
 find('^Pełny dostęp jest wyłączony$', tries=20); find('^Schłodź teraz$'); shot('10-bez-dostepu')
 tap('^Włącz$'); find('^Połącz się z Wi-Fi$'); shot('10b-kreator')
 back(); find('^Schłodź teraz$')
+tap('^Pomiń$'); find('^Pełny dostęp włączysz w Ustawieniach'); assert 'Co jest nie tak' not in texts(), texts(); shot('10c-pominiete')
+options(); tap('^Włącz pełny dostęp$'); find('^Połącz się z Wi-Fi$'); back(); find('^Schłodź teraz$')
 
 # --- powrót bez udziału człowieka, gdy tylko wróci znane Wi-Fi ---
 sh('shell', 'svc', 'wifi', 'enable'); wait(module, 150, 'samoczynny powrót modułu')
 wait(lambda: adb_wifi() == '0', 30, 'wyłączenie debugowania'); print('moduł wrócił sam', flush=True)
 time.sleep(15); assert module(), 'moduł zginął po wyłączeniu debugowania'
-home(); find('^Schłodź teraz$'); time.sleep(3); assert 'Pełny dostęp jest wyłączony' not in texts(), texts(); shot('11-samoczynny')
+home(); find('^Schłodź teraz$'); find('^Pilnuję telefonu$'); shot('11-samoczynny')
+assert 'dostep' not in prefs(), prefs()  # pominięcie dotyczyło tylko tamtej utraty dostępu
 no_crash()
 print('TEST ZALICZONY')

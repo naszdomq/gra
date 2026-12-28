@@ -132,7 +132,7 @@ public final class PatchPlan {
     // nieznany czas na ekranie nie przekreśla pewnej liczby dni bez użycia
     if (act == null && !a.system && !screenKnown && unused >= 7) act = unused >= 30 ? Action.SLEEP : Action.SLOW;
     if (act == null) return null;
-    if (act == Action.SLEEP && unused < 60 && careful(a.pkg, a.label)) act = Action.SLOW;
+    if (act == Action.SLEEP && careful(a.pkg, a.label)) act = Action.SLOW; // bank albo budzik leży miesiącami i nadal jest potrzebny
 
     Hit h = new Hit();
     h.score = any ? score : 0; h.unused = unused;

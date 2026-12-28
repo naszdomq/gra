@@ -119,7 +119,7 @@ public class PairService extends Service {
                 Link.startModule(this);
             } catch (Throwable e) {
                 android.util.Log.e("Chlodnik", "start modułu", e);
-                err = "Sparowano, ale pełny dostęp nie ruszył. Otwórz Chłodnika i naciśnij „Uruchom”.";
+                err = "Sparowano, ale pełny dostęp nie ruszył. Otwórz Chłodnika i włącz go jeszcze raz.";
             }
             String msg = err;
             boolean ok = joined;

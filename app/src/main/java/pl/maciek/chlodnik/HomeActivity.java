@@ -30,7 +30,9 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 import pl.maciek.chlodnik.core.Diagnoser;
 
@@ -44,12 +46,14 @@ public class HomeActivity extends Activity {
     private static long pairAt;
     /** Raport gotowy, ale jeszcze nie skopiowany: czeka, aż ekran będzie widoczny. */
     private static Reporter.Result fresh, latest;
+    /** Życzenie z innego ekranu: 1 = włącz pełny dostęp, 2 = włącz i ulecz. Nie w intencji, bo ten ekran mogą otworzyć inne apki. */
+    private static int wish;
 
     /** Sprawa, którą może załatwić tylko użytkownik. */
     private static final class Todo {
-        final String text, button;
+        final String id, text, why, button;
         final Runnable go;
-        Todo(String t, String b, Runnable g) { text = t; button = b; go = g; }
+        Todo(String i, String t, String w, String b, Runnable g) { id = i; text = t; why = w; button = b; go = g; }
     }
 
     private final Handler ui = new Handler(Looper.getMainLooper());
@@ -61,8 +65,8 @@ public class HomeActivity extends Activity {
     private String todoShown;
     private List<Prevent.Rule> needs = new ArrayList<>();
     private double degrees;
-    /** go = użytkownik prosił o pełny dostęp, więc uruchamiam go bez kolejnego stukania. */
-    private boolean wizard, repair, known, resumed, go, copied;
+    /** go = użytkownik prosił o pełny dostęp, więc uruchamiam go bez kolejnego stukania; heal = potem leczę. */
+    private boolean wizard, repair, known, resumed, go, heal, copied, made, loud = true;
     private int waited;
     /** Stan dostępu przy ostatnim pytaniu o zasady. */
     private boolean asked;
@@ -95,7 +99,9 @@ public class HomeActivity extends Activity {
         if (b != null) {
             wizard = b.getBoolean("wizard");
             repair = b.getBoolean("repair");
+            heal = b.getBoolean("heal");
             copied = b.getBoolean("copied");
+            made = b.getBoolean("made");
         } else if ((getIntent().getFlags() & Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY) == 0) fromNote(getIntent());
         LinearLayout page = k.column();
         page.setPadding(k.dp(24), k.dp(28), k.dp(24), k.dp(12));
@@ -159,15 +165,30 @@ public class HomeActivity extends Activity {
 
         LinearLayout links = new LinearLayout(this);
         links.setBaselineAligned(false);
-        links.addView(link("Co grzało", v -> open(new Intent(this, HeatActivity.class))), new LinearLayout.LayoutParams(0, -2, 1));
-        links.addView(link("Ustawienia", v -> open(new Intent(this, SettingsActivity.class))), new LinearLayout.LayoutParams(0, -2, 1));
+        boolean side = getResources().getConfiguration().fontScale <= 1.3f; // większa czcionka łamałaby słowa w połowie
+        if (!side) links.setOrientation(LinearLayout.VERTICAL);
+        links.addView(link("Co grzało", v -> open(new Intent(this, HeatActivity.class))), side ? new LinearLayout.LayoutParams(0, -2, 1) : k.gap(0));
+        links.addView(link("Ustawienia", v -> open(new Intent(this, SettingsActivity.class))), side ? new LinearLayout.LayoutParams(0, -2, 1) : k.gap(0));
         page.addView(links, k.gap(12));
         ScrollView scroll = k.page(page);
         setContentView(scroll);
     }
 
     /** Powiadomienie „Połączone” obiecuje, że stuknięcie zacznie leczenie. */
-    private void fromNote(Intent i) { if (i.getBooleanExtra("heal", false)) wizard = true; }
+    private void fromNote(Intent i) { if (i.getBooleanExtra("heal", false)) wizard = heal = true; }
+
+    /** Wraca na ten ekran i od razu włącza pełny dostęp. */
+    static void connect(Activity a, boolean heal) {
+        wish = heal ? 2 : 1;
+        a.startActivity(new Intent(a, HomeActivity.class).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP));
+    }
+
+    private void access(boolean thenHeal) {
+        wizard = go = true;
+        heal = thenHeal;
+        startError = "";
+        if (!Link.paired(this)) askNotes();
+    }
 
     @Override
     protected void onNewIntent(Intent i) {
@@ -188,7 +209,9 @@ public class HomeActivity extends Activity {
         super.onSaveInstanceState(b);
         b.putBoolean("wizard", wizard);
         b.putBoolean("repair", repair);
+        b.putBoolean("heal", heal);
         b.putBoolean("copied", copied);
+        b.putBoolean("made", made);
     }
 
     @Override
@@ -202,9 +225,14 @@ public class HomeActivity extends Activity {
             WatchService.start(this);
         } catch (RuntimeException ignored) { }
         if (!cooling && !RecordService.running && Restore.pending(this)) Link.WORK.execute(() -> { if (!Cool.active(app)) Restore.all(app); });
-        if (copied) { // napis o skopiowaniu nie może wisieć po godzinach, gdy w schowku jest już co innego
+        if (made) { // napis o skopiowaniu nie może wisieć po godzinach, gdy w schowku jest już co innego
             Reporter.Result r = latest != null ? latest : Reporter.last(this);
-            copied = r != null && System.currentTimeMillis() - r.time < 30 * 60_000L;
+            made = r != null && System.currentTimeMillis() - r.time < 30 * 60_000L;
+            copied &= made;
+        }
+        if (wish > 0) {
+            access(wish == 2);
+            wish = 0;
         }
         waited = 0;
         known = Link.ready;
@@ -254,7 +282,7 @@ public class HomeActivity extends Activity {
             super.onBackPressed();
             return;
         }
-        wizard = repair = go = false;
+        wizard = repair = go = heal = false;
         startError = "";
         update();
     }
@@ -283,16 +311,17 @@ public class HomeActivity extends Activity {
             pairAt = 0;
         }
         int s = now(note);
-        if (go && resumed && !Link.ready && s == START) {
+        if (go && resumed && !Link.ready && s == START && (startError.isEmpty() || Link.canSwitch(this) || debugOn())) {
             go = false;
             start();
             return;
         }
         if (wizard && Link.ready && resumed) {
             getSystemService(NotificationManager.class).cancel(4); // „Połączone” już nieaktualne
-            wizard = go = false; // tylko raz: powrót z naprawy nie może otworzyć jej ponownie
-            if (s == HEAL) open(new Intent(this, HealActivity.class));
-        }
+            boolean now = heal;
+            wizard = go = heal = false; // tylko raz: powrót z naprawy nie może otworzyć jej ponownie
+            if (now) open(new Intent(this, HealActivity.class));
+        } else if (resumed && HealActivity.waiting(this)) open(new Intent(this, HealActivity.class).putExtra("show", true)); // skończyło się, gdy ekran był zamknięty
         draw(s, note);
         todo(s);
         drawReport();
@@ -301,11 +330,13 @@ public class HomeActivity extends Activity {
     private void draw(int s, String note) {
         if ((s == HEAL || s == DONE) && Patch.running()) { // ktoś wyszedł z ekranu leczenia, a praca trwa
             show("", "Leczę telefon", Patch.stage(), true);
-            button("Pokaż postęp", v -> open(new Intent(this, HealActivity.class)));
+            button("Pokaż postęp", v -> open(new Intent(this, HealActivity.class).putExtra("show", true)));
+            loud(true);
             side(null, null);
             again.setVisibility(View.GONE);
             return;
         }
+        loud(s != DONE || hot());
         boolean paired = Link.paired(this) && !repair, cooling = Cool.active(this), patched = Patch.applied(this);
         String of = paired ? "Krok 1 z 2" : "Krok 1 z 3";
         switch (s) {
@@ -314,20 +345,23 @@ public class HomeActivity extends Activity {
                 button(null, null);
                 break;
             case INTRO:
-                show("", "Telefon się grzeje?", "Znajdę apki, które grzeją w tle, i je uspokoję.\nIch powiadomienia mogą się spóźniać.\nNadam sobie dostęp do użycia i pracy w tle.\nWszystko cofniesz jednym przyciskiem.\n\nNajpierw łączymy się raz, w 3 krokach.", false);
+                show("", "Telefon się grzeje?", "Poszukam apek, które grzeją w tle, i je uspokoję.\nIch powiadomienia mogą się spóźniać.\nNadam sobie zgodę na pracę w tle i podgląd czasu użycia apek.\nWszystko cofniesz jednym przyciskiem.\n\nNajpierw trzeba się połączyć, w 3 krokach.", false);
                 button("Ulecz telefon", v -> {
-                    wizard = true;
+                    wizard = heal = true;
                     askNotes();
                     update();
                 });
                 break;
             case WIFI:
-                show(of, "Połącz się z Wi-Fi", "Wystarczy hotspot z innego telefonu na 2 minuty. Internet nie jest potrzebny, a potem wracasz na LTE.", false);
+                show(of, "Połącz się z Wi-Fi", "Bez Wi-Fi Android nie pozwala włączyć pełnego dostępu. Wystarczy hotspot z innego telefonu na 2 minuty, nawet bez internetu. Potem wrócisz na LTE.", false);
                 button("Otwórz Wi-Fi", v -> open(new Intent(Settings.Panel.ACTION_WIFI), new Intent(Settings.ACTION_WIFI_SETTINGS)));
                 break;
             case DEV:
                 show(paired ? "" : "Krok 2 z 3", "Włącz opcje programisty", "Wejdź w „Wersja” i stuknij 7 razy w „Numer kompilacji”. Telefon może poprosić o PIN. Potem wróć tutaj.", false);
-                button("Otwórz informacje o telefonie", v -> open(new Intent(Settings.ACTION_DEVICE_INFO_SETTINGS), new Intent(Settings.ACTION_SETTINGS)));
+                button("Otwórz informacje o telefonie", v -> {
+                    go |= paired;
+                    open(new Intent(Settings.ACTION_DEVICE_INFO_SETTINGS), new Intent(Settings.ACTION_SETTINGS));
+                });
                 break;
             case NOTES:
                 show("Krok 3 z 3", "Zezwól na powiadomienia", "W powiadomieniu Chłodnika wpiszesz za chwilę kod. Bez niego nie dokończę łączenia.", false);
@@ -341,25 +375,28 @@ public class HomeActivity extends Activity {
                 button("Otwórz debugowanie", v -> pair());
                 break;
             case LINKING:
-                show("", "Łączę…", "To potrwa do 40 sekund. Nie wyłączaj Wi-Fi.", true);
+                show("", "Łączę…", "To potrwa do 40 sekund. Nie wyłączaj Wi-Fi. Jeśli telefon zapyta o debugowanie w tej sieci, zezwól.", true);
                 button(null, null);
                 break;
             case START:
-                show("Ostatni krok", patched ? "Włącz pełny dostęp" : "Uruchom Chłodnika", !startError.isEmpty() ? startError
+                show("Ostatni krok", "Włącz pełny dostęp", !startError.isEmpty() ? startError
                         : patched ? "Wyłącza się po restarcie telefonu. Kod nie będzie potrzebny."
                         : "Telefon jest już sparowany, kod nie będzie potrzebny.", false);
-                button("Uruchom", v -> start());
+                button(startError.isEmpty() ? "Włącz" : "Spróbuj jeszcze raz", v -> start());
                 break;
             case HEAL:
                 show("", "Telefon jest połączony", "Uspokoję apki, które grzeją w tle.\nIch powiadomienia mogą się spóźniać.\nWszystko cofniesz jednym przyciskiem.", false);
                 button("Ulecz telefon", v -> open(new Intent(this, HealActivity.class)));
                 break;
             default:
-                show("", coolBusy ? "Chwila…" : cooling ? Cool.changed(this) ? "Chłodzę telefon" : "Tylko mierzę" : "", coolBusy ? "" : cooling ? progress() : summary(), coolBusy);
+                show("", coolBusy ? "Chwila…" : cooling ? Cool.steps(this).isEmpty() ? "Chwila…" : Cool.changed(this) ? "Chłodzę telefon" : "Tylko mierzę" : "", coolBusy ? "" : cooling ? progress() : summary(), coolBusy);
                 button(coolBusy ? null : cooling ? "Zakończ chłodzenie" : "Schłodź teraz", v -> cool(!cooling));
         }
         if (s == START && !startError.isEmpty() && !cooling) {
-            side("Otwórz debugowanie", v -> debugging()); // błąd każe je włączyć, więc musi być jak tam wejść
+            side("Otwórz debugowanie", v -> { // błąd każe je włączyć, więc musi być jak tam wejść
+                go = true;
+                debugging();
+            });
         } else if (s != DONE && s != CHECK && s != LINKING && cooling && !coolBusy) side("Zakończ chłodzenie", v -> cool(false));
         else side(null, null);
         again.setVisibility(s == START && !startError.isEmpty() ? View.VISIBLE : View.GONE);
@@ -375,6 +412,15 @@ public class HomeActivity extends Activity {
         text.setVisibility(body.isEmpty() ? View.GONE : View.VISIBLE);
         spinner.setVisibility(wait ? View.VISIBLE : View.GONE);
     }
+
+    /** Różowy jest najwyżej jeden przycisk: ten, który teraz warto stuknąć. */
+    private void loud(boolean on) {
+        if (loud == on) return;
+        loud = on;
+        k.style(main, on);
+    }
+
+    private boolean hot() { return degrees >= Diagnoser.WARM && !Cool.active(this); }
 
     private void button(String s, View.OnClickListener l) { put(main, s, l); }
 
@@ -394,6 +440,14 @@ public class HomeActivity extends Activity {
 
     private boolean developer() {
         return Settings.Global.getInt(getContentResolver(), Settings.Global.DEVELOPMENT_SETTINGS_ENABLED, 0) != 0;
+    }
+
+    private boolean debugOn() {
+        try {
+            return Settings.Global.getInt(getContentResolver(), "adb_wifi_enabled", 0) != 0;
+        } catch (RuntimeException e) { // system może ukrywać to ustawienie
+            return false;
+        }
     }
 
     private boolean notes() { return getSystemService(NotificationManager.class).areNotificationsEnabled(); }
@@ -449,7 +503,7 @@ public class HomeActivity extends Activity {
                 Link.startModule(app);
             } catch (Throwable e) {
                 android.util.Log.e("Chlodnik", "start", e);
-                err = "Nie udało się. Włącz „Debugowanie bezprzewodowe” w opcjach programisty i naciśnij „Uruchom” jeszcze raz.";
+                err = "Nie udało się połączyć. Włącz „Debugowanie bezprzewodowe” i wróć tutaj. Jeśli to nie pomoże, wybierz „Sparuj od nowa”.";
             }
             String msg = err;
             ui.post(() -> {
@@ -494,13 +548,22 @@ public class HomeActivity extends Activity {
         Link.POOL.execute(() -> {
             List<Prevent.Rule> l = new ArrayList<>();
             try {
-                for (Prevent.Rule r : Prevent.rules(app)) if (r.state == Prevent.State.NEEDS_USER) l.add(r);
+                for (Prevent.Rule r : Prevent.rules(app)) if (r.state == Prevent.State.NEEDS_USER && Link.ready) l.add(r); // bez dostępu to stary odczyt
             } catch (RuntimeException e) {
                 android.util.Log.w("Chlodnik", "zasady", e);
                 return;
             }
             ui.post(() -> {
                 needs = l;
+                if (Link.ready) { // załatwione, więc następnym razem znowu przypomnę
+                    Set<String> skip = skipped(this);
+                    boolean gone = skip.removeIf(x -> {
+                        if (!x.startsWith("z_")) return false;
+                        for (Prevent.Rule r : l) if (x.equals("z_" + r.id)) return false;
+                        return true;
+                    });
+                    if (gone) Engine.prefs(this).edit().putStringSet("pomin", skip).apply();
+                }
                 if (!isDestroyed()) update();
             });
         });
@@ -513,64 +576,91 @@ public class HomeActivity extends Activity {
             todo.setVisibility(View.GONE);
             return;
         }
+        boolean watch = Engine.prefs(this).getBoolean("watch", false), pink = !loud;
+        if (Link.ready) skip("dostep", false);
+        if (watch) skip("straznik", false);
         List<Todo> l = new ArrayList<>();
         if (patched) {
-            if (known && !Link.ready) l.add(new Todo("Pełny dostęp jest wyłączony", "Włącz", () -> {
-                wizard = go = true;
-                startError = "";
+            Patch.Result r = Patch.last(this);
+            if (known && stale(r)) l.add(new Todo("leczenie" + (r == null ? 0 : r.time) + "_" + updated, "Leczenie trzeba powtórzyć",
+                    (r == null || r.error != null ? "Ostatnim razem coś przerwało pracę." : "Masz nową wersję Chłodnika.") + (Link.ready ? "" : " Potrzebne będzie Wi-Fi na chwilę."), "Ulecz", () -> {
+                access(true); // gdy dostęp już jest, leczenie rusza od razu
                 update();
             }));
-            if (Link.ready && stale()) l.add(new Todo("Leczenie trzeba powtórzyć", "Ulecz", () -> open(new Intent(this, HealActivity.class))));
-            if (!Engine.prefs(this).getBoolean("watch", false)) l.add(new Todo("Nie pilnuję telefonu w tle", "Włącz", () -> {
+            if (known && !Link.ready) l.add(new Todo("dostep", "Pełny dostęp jest wyłączony", "Bez niego nie widzę, które apki grzeją. Potrzebne będzie Wi-Fi na chwilę.", "Włącz", () -> {
+                access(false);
+                update();
+            }));
+            if (!watch) l.add(new Todo("straznik", "Nie pilnuję telefonu w tle", "", "Włącz", () -> {
                 Engine.prefs(this).edit().putBoolean("watch", true).apply();
                 try { WatchService.start(this); } catch (RuntimeException ignored) { }
                 update();
             }));
         }
-        for (Prevent.Rule r : needs) l.add(new Todo(r.title, "Otwórz", r.open == null ? null : () -> open(r.open)));
+        for (Prevent.Rule r : needs) l.add(new Todo("z_" + r.id, r.title, r.detail, "Otwórz", r.open == null ? null : () -> open(r.open)));
+        Set<String> skip = skipped(this);
+        l.removeIf(t -> skip.contains(t.id));
+        // Leczenie i tak zaczyna od pełnego dostępu, więc nie proszę o to samo dwa razy.
+        if (l.size() > 1 && l.get(0).id.startsWith("leczenie") && l.get(1).id.equals("dostep")) l.remove(1);
         if (l.size() > 3) l = l.subList(0, 3);
-        StringBuilder key = new StringBuilder().append(known).append(Link.ready).append(patched);
-        for (Todo t : l) key.append('|').append(t.text);
+        StringBuilder key = new StringBuilder().append(known).append(Link.ready).append(patched).append(watch).append(pink);
+        for (Todo t : l) key.append('|').append(t.id);
         if (key.toString().equals(todoShown)) return; // przebudowa co sekundę zabierałaby fokus TalkBackowi
         todoShown = key.toString();
         todo.removeAllViews();
-        todo.setVisibility(l.isEmpty() && !patched ? View.GONE : View.VISIBLE);
+        todo.setVisibility(l.isEmpty() && (!patched || known && Link.ready && !watch) ? View.GONE : View.VISIBLE);
         if (l.isEmpty()) {
-            TextView t = k.text(Link.ready ? "Wszystko pilnuję" : "Sprawdzam telefon…", 18, Link.ready ? Ui.COLD : Ui.DIM, true);
+            boolean fine = Link.ready && watch;
+            TextView t = k.text(fine ? "Pilnuję telefonu" : known ? "Pełny dostęp włączysz w Ustawieniach." : "Sprawdzam telefon…", 18, fine ? Ui.COLD : Ui.DIM, fine);
             t.setGravity(Gravity.CENTER);
             todo.addView(t);
             return;
         }
         todo.addView(k.heading("Co jest nie tak"));
-        // Przy dużej czcionce przycisk schodzi pod tekst, żeby nie ścisnąć go w wąską kolumnę.
-        boolean wide = getResources().getConfiguration().fontScale <= 1.3f;
-        for (Todo t : l) {
-            LinearLayout row = new LinearLayout(this);
-            row.setOrientation(wide ? LinearLayout.HORIZONTAL : LinearLayout.VERTICAL);
-            if (wide) row.setGravity(Gravity.CENTER_VERTICAL);
-            row.addView(k.text(t.text, 18, Ui.TEXT, false), wide ? new LinearLayout.LayoutParams(0, -2, 1) : k.gap(0));
-            if (t.go != null) {
-                Button b = k.button(t.button, false, v -> t.go.run());
-                b.setContentDescription(t.button + ": " + t.text);
-                LinearLayout.LayoutParams p = wide ? new LinearLayout.LayoutParams(-2, -2) : k.gap(8);
-                if (wide) p.setMarginStart(k.dp(12));
-                row.addView(b, p);
+        for (int i = 0; i < l.size(); i++) {
+            Todo t = l.get(i);
+            if (i > 0) {
+                View line = k.line();
+                LinearLayout.LayoutParams p = (LinearLayout.LayoutParams) line.getLayoutParams();
+                p.topMargin = k.dp(16);
+                todo.addView(line, p);
             }
-            todo.addView(row, k.gap(12));
+            todo.addView(k.text(t.text, 18, Ui.TEXT, true), k.gap(12));
+            if (!t.why.isEmpty()) todo.addView(k.text(t.why, 16, Ui.DIM, false), k.gap(2));
+            LinearLayout row = new LinearLayout(this);
+            if (t.go != null) {
+                Button b = k.button(t.button, pink && i == 0, v -> t.go.run());
+                b.setContentDescription(t.button + ": " + t.text);
+                row.addView(b, new LinearLayout.LayoutParams(0, -2, 1));
+            }
+            TextView no = link("Pomiń", v -> {
+                skip(t.id, true);
+                update();
+            });
+            no.setContentDescription("Pomiń: " + t.text);
+            row.addView(no, new LinearLayout.LayoutParams(-2, -2));
+            todo.addView(row, k.gap(10));
         }
     }
 
-    /** Ostatnie leczenie się nie udało albo było przed aktualizacją apki, która umie już więcej. */
-    private boolean stale() {
-        Patch.Result r = Patch.last(this);
-        return r == null || r.error != null || r.time < updated;
+    static Set<String> skipped(Context c) { return new HashSet<>(Engine.prefs(c).getStringSet("pomin", new HashSet<>())); }
+
+    /** Pominięta sprawa wraca dopiero wtedy, gdy zniknie i pojawi się od nowa. */
+    static void skip(Context c, String id, boolean on) {
+        Set<String> s = skipped(c);
+        if (on ? s.add(id) : s.remove(id)) Engine.prefs(c).edit().putStringSet("pomin", s).apply();
     }
+
+    private void skip(String id, boolean on) { skip(this, id, on); }
+
+    /** Ostatnie leczenie się nie udało albo było przed aktualizacją apki, która umie już więcej. */
+    private boolean stale(Patch.Result r) { return r == null || r.error != null || r.time < updated; }
 
     // --- raport ---
 
     private void report() {
         if (Reporter.running) return;
-        copied = false;
+        copied = made = false;
         // Raport może się skończyć, gdy ekranu już nie ma, więc wynik czeka w polu statycznym.
         Reporter.make(getApplicationContext(), r -> {
             fresh = r;
@@ -585,6 +675,7 @@ public class HomeActivity extends Activity {
             fresh = null;
             if (r.text.isEmpty()) toast("Raport się nie udał. Spróbuj jeszcze raz.");
             else {
+                made = true;
                 copied = copy(r.text);
                 share(r);
             }
@@ -592,9 +683,10 @@ public class HomeActivity extends Activity {
         boolean busy = Reporter.running;
         set(report, busy ? "Robię raport…" : "Wyślij raport");
         report.setEnabled(!busy);
-        set(sent, busy ? Reporter.stage : copied ? "Raport skopiowany. Wklej go w rozmowie z Claude'em." : "");
+        set(sent, busy ? Reporter.stage : !made ? "" : copied ? "Raport skopiowany. Wklej go w rozmowie z Claude'em."
+                : "Raport gotowy, ale nie zmieścił się w schowku. Wyślij go przyciskiem niżej.");
         sent.setVisibility(sent.length() == 0 ? View.GONE : View.VISIBLE);
-        resend.setVisibility(copied && !busy ? View.VISIBLE : View.GONE);
+        resend.setVisibility(made && !busy ? View.VISIBLE : View.GONE);
     }
 
     private boolean copy(String s) {
@@ -602,7 +694,6 @@ public class HomeActivity extends Activity {
             getSystemService(ClipboardManager.class).setPrimaryClip(ClipData.newPlainText("Raport z Chłodnika", s));
             return true;
         } catch (RuntimeException e) { // np. tekst za długi dla systemu
-            toast("Nie udało się skopiować raportu");
             return false;
         }
     }

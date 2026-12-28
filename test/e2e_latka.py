@@ -89,7 +89,9 @@ def run():
     if op(H, BG) != 'ignore':
         hog(); hot = burn(); print('grzałka przed leczeniem, takty w 5 s:', hot, flush=True)
         assert hot > 100, ('grzałka nie grzeje, test nic by nie sprawdził', hot, pid())
-    home(); shot('4-leczenie'); heal(); shot('5-gotowe'); print('wynik:', texts(), flush=True)
+    home(); find('^Nic nie musisz klikać', tries=30); shot('4-leczenie')
+    back(); find('^(Pokaż postęp|Gotowe)$'); shot('4b-wyjscie')  # wynik ma się potem pokazać sam
+    heal(); shot('5-gotowe'); print('wynik:', texts(), flush=True)
     patched(crit, 'po leczeniu:')
     cold = burn(); print('grzałka po leczeniu, takty w 5 s:', cold, 'pid:', pid(), flush=True)
     assert cold < 25, ('grzałka nadal grzeje', cold)

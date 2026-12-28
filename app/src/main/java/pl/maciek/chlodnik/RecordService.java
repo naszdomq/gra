@@ -150,11 +150,12 @@ public class RecordService extends Service {
         clean();
         List<String> v = rec.verdict(label);
         String when = new SimpleDateFormat("d.MM HH:mm", Locale.ROOT).format(new Date());
-        Engine.prefs(this).edit().putString("session", when + "  " + label + "\n" + String.join("\n", v)).apply();
-        if (rec.samples >= 12) Engine.log(this, String.format(new Locale("pl"), "%s %.0f min, najwyżej %.1f°", label, rec.minutes(), rec.peak));
+        boolean enough = rec.samples >= 12; // gra otwarta na chwilę nie zasługuje na wynik ani powiadomienie
+        if (enough || !Engine.prefs(this).contains("session")) Engine.prefs(this).edit().putString("session", when + "  " + label + "\n" + String.join("\n", v)).apply();
+        if (enough) Engine.log(this, String.format(new Locale("pl"), "%s %.0f min, najwyżej %.1f°", label, rec.minutes(), rec.peak));
         StringBuilder text = new StringBuilder();
         for (String s : v) if (s.startsWith("!")) text.append(text.length() > 0 ? "\n" : "").append(s.substring(1));
-        nm().notify(7, note("hot", "Po grze: " + label, text.length() > 0 ? text.toString() : v.get(0).substring(1)));
+        if (enough) nm().notify(7, note("hot", "Po grze: " + label, text.length() > 0 ? text.toString() : v.get(0).substring(1)));
         stopSelf();
     }
 

@@ -23,7 +23,6 @@ import java.util.regex.Pattern;
 public final class Daemon {
     public static final String VERSION = "8";
     private static final Pattern PKG = Pattern.compile("[A-Za-z]\\w*(\\.\\w+)+");
-    private static final Pattern COMPONENT = Pattern.compile("[\\w.]+/[\\w.$]+");
     private static final Set<String> DUMPS = new HashSet<>(Arrays.asList(
             "activity activities", "thermalservice", "power", "location", "jobscheduler", "media.camera",
             "tethering", "batterystats --usage", "batterystats", "batterystats -c", "telephony.registry",
@@ -52,10 +51,10 @@ public final class Daemon {
     }
 
     private static volatile long lastCall = System.nanoTime();
-    private static volatile boolean fever;
+    private static volatile boolean fever, idle;
     private static volatile List<String> silent = new ArrayList<>();
 
-    /** Gdyby apka zniknęła, moduł sam przywraca internet apkom i prawdziwy odczyt temperatury. */
+    /** Gdyby apka zniknęła, moduł sam przywraca internet apkom, prawdziwy odczyt temperatury i zwykłą pracę w tle. */
     private static void watchdog() {
         while (true) try {
             Thread.sleep(30_000);
@@ -71,16 +70,19 @@ public final class Daemon {
         try {
             if (fever) { exec("cmd", "thermalservice", "reset"); fever = false; }
         } catch (Exception ignored) { }
+        try {
+            if (idle) { exec("cmd", "deviceidle", "unforce"); idle = false; }
+        } catch (Exception ignored) { }
     }
 
-    /** Gdyby system zabił ten moduł nagle, mały strażnik w powłoce i tak przywróci internet i prawdziwą temperaturę. */
+    /** Gdyby system zabił ten moduł nagle, mały strażnik w powłoce i tak to przywróci. */
     private static boolean guard;
-    private static void guard() throws Exception {
+    private static synchronized void guard() throws Exception {
         if (guard) return;
         guard = true;
         String pid = new File("/proc/self").getCanonicalFile().getName();
         new ProcessBuilder("setsid", "sh", "-c", "for g in /acct /dev/cg2_bpf /sys/fs/cgroup; do echo $$ > $g/cgroup.procs; done 2>/dev/null;"
-                + "while kill -0 " + pid + " 2>/dev/null; do sleep 20; done; cmd connectivity set-chain3-enabled false; cmd thermalservice reset")
+                + "while kill -0 " + pid + " 2>/dev/null; do sleep 20; done; cmd connectivity set-chain3-enabled false; cmd thermalservice reset; cmd deviceidle unforce")
                 .redirectInput(new File("/dev/null")).redirectOutput(new File("/dev/null")).redirectErrorStream(true).start();
     }
 
@@ -121,6 +123,9 @@ public final class Daemon {
                         else exec("settings", "put", "global", SCAN[i], o[i]);
                     } else {
                         String v = exec("settings", "get", "global", SCAN[i]).trim();
+                        if (!v.matches("\\d|null")) throw new Exception("nie da się odczytać " + SCAN[i]); // błędu nie wolno zapisać jako starego stanu
+                        // Brak wpisu nie mówi, czy skanowanie Wi-Fi działa. Bez tego cofnięcie by go nie włączyło.
+                        if (i == 0 && act.equals("read") && v.equals("null") && exec("cmd", "wifi", "status").contains("scanning is always available")) v = "1";
                         zero &= v.equals("0");
                         s.append(i > 0 ? "," : "").append(v);
                     }
@@ -183,8 +188,12 @@ public final class Daemon {
                 return s.toString();
             }
             case "ticks": return ProcSampler.ticks();
-            case "idle":
-                return c[1].equals("1") ? exec("cmd", "deviceidle", "force-idle", "deep") : exec("cmd", "deviceidle", "unforce");
+            case "idle": {
+                boolean on = c[1].equals("1");
+                if (on) guard();
+                idle = on;
+                return on ? exec("cmd", "deviceidle", "force-idle", "deep") : exec("cmd", "deviceidle", "unforce");
+            }
             case "refresh": {
                 // Bez argumentów: odczyt "szczyt minimum". Z dwoma: zapis, "keep" = nie ruszaj, "null" = usuń.
                 String[] k = {"peak_refresh_rate", "min_refresh_rate"};
@@ -212,9 +221,6 @@ public final class Daemon {
             case "gpu": return read("/sys/class/kgsl/kgsl-3d0/gpu_busy_percentage");
             case "kill": return exec("am", "kill", pkg(c[1]));
             case "stop": return exec("am", "force-stop", pkg(c[1]));
-            case "start":
-                if (!COMPONENT.matcher(c[1]).matches()) throw new Exception("zła nazwa");
-                return exec("am", "start", "-n", c[1]);
             case "siec": { // dozwolone typy sieci dla jednej karty SIM
                 if (!c[2].matches("[0-3]")) throw new Exception("zła karta");
                 if (c[1].equals("czytaj")) return exec("cmd", "phone", "get-allowed-network-types-for-users", "-s", c[2]);
@@ -231,7 +237,7 @@ public final class Daemon {
             case "gamereset":
                 exec("cmd", "game", "mode", "standard", pkg(c[1]));
                 return exec("cmd", "game", "reset", c[1]);
-            case "saver": return exec("cmd", "power", "set-mode", c[1].equals("1") ? "1" : "0");
+            case "saver": return exec("cmd", "power", "set-mode", "0"); // włączała go tylko wersja 7
             case "grant": {
                 // Zgody wyłącznie dla Chłodnika; nazwa jest na stałe. Bez VPN i ustawień z ograniczeniami: o tym decyduje system i użytkownik.
                 StringBuilder s = new StringBuilder();
@@ -258,9 +264,9 @@ public final class Daemon {
                 // Druga linia: co odpowiedział telefon, gdy odmówił.
                 return bucket(p) + " " + mode(p) + "\n" + err.substring(0, Math.min(120, err.length()));
             }
-            case "background":
-                exec("am", "set-standby-bucket", pkg(c[1]), c[2].equals("1") ? "active" : "restricted");
-                exec("cmd", "appops", "set", pkg(c[1]), "RUN_ANY_IN_BACKGROUND", c[2].equals("1") ? "allow" : "ignore");
+            case "background": // zdejmuje ograniczenie nadane ręcznie w wersji 7
+                exec("am", "set-standby-bucket", pkg(c[1]), "active");
+                exec("cmd", "appops", "set", c[1], "RUN_ANY_IN_BACKGROUND", "allow");
                 return exec("cmd", "appops", "get", pkg(c[1]), "RUN_ANY_IN_BACKGROUND");
             case "quit":
                 new Thread(() -> {

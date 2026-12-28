@@ -75,9 +75,17 @@ final class Link {
     static void refresh(Context c, Runnable after) {
         Context app = c.getApplicationContext();
         WORK.execute(() -> {
+            tidy(app);
             ping(app);
             UI.post(after);
         });
+    }
+
+    /** Apka zginęła w trakcie łączenia: debugowanie bezprzewodowe, które sama włączyła, nie może zostać. Tylko wątek WORK. */
+    private static void tidy(Context c) {
+        if (!p(c).getBoolean("wlaczone", false) || !canSwitch(c)) return;
+        Settings.Global.putInt(c.getContentResolver(), WIFI_ADB, 0);
+        p(c).edit().remove("wlaczone").commit();
     }
 
     static void pair(Context c, String host, int port, String code) throws Exception {
@@ -96,6 +104,7 @@ final class Link {
         if (!onWifi(c)) throw new Exception("brak Wi-Fi");
         boolean switched = false;
         if (canSwitch(c) && Settings.Global.getInt(c.getContentResolver(), WIFI_ADB, 0) == 0) {
+            p(c).edit().putBoolean("wlaczone", true).commit();
             Settings.Global.putInt(c.getContentResolver(), WIFI_ADB, 1);
             switched = true;
         }
@@ -136,6 +145,7 @@ final class Link {
             try { adb.disconnect(); } catch (Exception ignored) { }
             // Debugowanie nie jest już potrzebne, więc zostawiamy je wyłączone.
             if (canSwitch(c) && (switched || ready)) Settings.Global.putInt(c.getContentResolver(), WIFI_ADB, 0);
+            if (switched) p(c).edit().remove("wlaczone").commit();
         }
     }
 

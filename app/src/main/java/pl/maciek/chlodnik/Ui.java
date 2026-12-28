@@ -84,11 +84,15 @@ final class Ui {
         b.setTextSize(18);
         b.setMinHeight(dp(56));
         b.setGravity(Gravity.CENTER);
-        b.setTextColor(main ? 0xFF2A0B15 : TEXT);
         b.setStateListAnimator(null);
-        b.setBackground(ripple(shape(main ? PINK : RAISED, 14)));
+        style(b, main);
         b.setOnClickListener(l);
         return b;
+    }
+
+    void style(Button b, boolean main) {
+        b.setTextColor(main ? 0xFF2A0B15 : TEXT);
+        b.setBackground(ripple(shape(main ? PINK : RAISED, 14)));
     }
 
     /** Przełącznik z opisem w jednym polu: większy cel dla palca i jedna wypowiedź TalkBacka. */
@@ -153,6 +157,7 @@ final class Ui {
         s.setFillViewport(true);
         s.setFitsSystemWindows(true);
         s.setBackgroundColor(BG);
+        s.setDefaultFocusHighlightEnabled(false); // strona bez przycisków sama dostaje fokus i szarzeje
         s.addView(content);
         return s;
     }

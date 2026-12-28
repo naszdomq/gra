@@ -171,7 +171,7 @@ final class Engine {
         if (power.contains("Wake Locks")) {
             e.awake = new ArrayList<>();
             for (Map.Entry<Integer, Long> w : Dumps.wakeLocks(power).entrySet()) {
-                String[] p = w.getKey() < 10000 || w.getValue() < 120 ? null : c.getPackageManager().getPackagesForUid(w.getKey());
+                String[] p = w.getKey() < 10000 || w.getValue() < 120 ? null : packages(c.getPackageManager(), w.getKey());
                 if (p == null || p[0].equals(c.getPackageName())) continue;
                 Diagnoser.App a = app(c, p[0], r);
                 a.cpu = w.getValue(); // tutaj: sekundy
@@ -223,7 +223,7 @@ final class Engine {
         l = new ArrayList<>(l.subList(0, Math.min(4, l.size())));
         List<Map.Entry<String, Double>> a = new ArrayList<>();
         for (Map.Entry<Integer, Double> x : u.uids.entrySet()) {
-            String[] p = x.getKey() % 100000 < 10000 ? null : c.getPackageManager().getPackagesForUid(x.getKey());
+            String[] p = x.getKey() % 100000 < 10000 ? null : packages(c.getPackageManager(), x.getKey());
             if (p != null) a.add(new java.util.AbstractMap.SimpleEntry<>(label(c, p[0]), x.getValue()));
         }
         a.sort((x, y) -> Double.compare(y.getValue(), x.getValue()));
@@ -365,7 +365,7 @@ final class Engine {
             if (ai != null && p.uid % 100000 >= 10000) {
                 pkg = base;
             } else if (p.uid % 100000 >= 10000) {
-                String[] byUid = pm.getPackagesForUid(p.uid);
+                String[] byUid = packages(pm, p.uid);
                 if (byUid != null && byUid.length == 1) pkg = byUid[0];
             }
             String key = pkg != null ? pkg : base;
@@ -394,6 +394,9 @@ final class Engine {
         String n = s.substring(s.lastIndexOf('/') + 1);
         return n.length() < 3 ? s : n;
     }
+
+    /** Klon apki i drugi użytkownik mają ten sam numer w innej setce tysięcy, a o cudzy numer Android nie pozwala pytać. */
+    static String[] packages(PackageManager pm, int uid) { return pm.getPackagesForUid(android.os.Process.myUid() / 100000 * 100000 + uid % 100000); }
 
     private static ApplicationInfo info(PackageManager pm, String pkg) {
         try {

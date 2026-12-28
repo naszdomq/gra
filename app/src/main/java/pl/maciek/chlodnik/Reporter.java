@@ -209,8 +209,8 @@ final class Reporter {
 
         stage = "Składam raport";
         Health.Section verdict = new Health.Section("OCENA", 0, 99), change = new Health.Section("ZMIANA: poprzednio → teraz", 1, 4),
-                cpu = new Health.Section("PROCESOR TERAZ", 4, 11), power = new Health.Section("ZUŻYCIE OD OSTATNIEGO NAŁADOWANIA", 6, 11),
-                heat = new Health.Section("NAGRZANIA 48 H", 3, 16), patch = new Health.Section("ŁATKA", 5, 16),
+                cpu = new Health.Section("PROCESOR TERAZ", 4, 10), power = new Health.Section("ZUŻYCIE OD OSTATNIEGO NAŁADOWANIA", 6, 10),
+                heat = new Health.Section("NAGRZANIA 48 H", 3, 16), patch = new Health.Section("ŁATKA", 5, 19),
                 prevent = new Health.Section("ZAPOBIEGANIE", 2, 14), log = new Health.Section("BŁĘDY I DZIENNIK", 7, 8);
 
         in.skin = Health.heat(thermal, 3);
@@ -242,6 +242,11 @@ final class Reporter {
             if (x.v == Health.V.OK) r.ok++;
             verdict.add(x.line());
         }
+        section(verdict, () -> {
+            Set<String> skip = new java.util.TreeSet<>(Engine.prefs(c).getStringSet("pomin", new HashSet<>()));
+            data.put("skipped", String.join(",", skip));
+            if (!skip.isEmpty()) verdict.add("Pominięte świadomie przez użytkownika (nie proponować ponownie): " + String.join(", ", skip));
+        });
         keys(now, bat, checks, r);
         String was = old.get("t");
         for (String s : Health.compare(old, data)) change.add(s);
@@ -339,7 +344,7 @@ final class Reporter {
 
     private String who(int uid) {
         if (uid % 100000 < 10000) return Health.system(uid % 100000);
-        String[] p = pm.getPackagesForUid(uid);
+        String[] p = Engine.packages(pm, uid);
         return p == null || p.length == 0 ? "uid " + uid : p[0] + (p.length > 1 ? " (+" + (p.length - 1) + " wspólne)" : "");
     }
 
@@ -494,8 +499,8 @@ final class Reporter {
             data.put("bucket45_system", "" + slept);
             data.put("bg_blocked", heldKnown ? "" + h : "");
         }
-        int n = 0;
-        for (String x : p.getString("diag", "").split("\n")) if (!x.trim().isEmpty() && n++ < 10) s.add("Liczniki: " + x.trim());
+        String diag = p.getString("diag", "").trim().replace("\n", "; ");
+        if (!diag.isEmpty()) s.add("Liczniki z planowania: " + diag);
         List<String> why = Health.why(p.getString("why", ""), 25);
         if (why.isEmpty()) s.add("Dziennik decyzji łatki: brak. Powstanie przy następnym uruchomieniu łatki.");
         for (String x : why) s.add(x);
@@ -518,7 +523,7 @@ final class Reporter {
             in.rules[k]++;
             // W nawiasie bywa adres prywatnego DNS, który potrafi wskazywać konto.
             String more = x.id.equals("dns") ? x.detail.replaceAll(" ?\\([^)]*\\)", "") : x.detail;
-            s.add(new String[]{"DZIAŁA", "NIE DZIAŁA, CHOĆ POWINNA", "CZEKA NA UŻYTKOWNIKA", "TELEFON NIE OBSŁUGUJE", "WYŁĄCZONA (do wyboru)", "CZEKA NA WARUNKI"}[k]
+            s.add(new String[]{"W PORZĄDKU", "NIE DZIAŁA, CHOĆ POWINNA", "CZEKA NA UŻYTKOWNIKA", "TELEFON NIE OBSŁUGUJE", "WYŁĄCZONA (do wyboru)", "CZEKA NA WARUNKI"}[k]
                     + " | " + x.id + " | " + x.title + (x.ours ? " | zmienił to Chłodnik" : "") + (more.isEmpty() ? "" : " | " + more)
                     + (x.refusal.isEmpty() ? "" : " | telefon odpowiedział: " + Health.cut(x.refusal, 140)));
             data.put("rule_" + x.id, x.state.name());

@@ -93,11 +93,14 @@ public class HeatActivity extends Activity {
         if (measuring) return;
         if (!Link.ready) {
             say("Bez pełnego dostępu Android tego nie pokazuje.");
-            again.setVisibility(View.GONE);
+            again.setVisibility(View.VISIBLE);
+            again.setText("Włącz pełny dostęp");
+            again.setOnClickListener(v -> HomeActivity.connect(this, false));
             return;
         }
         measuring = true;
         again.setVisibility(View.VISIBLE);
+        again.setOnClickListener(v -> measure());
         again.setEnabled(false);
         again.setText("Mierzę…");
         Context app = getApplicationContext();
@@ -117,7 +120,12 @@ public class HeatActivity extends Activity {
 
     private void show(List<Diagnoser.App> all) {
         List<Diagnoser.App> l = new ArrayList<>();
-        for (Diagnoser.App a : all) if (l.size() < 5 && a.cpu >= 1) l.add(a);
+        // Nazwy procesów systemu nic nie mówią użytkownikowi, więc idą razem w jednym wierszu.
+        Diagnoser.App sys = new Diagnoser.App();
+        sys.label = "System Android";
+        for (Diagnoser.App a : all) if (a.pkg == null) sys.cpu += a.cpu; else if (l.size() < 5 && a.cpu >= 1) l.add(a);
+        if (sys.cpu >= 1) l.add(sys);
+        l.sort((x, y) -> Double.compare(y.cpu, x.cpu));
         if (l.isEmpty()) {
             say("Nic, co by grzało telefon.");
             return;

@@ -67,7 +67,7 @@ final class Patch {
             Result r = new Result();
             r.time = System.currentTimeMillis();
             try {
-                if (!Link.ping(a)) throw new Exception("Pełny dostęp nie działa. Połącz się na chwilę z Wi-Fi i naciśnij Uruchom.");
+                if (!Link.ping(a)) throw new Exception("Pełny dostęp jest wyłączony. Potrzebne będzie Wi-Fi na chwilę.");
                 heal(a, r);
                 summary(a, r);
                 p(a).edit().putBoolean("applied", true).commit();
@@ -75,9 +75,7 @@ final class Patch {
             } catch (Exception | Error e) {
                 android.util.Log.w("Chlodnik", "łatka", e);
                 r.error = e.getMessage() == null ? "Coś przerwało pracę. Spróbuj jeszcze raz." : e.getMessage();
-                // Praca przerwana w połowie też zostawiła zmiany, więc musi dać się je cofnąć.
                 recount(a);
-                if (touched(a)) p(a).edit().putBoolean("applied", true).commit();
             } finally {
                 try { save(a, r); } finally {
                     at("Gotowe", 100);
@@ -100,11 +98,6 @@ final class Patch {
         return n;
     }
 
-    private static boolean touched(Context c) {
-        for (String k : p(c).getAll().keySet()) if (k.startsWith("a_") || k.equals("own") || k.equals("autopilot")) return true;
-        return Prevent.changes(c) > 0;
-    }
-
     private static void heal(Context c, Result r) throws Exception {
         at("Nadaję sobie zgody, żebyś nie musiał klikać", 6);
         if (!p(c).contains("own")) {
@@ -115,6 +108,8 @@ final class Patch {
             if (!c.getSystemService(android.os.PowerManager.class).isIgnoringBatteryOptimizations(c.getPackageName())) own.add("idle");
             p(c).edit().putString("own", String.join(",", own)).commit();
         }
+        // Przed pierwszą zmianą: praca przerwana w połowie, także śmiercią apki, musi dać się cofnąć.
+        p(c).edit().putBoolean("applied", true).commit();
         call(c, "grant");
         if (!Usage.granted(c)) r.left.add(new String[]{"Telefon odrzuca część zmian", "W Opcjach programisty włącz „Wyłącz monitorowanie uprawnień” i uruchom leczenie ponownie. Potem możesz to wyłączyć."});
 
@@ -246,7 +241,6 @@ final class Patch {
         if (r.already > 0) r.info.add("Telefon sam uśpił wcześniej nieużywane apki: " + r.already + ".");
         if (p(c).getBoolean("again", false)) r.info.add("Od ostatniego ładowania jest za mało danych o pracy apek. Sprawdzę je jeszcze raz sam, gdy się zbiorą.");
         else if (r.limited == 0) r.info.add("Żadna apka, którą wolno ruszyć, nie pracowała w tle na tyle dużo, żeby ją ograniczać.");
-        if (r.limited == 0 && r.cpuAfter < r.cpuBefore) r.info.add("Mniejsza praca w tle w tym pomiarze nie wynika z ograniczenia apek.");
         List<String> on = Prevent.working(c);
         if (!on.isEmpty()) r.info.add("Działa teraz: " + String.join(", ", on) + ".");
         if (Prevent.compiling(c)) r.info.add("Najczęściej używane apki przygotuję, gdy zgasisz ekran.");
@@ -413,6 +407,8 @@ final class Patch {
                 boolean ours = !kind.equals("W") && now.endsWith("ignore");
                 String end = call(c, "patchset", pkg, bucket, ours ? mode : "keep").split("\n", 2)[0];
                 if (ours && end.endsWith("ignore")) return false; // telefon odrzucił zmianę
+                if (bucket.matches("active|working_set|frequent") && end.startsWith(kind.equals("W") ? "rare" : "restricted")
+                        || bucket.equals("rare") && end.startsWith("restricted")) return false;
             }
             p(c).edit().remove("a_" + pkg).commit();
             recount(c);

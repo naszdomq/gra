@@ -9,7 +9,7 @@ sh('shell', 'svc', 'wifi', 'disable')
 home(); find('^Telefon się grzeje\\?$', tries=15); shot('1-start'); t = texts(); print('start:', t, flush=True)
 for x in ['Ulecz telefon', 'Wyślij raport', 'Co grzało', 'Ustawienia']: assert x in t, (x, t)
 assert 'Schłodź teraz' not in t and 'Co jest nie tak' not in t, t
-heat(); find('^Bez pełnego dostępu Android tego nie pokazuje', tries=12, scroll=True); shot('2-co-grzalo')
+heat(); find('^Bez pełnego dostępu Android tego nie pokazuje', tries=12, scroll=True); find('^Włącz pełny dostęp$', scroll=True); shot('2-co-grzalo')
 back(); find('^Wyślij raport$')
 options(); shot('3-ustawienia'); find('^Apki, których nie ruszać$', tries=25, scroll=True); find('^Chłodnik \\d', scroll=True)
 assert 'Cofnij wszystkie zmiany' not in texts(), 'nie ma jeszcze czego cofać'
@@ -24,8 +24,8 @@ wait(lambda: re.search(r'<string>pl\.test\.hog', prefs()), 10, 'zapis wyjątku')
 r = report(); assert 'access=1' not in r, r
 
 # --- duża czcionka i obrót: nic nie ginie ---
-sh('shell', 'settings', 'put', 'system', 'font_scale', '1.6'); home(); shot('4-duza-czcionka')
-for x in ['Ulecz telefon', 'Wyślij raport', 'Co grzało']: find(f'^{x}$', scroll=True)
+sh('shell', 'settings', 'put', 'system', 'font_scale', '2.0'); home(); shot('4-duza-czcionka')
+for x in ['Ulecz telefon', 'Wyślij raport', 'Co grzało', 'Ustawienia']: find(f'^{x}$', scroll=True)
 heat(); shot('4b-duza-czcionka'); options(); shot('4c-duza-czcionka')
 sh('shell', 'settings', 'put', 'system', 'font_scale', '1.0'); home()
 tap('^Ulecz telefon$', scroll=True); find('^Połącz się z Wi-Fi$')
@@ -73,5 +73,16 @@ sh('shell', 'settings', 'put', 'system', 'screen_brightness', '90')
 home(); wait(lambda: bri() == 180, 30, 'powrót jasności sprzed aktualizacji')
 x = prefs(); assert not re.search(r'name="(dim|strong|shield_sleep|keep_dane)"', x), x
 find('^Ulecz telefon$', scroll=True)
+
+# --- telefon po wersji 7: łatka była, pełny dostęp zginął, Wi-Fi nie ma ---
+add_prefs('latka', ['<boolean name="applied" value="true" />', '<string name="result">1000;121.0;46.0;NaN;NaN;false</string>'])
+add_prefs('link', ['<boolean name="paired" value="true" />'])
+add_prefs('chlodnik', ['<boolean name="watch" value="true" />', '<boolean name="autopilot" value="true" />'])
+home(); find('^Co jest nie tak$', tries=15); find('^Leczenie trzeba powtórzyć$'); shot('8-po-wersji-7'); t = texts(); print('po wersji 7:', t, flush=True)
+assert 'Pełny dostęp jest wyłączony' not in t and t.count('Pomiń') == 1, ('dwie prośby o to samo', t)
+tap('^Ulecz$'); find('^Połącz się z Wi-Fi$'); assert 'Krok 1 z 2' in texts(), texts(); back(); find('^Leczenie trzeba powtórzyć$')
+tap('^Pomiń$'); find('^Pełny dostęp jest wyłączony$'); tap('^Pomiń$'); find('^Pełny dostęp włączysz w Ustawieniach')
+home(); find('^Pełny dostęp włączysz w Ustawieniach'); assert 'Co jest nie tak' not in texts(), texts()
+options(); find('^Włącz pełny dostęp$'); shot('8b-ustawienia')
 no_crash()
 print('TEST ZALICZONY')

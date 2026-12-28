@@ -95,7 +95,7 @@ public class PatchPlanT {
     for (String[] c : care) {
       is(SLOW, with(app(c[0], 45, 0, 300, 0, 0), a -> a.label = c[1]), 10, c[1] + " 45 dni");
       is(SLOW, with(app(c[0], 1, 0, 300, 0, 0), a -> a.label = c[1]), 10, c[1] + " mocny dowód");
-      is(SLEEP, with(app(c[0], 60, 0, 0, 0, 0), a -> a.label = c[1]), 10, c[1] + " 60 dni");
+      is(SLOW, with(app(c[0], 90, 0, 300, 0, 0), a -> a.label = c[1]), 10, c[1] + " 90 dni: nigdy nie usypiam");
     }
     is(SLEEP, with(app("com.fishing.game", 45, 0, 0, 0, 0), a -> a.label = "Fishing"), 10, "\"ing\" w środku słowa to nie bank");
 
