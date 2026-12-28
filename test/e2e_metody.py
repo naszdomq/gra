@@ -68,6 +68,6 @@ temp(380); idle(); tap('^Schłodź teraz$'); find('Wczesny alarm: włączone', t
 assert thermal() and saver()
 sh('shell', 'am', 'force-stop', P); wait(lambda: not thermal(), 330, 'moduł sam cofa alarm')
 print('moduł sam cofnął alarm', flush=True)
-app(); idle(); tap('^Zakończ chłodzenie$', tries=12, scroll=True); wait(lambda: not saver() and low() == '0', 60, 'pełny powrót')
+app(); wait(lambda: not saver() and low() == '0', 60, 'pełny powrót')
 no_crash()
 print('TEST ZALICZONY')

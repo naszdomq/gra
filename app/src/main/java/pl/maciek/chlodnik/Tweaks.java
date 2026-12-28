@@ -45,6 +45,8 @@ final class Tweaks {
 
     private static SharedPreferences p(Context c) { return Restore.p(c); }
 
+    static int boots(Context c) { return android.provider.Settings.Global.getInt(c.getContentResolver(), "boot_count", 0); }
+
     static boolean active(Context c, String id) { return p(c).contains("t_" + id); }
     static boolean kept(Context c, String id) { return Engine.prefs(c).getBoolean("keep_" + id, false); }
 
@@ -81,10 +83,10 @@ final class Tweaks {
             if (id.equals("cisza")) {
                 List<String> l = noisy(c);
                 if (l.isEmpty()) return false;
-                p(c).edit().putString("t_cisza", String.join(",", l)).commit();
+                p(c).edit().putInt("boot", boots(c)).putString("t_cisza", String.join(",", l)).commit();
                 if (call(c, silence("1", String.join(",", l))).contains("enabled")) return true;
             } else {
-                p(c).edit().putString("t_" + id, call(c, "tw", id, "read")).commit();
+                p(c).edit().putInt("boot", boots(c)).putString("t_" + id, call(c, "tw", id, "read")).commit();
                 call(c, "tw", id, "on");
                 if (call(c, "tw", id, "check").equals("1")) return true;
             }

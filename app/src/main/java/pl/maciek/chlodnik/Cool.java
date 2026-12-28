@@ -119,6 +119,8 @@ final class Cool {
         else if (System.currentTimeMillis() - since(c) > LIMIT) end(c, "Minęło 25 minut");
     }
 
+    static void cancel(Context c) { end(c, "Przerwane"); }
+
     private static void end(Context c, String why) {
         if (!active(c)) return;
         double from = startTemp(c), now = Engine.temp(c);
