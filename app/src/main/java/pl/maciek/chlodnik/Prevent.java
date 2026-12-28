@@ -776,20 +776,20 @@ final class Prevent {
 
     private static final Map<String, Long> PAUSED = new HashMap<>();
     private static String playing = "";
-    private static int seen;
+    private static int heard;
 
     /** TikTok i podobne grają dalej, gdy nie widać ich nigdzie, nawet w okienku: raz wciskamy pauzę. Kto naprawdę słucha, włączy je i wtedy nie ruszamy. */
     private static void pause(Context c, Set<String> play, long now) throws Exception {
         PAUSED.values().removeIf(t -> now - t > 6 * 3600_000L);
         String pkg = play.size() == 1 ? play.iterator().next() : "";
-        if (!Tweaks.feed(pkg) || PAUSED.containsKey(pkg) || Tweaks.keep(c).contains(pkg) || !Engine.prefs(c).getBoolean("autofix", true)) { seen = 0; return; }
+        if (!Tweaks.feed(pkg) || PAUSED.containsKey(pkg) || Tweaks.keep(c).contains(pkg) || !Engine.prefs(c).getBoolean("autofix", true)) { heard = 0; return; }
         Engine.Report r = Engine.quick(c);
         Diagnoser.App a = app(r, pkg);
         // 0 = na ekranie, 100 = widać ją, choćby w małym okienku, 200 = tylko usługa
-        if (pkg.equals(r.top) || a == null || a.adj < 200) { seen = 0; return; }
-        if (!pkg.equals(playing)) { playing = pkg; seen = 0; }
-        if (++seen < 3) return;
-        seen = 0;
+        if (pkg.equals(r.top) || a == null || a.adj < 200) { heard = 0; return; }
+        if (!pkg.equals(playing)) { playing = pkg; heard = 0; }
+        if (++heard < 3) return;
+        heard = 0;
         PAUSED.put(pkg, now);
         call(c, 8000, "pauza");
         Thread.sleep(2000);
