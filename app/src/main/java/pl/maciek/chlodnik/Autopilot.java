@@ -40,7 +40,7 @@ final class Autopilot {
                 : "-W grze nie odcinam internetu: " + (seen ? shield : "brakuje dostępu do użycia"));
         if (p.getBoolean("shield_sleep", false)) l.add(vpn ? "+Najwcześniej 5 minut po zgaszeniu ekranu robię ciszę w sieci, poza ładowaniem. Powiadomienia z części apek przyjdą po włączeniu ekranu"
                 : "-Nie robię ciszy przy zgaszonym ekranie: " + shield);
-        if (p.getBoolean("autocool", false)) l.add("+Od 41° sam chłodzę i cofam zmiany, gdy telefon ostygnie");
+        if (p.getBoolean("autocool", false)) l.add(Link.ready ? "+Od 41° sam chłodzę i cofam zmiany, gdy telefon ostygnie" : "-Od 41° mogę tylko ostrzec: chłodzenie wymaga pełnego dostępu");
         if (p.getBoolean("autofix", true)) l.add(Link.ready ? "+Zamykam apki, które grzeją w tle" : "-Nie zamykam apek: to wymaga pełnego dostępu, czyli na chwilę Wi-Fi lub hotspotu");
         return l;
     }

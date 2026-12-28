@@ -162,6 +162,45 @@ final class Tweaks {
         return candidates(c, spare);
     }
 
+    /** Apki, których łatka nigdy nie rusza: system, banki, zdrowie, budziki, zegarki, klucze, VPN, dom, urzędy, przesyłki. */
+    private static final String[] NEVER = {
+            "com.android.", "com.oplus.", "com.oneplus.", "com.coloros.", "com.heytap.", "com.qualcomm.", "com.qti.", "com.google.android.ims", "com.google.android.euicc",
+            "com.google.android.cellbroadcast", "com.google.android.apps.safetyhub", "com.google.android.projection.gearhead", "com.google.android.deskclock",
+            "com.google.android.inputmethod", "com.google.android.wearable.app", "com.google.android.apps.walletnfcrel", "com.google.android.apps.healthdata",
+            "com.google.android.apps.chromecast.app", "org.chromium.webapk", "pl.nask.mobywatel", "pl.gov.", "pl.inpost.", "pl.pkobp.iko", "pl.mbank", "pl.ing.mojeing",
+            "pl.bzwbk.", "softax.pekao.", "wit.android.bcpBankingApp", "pl.aliorbank.", "com.finanteq.finance.", "com.revolut.revolut", "com.paypal.android",
+            "com.authy.authy", "com.twofasapp", "com.beemdevelopment.aegis", "com.duosecurity.duomobile", "com.x8bit.bitwarden", "com.freestylelibre", "com.librelinkup",
+            "com.dexcom.", "com.eveningoutpost.dexdrip", "info.nightscout.", "com.mysugr.", "com.medtronic.", "com.urbandroid.sleep", "droom.sleepIfUCan",
+            "com.alarmclock.xtreme", "com.samsung.android.app.watchmanager", "com.xiaomi.wearable", "com.mi.health", "com.huami.", "com.huawei.health", "com.fitbit.",
+            "com.wireguard.android", "net.openvpn.", "com.nordvpn.", "ch.protonvpn.", "com.tailscale.ipn", "io.homeassistant.", "com.tuya.", "com.xiaomi.smarthome",
+            "com.philips.lighting.", "com.tplink.", "com.samsung.android.oneconnect"};
+
+    /** Apki potrzebne, choć rzadko otwierane. Rozpoznajemy je też po tym, co robią, a nie tylko po nazwie. */
+    static Set<String> needed(Context c) {
+        PackageManager pm = c.getPackageManager();
+        Set<String> s = new HashSet<>(Engine.browsers(c)); // powiadomienia stron i apek z przeglądarki
+        for (String a : new String[]{"android.net.VpnService", "android.companion.CompanionDeviceService", "android.nfc.cardemulation.action.HOST_APDU_SERVICE",
+                "android.service.autofill.AutofillService", "android.view.InputMethod", "android.telecom.ConnectionService"})
+            for (ResolveInfo r : pm.queryIntentServices(new Intent(a), PackageManager.MATCH_ALL)) s.add(r.serviceInfo.packageName);
+        List<android.content.ComponentName> admins = c.getSystemService(android.app.admin.DevicePolicyManager.class).getActiveAdmins();
+        if (admins != null) for (android.content.ComponentName a : admins) s.add(a.getPackageName());
+        android.app.AlarmManager.AlarmClockInfo n = c.getSystemService(android.app.AlarmManager.class).getNextAlarmClock();
+        if (n != null && n.getShowIntent() != null) s.add(n.getShowIntent().getCreatorPackage());
+        android.os.PowerManager pw = c.getSystemService(android.os.PowerManager.class);
+        for (ApplicationInfo a : pm.getInstalledApplications(0)) {
+            boolean spare = pw.isIgnoringBatteryOptimizations(a.packageName) || pm.checkPermission("android.permission.USE_EXACT_ALARM", a.packageName) == PackageManager.PERMISSION_GRANTED;
+            for (String x : NEVER) spare |= a.packageName.startsWith(x);
+            if (spare) s.add(a.packageName);
+        }
+        return s;
+    }
+
+    static boolean social(String pkg) {
+        for (String t : TALK) if (pkg.startsWith(t)) return true;
+        for (String t : NIGHT) if (pkg.startsWith(t)) return true;
+        return false;
+    }
+
     private static Set<String> startsWith(Context c, String[] pre) {
         Set<String> s = new HashSet<>();
         for (ApplicationInfo a : c.getPackageManager().getInstalledApplications(0)) for (String p : pre) if (a.packageName.startsWith(p)) s.add(a.packageName);

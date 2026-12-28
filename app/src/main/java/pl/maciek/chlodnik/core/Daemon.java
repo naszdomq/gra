@@ -21,12 +21,12 @@ import java.util.regex.Pattern;
  * Przyjmuje wyłącznie polecenia z listy poniżej, nie dowolne komendy.
  */
 public final class Daemon {
-    public static final String VERSION = "5";
+    public static final String VERSION = "6";
     private static final Pattern PKG = Pattern.compile("[A-Za-z]\\w*(\\.\\w+)+");
     private static final Pattern COMPONENT = Pattern.compile("[\\w.]+/[\\w.$]+");
     private static final Set<String> DUMPS = new HashSet<>(Arrays.asList(
             "activity activities", "thermalservice", "power", "location", "jobscheduler", "media.camera",
-            "tethering", "batterystats --usage", "batterystats", "telephony.registry"));
+            "tethering", "batterystats --usage", "batterystats", "batterystats -c", "telephony.registry"));
 
     public static void main(String[] a) throws Exception {
         byte[] key = Wire.unhex(System.getenv("CHLODNIK_KEY"));
@@ -157,6 +157,9 @@ public final class Daemon {
         }
     }
 
+    private static final String ME = "pl.maciek.chlodnik";
+    private static final String[] OWN = {"GET_USAGE_STATS", "WRITE_SETTINGS"};
+
     static String handle(String[] c) throws Exception {
         lastCall = System.nanoTime();
         switch (c[0]) {
@@ -213,6 +216,29 @@ public final class Daemon {
                 exec("cmd", "game", "mode", "standard", pkg(c[1]));
                 return exec("cmd", "game", "reset", c[1]);
             case "saver": return exec("cmd", "power", "set-mode", c[1].equals("1") ? "1" : "0");
+            case "grant": {
+                // Zgody wyłącznie dla Chłodnika; nazwa jest na stałe. Bez VPN i ustawień z ograniczeniami: o tym decyduje system i użytkownik.
+                StringBuilder s = new StringBuilder();
+                for (String op : OWN) {
+                    exec("cmd", "appops", "set", ME, op, "allow");
+                    s.append(op).append('=').append(exec("cmd", "appops", "get", ME, op).contains("allow") ? 1 : 0).append('\n');
+                }
+                exec("cmd", "deviceidle", "whitelist", "+" + ME);
+                return s.toString();
+            }
+            case "ungrant": // c[1..]: zgody, które nadała łatka
+                for (int i = 1; i < c.length; i++) {
+                    if (Arrays.asList(OWN).contains(c[i])) exec("cmd", "appops", "set", ME, c[i], "default");
+                    if (c[i].equals("idle")) exec("cmd", "deviceidle", "whitelist", "-" + ME);
+                }
+                return "";
+            case "patchread": return bucket(pkg(c[1])) + " " + mode(pkg(c[1]));
+            case "patchset": {
+                String p = pkg(c[1]);
+                if (c[2].matches("active|working_set|frequent|rare|restricted")) exec("am", "set-standby-bucket", p, c[2]);
+                if (c[3].matches("allow|ignore|default")) exec("cmd", "appops", "set", p, "RUN_ANY_IN_BACKGROUND", c[3]);
+                return bucket(p) + " " + mode(p);
+            }
             case "background":
                 exec("am", "set-standby-bucket", pkg(c[1]), c[2].equals("1") ? "active" : "restricted");
                 exec("cmd", "appops", "set", pkg(c[1]), "RUN_ANY_IN_BACKGROUND", c[2].equals("1") ? "allow" : "ignore");
@@ -226,6 +252,23 @@ public final class Daemon {
                 return "";
             default: throw new Exception("niedozwolone");
         }
+    }
+
+    private static String bucket(String p) throws Exception {
+        String s = exec("am", "get-standby-bucket", p).trim();
+        switch (s) {
+            case "20": return "working_set";
+            case "30": return "frequent";
+            case "40": return "rare";
+            case "45": return "restricted";
+            case "5": return "exempted"; // zwolnionej apki nie przenosimy z powrotem ręcznie, system robi to sam
+            default: return "active";
+        }
+    }
+
+    private static String mode(String p) throws Exception {
+        String s = exec("cmd", "appops", "get", p, "RUN_ANY_IN_BACKGROUND");
+        return s.contains("ignore") ? "ignore" : s.contains("RUN_ANY_IN_BACKGROUND: allow") ? "allow" : "default";
     }
 
     private static String pkg(String p) throws Exception {

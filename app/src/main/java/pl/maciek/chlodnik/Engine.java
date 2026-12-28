@@ -479,7 +479,7 @@ final class Engine {
         return ai == null || ((ai.flags & ApplicationInfo.FLAG_SYSTEM) != 0 && pm.getLaunchIntentForPackage(pkg) == null);
     }
 
-    private static Set<String> browsers(Context c) {
+    static Set<String> browsers(Context c) {
         Set<String> s = new HashSet<>();
         Intent i = new Intent(Intent.ACTION_VIEW, Uri.parse("https://example.com")).addCategory(Intent.CATEGORY_BROWSABLE);
         for (ResolveInfo r : c.getPackageManager().queryIntentActivities(i, PackageManager.MATCH_ALL))

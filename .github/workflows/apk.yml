@@ -26,9 +26,11 @@ jobs:
           set -o pipefail
           rm -rf wynik && mkdir wynik
           {
-            javac -encoding UTF-8 -d "$RUNNER_TEMP/t" app/src/main/java/pl/maciek/chlodnik/core/*.java test/T.java test/ThermalT.java &&
+            javac -encoding UTF-8 -d "$RUNNER_TEMP/t" app/src/main/java/pl/maciek/chlodnik/core/*.java test/T.java test/ThermalT.java test/PatchPlanT.java test/StatsT.java &&
             java -cp "$RUNNER_TEMP/t" T &&
-            java -cp "$RUNNER_TEMP/t" ThermalT
+            java -cp "$RUNNER_TEMP/t" ThermalT &&
+            java -cp "$RUNNER_TEMP/t" PatchPlanT &&
+            java -cp "$RUNNER_TEMP/t" StatsT
           } 2>&1 | tee wynik/budowa.txt
       - name: Budowa
         run: |
@@ -50,7 +52,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        name: [lte, full, metody, tarcza]
+        name: [lte, full, metody, tarcza, latka]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
@@ -93,7 +95,7 @@ jobs:
           RUN: ${{ github.run_number }}
         run: |
           nowy="$RUNNER_TEMP/nowy"; mkdir -p "$nowy" "$RUNNER_TEMP/czesci"
-          for c in build lte full metody tarcza; do
+          for c in build lte full metody tarcza latka; do
             d="$RUNNER_TEMP/czesci/wynik-$c"
             [ -d "$d" ] || continue
             (cd "$d" && find . -type f -printf '%P\n') | while IFS= read -r f; do

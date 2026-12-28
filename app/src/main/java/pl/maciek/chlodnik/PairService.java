@@ -40,14 +40,28 @@ public class PairService extends Service {
         }));
         mdns.start();
         ui.postDelayed(() -> { if (!busy) stopSelf(); }, 10 * 60_000L);
+        ui.postDelayed(() -> {
+            if (!busy && port == 0) show(note("Nie widzisz tu pola na kod?", "Otwórz okienko z kodem i wpisz tu port oraz kod, np. 37123 123456. Port to liczba po dwukropku.", true));
+        }, 60_000L);
     }
 
     @Override
     public int onStartCommand(Intent i, int flags, int id) {
         Bundle b = i == null ? null : RemoteInput.getResultsFromIntent(i);
         if (b == null) return START_NOT_STICKY;
-        String code = String.valueOf(b.getCharSequence("code")).replaceAll("\\D", "");
+        String raw = String.valueOf(b.getCharSequence("code")).trim();
+        java.util.regex.Matcher both = java.util.regex.Pattern.compile("(\\d{4,5})\\D+(\\d{3}\\D?\\d{3})").matcher(raw);
+        if (both.find()) { // telefon nie ogłosił okienka w sieci, więc użytkownik podał też port
+            host = "127.0.0.1";
+            port = Integer.parseInt(both.group(1));
+            raw = both.group(2);
+        }
+        String code = raw.replaceAll("\\D", "");
         if (busy) return START_NOT_STICKY;
+        if (code.length() != 6 || port == 0) {
+            show(note("Kod ma 6 cyfr", port == 0 ? "Wpisz port i kod, np. 37123 123456." : "Wpisz go jeszcze raz.", true));
+            return START_NOT_STICKY;
+        }
         busy = true;
         show(note("Łączę…", "To potrwa kilka sekund.", false));
         Link.WORK.execute(() -> {
@@ -72,8 +86,8 @@ public class PairService extends Service {
                     return;
                 }
                 stopForeground(STOP_FOREGROUND_REMOVE);
-                getSystemService(NotificationManager.class).notify(4, note(msg == null ? "Chłodnik jest połączony" : "Prawie gotowe",
-                        msg == null ? "Możesz wrócić do apki." : msg, false));
+                getSystemService(NotificationManager.class).notify(4, note(msg == null ? "Połączone. Stuknij, a uleczę telefon" : "Prawie gotowe",
+                        msg == null ? "Reszta zrobi się sama." : msg, false));
                 stopSelf();
             });
         });
@@ -85,7 +99,9 @@ public class PairService extends Service {
     private Notification note(String title, String text, boolean input) {
         Notification.Builder b = new Notification.Builder(this, "pair").setSmallIcon(R.drawable.ic_stat).setGroup("laczenie")
                 .setContentTitle(title).setContentText(text).setStyle(new Notification.BigTextStyle().bigText(text))
-                .setContentIntent(PendingIntent.getActivity(this, 0, new Intent(this, MainActivity.class), PendingIntent.FLAG_IMMUTABLE));
+                ;
+        // Stuknięcie w treść zamknęłoby okienko z kodem, więc przy wpisywaniu nic nie otwiera.
+        if (!input) b.setContentIntent(PendingIntent.getActivity(this, 0, new Intent(this, HomeActivity.class), PendingIntent.FLAG_IMMUTABLE));
         if (input) {
             int f = PendingIntent.FLAG_UPDATE_CURRENT | (Build.VERSION.SDK_INT >= 31 ? PendingIntent.FLAG_MUTABLE : 0);
             PendingIntent pi = PendingIntent.getForegroundService(this, 5, new Intent(this, PairService.class), f);

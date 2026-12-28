@@ -1,0 +1,111 @@
+import pl.maciek.chlodnik.core.*;
+import pl.maciek.chlodnik.core.PatchPlan.*;
+import java.util.*;
+import java.util.function.Consumer;
+
+public class PatchPlanT {
+  static boolean bad;
+  static void ok(boolean b, String m) { System.out.println((b ? "OK   " : "FAIL ") + m); if (!b) bad = true; }
+  static final Action SLOW = Action.SLOW, SLEEP = Action.SLEEP;
+  static final double NAN = Double.NaN, INF = Double.POSITIVE_INFINITY;
+
+  static App app(String pkg, int unused, double screen, double wake, double cpu, double mah) {
+    App a = new App(); a.pkg = pkg; a.label = "Apka"; a.unusedDays = unused; a.screenMin7 = screen;
+    a.wakeMin = wake; a.cpuMin = cpu; a.mah = mah; return a;
+  }
+  static Step one(App a, double h) { List<Step> l = PatchPlan.plan(Arrays.asList(a), h); return l.isEmpty() ? null : l.get(0); }
+  static void is(Action want, App a, double h, String m) {
+    Step s = one(a, h); Action got = s == null ? null : s.action;
+    ok(got == want, m + " -> " + got + (s == null ? "" : " (" + s.why + ")"));
+  }
+  static App with(App a, Consumer<App> c) { c.accept(a); return a; }
+
+  public static void main(String[] x) {
+    // ochrona
+    List<Consumer<App>> prot = Arrays.asList(a -> a.guarded = true, a -> a.talk = true, a -> a.keep = true, a -> a.active = true);
+    for (int i = 0; i < 4; i++) is(null, with(app("a.b", 90, 0, 500, 300, 900), prot.get(i)), 10, "chroniona nr " + i);
+    ok(PatchPlan.plan(Arrays.asList(app("a.b", 90, 0, 0, 0, 0), with(app("a.b", 90, 0, 0, 0, 0), a -> a.keep = true)), 10).isEmpty(), "duplikat: ochrona wygrywa");
+
+    // nieużywane
+    is(SLEEP, app("a.b", 34, 0, 5, 0, 0), 10, "34 dni i tło");
+    ok("nieużywana od 34 dni, a pracowała w tle".equals(one(app("a.b", 34, 0, 5, 0, 0), 10).why), "tekst z tłem");
+    ok("nieużywana od 34 dni".equals(one(app("a.b", 34, 0, 0, 0, 0), 10).why), "tekst bez dowodu nie zmyśla tła");
+    is(SLEEP, app("a.b", 30, 0, 0, 0, 0), 10, "30 dni bez dowodu");
+    is(SLEEP, app("a.b", 14, 0, 0, 0, 4), 10, "14 dni i ślad pracy");
+    is(SLEEP, with(app("a.g", 14, 0, 2, 0, 0), a -> a.game = true), 10, "gra 14 dni i ślad pracy");
+    is(SLOW, app("a.b", 29, 0, 0, 0, 0), 10, "29 dni bez dowodu");
+    is(SLOW, app("a.b", 13, 0, 2, 0, 0), 10, "13 dni, słaby dowód");
+    is(SLOW, app("a.b", 7, 0, 0, 0, 0), 10, "7 dni");
+    is(null, app("a.b", 6, 0, 0, 0, 0), 10, "6 dni bez dowodu");
+
+    // dowody wobec ekranu
+    is(SLEEP, app("a.b", 1, 5, 120, 0, 0), 10, "dużo czuwania, mało ekranu");
+    is(SLEEP, app("a.b", 1, 5, 0, 60, 0), 10, "dużo procesora, mało ekranu");
+    is(SLEEP, app("a.b", 1, 5, 0, 0, 400), 10, "dużo baterii, mało ekranu");
+    is(SLOW, app("a.b", 1, 5, 25, 0, 0), 10, "umiarkowane czuwanie");
+    is(SLOW, app("a.b", 1, 5, 0, 20, 0), 10, "umiarkowany procesor");
+    is(SLOW, app("a.b", 1, 5, 0, 0, 100), 10, "umiarkowana bateria");
+    is(null, app("a.b", 0, 200, 150, 200, 900), 10, "zużycie tłumaczy ekran");
+    is(null, with(app("a.g", 0, 45, 45, 150, 700), a -> a.game = true), 10, "gra: zużycie tłumaczy granie");
+    is(SLOW, app("a.b", 0, 200, 500, 0, 0), 10, "często używana, dużo tła: tylko rzadziej");
+    is(null, app("a.b", 1, 5, 25, 0, 0), 48, "to samo zużycie w 48 h to mało");
+
+    // systemowe
+    is(null, with(app("a.s", 90, 0, 20, 0, 0), a -> a.system = true), 10, "systemowa bez mocnego dowodu");
+    is(SLOW, with(app("a.s", 90, 0, 300, 0, 0), a -> a.system = true), 10, "systemowa z mocnym dowodem");
+    is(null, with(app("a.s", 90, 0, 300, 0, 0), a -> a.system = true), 0.5, "systemowa, krótkie statystyki");
+
+    // brak danych o użyciu
+    is(null, app("a.b", -1, 0, 25, 0, 0), 10, "nieznane użycie, umiarkowany dowód");
+    is(SLOW, app("a.b", -1, 0, 300, 0, 0), 10, "nieznane użycie, mocny dowód");
+    is(null, app("a.b", 40, 30, 0, 0, 0), 10, "40 dni, ale ekran w tym tygodniu: sprzeczne");
+    is(null, app("a.b", 1, NAN, 25, 0, 0), 10, "ekran NaN, umiarkowany dowód");
+    is(SLOW, app("a.b", 1, NAN, 300, 0, 0), 10, "ekran NaN, mocny dowód");
+    is(SLEEP, app("a.b", 40, NAN, 0, 0, 0), 10, "ekran NaN, 40 dni");
+
+    // krótkie statystyki
+    for (double h : new double[]{0.9, 0, -3, NAN, INF}) {
+      is(null, app("a.b", 1, 0, 50, 50, 500), h, "statystyki " + h + ": dowody pominięte");
+      is(SLOW, app("a.b", 20, 0, 50, 0, 0), h, "statystyki " + h + ": 20 dni");
+      is(SLEEP, app("a.b", 31, 0, 50, 0, 0), h, "statystyki " + h + ": 31 dni");
+    }
+    is(SLEEP, app("a.b", 1, 0, 30, 0, 0), 1, "statystyki równo 1 h");
+
+    // delikatne
+    String[][] care = {{"pl.mbank", "mBank"}, {"pl.pkobp.iko", "IKO"}, {"pl.ing.mojeing", "Moje ING"}, {"com.azure.authenticator", "Auth"},
+      {"pl.gov.mobywatel", "mObywatel"}, {"x.y", "Zdrowie"}, {"x.y", "Budzik"}, {"com.tuya.smart", "Tuya"}, {"com.citynav.jakdojade.pl.android", "Jakdojade"},
+      {"pl.x", "Bilety PKP"}, {"com.spotify.music", "Spotify"}, {"x.y", "Podróżnik"}};
+    for (String[] c : care) {
+      is(SLOW, with(app(c[0], 45, 0, 300, 0, 0), a -> a.label = c[1]), 10, c[1] + " 45 dni");
+      is(SLOW, with(app(c[0], 1, 0, 300, 0, 0), a -> a.label = c[1]), 10, c[1] + " mocny dowód");
+      is(SLEEP, with(app(c[0], 60, 0, 0, 0, 0), a -> a.label = c[1]), 10, c[1] + " 60 dni");
+    }
+    is(SLEEP, with(app("com.fishing.game", 45, 0, 0, 0, 0), a -> a.label = "Fishing"), 10, "\"ing\" w środku słowa to nie bank");
+
+    // kolejność i limit
+    List<App> many = new ArrayList<>();
+    for (int i = 0; i < 60; i++) many.add(app("p." + i, 1, 0, 100 + i, 0, 0));
+    many.add(app("z.idle", 300, 0, 0, 0, 0));
+    List<Step> l = PatchPlan.plan(many, 10);
+    ok(l.size() == 40, "limit 40");
+    ok(l.get(0).pkg.equals("p.59") && l.get(39).pkg.equals("p.20"), "najmocniejsze dowody pierwsze");
+    Collections.shuffle(many, new Random(1));
+    List<Step> l2 = PatchPlan.plan(many, 10); boolean same = true;
+    for (int i = 0; i < 40; i++) same &= l.get(i).pkg.equals(l2.get(i).pkg);
+    ok(same, "wynik nie zależy od kolejności danych");
+    l = PatchPlan.plan(Arrays.asList(app("a", 40, 0, 0, 0, 0), app("b", 90, 0, 0, 0, 0), app("c", 8, 0, 9, 0, 0)), 10);
+    ok(l.get(0).pkg.equals("c") && l.get(1).pkg.equals("b"), "dowód przed samym nieużywaniem, potem dłużej nieużywane");
+    ok(PatchPlan.plan(Arrays.asList(app("a", 40, 0, 0, 0, 0), app("a", 40, 0, 0, 0, 0)), 10).size() == 1, "duplikat raz");
+
+    // śmieci na wejściu
+    ok(PatchPlan.plan(null, 10).isEmpty(), "null");
+    ok(PatchPlan.plan(new ArrayList<>(), 10).isEmpty(), "pusta lista");
+    ok(PatchPlan.plan(Arrays.asList(null, new App(), app(" ", 90, 0, 0, 0, 0)), 10).isEmpty(), "null, pusta aplikacja, pusty pakiet");
+    is(null, app("a.b", 1, 0, NAN, NAN, NAN), 10, "NaN w dowodach");
+    is(null, app("a.b", 1, 0, INF, -5, -INF), 10, "nieskończoność i ujemne");
+    is(SLEEP, app("a.b", 1, 0, NAN, 60, NAN), 10, "NaN nie zasłania dobrego dowodu");
+    Step s = one(with(app("a.b", 40, 0, 0, 0, 0), a -> a.label = null), 10);
+    ok(s != null && "a.b".equals(s.label), "brak nazwy -> pakiet");
+    if (bad) System.exit(1);
+  }
+}

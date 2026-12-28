@@ -159,7 +159,7 @@ public class RecordService extends Service {
             tick++;
             if (game != null) cool(e, now);
             if (tick % 6 == 1) nm().notify(5, note("rec", String.format(new Locale("pl"), "%s: %.0f°", game != null ? gameLabel : "Nagrywam", e.temp),
-                    game == null ? "Używaj telefonu normalnie." : level == 0 ? "Temperatura pod kontrolą." : "Chłodzenie, stopień " + level + "."));
+                    game == null ? "Używaj telefonu normalnie." : !Link.ready && !Shield.running() && !Engine.prefs(RecordService.this).getBoolean("dim", false) ? "Tylko mierzę. Chłodzenie wymaga pełnego dostępu." : level == 0 ? "Temperatura w normie." : "Chłodzenie, stopień " + level + "."));
         }
     };
 

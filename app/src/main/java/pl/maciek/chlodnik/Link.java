@@ -93,6 +93,7 @@ final class Link {
     static void startModule(Context c) throws Exception {
         if (ping(c)) return;
         try { call(c, 2000, "quit"); } catch (Exception ignored) { }
+        if (!onWifi(c)) throw new Exception("brak Wi-Fi");
         boolean switched = false;
         if (canSwitch(c) && Settings.Global.getInt(c.getContentResolver(), WIFI_ADB, 0) == 0) {
             Settings.Global.putInt(c.getContentResolver(), WIFI_ADB, 1);
