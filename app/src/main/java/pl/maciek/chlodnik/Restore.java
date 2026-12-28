@@ -21,7 +21,7 @@ final class Restore {
     }
 
     /** Ustawia jasność na ułamek tej sprzed gry. Nigdy nie rozjaśnia i nie walczy z użytkownikiem. */
-    static void dim(Context c, double factor) {
+    static synchronized void dim(Context c, double factor) {
         if (!Settings.System.canWrite(c)) return;
         SharedPreferences p = p(c);
         ContentResolver r = c.getContentResolver();
@@ -40,11 +40,11 @@ final class Restore {
     }
 
     /** Wołać z wątku roboczego. */
-    static void all(Context c) {
+    static synchronized void all(Context c) {
         SharedPreferences p = p(c);
         if (p.contains("b") && Settings.System.canWrite(c)) {
             ContentResolver r = c.getContentResolver();
-            if (!p.getBoolean("hands", false)) Settings.System.putInt(r, Settings.System.SCREEN_BRIGHTNESS, p.getInt("b", 100));
+            if (!p.getBoolean("hands", false) && Math.abs(brightness(c) - p.getInt("ours", -1)) <= 2) Settings.System.putInt(r, Settings.System.SCREEN_BRIGHTNESS, p.getInt("b", 100));
             Settings.System.putInt(r, Settings.System.SCREEN_BRIGHTNESS_MODE, p.getInt("mode", 0));
             p.edit().remove("b").remove("ours").remove("mode").remove("hands").commit();
         }
@@ -56,8 +56,11 @@ final class Restore {
         } catch (Exception ignored) { }
     }
 
+    /** Cofa zmiany, o ile nie trwa chłodzenie ani gra. */
+    static void guarded(Context c) { if (!Cool.active(c) && !RecordService.running && pending(c)) all(c); }
+
     /** Wszystko poza jasnością i grą. */
-    static void rest(Context c) {
+    static synchronized void rest(Context c) {
         if (p(c).contains("sync")) {
             ContentResolver.setMasterSyncAutomatically(true);
             p(c).edit().remove("sync").commit();

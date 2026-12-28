@@ -180,6 +180,7 @@ final class Engine {
         e.deep = !tether.isEmpty();
         e.hotspot = Dumps.hotspot(tether);
         e.fiveG = Dumps.fiveG(dump(c, "telephony.registry"));
+        if (ms <= 4000) return; // w automacie nie dokładamy pracy gorącemu telefonowi
         String use = dump(c, "batterystats --usage");
         if (!use.contains("Estimated power use")) use = dump(c, "batterystats");
         usage(c, Dumps.usage(use), r);
@@ -374,7 +375,11 @@ final class Engine {
         WORK.execute(() -> {
             Report r = last == null ? new Report() : last;
             if (r.env == null) r.env = env(app);
-            if (!PKG.matcher(pkg).matches() || (on && guards(app).contains(pkg))) return;
+            if (!PKG.matcher(pkg).matches() || (on && guards(app).contains(pkg))) {
+                r.note = "Tej apki nie ograniczam, bo jest potrzebna systemowi.";
+                post(r, cb);
+                return;
+            }
             try {
                 String now = call(app, "background", pkg, on ? "0" : "1");
                 boolean ok = now.contains("ignore") == on;
@@ -393,6 +398,17 @@ final class Engine {
         });
     }
 
+    /** Działa także bez modułu: zgoda z parowania pozwala cofnąć tę jedną zmianę. */
+    static void saverOff(Context c) throws Exception {
+        try {
+            call(c, "saver", "0");
+        } catch (Exception e) {
+            if (!Link.canSwitch(c)) throw e;
+            Settings.Global.putInt(c.getContentResolver(), "low_power", 0);
+        }
+        prefs(c).edit().putBoolean("saver", false).commit();
+    }
+
     /** Wyłącza oszczędzanie, ale tylko jeśli włączyła je ta apka. */
     static void saverOffIfCool(Context c) {
         if (Cool.active(c) || !prefs(c).getBoolean("saver", false) || temp(c) > Diagnoser.COOL) return;
@@ -400,7 +416,7 @@ final class Engine {
         Context app = c.getApplicationContext();
         WORK.execute(() -> {
             try {
-                call(app, "saver", "0");
+                saverOff(app);
                 log(app, "Telefon ostygł, wyłączam tryb chłodzenia.");
             } catch (Exception e) {
                 prefs(app).edit().putBoolean("saver", true).apply();

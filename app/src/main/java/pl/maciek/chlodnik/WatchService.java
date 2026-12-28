@@ -38,7 +38,7 @@ public class WatchService extends Service {
             ui.removeCallbacks(this);
             if (!Cool.active(WatchService.this)) {
                 // Strażnik wyłączony, a usługa żyła tylko na czas chłodzenia.
-                if (!Engine.prefs(WatchService.this).getBoolean("watch", false)) stopSelf();
+                if (!Engine.prefs(WatchService.this).getBoolean("watch", false) && !Engine.prefs(WatchService.this).getBoolean("saver", false)) stopSelf();
                 return;
             }
             Link.WORK.execute(() -> Cool.tick(WatchService.this));
@@ -69,7 +69,11 @@ public class WatchService extends Service {
         NotificationChannel quiet = new NotificationChannel("watch", "Strażnik temperatury", NotificationManager.IMPORTANCE_MIN);
         nm.createNotificationChannel(quiet);
         nm.createNotificationChannel(new NotificationChannel("alert", "Przegrzanie", NotificationManager.IMPORTANCE_DEFAULT));
-        startForeground(1, note("watch", "Pilnuję temperatury", "", null));
+        try {
+            startForeground(1, note("watch", "Pilnuję temperatury", "", null));
+        } catch (IllegalStateException e) {
+            stopSelf(); // system nie pozwolił wrócić z tła
+        }
         getSystemService(PowerManager.class).addThermalStatusListener(getMainExecutor(), thermal);
         Link.refresh(this, () -> shown = Integer.MIN_VALUE);
         ui.post(tick);
@@ -82,7 +86,14 @@ public class WatchService extends Service {
     @Override
     public int onStartCommand(Intent i, int flags, int id) {
         ui.removeCallbacks(tick);
-        if (Cool.active(this)) ui.post(tick);
+        if (Cool.active(this)) {
+            ui.post(tick);
+            // Zegar usługi staje, gdy telefon śpi, więc koniec chłodzenia pilnuje też budzik systemu.
+            long at = Cool.since(this) + Cool.LIMIT + 5000;
+            if (at > System.currentTimeMillis()) getSystemService(android.app.AlarmManager.class).setAndAllowWhileIdle(
+                    android.app.AlarmManager.RTC_WAKEUP, at, PendingIntent.getForegroundService(this, 11,
+                            new Intent(this, WatchService.class), PendingIntent.FLAG_IMMUTABLE));
+        }
         if (i != null && i.getBooleanExtra("cool", false)) {
             getSystemService(NotificationManager.class).cancel(2);
             Cool.start(this, null);
@@ -94,6 +105,7 @@ public class WatchService extends Service {
     }
 
     private void onTemp(double t) {
+        ui.post(tick);
         Engine.saverOffIfCool(this);
         if (Engine.prefs(this).getBoolean("watch", false)) Link.WORK.execute(() -> {
             if (BlackBox.record(this)) ui.post(this::soon);
@@ -113,7 +125,7 @@ public class WatchService extends Service {
         // Podczas nagrywania i gry nie dokładamy pracy: pilnuje tego RecordService.
         if (busy || RecordService.running || now - lastCheck < GAP) return;
         lastCheck = now;
-        if (t >= 41 && Engine.prefs(this).getBoolean("autocool", false) && !Cool.active(this)) Cool.start(this, null);
+        if (t >= 41 && Cool.rested(this) && Engine.prefs(this).getBoolean("autocool", false) && !Cool.active(this)) Cool.start(this, null);
         busy = true;
         Engine.check(this, true, r -> {
             busy = false;
@@ -141,7 +153,7 @@ public class WatchService extends Service {
         long now = SystemClock.elapsedRealtime();
         if (Cool.active(this) || RecordService.running || (warned > 0 && now - warned < 30 * 60_000L)) return;
         warned = now;
-        if (Engine.prefs(this).getBoolean("autocool", false)) { Cool.start(this, null); return; }
+        if (Cool.rested(this) && Engine.prefs(this).getBoolean("autocool", false)) { Cool.start(this, null); return; }
         Notification.Builder b = Notification.Builder.recoverBuilder(this, note("alert", "Telefon szybko się nagrzewa",
                 "Za kilka minut może przekroczyć 43°. Mogę go teraz przychłodzić.", null));
         b.addAction(new Notification.Action.Builder(null, "Schłodź teraz", PendingIntent.getService(this, 9,

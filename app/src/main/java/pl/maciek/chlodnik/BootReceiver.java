@@ -10,6 +10,6 @@ public class BootReceiver extends BroadcastReceiver {
         Context app = c.getApplicationContext();
         app.getSharedPreferences("chlodzenie", Context.MODE_PRIVATE).edit().putBoolean("on", false).apply();
         if (Restore.pending(app)) Link.WORK.execute(() -> Restore.all(app));
-        if (Engine.prefs(c).getBoolean("watch", false)) WatchService.start(c);
+        if (Engine.prefs(c).getBoolean("watch", false) || Engine.prefs(c).getBoolean("saver", false)) WatchService.start(c);
     }
 }

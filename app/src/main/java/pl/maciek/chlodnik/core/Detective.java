@@ -93,7 +93,7 @@ public final class Detective {
     private static final class Factor { double in, out; int hits; double rise; }
 
     /** Udział każdego czynnika w czasie wiersza (0-1). */
-    private static Map<String, Double> factors(Row r) {
+    private static Map<String, Double> factors(Row r, Row prev) {
         Map<String, Double> m = new HashMap<>();
         if (r.charging) m.put(r.wireless ? "#bezprz" : r.screen ? "#lad-ekran" : "#lad", 1.0);
         if (r.mobile && r.signal >= 0 && r.signal <= 1) m.put("#zasieg", 1.0);
@@ -103,7 +103,11 @@ public final class Detective {
         double cpu = 0;
         for (Map.Entry<String, Double> e : r.cpu.entrySet()) {
             cpu += e.getValue();
-            if (e.getValue() >= 20 && !(r.screen && e.getKey().equals(r.app))) m.put("b:" + e.getKey(), 1.0);
+            // Pomiar obejmuje czas od poprzedniego wpisu, więc apka z ekranu przed chwilą też nie jest "w tle".
+            boolean front = r.screen && (r.app.isEmpty() || e.getKey().equals(r.app))
+                    || prev.screen && (prev.app.isEmpty() || e.getKey().equals(prev.app));
+            boolean system = !e.getKey().contains(".");
+            if (e.getValue() >= (system && r.screen ? 60 : 20) && !front) m.put("b:" + e.getKey(), 1.0);
         }
         if (!r.charging && !Double.isNaN(r.watts) && r.watts < 0.9 && cpu < 40) m.put("#otoczenie", 1.0);
         else if (!r.screen && !r.charging) m.put("#uspiony", 1.0);
@@ -123,7 +127,7 @@ public final class Detective {
         rep.hours = ms / 3600_000.0;
         List<int[]> eps = episodes(rows);
         rep.episodes = eps.size();
-        String h = rep.hours < 1 ? "mniej niż godzinę" : Math.round(rep.hours) + " godz.";
+        String h = rep.hours < 1 ? "mniej niż godzinę" : Math.round(rep.hours) + " godz";
         rep.status = rows.isEmpty() ? "Czarna skrzynka jest jeszcze pusta."
                 : "Zapis obejmuje " + h + ". Nagrzań: " + eps.size() + ".";
         if (eps.isEmpty()) return rep;
@@ -138,7 +142,7 @@ public final class Detective {
                 inside[i] = true;
                 double d = dt(rows, i);
                 len += d;
-                for (String k : factors(rows.get(i)).keySet()) share.merge(k, d, Double::sum);
+                for (String k : factors(rows.get(i), rows.get(i - 1)).keySet()) share.merge(k, d, Double::sum);
             }
             if (len <= 0) continue;
             inTime += len;
@@ -152,7 +156,7 @@ public final class Detective {
         for (int i = 1; i < rows.size(); i++) if (!inside[i]) {
             double d = dt(rows, i);
             outTime += d;
-            for (String k : factors(rows.get(i)).keySet()) if (all.containsKey(k)) all.get(k).out += d;
+            for (String k : factors(rows.get(i), rows.get(i - 1)).keySet()) if (all.containsKey(k)) all.get(k).out += d;
         }
         for (Map.Entry<String, Factor> x : all.entrySet()) {
             Factor f = x.getValue();
@@ -161,7 +165,7 @@ public final class Detective {
             double lift = (pIn + 0.02) / (pOut + 0.02);
             if (lift < 1.3) continue; // w spokojnym czasie było tak samo często
             Suspect s = new Suspect();
-            s.confidence = f.hits >= 4 && lift >= 2 && outTime >= 120 ? 3 : f.hits >= 2 && lift >= 1.5 ? 2 : 1;
+            s.confidence = f.hits >= 4 && lift >= 2 && outTime >= 120 ? 3 : f.hits >= 2 && lift >= 1.5 && outTime >= 60 ? 2 : 1;
             s.score = s.confidence * 10 + f.hits / (double) eps.size() * Math.min(lift, 6) * f.rise / f.hits;
             describe(s, x.getKey(), names);
             s.why = "Przy " + f.hits + " z " + eps.size() + (eps.size() == 1 ? " nagrzania" : " nagrzań") + ", średnio +"
@@ -175,7 +179,7 @@ public final class Detective {
         return rep;
     }
 
-    private static double dt(List<Row> r, int i) { return Math.min(25, Math.max(0, (r.get(i).t - r.get(i - 1).t) / 60_000.0)); }
+    private static double dt(List<Row> r, int i) { return Math.min(4, Math.max(0, (r.get(i).t - r.get(i - 1).t) / 60_000.0)); }
 
     private static String pct(double p) { return Math.round(Math.min(1, p) * 100) + "%"; }
 

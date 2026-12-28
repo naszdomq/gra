@@ -27,6 +27,9 @@ final class Cool {
         return s.isEmpty() ? new ArrayList<>() : new ArrayList<>(Arrays.asList(s.split("\n")));
     }
 
+    /** Automat nie zaczyna od nowa zaraz po końcu ani wbrew użytkownikowi. */
+    static boolean rested(Context c) { return System.currentTimeMillis() - p(c).getLong("ended", 0) > 30 * 60_000L; }
+
     static void start(Context c, Runnable done) {
         Context a = c.getApplicationContext();
         Link.WORK.execute(() -> {
@@ -51,6 +54,8 @@ final class Cool {
         Diagnoser.Env e = Engine.env(c);
         // Najpierw znacznik: po awarii apka będzie wiedziała, że ma co cofać.
         p(c).edit().putBoolean("on", true).putFloat("temp", (float) e.temp).putLong("since", System.currentTimeMillis()).putString("steps", "").commit();
+        // Od razu, póki apka jest na ekranie: to strażnik kończy chłodzenie i wszystko cofa.
+        try { WatchService.start(c); } catch (RuntimeException ignored) { }
         if (!game && android.provider.Settings.System.canWrite(c)) {
             Restore.dim(c, 0.5);
             s.add("Ściemniłem ekran o połowę");
@@ -76,7 +81,7 @@ final class Cool {
                 Link.call(c, 15_000, "saver", "1");
                 Thread.sleep(400);
                 if (c.getSystemService(PowerManager.class).isPowerSaveMode()) s.add("Zwolniłem procesor oszczędzaniem energii");
-                else Engine.prefs(c).edit().putBoolean("saver", false).commit();
+                else Engine.saverOff(c);
             } catch (Exception ignored) { }
             if (!game) try {
                 Restore.p(c).edit().putBoolean("idle", true).commit();
@@ -97,7 +102,6 @@ final class Cool {
         if (s.isEmpty()) s.add("Bez zgód i pełnego dostępu nie mogę nic zmienić. Odłóż telefon w cień i zdejmij etui");
         p(c).edit().putString("steps", String.join("\n", s)).commit();
         Engine.log(c, String.format(new java.util.Locale("pl"), "Chłodzenie od %.1f°", e.temp));
-        try { WatchService.start(c); } catch (RuntimeException ignored) { }
     }
 
     /** Woła strażnik co pół minuty. Wątek roboczy. */
@@ -111,11 +115,8 @@ final class Cool {
         if (!active(c)) return;
         double from = startTemp(c), now = Engine.temp(c);
         long min = Math.max(1, (System.currentTimeMillis() - since(c)) / 60_000);
-        p(c).edit().putBoolean("on", false).commit();
-        if (Engine.prefs(c).getBoolean("saver", false) && Link.ping(c)) try {
-            Link.call(c, 15_000, "saver", "0");
-            Engine.prefs(c).edit().putBoolean("saver", false).commit();
-        } catch (Exception ignored) { }
+        p(c).edit().putBoolean("on", false).putLong("ended", System.currentTimeMillis()).commit();
+        if (Engine.prefs(c).getBoolean("saver", false)) try { Engine.saverOff(c); } catch (Exception ignored) { }
         if (RecordService.running) Restore.rest(c); else Restore.all(c);
         Engine.log(c, String.format(new java.util.Locale("pl"), "Chłodzenie: %.1f° → %.1f° w %d min. %s.", from, now, min, why));
     }

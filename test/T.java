@@ -51,7 +51,7 @@ public class T {
     ok(ProcSampler.ticks().split("\n")[0].split("\t").length==4,"liczniki procesow");
     // moduł uprawnień: poprawny klucz, zły klucz, polecenie spoza listy
     byte[] key=new byte[32]; key[3]=7; byte[] bad=new byte[32]; int port=47999;
-    var pb=new ProcessBuilder("java","-cp",System.getProperty("java.class.path"),"pl.maciek.chlodnik.core.Daemon",""+port,"/tmp/t").inheritIO();
+    var pb=new ProcessBuilder("java","-cp",System.getProperty("java.class.path"),"pl.maciek.chlodnik.core.Daemon",""+port,System.getProperty("java.class.path")).inheritIO();
     pb.environment().put("CHLODNIK_KEY",Wire.hex(key)); var pr=pb.start();
     try{ Thread.sleep(1500);
       ok(Wire.call(port,key,5000,"ping").equals(Daemon.VERSION),"modul odpowiada");

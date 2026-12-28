@@ -101,7 +101,7 @@ final class Link {
             Exception last = null;
             boolean on = false;
             // Tuż po włączeniu system potrafi podać jeszcze stary adres, więc próbujemy przez chwilę.
-            long until = System.nanoTime() + 40_000_000_000L;
+            long until = System.nanoTime() + 30_000_000_000L;
             while (!on && System.nanoTime() < until) try {
                 on = adb.connectTls(c, 8000);
             } catch (Exception e) {
@@ -127,6 +127,7 @@ final class Link {
             for (int i = 0; i < 20 && !ping(c); i++) Thread.sleep(500);
             if (!ready) throw new Exception("moduł nie wystartował");
             p(c).edit().putString("net", net(c)).apply();
+            Restore.guarded(c); // moduł wrócił, więc można cofnąć to, co czekało
         } finally {
             try { adb.disconnect(); } catch (Exception ignored) { }
             // Debugowanie nie jest już potrzebne, więc zostawiamy je wyłączone.

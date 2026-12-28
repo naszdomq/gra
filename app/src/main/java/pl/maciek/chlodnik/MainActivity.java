@@ -130,7 +130,7 @@ public class MainActivity extends Activity {
         registerReceiver(battery, new IntentFilter(Intent.ACTION_BATTERY_CHANGED));
         boolean cooling = Cool.active(this);
         // Podczas chłodzenia strażnik pilnuje, kiedy je zakończyć.
-        if (cooling || Engine.prefs(this).getBoolean("watch", false)) WatchService.start(this);
+        if (cooling || Engine.prefs(this).getBoolean("watch", false) || Engine.prefs(this).getBoolean("saver", false)) WatchService.start(this);
         if (!cooling && !RecordService.running && Restore.pending(this)) restore();
         render();
         ui.postDelayed(watchState, 3000);
@@ -592,8 +592,17 @@ public class MainActivity extends Activity {
             ui.post(() -> {
                 busy = false;
                 if (!err.isEmpty()) toast(err);
-                if (isDestroyed()) return;
-                RecordService.start(this, g);
+                if (isDestroyed()) {
+                    Link.WORK.execute(() -> Restore.guarded(app));
+                    return;
+                }
+                try {
+                    RecordService.start(this, g);
+                } catch (RuntimeException e) { // użytkownik wyszedł z apki, zanim gra była gotowa
+                    Link.WORK.execute(() -> Restore.guarded(app));
+                    render();
+                    return;
+                }
                 Intent i = getPackageManager().getLaunchIntentForPackage(g);
                 if (i != null) open(i);
                 render();

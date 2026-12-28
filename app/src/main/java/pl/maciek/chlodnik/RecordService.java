@@ -46,7 +46,12 @@ public class RecordService extends Service {
         NotificationManager nm = getSystemService(NotificationManager.class);
         nm.createNotificationChannel(new NotificationChannel("rec", "Nagrywanie i tryb gry", NotificationManager.IMPORTANCE_LOW));
         nm.createNotificationChannel(new NotificationChannel("hot", "Ostrzeżenie w grze", NotificationManager.IMPORTANCE_HIGH));
-        startForeground(5, note("rec", "Nagrywam, co grzeje telefon", "Używaj telefonu normalnie."));
+        try {
+            startForeground(5, note("rec", "Nagrywam, co grzeje telefon", "Używaj telefonu normalnie."));
+        } catch (IllegalStateException e) {
+            clean();
+            stopSelf();
+        }
         thread = new HandlerThread("nagrywanie");
         thread.start();
         h = new Handler(thread.getLooper());
@@ -55,7 +60,8 @@ public class RecordService extends Service {
     @Override
     public int onStartCommand(Intent i, int flags, int id) {
         if (i == null) { // system ubił usługę: tylko sprzątamy
-            h.post(() -> { Restore.all(this); stopSelf(); });
+            clean();
+            stopSelf();
             return START_STICKY;
         }
         if (i.getBooleanExtra("stop", false)) {
@@ -74,8 +80,14 @@ public class RecordService extends Service {
         return START_STICKY;
     }
 
+    private void clean() {
+        running = false;
+        Context app = getApplicationContext();
+        Link.WORK.execute(() -> Restore.guarded(app));
+    }
+
     private void prepare() {
-        Restore.dim(this, 0.8);
+        Restore.dim(this, Cool.active(this) ? 0.5 : 0.8);
         if (Link.ping(this)) try { Link.call(this, 15_000, "killall"); } catch (Exception ignored) { }
     }
 
@@ -124,7 +136,7 @@ public class RecordService extends Service {
         if (l == level) return;
         boolean up = l > level;
         level = l;
-        Restore.dim(this, new double[]{0.8, 0.7, 0.55, 0.45, 0.35}[l]);
+        Restore.dim(this, Math.min(Cool.active(this) ? 0.5 : 1, new double[]{0.8, 0.7, 0.55, 0.45, 0.35}[l]));
         if (!up) return;
         if (l >= 3 && !e.charging && !e.saver && Link.ready) Engine.fix(this, Diagnoser.Fix.SAVER, null, null);
         String plug = e.charging ? "Odłącz ładowarkę. " : "";
@@ -137,7 +149,7 @@ public class RecordService extends Service {
         if (done) return;
         done = true;
         h.removeCallbacksAndMessages(null);
-        Restore.all(this);
+        clean();
         List<String> v = rec.verdict(gameLabel);
         String when = new SimpleDateFormat("d.MM HH:mm", Locale.ROOT).format(new Date());
         Engine.prefs(this).edit().putString("session", when + (gameLabel != null ? "  " + gameLabel : "") + "\n" + String.join("\n", v)).apply();
