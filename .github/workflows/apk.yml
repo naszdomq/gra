@@ -2,6 +2,7 @@ name: Zbuduj Chlodnik APK
 on:
   push:
     branches: [chlodnik]
+    # Pusty commit nie uruchamia budowy, bo nie zmienia żadnej ścieżki.
     paths-ignore: ['wynik/**', 'podpisany/**']
 permissions:
   contents: read
