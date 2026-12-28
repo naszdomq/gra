@@ -1,0 +1,126 @@
+21:48:55 "GET /api-live/user/room?aid=1988&sourceType=54&staleTime=600000&uniqueId=radio_test HTTP/1.1" 200 -
+21:48:55 code 403, message Forbidden
+21:48:55 "GET /flv?s=1&only_audio=1 HTTP/1.1" 403 -
+21:48:55 "GET /flv?s=1 HTTP/1.1" 200 -
+zrywam
+21:49:38 "GET /api-live/user/room?aid=1988&sourceType=54&staleTime=600000&uniqueId=radio_test HTTP/1.1" 200 -
+21:49:38 code 403, message Forbidden
+21:49:38 "GET /flv?s=1&only_audio=1 HTTP/1.1" 403 -
+21:49:38 "GET /flv?s=1 HTTP/1.1" 200 -
+21:50:32 "GET /api-live/user/room?aid=1988&sourceType=54&staleTime=600000&uniqueId=radio_test HTTP/1.1" 200 -
+21:50:32 code 403, message Forbidden
+21:50:32 "GET /flv?s=1&only_audio=1 HTTP/1.1" 403 -
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 60394)
+Traceback (most recent call last):
+  File "/usr/lib/python3.14/socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/http/server.py", line 496, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/http/server.py", line 484, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "/home/runner/work/gra/gra/test/serwer.py", line 19, in do_GET
+    self.wfile.write(b)
+    ~~~~~~~~~~~~~~~~^^^
+  File "/usr/lib/python3.14/socketserver.py", line 845, in write
+    self._sock.sendall(b)
+    ~~~~~~~~~~~~~~~~~~^^^
+BrokenPipeError: [Errno 32] Broken pipe
+----------------------------------------
+21:50:33 "GET /flv?s=1 HTTP/1.1" 200 -
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 44160)
+Traceback (most recent call last):
+  File "/usr/lib/python3.14/socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/http/server.py", line 496, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/http/server.py", line 484, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "/home/runner/work/gra/gra/test/serwer.py", line 19, in do_GET
+    self.wfile.write(b)
+    ~~~~~~~~~~~~~~~~^^^
+  File "/usr/lib/python3.14/socketserver.py", line 845, in write
+    self._sock.sendall(b)
+    ~~~~~~~~~~~~~~~~~~^^^
+BrokenPipeError: [Errno 32] Broken pipe
+----------------------------------------
+21:50:33 "GET /api-live/user/room?aid=1988&sourceType=54&staleTime=600000&uniqueId=radio_test HTTP/1.1" 200 -
+21:50:33 code 403, message Forbidden
+21:50:33 "GET /flv?s=1&only_audio=1 HTTP/1.1" 403 -
+21:50:34 "GET /flv?s=1 HTTP/1.1" 200 -
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 50862)
+Traceback (most recent call last):
+  File "/usr/lib/python3.14/socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/http/server.py", line 496, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/http/server.py", line 484, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "/home/runner/work/gra/gra/test/serwer.py", line 19, in do_GET
+    self.wfile.write(b)
+    ~~~~~~~~~~~~~~~~^^^
+  File "/usr/lib/python3.14/socketserver.py", line 845, in write
+    self._sock.sendall(b)
+    ~~~~~~~~~~~~~~~~~~^^^
+BrokenPipeError: [Errno 32] Broken pipe
+----------------------------------------
+21:50:44 "GET /api-live/user/room?aid=1988&sourceType=54&staleTime=600000&uniqueId=radio_test HTTP/1.1" 200 -
+21:50:44 code 403, message Forbidden
+21:50:44 "GET /flv?s=1&only_audio=1 HTTP/1.1" 403 -
+21:50:45 "GET /flv?s=1 HTTP/1.1" 200 -
+21:50:46 "GET /api-live/user/room?aid=1988&sourceType=54&staleTime=600000&uniqueId=offline HTTP/1.1" 200 -
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 49008)
+Traceback (most recent call last):
+  File "/usr/lib/python3.14/socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/http/server.py", line 496, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/http/server.py", line 484, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "/home/runner/work/gra/gra/test/serwer.py", line 19, in do_GET
+    self.wfile.write(b)
+    ~~~~~~~~~~~~~~~~^^^
+  File "/usr/lib/python3.14/socketserver.py", line 845, in write
+    self._sock.sendall(b)
+    ~~~~~~~~~~~~~~~~~~^^^
+BrokenPipeError: [Errno 32] Broken pipe
+----------------------------------------
