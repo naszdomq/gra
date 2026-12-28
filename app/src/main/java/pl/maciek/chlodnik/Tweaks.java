@@ -141,15 +141,48 @@ final class Tweaks {
     private static final String[] TALK = {"com.whatsapp", "org.telegram", "org.thoughtcrime", "com.facebook.orca", "com.discord", "com.viber",
             "com.microsoft.teams", "com.skype", "com.google.android.apps.messaging", "com.google.android.apps.tachyon", "com.google.android.dialer", "com.snapchat"};
 
+    /** Przy zgaszonym ekranie zostają też poczta, muzyka i bezpieczeństwo. */
+    private static final String[] NIGHT = {"com.google.android.gm", "com.microsoft.office.outlook", "ch.protonmail", "com.samsung.android.email", "me.bluemail",
+            "com.spotify", "com.tidal", "deezer.", "com.google.android.apps.youtube.music", "com.soundcloud", "com.google.android.apps.maps", "com.waze",
+            "pl.neptis.yanosik", "com.sec.android.app.shealth", "com.google.android.apps.fitness", "com.google.android.apps.wearables", "com.garmin", "com.heytap.health",
+            "com.google.android.apps.adm", "com.google.android.apps.authenticator2", "com.azure.authenticator", "com.life360", "com.google.android.calendar"};
+
+    /** Dla tarczy bez pełnego dostępu: nie widzimy, co gra w tle, więc oszczędzamy wszystko, co ma teraz sesję multimediów lub rozmowę. */
+    static List<String> needless(Context c, boolean sleep) {
+        Set<String> spare = new HashSet<>();
+        android.media.AudioManager am = c.getSystemService(android.media.AudioManager.class);
+        boolean sound = am.isMusicActive() || am.getMode() != android.media.AudioManager.MODE_NORMAL;
+        if (sleep || sound) spare.addAll(startsWith(c, NIGHT));
+        String front = Usage.foreground(c);
+        // Przy zgaszonym ekranie dźwięk może pochodzić z ostatnio używanej apki, np. przeglądarki z filmem.
+        if (front != null && (!sleep || sound)) spare.add(front);
+        if (Link.ready) try {
+            for (pl.maciek.chlodnik.core.Diagnoser.App a : Engine.quick(c).apps) if (a.pkg != null && a.adj <= 250) spare.add(a.pkg);
+        } catch (Exception ignored) { }
+        return candidates(c, spare);
+    }
+
+    private static Set<String> startsWith(Context c, String[] pre) {
+        Set<String> s = new HashSet<>();
+        for (ApplicationInfo a : c.getPackageManager().getInstalledApplications(0)) for (String p : pre) if (a.packageName.startsWith(p)) s.add(a.packageName);
+        return s;
+    }
+
     /** Apki, które w czasie gry nie potrzebują internetu. */
     private static List<String> noisy(Context c) throws Exception {
-        Set<String> spare = new HashSet<>(Engine.guards(c));
+        Set<String> spare = new HashSet<>();
         String front = Usage.foreground(c);
         if (front != null) spare.add(front);
-        if (RecordService.game != null) spare.add(RecordService.game);
-        spare.add(c.getPackageName());
         // Grająca muzyka, nawigacja i rozmowy zostają w sieci.
         for (pl.maciek.chlodnik.core.Diagnoser.App a : Engine.quick(c).apps) if (a.pkg != null && a.adj <= 250) spare.add(a.pkg);
+        return candidates(c, spare);
+    }
+
+    private static List<String> candidates(Context c, Set<String> also) {
+        Set<String> spare = new HashSet<>(Engine.guards(c));
+        spare.addAll(also);
+        if (RecordService.game != null) spare.add(RecordService.game);
+        spare.add(c.getPackageName());
         PackageManager pm = c.getPackageManager();
         Set<String> out = new HashSet<>();
         for (ResolveInfo r : pm.queryIntentActivities(new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER), 0)) {

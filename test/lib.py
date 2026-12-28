@@ -153,3 +153,63 @@ def pair():
     sh('shell', 'cmd', 'statusbar', 'collapse')
     print('modul:', sh('shell', 'ps -A -o PID,USER,NAME,ARGS | grep chlodnik'), flush=True)
     app(); tab('Więcej'); find('^Pełny dostęp działa$', tries=15); shot('4-polaczony')
+
+
+# --- tarcza i prawdziwy internet ---
+H = 'pl.test.hog'
+
+
+def probe(pkg):
+    """Uruchamia apkę testową w trybie sprawdzania internetu, bez grzania."""
+    sh('shell', 'am', 'start', '-W', '-n', pkg + '/pl.test.hog.Hog', '--ez', 'net', 'true')
+
+
+def hognet(pkg, n=2, fresh=15):
+    """'ok' albo 'fail', gdy n ostatnich, świeżych prób dało to samo. Inaczej None."""
+    now, got = float(sh('shell', 'date', '+%s').strip()), []
+    for l in sh('logcat', '-d', '-v', 'epoch', '-s', 'HOGNET:I').splitlines():
+        m = re.search(r'^\s*(\d+\.\d+)\s.*HOGNET\s*:\s*(ok|fail) (\S+)\s*$', l)
+        if m and m.group(3) == pkg and now - float(m.group(1)) <= fresh: got.append(m.group(2))
+    got = got[-n:]
+    return got[0] if len(got) == n and len(set(got)) == 1 else None
+
+
+def uid(pkg):
+    m = re.search(r'^package:%s uid:(\d+)' % re.escape(pkg), sh('shell', 'pm', 'list', 'packages', '-U', pkg), re.M)
+    return int(m.group(1)) if m else fail('nie znam uid: ' + pkg)
+
+
+def vpn_lines():
+    """Tylko działające teraz sieci VPN, bez historii."""
+    d = sh('shell', 'dumpsys', 'connectivity').partition('Current Networks:')[2].partition('Current network preferences')[0]
+    return [l.strip() for l in d.splitlines() if 'NetworkAgentInfo' in l and re.search(r'Transports: [A-Z_|]*VPN', l)]
+
+
+def in_vpn(pkg):
+    """Czy uid apki jest w zakresie działającego VPN-u."""
+    u = uid(pkg)
+    for l in vpn_lines():
+        if re.search(r'\bUid: %d\b' % u, l): return True
+        for part in re.findall(r'\bUids: <([^>]*)>', l):
+            if any(int(a) <= u <= int(b) for a, b in re.findall(r'(\d+)-(\d+)', part)): return True
+    return False
+
+
+def vpn_dump(name):
+    with open(f'wynik/{prefix}vpn-{name}.txt', 'w') as f:
+        f.write(sh('shell', 'dumpsys', 'vpn_management') + '\n--- connectivity ---\n' + '\n'.join(vpn_lines()) + '\n')
+
+
+def service(name): return bool(re.search(r'ServiceRecord\{[^}]*%s/\.%s\b' % (re.escape(P), name), sh('shell', 'dumpsys', 'activity', 'services', P)))
+
+
+def put_int(key, value, name='chlodnik'):
+    """Zmienia ustawienie zatrzymanej apki. Pisze do istniejącego pliku, więc właściciel i prawa zostają."""
+    sh('shell', 'am', 'force-stop', P); time.sleep(1)
+    path, x = f'/data/data/{P}/shared_prefs/{name}.xml', prefs(name)
+    assert '</map>' in x, x
+    x = re.sub(r'\s*<int name="%s"[^>]*/>' % re.escape(key), '', x).replace('</map>', f'    <int name="{key}" value="{value}" />\n</map>')
+    with open('/tmp/prefs.xml', 'w') as f: f.write(x)
+    sh('push', '/tmp/prefs.xml', '/data/local/tmp/prefs.xml', check=True)
+    sh('shell', f"su 0 sh -c 'cat /data/local/tmp/prefs.xml > {path}; restorecon {path}'")
+    assert f'name="{key}" value="{value}"' in prefs(name), prefs(name)

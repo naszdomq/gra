@@ -7,6 +7,10 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
 import android.content.pm.ApplicationInfo;
+import android.content.pm.PackageManager;
+import android.net.ConnectivityManager;
+import android.net.Network;
+import android.net.NetworkCapabilities;
 import android.net.Uri;
 import android.os.BatteryManager;
 import android.os.Build;
@@ -33,9 +37,12 @@ import java.util.Locale;
 
 import pl.maciek.chlodnik.core.Detective;
 import pl.maciek.chlodnik.core.Diagnoser;
+import pl.maciek.chlodnik.core.Thermal;
 
 public class MainActivity extends Activity {
     private static final int NOW = 0, WHO = 1, GAME = 2, MORE = 3;
+    /** Zgody w kolejności pytania. */
+    private static final int VPN = 0, USAGE = 1, BATTERY = 2, NOTES = 3, REQUEST = 20;
     private static final String[] TABS = {"Teraz", "Winowajcy", "Gra", "Więcej"},
             HEADS = {"", "Kto grzeje telefon", "Granie", "Ustawienia i dostęp"};
     private static final int[] ICONS = {R.drawable.ic_tab_now, R.drawable.ic_tab_who, R.drawable.ic_tab_game, R.drawable.ic_tab_more};
@@ -46,7 +53,7 @@ public class MainActivity extends Activity {
     private final TextView[] tabs = new TextView[4];
     private Ui k;
     private LinearLayout big, small, body;
-    private TextView temp, state, head, mini, coolLine;
+    private TextView temp, state, soon, head, mini, coolLine;
     private View sessionCard;
     private ScrollView scroll;
     private int tab;
@@ -57,6 +64,11 @@ public class MainActivity extends Activity {
     private List<String> day = new ArrayList<>();
     /** Pakiet i nazwa; null = jeszcze szukam. */
     private List<String[]> games;
+    private Thermal.Report heat;
+    private long heatAt, notesAt;
+    /** Zgoda, o którą właśnie pytam, albo -1. askAll = po niej pytaj o następne. */
+    private int asking = -1;
+    private boolean askAll;
 
     private final BroadcastReceiver battery = new BroadcastReceiver() {
         @Override public void onReceive(Context c, Intent i) {
@@ -69,6 +81,7 @@ public class MainActivity extends Activity {
         @Override public void run() {
             ui.postDelayed(this, 3000);
             if (!key().equals(shown)) render(); else coolLine();
+            if (System.currentTimeMillis() - heatAt > 60_000) loadHeat();
         }
     };
 
@@ -79,6 +92,8 @@ public class MainActivity extends Activity {
         if (b != null) {
             tab = b.getInt("tab");
             checksOpen = b.getBoolean("checks");
+            asking = b.getInt("asking", -1);
+            askAll = b.getBoolean("askAll");
         }
         LinearLayout page = k.column();
         page.setPadding(k.dp(20), k.dp(24), k.dp(20), k.dp(32));
@@ -87,6 +102,9 @@ public class MainActivity extends Activity {
         state = k.text("", 17, Ui.DIM, false);
         big.addView(temp);
         big.addView(state);
+        soon = k.text("", 15, Ui.TEXT, false);
+        soon.setVisibility(View.GONE);
+        big.addView(soon, k.gap(4));
         small = new LinearLayout(this);
         small.setGravity(Gravity.CENTER_VERTICAL);
         head = k.text("", 26, Ui.TEXT, true);
@@ -122,6 +140,8 @@ public class MainActivity extends Activity {
         super.onSaveInstanceState(b);
         b.putInt("tab", tab);
         b.putBoolean("checks", checksOpen);
+        b.putInt("asking", asking);
+        b.putBoolean("askAll", askAll);
     }
 
     @Override
@@ -136,6 +156,7 @@ public class MainActivity extends Activity {
         ui.postDelayed(watchState, 3000);
         Link.auto(this, () -> { if (!isDestroyed()) render(); });
         findGames();
+        loadHeat();
         if (tab == WHO) loadBox();
     }
 
@@ -243,6 +264,20 @@ public class MainActivity extends Activity {
         }).start();
     }
 
+    private void loadHeat() {
+        heatAt = System.currentTimeMillis();
+        BlackBox.thermal(getApplicationContext(), r -> {
+            if (isDestroyed() || r == null) return;
+            boolean changed = heat == null || !text(heat.body).equals(text(r.body)) || !text(heat.gain).equals(text(r.gain));
+            heat = r;
+            soon.setText(text(r.forecast));
+            soon.setVisibility(text(r.forecast).isEmpty() ? View.GONE : View.VISIBLE);
+            if (tab == WHO && changed) render();
+        });
+    }
+
+    private static String text(String s) { return s == null ? "" : s; }
+
     private void findGames() {
         Context app = getApplicationContext();
         new Thread(() -> {
@@ -262,7 +297,7 @@ public class MainActivity extends Activity {
 
     private String key() {
         return Cool.active(this) + "|" + Cool.steps(this).size() + "|" + RecordService.running + "|" + RecordService.gameLabel + "|" + Link.ready
-                + "|" + System.identityHashCode(Engine.last);
+                + "|" + System.identityHashCode(Engine.last) + "|" + Autopilot.on(this) + "|" + Shield.running();
     }
 
     private void render() {
@@ -303,22 +338,17 @@ public class MainActivity extends Activity {
         off(s);
         body.addView(s, k.gap(cooling ? 14 : 8));
         if (!cooling && !coolNote.isEmpty()) card(Ui.COLD).addView(k.text(coolNote, 16, Ui.TEXT, false));
+        autopilot();
         LinearLayout hid = card(0);
         hid.addView(k.text("Ukryte metody", 18, Ui.TEXT, true));
         hid.addView(k.text("Chłodzą bez ściemniania i bez obcinania klatek. Mierzę w watach, które działają na Twoim telefonie.", 15, Ui.DIM, false), k.gap(4));
         hid.addView(k.button("Otwórz ukryte metody", false, v -> startActivity(new Intent(this, MethodsActivity.class))), k.gap(12));
-        boolean box = Engine.prefs(this).getBoolean("watch", false);
-        if (!box || !Usage.granted(this)) {
+        // Czarną skrzynkę włącza autopilot, a bez niego przełącznik w zakładce Winowajcy.
+        if (!Autopilot.on(this) && Engine.prefs(this).getBoolean("watch", false) && !Usage.granted(this)) {
             LinearLayout w = card(Ui.COLD);
-            w.addView(k.text(box ? "Pokaż mi, która apka jest na ekranie" : "Grzeje się tylko czasem?", 18, Ui.TEXT, true));
-            w.addView(k.text(box ? "Bez tej zgody czarna skrzynka zapisuje temperaturę, ale nie wie, czego wtedy używasz."
-                    : "Włącz czarną skrzynkę i używaj telefonu normalnie. Po około dobie porówna chwile grzania ze spokojnymi i wskaże winnych.", 15, Ui.DIM, false), k.gap(4));
-            w.addView(k.button(box ? "Zezwól na dostęp do użycia" : "Włącz czarną skrzynkę", false, v -> {
-                if (box) { allow(Settings.ACTION_USAGE_ACCESS_SETTINGS, false); return; }
-                Engine.prefs(this).edit().putBoolean("watch", true).apply();
-                guardOn();
-                ui.postDelayed(this::render, 400);
-            }), k.gap(12));
+            w.addView(k.text("Pokaż mi, która apka jest na ekranie", 18, Ui.TEXT, true));
+            w.addView(k.text("Bez tej zgody czarna skrzynka zapisuje temperaturę, ale nie wie, czego wtedy używasz.", 15, Ui.DIM, false), k.gap(4));
+            w.addView(k.button("Zezwól na dostęp do użycia", false, v -> allow(Settings.ACTION_USAGE_ACCESS_SETTINGS, false)), k.gap(12));
         }
         if (r == null || r.env == null) return;
 
@@ -347,6 +377,141 @@ public class MainActivity extends Activity {
             }
         }
         checks(r);
+    }
+
+    private void autopilot() {
+        boolean on = Autopilot.on(this);
+        LinearLayout c = card(on ? Ui.COLD : Ui.PINK);
+        c.addView(k.text(on ? "Autopilot działa" : "Autopilot", 20, Ui.TEXT, true));
+        if (!on) {
+            c.addView(k.text("Jeden przełącznik: sam szuka winnych, pilnuje temperatury, wykrywa gry i odcina zbędne apki.", 15, Ui.DIM, false), k.gap(4));
+            c.addView(k.button("Włącz autopilota", true, v -> {
+                Autopilot.set(this, true);
+                render();
+                askAll = true;
+                ask(VPN);
+            }), k.gap(12));
+            return;
+        }
+        boolean guard = Engine.prefs(this).getBoolean("watch", false);
+        if (!guard) part(c, "-Strażnik jest wyłączony w zakładce Winowajcy, więc autopilot niczego teraz nie pilnuje");
+        // Pytanie o tarczę rozłączyłoby cudzy VPN, więc przy nim nie sprawdzam jej stanu.
+        else if (vpnBusy() && !Link.ready) part(c, "-Działa inny VPN, więc nie odcinam internetu zbędnym apkom. Reszta autopilota pracuje");
+        else for (String s : Autopilot.parts(this)) part(c, s);
+        if (needs(BATTERY)) part(c, "-Android może mnie uśpić: brakuje zgody na pracę w tle");
+        if (needs(NOTES)) part(c, "-Nie zobaczysz ostrzeżeń: brakuje zgody na powiadomienia");
+        if (!guard) c.addView(k.button("Włącz strażnika", true, v -> {
+            Engine.prefs(this).edit().putBoolean("watch", true).apply();
+            WatchService.start(this);
+            render();
+        }), k.gap(12));
+        else if (needs(VPN) || needs(USAGE) || needs(BATTERY) || needs(NOTES)) c.addView(k.button("Uzupełnij zgody", true, v -> {
+            askAll = true;
+            ask(VPN);
+        }), k.gap(12));
+        c.addView(k.button("Wyłącz autopilota", false, v -> {
+            Autopilot.set(this, false);
+            render();
+        }), k.gap(8));
+    }
+
+    private void part(LinearLayout c, String s) {
+        if (s.length() < 2) return;
+        boolean ok = s.charAt(0) == '+';
+        TextView t = k.text((ok ? "✓  " : "!  ") + s.substring(1), 15, ok ? Ui.TEXT : Ui.WARM, false);
+        t.setContentDescription((ok ? "Działa. " : "Uwaga. ") + s.substring(1));
+        c.addView(t, k.gap(8));
+    }
+
+    // --- zgody po kolei ---
+
+    /** Czy VPN trzyma teraz inna apka. */
+    private boolean vpnBusy() {
+        if (Shield.running()) return false;
+        ConnectivityManager m = getSystemService(ConnectivityManager.class);
+        for (Network n : m.getAllNetworks()) {
+            NetworkCapabilities x = m.getNetworkCapabilities(n);
+            if (x != null && x.hasTransport(NetworkCapabilities.TRANSPORT_VPN)) return true;
+        }
+        return false;
+    }
+
+    private boolean needs(int n) {
+        switch (n) {
+            case VPN: return !vpnBusy() && !Shield.allowed(this);
+            case USAGE: return !Usage.granted(this);
+            case BATTERY: return !getSystemService(PowerManager.class).isIgnoringBatteryOptimizations(getPackageName());
+            default: return Build.VERSION.SDK_INT >= 33 && checkSelfPermission("android.permission.POST_NOTIFICATIONS") != PackageManager.PERMISSION_GRANTED;
+        }
+    }
+
+    /** Pyta o pierwszą brakującą zgodę od n. Każdą można pominąć. */
+    private void ask(int n) {
+        while (n <= NOTES && !needs(n)) n = askAll ? n + 1 : NOTES + 1;
+        if (n > NOTES) {
+            asking = -1;
+            askAll = false;
+            render();
+            return;
+        }
+        int step = n;
+        String[] title = {"Tarcza bez Wi-Fi", "Dostęp do użycia", "Praca w tle", "Powiadomienia"}, why = {
+                "Android zapyta o połączenie VPN. To tarcza w samym telefonie: odcina internet zbędnym apkom i nigdzie nie wysyła ruchu.",
+                "Na liście znajdź Chłodnik i włącz dostęp. Dzięki temu wiem, która apka jest na ekranie i kiedy grasz.\n\n" + HINT,
+                "Pozwól mi działać w tle, żeby Android nie wyłączył pilnowania temperatury.",
+                "Dam znać, gdy telefon się przegrzewa."};
+        new AlertDialog.Builder(this).setTitle(title[n]).setMessage(why[n])
+                .setPositiveButton("Dalej", (d, i) -> request(step))
+                .setNegativeButton("Pomiń", (d, i) -> next(step))
+                .setOnCancelListener(d -> next(step)).show();
+    }
+
+    private void next(int n) {
+        asking = -1;
+        if (askAll) ask(n + 1); else render();
+    }
+
+    private void request(int n) {
+        asking = n;
+        if (n == NOTES) {
+            notesAt = System.currentTimeMillis();
+            requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, REQUEST + NOTES);
+            return;
+        }
+        Intent i = n == VPN ? Shield.ask(this) : n == USAGE ? new Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS)
+                : new Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, Uri.parse("package:" + getPackageName()));
+        if (i == null) next(n); else openFor(i, n);
+    }
+
+    private void openFor(Intent i, int n) {
+        try {
+            startActivityForResult(i, REQUEST + n);
+        } catch (RuntimeException e) { // także ActivityNotFoundException: tego okna nie ma w tym telefonie
+            toast("Ten telefon nie otwiera tego ekranu");
+            next(n);
+        }
+    }
+
+    @Override
+    protected void onActivityResult(int code, int result, Intent data) {
+        super.onActivityResult(code, result, data);
+        int n = code - REQUEST;
+        if (n >= VPN && n <= NOTES && asking == n) ui.post(() -> { if (!isDestroyed()) next(n); });
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int code, String[] names, int[] results) {
+        super.onRequestPermissionsResult(code, names, results);
+        if (code != REQUEST + NOTES || asking != NOTES) return;
+        // Po dwóch odmowach Android nie pokazuje już okna i odpowiada od razu. Zostają ustawienia.
+        if (needs(NOTES) && System.currentTimeMillis() - notesAt < 400)
+            openFor(new Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, getPackageName()), NOTES);
+        else next(NOTES);
+    }
+
+    private void askShield() {
+        askAll = false;
+        ask(VPN);
     }
 
     private void off(Button b) {
@@ -466,6 +631,17 @@ public class MainActivity extends Activity {
             for (int i = 0; i < box.suspects.size(); i++) suspect(box.suspects.get(i), i == 0);
         }
 
+        if (heat != null && !text(heat.body).isEmpty()) {
+            LinearLayout c = card(0);
+            c.addView(k.text("Jak Twój telefon oddaje ciepło", 17, Ui.TEXT, true));
+            c.addView(k.text(heat.body, 15, Ui.DIM, false), k.gap(4));
+        }
+        if (heat != null && !text(heat.gain).isEmpty()) {
+            LinearLayout c = card(0);
+            c.addView(k.text("Mniej grzania?", 17, Ui.TEXT, true));
+            c.addView(k.text(heat.gain, 15, Ui.DIM, false), k.gap(4));
+        }
+
         LinearLayout g = card(0);
         g.addView(k.toggle("Czarna skrzynka i strażnik", "watch", false, on -> {
             if (on) guardOn();
@@ -573,8 +749,35 @@ public class MainActivity extends Activity {
         } else if (games == null) c.addView(k.text("Szukam gier…", 15, Ui.DIM, false), k.gap(4));
         else if (games.isEmpty()) c.addView(k.text("Nie widzę żadnej gry na tym telefonie.", 15, Ui.DIM, false), k.gap(4));
         else pick(c);
+        shieldCard();
         String session = Engine.prefs(this).getString("session", "");
         if (!session.isEmpty() && ofGame(session)) report("Raport z gry", session);
+    }
+
+    private void shieldCard() {
+        LinearLayout c = card(0);
+        c.addView(k.toggle("Tarcza bez Wi-Fi", "shield_game", true, on -> {
+            if (!on) Shield.drop(this, "gra");
+            render();
+            if (on) askShield();
+        }));
+        c.addView(k.text("W czasie gry odcina internet zbędnym apkom. Działa na LTE i bez pełnego dostępu. Po wyjściu z gry internet wraca wszystkim.", 15, Ui.DIM, false), k.gap(2));
+        c.addView(k.text("Na górze ekranu zobaczysz kluczyk VPN. Tarcza nigdzie nie wysyła ruchu, tylko zatrzymuje go w telefonie. Nie działa razem z innym VPN-em.", 14, Ui.DIM, false), k.gap(8));
+        if (!Engine.prefs(this).getBoolean("shield_game", true)) return;
+        shieldNeed(c);
+        if (!Usage.granted(this)) need(c, "Tarcza w grze potrzebuje też dostępu do użycia, żeby wiedzieć, kiedy wychodzisz z gry.", Settings.ACTION_USAGE_ACCESS_SETTINGS, false);
+    }
+
+    private void shieldNeed(LinearLayout c) {
+        if (vpnBusy()) c.addView(k.text("Teraz działa inny VPN, więc tarcza się nie włączy.", 14, Ui.WARM, false), k.gap(12));
+        else if (needs(VPN)) c.addView(k.button("Zezwól na tarczę", false, v -> askShield()), k.gap(12));
+    }
+
+    /** Te przełączniki działają tylko wtedy, gdy pracuje strażnik. */
+    private void needGuard() {
+        if (Engine.prefs(this).getBoolean("watch", false)) return;
+        Engine.prefs(this).edit().putBoolean("watch", true).apply();
+        WatchService.start(this);
     }
 
     private void pick(LinearLayout c) {
@@ -650,6 +853,25 @@ public class MainActivity extends Activity {
         a.addView(k.text("Dodatkowe chłodzenie w grze i przy „Schłodź teraz”. Domyślnie wyłączone.", 14, Ui.DIM, false), k.gap(2));
         a.addView(autocool(), k.gap(12));
         a.addView(k.text("Robi to samo co „Schłodź teraz” i potem przywraca ustawienia. Włącza też strażnika.", 14, Ui.DIM, false));
+
+        boolean guard = Engine.prefs(this).getBoolean("watch", false);
+        LinearLayout q = card(0);
+        q.addView(k.toggle("Cisza, gdy ekran zgaszony", "shield_sleep", false, on -> {
+            if (on) needGuard();
+            render();
+            if (on) askShield();
+        }));
+        q.addView(k.text("Po 5 minutach ze zgaszonym ekranem odcina internet apkom innym niż komunikatory, telefon, poczta i muzyka. Powiadomienia z pozostałych przyjdą, gdy włączysz ekran. Nie działa podczas ładowania.", 14, Ui.DIM, false), k.gap(2));
+        if (Engine.prefs(this).getBoolean("shield_sleep", false)) shieldNeed(q);
+        q.addView(k.toggle("Sam wykrywaj gry", "autogame", true, on -> {
+            if (on) needGuard();
+            render();
+        }), k.gap(12));
+        q.addView(k.text("Włącza tryb gry także wtedy, gdy uruchomisz grę zwykłą ikoną. Wymaga strażnika i dostępu do użycia.", 14, Ui.DIM, false), k.gap(2));
+        if (!guard && (Engine.prefs(this).getBoolean("autogame", true) || Engine.prefs(this).getBoolean("shield_sleep", false))) {
+            q.addView(k.text("Strażnik jest teraz wyłączony, więc te funkcje czekają.", 14, Ui.WARM, false), k.gap(12));
+            q.addView(k.button("Włącz strażnika", false, v -> { needGuard(); render(); }), k.gap(6));
+        }
 
         boolean usage = Usage.granted(this), write = Settings.System.canWrite(this);
         LinearLayout p = card(0);

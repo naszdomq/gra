@@ -32,13 +32,16 @@ public class WatchService extends Service {
     private String alerted = "";
     private final android.os.Handler ui = new android.os.Handler(android.os.Looper.getMainLooper());
 
+    /** started: było już polecenie; starting: chłodzenie właśnie się zaczyna i usługa nie może zniknąć. */
+    private boolean started, starting;
+
     /** Działa tylko podczas chłodzenia. */
     private final Runnable tick = new Runnable() {
         @Override public void run() {
             ui.removeCallbacks(this);
             if (!Cool.active(WatchService.this)) {
                 // Strażnik wyłączony, a usługa żyła tylko na czas chłodzenia.
-                if (!Engine.prefs(WatchService.this).getBoolean("watch", false) && !Engine.prefs(WatchService.this).getBoolean("saver", false)) stopSelf();
+                if (started && !starting && !Engine.prefs(WatchService.this).getBoolean("watch", false) && !Engine.prefs(WatchService.this).getBoolean("saver", false)) stopSelf();
                 return;
             }
             Link.WORK.execute(() -> Cool.tick(WatchService.this));
@@ -61,6 +64,49 @@ public class WatchService extends Service {
         }
     };
 
+    /** Cisza przy zgaszonym ekranie. Bez budzenia telefonu: liczy się czas, gdy i tak nie śpi. */
+    private final Runnable sleep = () -> {
+        if (getSystemService(PowerManager.class).isInteractive() || !Engine.prefs(this).getBoolean("shield_sleep", false)) return;
+        if (!getSystemService(android.os.BatteryManager.class).isCharging()) Shield.raise(this, "sen");
+    };
+    private final BroadcastReceiver screen = new BroadcastReceiver() {
+        @Override public void onReceive(Context c, Intent i) {
+            ui.removeCallbacks(sleep);
+            if (Intent.ACTION_SCREEN_OFF.equals(i.getAction())) ui.postDelayed(sleep, Engine.prefs(c).getInt("sleep_after_s", 300) * 1000L);
+            else {
+                Shield.drop(c, "sen");
+                ui.postDelayed(play, 4000);
+            }
+        }
+    };
+
+    /** Gra uruchomiona zwykłą ikoną też dostaje tryb gry. */
+    private final Runnable play = new Runnable() {
+        @Override public void run() {
+            ui.removeCallbacks(this);
+            if (!Engine.prefs(WatchService.this).getBoolean("watch", false) || !Engine.prefs(WatchService.this).getBoolean("autogame", true)
+                    || !getSystemService(PowerManager.class).isInteractive()) return;
+            ui.postDelayed(this, 30_000);
+            if (RecordService.running || !Usage.granted(WatchService.this)) return;
+            Link.POOL.execute(() -> {
+                String f = Usage.foreground(WatchService.this);
+                if (f == null || !game(f)) return;
+                ui.post(() -> {
+                    if (RecordService.running) return;
+                    try { RecordService.start(WatchService.this, f); } catch (RuntimeException ignored) { }
+                });
+            });
+        }
+    };
+
+    private boolean game(String pkg) {
+        try {
+            return pkg.startsWith("com.riotgames.") || getPackageManager().getApplicationInfo(pkg, 0).category == android.content.pm.ApplicationInfo.CATEGORY_GAME;
+        } catch (android.content.pm.PackageManager.NameNotFoundException e) {
+            return false;
+        }
+    }
+
     static void start(Context c) { c.startForegroundService(new Intent(c, WatchService.class)); }
 
     @Override
@@ -76,8 +122,10 @@ public class WatchService extends Service {
         }
         getSystemService(PowerManager.class).addThermalStatusListener(getMainExecutor(), thermal);
         Link.refresh(this, () -> shown = Integer.MIN_VALUE);
-        ui.post(tick);
         registerReceiver(battery, new IntentFilter(Intent.ACTION_BATTERY_CHANGED));
+        IntentFilter f = new IntentFilter(Intent.ACTION_SCREEN_OFF);
+        f.addAction(Intent.ACTION_SCREEN_ON);
+        registerReceiver(screen, f);
         // Po restarcie telefonu moduł wraca sam, gdy tylko pojawi się znajome Wi-Fi.
         getSystemService(ConnectivityManager.class).registerNetworkCallback(
                 new NetworkRequest.Builder().addTransportType(NetworkCapabilities.TRANSPORT_WIFI).build(), wifi);
@@ -85,9 +133,11 @@ public class WatchService extends Service {
 
     @Override
     public int onStartCommand(Intent i, int flags, int id) {
+        started = true;
         ui.removeCallbacks(tick);
+        ui.post(play);
+        ui.post(tick);
         if (Cool.active(this)) {
-            ui.post(tick);
             // Zegar usługi staje, gdy telefon śpi, więc koniec chłodzenia pilnuje też budzik systemu.
             long at = Cool.since(this) + Cool.LIMIT + 5000;
             if (at > System.currentTimeMillis()) getSystemService(android.app.AlarmManager.class).setAndAllowWhileIdle(
@@ -96,7 +146,11 @@ public class WatchService extends Service {
         }
         if (i != null && i.getBooleanExtra("cool", false)) {
             getSystemService(NotificationManager.class).cancel(2);
-            Cool.start(this, null);
+            starting = true;
+            Cool.start(this, () -> {
+                starting = false;
+                ui.post(tick);
+            });
         }
         String pkg = i == null ? null : i.getStringExtra("stop");
         if (pkg != null) Engine.fix(this, Diagnoser.Fix.STOP, pkg,
@@ -112,6 +166,7 @@ public class WatchService extends Service {
         });
         if ((int) t != shown) {
             shown = (int) t;
+            CoolWidget.refresh(this);
             getSystemService(NotificationManager.class).notify(1, note("watch",
                     String.format(new Locale("pl"), "Bateria %.0f°", t), Link.ready ? "" : "Bez pełnego dostępu: widzę temperaturę, ale nie apki", null));
         }
@@ -178,6 +233,8 @@ public class WatchService extends Service {
     public void onDestroy() {
         ui.removeCallbacksAndMessages(null);
         unregisterReceiver(battery);
+        unregisterReceiver(screen);
+        Shield.drop(this, "sen");
         getSystemService(ConnectivityManager.class).unregisterNetworkCallback(wifi);
         getSystemService(PowerManager.class).removeThermalStatusListener(thermal);
     }

@@ -80,7 +80,12 @@ public class RecordService extends Service {
         return START_STICKY;
     }
 
+    private void shield() {
+        if (Usage.granted(this) && Engine.prefs(this).getBoolean("shield_game", true)) Shield.raise(this, "gra");
+    }
+
     private void clean() {
+        Shield.drop(this, "gra");
         running = false;
         Context app = getApplicationContext();
         Link.WORK.execute(() -> {
@@ -91,7 +96,8 @@ public class RecordService extends Service {
 
     private void prepare() {
         Restore.dim(this, Cool.active(this) ? 0.5 : 0.8);
-        if (!Link.ping(this)) return;
+        // Z pełnym dostępem odcina internet moduł, bez niego robi to lokalna tarcza.
+        if (!Link.ping(this)) { shield(); return; }
         try { Link.call(this, 15_000, "killall"); } catch (Exception ignored) { }
         Tweaks.off(this, "goraczka"); // gra nie może dostać sztucznego sygnału przegrzania
         // Bez dostępu do użycia nie wiem, kiedy wychodzisz z gry, więc nie odcinam wtedy internetu.
@@ -120,6 +126,9 @@ public class RecordService extends Service {
             boolean gone = !on || (game != null && pkg != null && !pkg.equals(game));
             if (!gone) away = -1; else if (away < 0) away = now;
             // Wyjście z gry choć na chwilę, np. do banku: internet dla wszystkich wraca od razu.
+            if (game != null && !Link.ready) {
+                if (gone && now - began > 20_000) Shield.drop(RecordService.this, "gra"); else if (!gone && pkg != null) shield();
+            }
             if (game != null && gone && now - began > 20_000 && Tweaks.active(RecordService.this, "cisza")) Tweaks.off(RecordService.this, "cisza");
             else if (game != null && !gone && pkg != null && Link.ready && tick > 3 && !Tweaks.active(RecordService.this, "cisza")
                     && now - tried > 60_000 && Tweaks.useful(RecordService.this, "cisza")) {

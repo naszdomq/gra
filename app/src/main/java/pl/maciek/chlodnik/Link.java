@@ -45,6 +45,8 @@ import pl.maciek.chlodnik.core.Wire;
 /** Wbudowany odpowiednik Shizuku: jednorazowe parowanie i uruchamianie modułu uprawnień. */
 final class Link {
     static final ExecutorService WORK = Executors.newSingleThreadExecutor();
+    /** Krótkie prace, które nie mogą czekać za długim badaniem. */
+    static final ExecutorService POOL = Executors.newCachedThreadPool();
     private static final Handler UI = new Handler(Looper.getMainLooper());
     private static final String WIFI_ADB = "adb_wifi_enabled";
     static volatile boolean ready;

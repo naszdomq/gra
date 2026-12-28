@@ -137,6 +137,16 @@ final class BlackBox {
         return r;
     }
 
+    /** Prognoza z osobistego modelu cieplnego telefonu. */
+    static void thermal(Context c, Consumer<pl.maciek.chlodnik.core.Thermal.Report> cb) {
+        Context app = c.getApplicationContext();
+        new Thread(() -> {
+            Diagnoser.Env e = Engine.env(app);
+            pl.maciek.chlodnik.core.Thermal.Report r = pl.maciek.chlodnik.core.Thermal.report(read(app), System.currentTimeMillis(), e.temp, e.watts, e.charging);
+            new Handler(Looper.getMainLooper()).post(() -> cb.accept(r));
+        }).start();
+    }
+
     static void load(Context c, Consumer<Detective.Report> cb) {
         Context app = c.getApplicationContext();
         new Thread(() -> {

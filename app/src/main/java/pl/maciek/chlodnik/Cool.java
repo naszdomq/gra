@@ -34,7 +34,7 @@ final class Cool {
         Context a = c.getApplicationContext();
         Link.WORK.execute(() -> {
             if (!active(a) && !MethodsActivity.measuring) run(a);
-            finish(done);
+            finish(a, done);
         });
     }
 
@@ -42,11 +42,14 @@ final class Cool {
         Context a = c.getApplicationContext();
         Link.WORK.execute(() -> {
             end(a, "Zakończone ręcznie");
-            finish(done);
+            finish(a, done);
         });
     }
 
-    private static void finish(Runnable done) { if (done != null) new Handler(Looper.getMainLooper()).post(done); }
+    private static void finish(Context c, Runnable done) {
+        CoolWidget.refresh(c);
+        if (done != null) new Handler(Looper.getMainLooper()).post(done);
+    }
 
     private static void run(Context c) {
         List<String> s = new ArrayList<>();
@@ -54,6 +57,7 @@ final class Cool {
         Diagnoser.Env e = Engine.env(c);
         // Najpierw znacznik: po awarii apka będzie wiedziała, że ma co cofać.
         p(c).edit().putBoolean("on", true).putFloat("temp", (float) e.temp).putLong("since", System.currentTimeMillis()).putString("steps", "").commit();
+        CoolWidget.refresh(c);
         // Od razu, póki apka jest na ekranie: to strażnik kończy chłodzenie i wszystko cofa.
         try { WatchService.start(c); } catch (RuntimeException ignored) { }
         if (!game && Engine.prefs(c).getBoolean("dim", false) && android.provider.Settings.System.canWrite(c)) {
@@ -129,5 +133,6 @@ final class Cool {
         if (Engine.prefs(c).getBoolean("saver", false)) try { Engine.saverOff(c); } catch (Exception ignored) { }
         if (RecordService.running) Restore.rest(c); else Restore.all(c);
         Engine.log(c, String.format(new java.util.Locale("pl"), "Chłodzenie: %.1f° → %.1f° w %d min. %s.", from, now, min, why));
+        CoolWidget.refresh(c);
     }
 }
