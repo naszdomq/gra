@@ -10,7 +10,7 @@ import java.util.regex.*;
 final class Resolver {
     static final String UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
     static String base = "https://www.tiktok.com", webcast = "https://webcast.tiktok.com"; // podmieniane w testach
-    private static final Pattern AT = Pattern.compile("tiktok\\.com/@([\\w.]+)", Pattern.UNICODE_CHARACTER_CLASS);
+    private static final Pattern AT = Pattern.compile("tiktok\\.com/@([\\w.]+)");
     private static final Pattern NICK = Pattern.compile("@?([\\w.]{2,30})");
     private static final Pattern URL_ = Pattern.compile("https?://\\S+");
     /** Ciasteczka zalogowanego konta; puste, gdy ktoś się nie zalogował. */
