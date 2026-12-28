@@ -17,7 +17,7 @@ stuknięto Wyślij raport
 RAPORT CHŁODNIKA, wersja 8.4, format 2
 W środku: pomiary telefonu, nazwy pakietów apek i dziennik Chłodnika. Bez kont, nazw sieci, numerów, położenia i treści powiadomień.
 Dla Claude'a: „brak” znaczy, że nie zmierzono, a nie zero. Procent procesora: 100% = jeden rdzeń. Progi OCENY są przyjęte z doświadczenia, nie z danych producenta. Waty pochodzą z licznika baterii i przy dwóch ogniwach mogą być zaniżone.
-Data: 28.12 20:06 (pomiar 4 s)
+Data: 28.12 20:30 (pomiar 4 s)
 Telefon: Google sdk_gphone64_x86_64, Android 15, sdk_gphone64_x86_64-userdebug 15 AE3A.240806.043 12960925 dev-keys, poprawki zabezpieczeń 2024-09-05
 Od włączenia telefonu: 2 min. Od ostatniego wpisu z ładowaniem: brak w zapisie. Statystyki baterii obejmują: brak
 Pełny dostęp: nie, więc brakuje procesora, blokad i stanu apek
@@ -36,7 +36,7 @@ BRAK DANYCH | Pobór przy włączonym ekranie: nie zmierzono [min. 5 wpisów]
 BRAK DANYCH | Najdłuższa blokada uśpienia: nie zmierzono [uwaga 6, źle 20]
 BRAK DANYCH | Zapobieganie: działa 0, nie działa choć powinna 0, czeka na użytkownika 0, telefon nie obsługuje 1, do wyboru i wyłączone 5, czeka na warunki 2 [uwaga: coś nie działa albo czeka na użytkownika]
 OK | Temperatura baterii teraz: 25° [uwaga 38, źle 42]
-OK | Sieć: bez sieci [uwaga: zasięg 2/4 lub słaby przez 30% czasu; źle: 0-1/4]
+OK | Sieć: komórkowa (typ nieznany), zasięg 4/4 [uwaga: zasięg 2/4 lub słaby przez 30% czasu; źle: 0-1/4]
 OK | Ładowanie: nie ładuje się [uwaga: bezprzewodowe albo kabel przy 38°]
 OK | Zużycie baterii: cykle 10, pojemność brak, stan wg Androida: dobry [uwaga 1000 cykli lub 80%, źle 70%]
 OK | Ekran: 60 Hz, jasność 78% [sam fakt, nie oceniam]
@@ -79,7 +79,7 @@ Dziennik apki jest pusty.
 == DANE ==
 fmt=2
 app=8.4
-t=1798488362
+t=1798489814
 android=15
 access=0
 bad=2
@@ -99,7 +99,7 @@ wake_min_h=
 wake_pkg=
 off_h=
 off_pct=
-mobile=0
+mobile=1
 net=
 signal=4
 weak_pct=
@@ -144,27 +144,5 @@ stuknięto Pomiń
 stuknięto Ustawienia
 stuknięto Ustawienia
 stuknięto Wyłącznik do snu&#10;Godzinę po zgaszeniu ekranu wciskam pauzę, żeby TikTok albo muzyka nie grały do rana.
-dźwięk przy zgaszonym ekranie grał sekund: 601
-Traceback (most recent call last):
-  File "/home/runner/work/gra/gra/test/e2e_lte.py", line 100, in <module>
-    assert 200 < took < 590 and 'Wyłącznik do snu: wcisnąłem pauzę' in prefs(), prefs()
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-AssertionError: <?xml version='1.0' encoding='utf-8' standalone='yes' ?>
-<map>
-    <int name="schema" value="8" />
-    <int name="unit" value="1" />
-    <string name="log">28.12 20:18  Wyłącznik do snu: apka nie przyjęła pauzy&#10;28.12 20:09  Grzałka testowa 1 min, najwyżej 41,5°</string>
-    <boolean name="watch" value="true" />
-    <string name="session">28.12 20:09  Grzałka testowa&#10; Czas: 1 min. Bateria: 25,0° na początku, najwyżej 41,5°. 39° po 1 min.&#10;!Jasność była wysoka, średnio 78%. Zmniejsz ją.&#10; Grzałka testowa: około 4,5 W.&#10;!Najwięcej ciepła idzie z samej gry, a nie z apek w tle.&#10; Bez pełnego dostępu widzę łączny pobór, ale nie to, ile pracuje każda apka w tle.</string>
-    <boolean name="autopilot" value="true" />
-    <set name="shield_keep">
-        <string>pl.test.hog.gra</string>
-    </set>
-    <set name="pomin">
-        <string>dostep</string>
-        <string>leczenie1000_1798488298972</string>
-    </set>
-    <boolean name="sen" value="true" />
-    <int name="sen_min" value="4" />
-</map>
-
+dźwięk przy zgaszonym ekranie grał sekund: 321
+TEST ZALICZONY
