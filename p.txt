@@ -1,0 +1,46 @@
+typ userdebug versionName=145.0.7632.218
+Failed to write while dumping service package: Broken pipe
+=== 1. ślad w logu i inotify
+Starting: Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] pkg=com.android.chrome } Status: ok LaunchState: COLD Activity: com.and
+log: 1798573797.140  3371  3371 I cr_CommandLine: COMMAND-LINE FLAGS: [chrome, --disable-fre, --no-first-run, --no-default-browser-check, --force-prefers-reduced-motion, --blink-settings=imageAnimationPolicy=1, --enable-features=CommandLineOnNonRooted,IPH_DemoMode:chosen_feature/nic] (from /data/local/tmp/chrome-command-line)
+         1798573819.301   527   527 I adbd    : adbd service requested 'shell,v2,raw:logcat -d -v epoch | grep -i 'COMMAND-LINE FLAGS' | tail -3'
+pid 3371
+inotify: 'r\t/data/local/tmp/chrome-command-line\na\t/data/local/tmp/chrome-command-line\n0\t/data/local/tmp/chrome-command-line\nkoniec 124\n'
+stat pliku File: /data/local/tmp/chrome-command-line |   Size: 207	 Blocks: 16	 IO Blocks: 512	 regular file | Device: fe06h/65030d	 Inode: 66114	 Links: 1	 Device type: 0,0 | Access: (0644/-rw-r--r--)	Uid: ( 2000/   shell)	Gid: ( 2000/   shell) | Access: 2026-12-29 19:49:52.816000000 +0000 | Modify: 2026-12-29 19:49:52.816000000 +0000 | Change: 2026-12-29 19:49:52.832000000 +0000
+montowanie /dev/block/dm-6 on /data type ext4 (rw,seclabel,nosuid,nodev,noatime,resgid=1065,errors=panic)
+bufor logu main: ring buffer is 2 MiB (724 KiB consumed, 1 MiB readable), max entry is 5120 B, max payload is 4068 B | system: ring buffer is 2 MiB (512 KiB consumed, 403 KiB readable), max entry is 5120 B, max payload is 4068 B | crash: ring buffer is 2 MiB (0 B consumed, 0 B readable), max entry is 5120 B, max payload is 4068 B | kernel: ring buffer is 2 MiB (512 KiB consumed, 21 KiB readable), max entry is 5120 B, max payload is 4068 B
+czas logcat --pid: --------- beginning of main
+12-29 19:49:57.140  3371  3371 I cr_CommandLine: COMMAND-LINE FLAGS: [chrome, --disable-fre, --no-first-run, --no-default-browser-check, --force-prefers-reduced-motion, --blink-settings=imageAnimationPolicy=1, --enable-features=CommandLineOnNonRooted,IPH_DemoMode:chosen_feature/nic] (from /data/local/tmp/chrome-command-line)
+    0m00.03s real     0m00.00s user     0m00.00s system
+=== 2. kiedy Chrome zapamiętuje, że ma czytać plik
+przed CommandLineOnNonRooted" value="false" /
+log 1798573870.291  5511  5511 I cr_CommandLine: COMMAND-LINE FL | zapisane o 
+przed CommandLineOnNonRooted" value="false" /
+log 1798573911.214  6147  6147 I cr_CommandLine: COMMAND-LINE FL | zapisane o 
+=== 3. karty wracają?
+kill 3 | adj w tle 700 | odpowiedź  | został proces  | stopped stopped=false
+Failed to write while dumping service package: Broken pipe | przed ['spokoj.html?karta1', 'spokoj.html?karta2', 'spokoj.html?karta3', 'spokoj.html?nowa'] po ['spokoj.html?karta1', 'spokoj.html?karta2', 'spokoj.html?karta3', 'spokoj.html?nowa'] | start roid.chrome } Warning: Activity not started, its current tas
+stop-app 3 | adj w tle 700 | odpowiedź  | został proces  | stopped stopped=false
+Failed to write while dumping service package: Broken pipe | przed ['spokoj.html?karta1', 'spokoj.html?karta1', 'spokoj.html?karta2', 'spokoj.html?karta2', 'spokoj.html?karta3', 'spokoj.html?karta3', 'spokoj.html?nowa'] po ['spokoj.html?karta1', 'spokoj.html?karta2', 'spokoj.html?karta3', 'spokoj.html?nowa'] | start roid.chrome } Status: ok LaunchState: COLD Activity: com.and
+kill 0.3 | adj w tle 200 | odpowiedź  | został proces 7134 | stopped stopped=false
+Failed to write while dumping service package: Broken pipe | przed ['spokoj.html?karta1', 'spokoj.html?karta1', 'spokoj.html?karta2', 'spokoj.html?karta2', 'spokoj.html?karta3', 'spokoj.html?karta3', 'spokoj.html?nowa'] po ['spokoj.html?karta1', 'spokoj.html?karta1', 'spokoj.html?karta2', 'spokoj.html?karta2', 'spokoj.html?karta3', 'spokoj.html?karta3', 'spokoj.html?nowa'] | start roid.chrome } Warning: Activity not started, its current tas
+force-stop 3 | adj w tle 700 | odpowiedź  | został proces  | stopped stopped=false
+Failed to write while dumping service package: Broken pipe | przed ['spokoj.html?karta1', 'spokoj.html?karta1', 'spokoj.html?karta2', 'spokoj.html?karta2', 'spokoj.html?karta3', 'spokoj.html?karta3', 'spokoj.html?nowa'] po ['spokoj.html?karta1', 'spokoj.html?karta2', 'spokoj.html?karta3', 'spokoj.html?nowa'] | start roid.chrome } Status: ok LaunchState: COLD Activity: com.and
+=== 4. incognito
+Starting: Intent { act=org.chromium.chrome.browser.incognito.OPEN_PRIVATE_TAB cmp=com.android.chrome/org.chromium.chrome.browser.incognito.IncognitoTabLauncher } Status: ok LaunchState: UNKNOWN (0) Activity: com.android.chrome/org.chromium.chrome.browser.ChromeTabbedActivity WaitTime: 68 Complete
+powiadomienia 0|com.android.chrome|100|incognito_tabs_open|10184
+* ServiceRecord{dcf2d88 u0 com.android.chrome/org.chromium.content.app.SandboxedProcessService0:0 c:com.android.chrome}
+  * ServiceRecord{2960983 u0 com.android.chrome/org.chromium.content.app.SandboxedProcessService0:2 c:com.android.chrome}
+  * ServiceRecord{65aabdf u0 com.android.chrome/org.chromium.content.app.PrivilegedProcessService0 c:com.android.chrome}
+adj z incognito w tle 700  po kill proces: 
+powiadomienia po 0|com.android.chrome|100|incognito_tabs_open|10184
+=== 5. dźwięk w tle
+gra? false,11.955592
+adj z dźwiękiem w tle 50 | isForeground=true foregroundId=2130773722 types=0x00000002 foregroundNoti=Notification(channel=media shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|NO_CLEAR|FOREGROUND_SERVICE|LOCAL_ONLY|GROUP_SUMMARY|NO_DISMISS color=0x00000000 category=transport groupKey=Medi
+kill  został 8115
+=== 6. wbudowany filtr reklam
+składniki: Components Components (17) Real Time Url Checks Allowlist - Version: 0.0.0.0 Status - New Check for update Commerce Heuristics - Version: 0.0.0.0 Status - New Check for update PKI Metadata - Version: 0.0.0.0 Status - New Check for update Subresource Filter Rules - Version: 0.0.0.0 Status - New Check for update Crowd Deny - Version: 0.0.0.0 Status - New Check for update Certificate Error Assistant - Version: 0.0.0.0 Status - New Check for update Related Website Sets - Version: 0.0.0.0 Status - New Check for update Amount Extraction Heuristic Regexes - Version: 0.0.0.0 Status - New Check for update CRLSet - Version: 0.0.0.0 Status - New Check for update Third-Party Cookie Deprecation Metadata - Version: 0.0.0.0 Status - New Check for update Safety Tips - Version: 0.0.0.0 Status - New Check for update File Type Policies - Version: 0.0.0.0 Status - New Check for update Trust Token Key Commitments - Version: 0.0.0.0 Status - New Check for update Origin Trials - Version: 0.0.0.0 Status - New Check for update Optimization Hints - Version: 0.0.0.0 Status - New Check for update Privacy Sandbox Attestations - Version: 0.0.0.0 Status - New Check for update OnDeviceHeadSuggest - Version: 0.0.0.0 Status - New Check for update
+klik ok
+0 Subresource Filter Rules - Version: 9.74.0 Status - Updated Check for update Crowd Deny - Version: 0.0.0.0
+bez {"https://securepubads.g.doubleclick.net/tag/js/gpt.js":"ok","https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js":"ok","https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js":"ok","http://localhost:8000/ads/banner.js":"ok","http://localhost:8000/pagead/show_ads.js":"ok","http://localhost:8000/adserver/x.js":"ok","https://cdn.taboola.com/libtrc/x/loader.js":"ok","http://localhost:8000/banner-ad.js":"ok","http://localhost:8000/ads.js":"ok","http://localhost:8000/adsbygoogle.js":"ok","http://localhost:8000/ad_banner.js":"ok","http://localhost:8000/advertising/x.js":"ok","http://localhost:8000/adframe.js":"ok","http://localhost:8000/zwykly.js":"ok","https://static.criteo.net/js/ld/publishertag.js":"ok"}
+z_filtrem {"https://securepubads.g.doubleclick.net/tag/js/gpt.js":"BLOKADA","https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js":"BLOKADA","https://static.criteo.net/js/ld/publishertag.js":"BLOKADA","https://cdn.taboola.com/libtrc/x/loader.js":"BLOKADA","http://localhost:8000/banner-ad.js":"ok","http://localhost:8000/pagead/show_ads.js":"ok","http://localhost:8000/adsbygoogle.js":"ok","http://localhost:8000/ads/banner.js":"ok","http://localhost:8000/adserver/x.js":"ok","http://localhost:8000/ads.js":"ok","http://localhost:8000/advertising/x.js":"ok","http://localhost:8000/adframe.js":"ok","http://localhost:8000/ad_banner.js":"ok","http://localhost:8000/zwykly.js":"ok","https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js":"ok"}
