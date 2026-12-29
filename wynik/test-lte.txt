@@ -14,10 +14,10 @@ stuknięto Wybierz apki
 stuknięto Grzałka testowa
 stuknięto ZAPISZ
 stuknięto Wyślij raport
-RAPORT CHŁODNIKA, wersja 8.4, format 2
+RAPORT CHŁODNIKA, wersja 8.5, format 2
 W środku: pomiary telefonu, nazwy pakietów apek i dziennik Chłodnika. Bez kont, nazw sieci, numerów, położenia i treści powiadomień.
 Dla Claude'a: „brak” znaczy, że nie zmierzono, a nie zero. Procent procesora: 100% = jeden rdzeń. Progi OCENY są przyjęte z doświadczenia, nie z danych producenta. Waty pochodzą z licznika baterii i przy dwóch ogniwach mogą być zaniżone.
-Data: 28.12 21:32 (pomiar 4 s)
+Data: 29.12 18:01 (pomiar 4 s)
 Telefon: Google sdk_gphone64_x86_64, Android 15, sdk_gphone64_x86_64-userdebug 15 AE3A.240806.043 12960925 dev-keys, poprawki zabezpieczeń 2024-09-05
 Od włączenia telefonu: 2 min. Od ostatniego wpisu z ładowaniem: brak w zapisie. Statystyki baterii obejmują: brak
 Pełny dostęp: nie, więc brakuje procesora, blokad i stanu apek
@@ -28,6 +28,7 @@ Pełny dostęp: nie, więc brakuje procesora, blokad i stanu apek
 UWAGA | Łatka: nie założona [uwaga: 0 apek albo coś puściło]
 BRAK DANYCH | Temperatura obudowy teraz: nie zmierzono [uwaga 40, źle 44]
 BRAK DANYCH | Nagrzania w 48 h: nie zmierzono [od 38,5°; źle: ponad 3 albo szczyt 42°]
+BRAK DANYCH | System stale pakuje pamięć (osense.compress): nie zmierzono [uwaga 5, źle 20]
 BRAK DANYCH | Praca apek, które powinny stać w pamięci: nie zmierzono [uwaga 3, źle 10]
 BRAK DANYCH | Procesor poza ekranem: nie zmierzono [uwaga 60, źle 120]
 BRAK DANYCH | Spadek baterii przy zgaszonym ekranie: nie zmierzono [min. 1 h pomiaru]
@@ -78,8 +79,8 @@ Dziennik apki jest pusty.
 
 == DANE ==
 fmt=2
-app=8.4
-t=1798493531
+app=8.5
+t=1798567315
 android=15
 access=0
 bad=2
@@ -94,6 +95,7 @@ bgcpu=
 offdrain=
 awake=
 onwatts=
+osense=
 cached=
 wake_min_h=
 wake_pkg=
@@ -126,7 +128,7 @@ rule_dns=OFF
 cap_counter=
 cap_learned=
 skipped=
-notok=access:ZLE,guard:ZLE,patch:UWAGA,skin:BRAK,hot:BRAK,cached:BRAK,bgcpu:BRAK,offdrain:BRAK,awake:BRAK,onwatts:BRAK,wakelock:BRAK,rules:BRAK
+notok=access:ZLE,guard:ZLE,patch:UWAGA,skin:BRAK,hot:BRAK,osense:BRAK,cached:BRAK,bgcpu:BRAK,offdrain:BRAK,awake:BRAK,onwatts:BRAK,wakelock:BRAK,rules:BRAK
 
 stuknięto Co grzało
 stuknięto Ustawienia
@@ -144,5 +146,5 @@ stuknięto Pomiń
 stuknięto Ustawienia
 stuknięto Ustawienia
 stuknięto Wyłącznik do snu&#10;Godzinę po zgaszeniu ekranu wciskam pauzę, żeby TikTok albo muzyka nie grały do rana.
-dźwięk przy zgaszonym ekranie grał sekund: 322
+dźwięk przy zgaszonym ekranie grał sekund: 321
 TEST ZALICZONY
