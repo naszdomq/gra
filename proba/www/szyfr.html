@@ -1,0 +1,5 @@
+<!doctype html><title>Szyfr</title><style>p{font:14px monospace}</style><body><script>
+const L=[];for(let i=0;i<120;i++){const p=document.createElement('p');document.body.append(p);L.push(p)}
+const Z='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#$%&';
+function f(){for(const p of L){let s='';for(let i=0;i<60;i++)s+=Z[Math.random()*40|0];p.textContent=s}window.n=(window.n||0)+1;requestAnimationFrame(f)}
+f()</script>
