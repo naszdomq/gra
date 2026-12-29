@@ -75,7 +75,7 @@ sh('shell', 'am', 'force-stop', H); temp(300); hog(); n0 = prefs('zapobieganie')
 for a in ['com.android.settings/.Settings', f'{P}/.HomeActivity']: sh('shell', 'am', 'start', '-n', a); time.sleep(2)  # żeby nie była poprzednio używaną
 thaw(); wait(lambda: thaw() and adj() >= 900, 150, 'odłożenie grzałki do pamięci'); time.sleep(12); thaw()
 pid0, hot = alive(), burn5(); print('w pamięci, a pracuje: takty w 5 s', hot, 'adj', adj(), flush=True); assert hot > 100, hot
-end = time.time() + 240; k = 0
+end = time.time() + 400; k = 0
 while burn5() > 25 and time.time() < end: k += 1; temp(300 + k % 2); time.sleep(8)
 print(re.findall('name="mroz.*', prefs('zapobieganie')), 'takty po:', burn5(), 'pid', pid0, alive(), flush=True)
 assert alive() == pid0 and burn5() < 25 and 'mroz_n' in prefs('zapobieganie'), 'nie zamroził'
@@ -83,7 +83,7 @@ sh('shell', 'am', 'start', '-W', '-n', f'{H}/.Hog'); time.sleep(3); assert alive
 print('obudzony po otwarciu, ten sam proces', flush=True); sh('shell', 'am', 'force-stop', H)
 for name, cmd in {'okna': 'dumpsys window windows', 'czujniki': 'dumpsys sensorservice', 'bluetooth': 'dumpsys bluetooth_manager', 'zamrazanie': "dumpsys activity | grep -iE -A3 'freezer|frozen'", 'watki': 'top -H -b -q -n 2 -d 3 -m 12 -s 1 -o %CPU,CMD -p $(pidof system_server)', 'sf': 'dumpsys SurfaceFlinger', 'zadania': 'dumpsys activity activities'}.items():
     open(f'wynik/dump-{name}.txt', 'w').write(sh('shell', cmd)[:120000])
-r = report(); assert 'UKRYTE OBCIĄŻENIE' in r and 'Zamrażarka: ' in r and 'pl.test.hog' in r and 'Zamrażanie w samym Androidzie: włączone' in r, r
+r = report(); assert 'UKRYTE OBCIĄŻENIE' in r and 'Zamrażarka: ' in r and 'pl.test.hog' in r and 'Zamrażanie w samym Androidzie: włączone' in r and 'Pamięć: MemTotal' in r and 'osense.compress): 0' in r and 'Zamrażarka działa' in r, r
 
 # --- „Schłodź teraz”: bez ściemniania, bez oszczędzania energii i z pełnym powrotem ---
 # Od 41° strażnik chłodzi też sam, więc najpierw kończymy to, co mógł zacząć.

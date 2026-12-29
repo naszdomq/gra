@@ -671,7 +671,12 @@ final class Prevent {
             Diagnoser.App a = app(r, h.name);
             if (a == null || a.cpu < 15) { LAST.put(h.name, now - 50 * 60_000L); continue; } // cisza, wrócimy za 10 minut
             // Bez dostępu do użycia nie wiemy, czy nie była na ekranie przed chwilą (700 = poprzednia apka).
-            if (!a.idle() || a.adj == 700 && !Usage.able(c)) { note(c, h, "robi coś dla Ciebie, nie ruszam"); continue; }
+            if (!a.idle() || a.adj == 700 && !Usage.able(c)) {
+                note(c, h, "robi coś dla Ciebie, nie ruszam");
+                // TikTok potrafi dekodować wideo, którego nie widać. Decyzja należy do użytkownika, bo może właśnie słuchać.
+                if (a.adj >= 200 && Tweaks.feed(h.name) && c.getSystemService(android.os.PowerManager.class).isInteractive()) ask(c, h.name, a.cpu);
+                continue;
+            }
             call(c, 15_000, "kill", h.name);
             killed.add(h);
         }
@@ -730,6 +735,8 @@ final class Prevent {
     }
 
     private static final Map<String, Integer> MISS = new HashMap<>();
+    private static final Map<String, Long> COLD = new HashMap<>();
+    private static long frosted = -170_000L;
 
     private static List<ProcSampler.Proc> awake(Context c, Set<String> need) throws Exception {
         List<ProcSampler.Proc> l = Frost.awake(ProcSampler.decode(call(c, 8000, "sample", "2000")));
@@ -741,10 +748,15 @@ final class Prevent {
     private static void frost(Context c, long now) throws Exception {
         if (!Link.ready || !p(c).getBoolean("mroz", true) || p(c).getBoolean("nie_mroz", false) || !refusal(c, "mroz").isEmpty()) return;
         if (p(c).getBoolean("mroz_restart", false) && p(c).getInt("mroz_boot", -1) != Tweaks.boots(c)) p(c).edit().putBoolean("mroz_restart", false).commit();
+        // Samo zamrażanie też kosztuje, bo system pakuje wtedy pamięć apki. Drobne pobudki po 1-2% zostawiamy Androidowi.
+        if (now - frosted < 170_000L && now >= frosted) return;
+        frosted = now;
         Set<String> need = Tweaks.needed(c);
+        COLD.values().removeIf(t -> now - t > 10 * 60_000L || t > now);
         List<ProcSampler.Proc> l = awake(c, need);
-        l.removeIf(x -> MISS.getOrDefault(x.name, 0) >= 3);
+        l.removeIf(x -> x.cpu < 3 || COLD.containsKey(x.name) || MISS.getOrDefault(x.name, 0) >= 3);
         if (l.isEmpty()) return;
+        for (ProcSampler.Proc x : l) COLD.put(x.name, now);
         String said = "";
         for (ProcSampler.Proc x : l) said = call(c, 8000, "zamroz", x.name);
         Thread.sleep(1500);
@@ -772,6 +784,16 @@ final class Prevent {
     }
 
     static String frostSaid(Context c) { return p(c).getString("mroz_said", ""); }
+
+    private static void ask(Context c, String pkg, double cpu) {
+        android.app.NotificationManager nm = c.getSystemService(android.app.NotificationManager.class);
+        nm.createNotificationChannel(new android.app.NotificationChannel("tlo", "Apki grające w tle", android.app.NotificationManager.IMPORTANCE_LOW));
+        String text = "Zajmuje teraz " + Math.round(cpu) + "% rdzenia, choć jej nie widać. Jeśli jej słuchasz, nic nie rób.";
+        nm.notify(23, new android.app.Notification.Builder(c, "tlo").setSmallIcon(R.drawable.ic_stat).setGroup("tlo").setAutoCancel(true).setTimeoutAfter(20 * 60_000L)
+                .setContentTitle(Engine.label(c, pkg) + " grzeje telefon w tle").setContentText(text).setStyle(new android.app.Notification.BigTextStyle().bigText(text))
+                .addAction(new android.app.Notification.Action.Builder(null, "Zatrzymaj", android.app.PendingIntent.getService(c, 23, new Intent(c, WatchService.class).putExtra("stop", pkg),
+                        android.app.PendingIntent.FLAG_IMMUTABLE | android.app.PendingIntent.FLAG_UPDATE_CURRENT)).build()).build());
+    }
 
     // --- wyłącznik do snu ---
 

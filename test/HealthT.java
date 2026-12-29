@@ -108,6 +108,9 @@ public class HealthT {
     ok(Health.hidden("", uu -> "").isEmpty() && Health.hidden(null, uu -> "").isEmpty() && Health.hidden("#okna\n", uu -> "").size() == 6, "ukryte: brak danych");
     ok(Health.threads("  50.0 stary\n  1.0 x\n  12.3 InputDispatcher\n   0.0 cichy\n").equals("Co robi system_server (wątki): InputDispatcher 12.3%") && Health.threads("").isEmpty(), "wątki systemu");
 
+    ok(Health.thread("  50.0 osense.compress\n  1.0 x\n  17.3 osense.compress\n   0.0 cichy\n", "osense.compress") == 17.3 && Health.thread(" 1.0 a\n 1.0 b\n", "osense.compress") == 0 && Double.isNaN(Health.thread("", "x")), "wątek osense");
+    ok(Health.hidden("#pamiec\nMemTotal:  24000 kB\n[sys.nandswap]: [true]\n#okna\n", uu -> "").get(6).contains("MemTotal: 24000 kB, [sys.nandswap]: [true]"), "pamięć dodatkowa");
+
     // --- dziennik łatki ---
     var log = new StringBuilder("zla linia\n||\ncom.x|ODMOWA|telefon zostawił 10\n"); for (int n = 0; n < 60; n++) log.append("com.a" + n + "|SKIP|nieużywana od " + n + " dni\n");
     var w = Health.why(log.toString(), 25); ok(w.get(0).contains("61") && w.get(1).contains("60 x SKIP: nieużywana od N dni") && w.indexOf("Apki, które zużyły najwięcej, i co z nimi zrobiłem:") == 3 && w.get(4).contains("com.x | ODMOWA") && w.size() < 42, "powody łatki " + w.subList(0, 5));

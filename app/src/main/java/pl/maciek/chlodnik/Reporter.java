@@ -203,6 +203,7 @@ final class Reporter {
         List<Prevent.Rule> rules = get("zapobieganie", 8, new ArrayList<>(), () -> Prevent.rules(c));
         stage = "Czytam historię baterii";
         String secret = ask("ukryte obciążenie", 8, "raport", "ukryte"), inside = ask("wątki systemu", 9, "raport", "watki");
+        in.osense = Health.thread(inside, "osense.compress");
         ice = ask("zamrażanie apek", 8, "raport", "zamrazanie");
         String batText = ask("statystyki baterii", 22, "raport", "bateria");
         String usage = ask("zużycie apek", 10, "dump", "batterystats --usage");
@@ -215,8 +216,8 @@ final class Reporter {
         stage = "Składam raport";
         Health.Section verdict = new Health.Section("OCENA", 0, 99), change = new Health.Section("ZMIANA: poprzednio → teraz", 1, 5),
                 cpu = new Health.Section("PROCESOR TERAZ", 4, 10), power = new Health.Section("ZUŻYCIE OD OSTATNIEGO NAŁADOWANIA", 6, 10),
-                heat = new Health.Section("NAGRZANIA 48 H", 3, 16), patch = new Health.Section("ŁATKA", 5, 19),
-                prevent = new Health.Section("ZAPOBIEGANIE", 2, 17), hidden = new Health.Section("UKRYTE OBCIĄŻENIE", 1, 9), log = new Health.Section("BŁĘDY I DZIENNIK", 7, 8);
+                heat = new Health.Section("NAGRZANIA 48 H", 3, 16), patch = new Health.Section("ŁATKA", 7, 19),
+                prevent = new Health.Section("ZAPOBIEGANIE", 2, 17), hidden = new Health.Section("UKRYTE OBCIĄŻENIE", 1, 9), log = new Health.Section("BŁĘDY I DZIENNIK", 2, 12);
 
         in.skin = Health.heat(thermal, 3);
         // Zapis patrzy, czy sieć jest komórkowa; przy Wi-Fi rodzaj komórkowej nie ma znaczenia.
@@ -628,6 +629,7 @@ final class Reporter {
         d.put("offdrain", in.offHours >= 1 ? Health.raw(in.offRate) : "");
         d.put("awake", Health.raw(in.awake * 100));
         d.put("onwatts", Health.raw(in.onWatts));
+        d.put("osense", Health.raw(in.osense));
         d.put("cached", Health.raw(in.cached));
         d.put("wake_min_h", Health.raw(in.wake));
         d.put("wake_pkg", in.wakeWho == null ? "" : in.wakeWho);

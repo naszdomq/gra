@@ -21,7 +21,7 @@ import java.util.regex.Pattern;
  * Przyjmuje wyłącznie polecenia z listy poniżej, nie dowolne komendy.
  */
 public final class Daemon {
-    public static final String VERSION = "8.3";
+    public static final String VERSION = "8.5";
     private static final Pattern PKG = Pattern.compile("[A-Za-z]\\w*(\\.\\w+)+");
     private static final Set<String> DUMPS = new HashSet<>(Arrays.asList(
             "activity activities", "thermalservice", "power", "location", "jobscheduler", "media.camera",
@@ -218,7 +218,7 @@ public final class Daemon {
                     case "przod": return exec("sh", "-c", "dumpsys activity activities | grep -m1 -iE 'ResumedActivity[:=]'");
                     case "zamrazanie": return exec("sh", "-c", "echo cached_apps_freezer=$(settings get global cached_apps_freezer); echo flaga=$(device_config get activity_manager_native_boot use_freezer); dumpsys activity | grep -iE 'use_freezer|freeze_debounce|Apps frozen' | sort -u | head -8");
                     // Kto zmusza system do pracy: nakładki na ekran, ułatwienia dostępu, okienka, czujniki, szukanie Bluetooth. Same nazwy apek.
-                    case "ukryte": return exec("sh", "-c", "echo '#dostepnosc'; settings get secure enabled_accessibility_services; echo '#okna'; dumpsys window windows | grep -E 'Window #|ty=|isVisible=|isOnScreen='"
+                    case "ukryte": return exec("sh", "-c", "echo '#pamiec'; grep -E 'MemTotal|MemAvailable|SwapTotal|SwapFree' /proc/meminfo; getprop | grep -iE 'nandswap|hybridswap|swap.*(size|enable|condition)' | head -8; echo '#dostepnosc'; settings get secure enabled_accessibility_services; echo '#okna'; dumpsys window windows | grep -E 'Window #|ty=|isVisible=|isOnScreen='"
                             + "; echo '#okienka'; dumpsys activity activities | grep -E '[*] Task.*mode=(pinned|freeform)'; echo '#czujniki'; dumpsys sensorservice | grep -E '[|] uid [0-9]+|status: active'"
                             + "; echo '#bluetooth'; dumpsys bluetooth_manager | grep -E '[(]Registered[)]|LE scans' | head -60; echo '#skladanie'; dumpsys SurfaceFlinger | grep -oE '[|] +(DEVICE|CLIENT) +[|]' | sort | uniq -c");
                     case "watki": return exec("sh", "-c", "top -H -b -q -n 2 -d 3 -m 12 -s 1 -o %CPU,CMD -p $(pidof system_server)");

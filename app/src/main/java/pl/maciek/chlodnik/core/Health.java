@@ -73,6 +73,8 @@ public final class Health {
         public boolean patched;
         /** Procesor zużywany przez apki odłożone do pamięci: przy sprawnym zamrażaniu jest to zero. */
         public double cached = Double.NaN;
+        /** Znana usterka OnePlusa 12: wątek pakujący pamięć pracuje bez przerwy. */
+        public double osense = Double.NaN;
         public int patchKept = -1, patchLost;
         public String patchError = "";
         /** Zasady zapobiegania: działa, nie działa choć powinna, czeka na użytkownika, nieobsługiwane, wyłączone do wyboru, czeka na warunki. */
@@ -88,6 +90,7 @@ public final class Health {
         boolean log = i.hot >= 0 && i.hours >= 1;
         l.add(new Check("hot", "Nagrzania w 48 h", !log ? V.BRAK : i.hot == 0 ? V.OK : i.hot > 3 || i.peak >= 42 ? V.ZLE : V.UWAGA,
                 i.hot < 0 ? "nie zmierzono" : i.hot + ", szczyt " + n(i.peak) + "°, zapis obejmuje " + n(i.hours) + " h", "od " + n(HOT_IN) + "°; źle: ponad 3 albo szczyt 42°"));
+        l.add(over("osense", "System stale pakuje pamięć (osense.compress)", i.osense, 5, 20, "% rdzenia"));
         l.add(over("cached", "Praca apek, które powinny stać w pamięci", i.cached, 3, 10, "% rdzenia"));
         l.add(over("bgcpu", "Procesor poza ekranem", i.bgCpu, 60, 120, "% rdzenia"));
         if (Double.isNaN(i.offRate) || !(i.offHours >= 1)) l.add(new Check("offdrain", "Spadek baterii przy zgaszonym ekranie", V.BRAK,
@@ -474,7 +477,16 @@ public final class Health {
         List<String> sf = new ArrayList<>();
         for (String x : block(raw, "skladanie")) sf.add(x.replaceAll("[| ]+", " ").trim());
         out.add("Składanie obrazu (CLIENT = przez grafikę, drożej): " + list(sf));
+        if (!block(raw, "pamiec").isEmpty()) out.add("Pamięć: " + cut(String.join(", ", block(raw, "pamiec")).replaceAll("\\s+", " "), 400));
         return out;
+    }
+
+    /** Ile zajmuje wątek o tej nazwie w drugim odczycie „top"; 0, gdy go nie ma wśród zajętych, NaN bez odczytu. */
+    public static double thread(String top, String name) {
+        List<String> l = new ArrayList<>();
+        for (String x : (top == null ? "" : top).split("\n")) if (x.trim().matches("[\\d.]+\\s+\\S.*")) l.add(x.trim());
+        for (String x : l.subList(l.size() / 2, l.size())) if (x.endsWith(" " + name)) return Double.parseDouble(x.split("\\s+")[0]);
+        return l.isEmpty() ? Double.NaN : 0;
     }
 
     /** Najbardziej zajęte wątki systemu z drugiego odczytu „top". */
