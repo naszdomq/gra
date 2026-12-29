@@ -1,0 +1,2719 @@
+  UID   PID   TID PCY NAME                        CMD            
+    0     1     1  fg init                        init
+    0     1   100  fg init                        init
+    0     1   101  fg init                        init
+    0     2     2  fg [kthreadd]                  kthreadd
+    0     3     3  fg [pool_workqueue_release]    pool_workqueue_release
+    0     4     4  fg [kworker/R-kvfree_rcu_reclaim] kworker/R-kvfree_rcu_reclaim
+    0     5     5  fg [kworker/R-rcu_gp]          kworker/R-rcu_gp
+    0     6     6  fg [kworker/R-sync_wq]         kworker/R-sync_wq
+    0     7     7  fg [kworker/R-slub_flushwq]    kworker/R-slub_flushwq
+    0     8     8  fg [kworker/R-netns]           kworker/R-netns
+    0     9     9  fg [kworker/0:0-cgroup_offline] kworker/0:0-cgroup_offline
+    0    10    10  fg [kworker/0:1-events]        kworker/0:1-events
+    0    11    11  fg [kworker/0:0H-events_highpri] kworker/0:0H-events_highpri
+    0    12    12  fg [kworker/u16:0-ext4-rsv-conversion] kworker/u16:0-ext4-rsv-conversion
+    0    13    13  fg [kworker/u16:1-ext4-rsv-conversion] kworker/u16:1-ext4-rsv-conversion
+    0    14    14  fg [kworker/R-mm_percpu_wq]    kworker/R-mm_percpu_wq
+    0    15    15  fg [rcu_tasks_kthread]         rcu_tasks_kthread
+    0    16    16  fg [rcu_tasks_trace_kthread]   rcu_tasks_trace_kthread
+    0    17    17  fg [ksoftirqd/0]               ksoftirqd/0
+    0    18    18  fg [rcu_preempt]               rcu_preempt
+    0    19    19  fg [rcuog/0]                   rcuog/0
+    0    20    20  fg [rcuop/0]                   rcuop/0
+    0    21    21  fg [rcub/0]                    rcub/0
+    0    22    22  fg [rcu_exp_par_gp_kthread_worker/0] rcu_exp_par_gp_kthread_worker/0
+    0    23    23  fg [rcu_exp_gp_kthread_worker] rcu_exp_gp_kthread_worker
+    0    24    24  fg [migration/0]               migration/0
+    0    25    25  fg [idle_inject/0]             idle_inject/0
+    0    26    26  fg [cpuhp/0]                   cpuhp/0
+    0    27    27  fg [cpuhp/1]                   cpuhp/1
+    0    28    28  fg [idle_inject/1]             idle_inject/1
+    0    29    29  fg [migration/1]               migration/1
+    0    30    30  fg [ksoftirqd/1]               ksoftirqd/1
+    0    31    31  fg [kworker/1:0-virtio_vsock]  kworker/1:0-virtio_vsock
+    0    32    32  fg [kworker/1:0H-kverityd]     kworker/1:0H-kverityd
+    0    33    33  fg [rcuop/1]                   rcuop/1
+    0    34    34  fg [cpuhp/2]                   cpuhp/2
+    0    35    35  fg [idle_inject/2]             idle_inject/2
+    0    36    36  fg [migration/2]               migration/2
+    0    37    37  fg [ksoftirqd/2]               ksoftirqd/2
+    0    38    38  fg [kworker/2:0-events]        kworker/2:0-events
+    0    39    39  fg [kworker/2:0H-events_highpri] kworker/2:0H-events_highpri
+    0    40    40  fg [rcuog/2]                   rcuog/2
+    0    41    41  fg [rcuop/2]                   rcuop/2
+    0    42    42  fg [cpuhp/3]                   cpuhp/3
+    0    43    43  fg [idle_inject/3]             idle_inject/3
+    0    44    44  fg [migration/3]               migration/3
+    0    45    45  fg [ksoftirqd/3]               ksoftirqd/3
+    0    46    46  fg [kworker/3:0-events_power_efficient] kworker/3:0-events_power_efficient
+    0    47    47  fg [kworker/3:0H-events_highpri] kworker/3:0H-events_highpri
+    0    48    48  fg [rcuop/3]                   rcuop/3
+    0    49    49  fg [kworker/R-inet_frag_wq]    kworker/R-inet_frag_wq
+    0    50    50  fg [kauditd]                   kauditd
+    0    51    51  fg [khungtaskd]                khungtaskd
+    0    52    52  fg [oom_reaper]                oom_reaper
+    0    53    53  fg [kworker/R-writeback]       kworker/R-writeback
+    0    54    54  fg [kcompactd0]                kcompactd0
+    0    55    55  fg [khugepaged]                khugepaged
+    0    56    56  fg [kworker/R-cryptd]          kworker/R-cryptd
+    0    57    57  fg [kworker/R-kblockd]         kworker/R-kblockd
+    0    58    58  fg [irq/9-acpi]                irq/9-acpi
+    0    59    59  fg [kworker/1:1-virtio_vsock]  kworker/1:1-virtio_vsock
+    0    60    60  fg [kworker/R-edac-poller]     kworker/R-edac-poller
+    0    61    61  fg [kworker/R-devfreq_wq]      kworker/R-devfreq_wq
+    0    62    62  fg [watchdogd]                 watchdogd
+    0    63    63  fg [kworker/2:1-virtio_vsock]  kworker/2:1-virtio_vsock
+    0    64    64  fg [kworker/R-quota_events_unbound] kworker/R-quota_events_unbound
+    0    65    65  fg [kworker/3:1-events]        kworker/3:1-events
+    0    66    66  fg [kworker/3:1H-kverityd]     kworker/3:1H-kverityd
+    0    67    67  fg [kswapd0]                   kswapd0
+    0    68    68  fg [kworker/u17:0-blk_crypto_wq] kworker/u17:0-blk_crypto_wq
+    0    69    69  fg [kworker/R-nvme-wq]         kworker/R-nvme-wq
+    0    70    70  fg [kworker/R-nvme-reset-wq]   kworker/R-nvme-reset-wq
+    0    71    71  fg [kworker/R-nvme-delete-wq]  kworker/R-nvme-delete-wq
+    0    72    72  fg [kworker/R-uas]             kworker/R-uas
+    0    73    73  fg [kworker/R-dm_bufio_cache]  kworker/R-dm_bufio_cache
+    0    74    74  fg [kworker/2:1H-kverityd]     kworker/2:1H-kverityd
+    0    75    75  fg [kworker/R-mld]             kworker/R-mld
+    0    76    76  fg [kworker/R-ipv6_addrconf]   kworker/R-ipv6_addrconf
+    0    78    78  fg [kworker/0:1H-kverityd]     kworker/0:1H-kverityd
+    0    79    79  fg [khvcd]                     khvcd
+    0    80    80  fg [hwrng]                     hwrng
+    0    81    81  fg [jbd2/vdd1-8]               jbd2/vdd1-8
+    0    82    82  fg [kworker/R-ext4-rsv-conversion] kworker/R-ext4-rsv-conversion
+    0    84    84  fg [kworker/R-kdmflush/254:0]  kworker/R-kdmflush/254:0
+    0    85    85  fg [kworker/R-kdmflush/254:1]  kworker/R-kdmflush/254:1
+    0    86    86  fg [kworker/R-kdmflush/254:2]  kworker/R-kdmflush/254:2
+    0    87    87  fg [kworker/R-kdmflush/254:3]  kworker/R-kdmflush/254:3
+    0    88    88  fg [kworker/R-kdmflush/254:4]  kworker/R-kdmflush/254:4
+    0    89    89  fg [kworker/R-kdmflush/254:5]  kworker/R-kdmflush/254:5
+    0    90    90  fg [kworker/R-kverityd]        kworker/R-kverityd
+    0    91    91  fg [kworker/R-ext4-rsv-conversion] kworker/R-ext4-rsv-conversion
+    0    92    92  fg [kworker/1:1H-kblockd]      kworker/1:1H-kblockd
+    0    93    93  fg [kworker/R-ext4-rsv-conversion] kworker/R-ext4-rsv-conversion
+    0    94    94  fg [kworker/R-ext4-rsv-conversion] kworker/R-ext4-rsv-conversion
+    0    95    95  fg [erofs_worker/0]            erofs_worker/0
+    0    96    96  fg [erofs_worker/1]            erofs_worker/1
+    0    97    97  fg [erofs_worker/2]            erofs_worker/2
+    0    98    98  fg [erofs_worker/3]            erofs_worker/3
+    0    99    99  fg [kworker/R-ext4-rsv-conversion] kworker/R-ext4-rsv-conversion
+    0   102   102  fg init                        init
+    0   103   103  fg ueventd                     ueventd
+    0   218   218  fg [kworker/u16:2-loop9]       kworker/u16:2-loop9
+    0   219   219  fg [kworker/R-dio/dm-5]        kworker/R-dio/dm-5
+    0   220   220  fg [kworker/u16:3-loop1]       kworker/u16:3-loop1
+    0   221   221  fg [kworker/R-dio/dm-1]        kworker/R-dio/dm-1
+    0   222   222  fg [kworker/R-dio/dm-2]        kworker/R-dio/dm-2
+    0   223   223  fg [kworker/u16:4-ext4-rsv-conversion] kworker/u16:4-ext4-rsv-conversion
+    0   224   224  fg [kworker/R-ext4-rsv-conversion] kworker/R-ext4-rsv-conversion
+    0   225   225  fg [kworker/R-ext4-rsv-conversion] kworker/R-ext4-rsv-conversion
+    0   226   226  fg [kworker/R-ext4-rsv-conversion] kworker/R-ext4-rsv-conversion
+    0   227   227  fg [kworker/R-ext4-rsv-conversion] kworker/R-ext4-rsv-conversion
+    0   228   228  fg [kworker/R-ext4-rsv-conversion] kworker/R-ext4-rsv-conversion
+    0   229   229  fg [kworker/R-ext4-rsv-conversion] kworker/R-ext4-rsv-conversion
+    0   230   230  fg [kworker/R-ext4-rsv-conversion] kworker/R-ext4-rsv-conversion
+    0   231   231  fg [kworker/R-ext4-rsv-conversion] kworker/R-ext4-rsv-conversion
+    0   232   232  fg [kworker/R-ext4-rsv-conversion] kworker/R-ext4-rsv-conversion
+    0   233   233  fg [kworker/R-ext4-rsv-conversion] kworker/R-ext4-rsv-conversion
+    0   234   234  fg [kworker/R-ext4-rsv-conversion] kworker/R-ext4-rsv-conversion
+    0   235   235  fg [kworker/R-ext4-rsv-conversion] kworker/R-ext4-rsv-conversion
+    0   236   236  fg [kworker/R-ext4-rsv-conversion] kworker/R-ext4-rsv-conversion
+    0   237   237  fg [kworker/R-ext4-rsv-conversion] kworker/R-ext4-rsv-conversion
+    0   238   238  fg [kworker/R-ext4-rsv-conversion] kworker/R-ext4-rsv-conversion
+    0   239   239  fg [kworker/R-ext4-rsv-conversion] kworker/R-ext4-rsv-conversion
+    0   240   240  fg [kworker/R-ext4-rsv-conversion] kworker/R-ext4-rsv-conversion
+    0   241   241  fg [kworker/R-ext4-rsv-conversion] kworker/R-ext4-rsv-conversion
+    0   242   242  fg [kworker/R-ext4-rsv-conversion] kworker/R-ext4-rsv-conversion
+    0   243   243  fg [kworker/R-ext4-rsv-conversion] kworker/R-ext4-rsv-conversion
+    0   244   244  fg [kworker/R-ext4-rsv-conversion] kworker/R-ext4-rsv-conversion
+    0   245   245  fg [kworker/u16:5-events_unbound] kworker/u16:5-events_unbound
+    0   246   246  fg [kworker/R-ext4-rsv-conversion] kworker/R-ext4-rsv-conversion
+    0   247   247  fg [kworker/R-ext4-rsv-conversion] kworker/R-ext4-rsv-conversion
+    0   248   248  fg [kworker/R-ext4-rsv-conversion] kworker/R-ext4-rsv-conversion
+    0   249   249  fg [kworker/R-ext4-rsv-conversion] kworker/R-ext4-rsv-conversion
+    0   250   250  fg [kworker/R-ext4-rsv-conversion] kworker/R-ext4-rsv-conversion
+    0   251   251  fg [kworker/R-ext4-rsv-conversion] kworker/R-ext4-rsv-conversion
+    0   252   252  fg [kworker/R-ext4-rsv-conversion] kworker/R-ext4-rsv-conversion
+    0   253   253  fg [kworker/R-ext4-rsv-conversion] kworker/R-ext4-rsv-conversion
+    0   254   254  fg [kworker/R-ext4-rsv-conversion] kworker/R-ext4-rsv-conversion
+    0   255   255  fg [kworker/R-ext4-rsv-conversion] kworker/R-ext4-rsv-conversion
+    0   256   256  fg [kworker/R-ext4-rsv-conversion] kworker/R-ext4-rsv-conversion
+    0   257   257  fg [kworker/R-ext4-rsv-conversion] kworker/R-ext4-rsv-conversion
+    0   258   258  fg [kworker/R-ext4-rsv-conversion] kworker/R-ext4-rsv-conversion
+    0   259   259  fg [kworker/R-ext4-rsv-conversion] kworker/R-ext4-rsv-conversion
+    0   260   260  fg [kworker/R-ext4-rsv-conversion] kworker/R-ext4-rsv-conversion
+    0   261   261  fg [kworker/R-ext4-rsv-conversion] kworker/R-ext4-rsv-conversion
+    0   262   262  fg [kworker/R-ext4-rsv-conversion] kworker/R-ext4-rsv-conversion
+    0   263   263  fg [kworker/R-ext4-rsv-conversion] kworker/R-ext4-rsv-conversion
+    0   264   264  fg [kworker/R-ext4-rsv-conversion] kworker/R-ext4-rsv-conversion
+    0   265   265  fg [kworker/R-ext4-rsv-conversion] kworker/R-ext4-rsv-conversion
+    0   266   266  fg [kworker/R-ext4-rsv-conversion] kworker/R-ext4-rsv-conversion
+    0   267   267  fg [kworker/R-ext4-rsv-conversion] kworker/R-ext4-rsv-conversion
+    0   268   268  fg [kworker/R-ext4-rsv-conversion] kworker/R-ext4-rsv-conversion
+    0   269   269  fg [kworker/R-ext4-rsv-conversion] kworker/R-ext4-rsv-conversion
+    0   270   270  fg [kworker/R-ext4-rsv-conversion] kworker/R-ext4-rsv-conversion
+    0   271   271  fg [kworker/R-ext4-rsv-conversion] kworker/R-ext4-rsv-conversion
+    0   272   272  fg [kworker/R-ext4-rsv-conversion] kworker/R-ext4-rsv-conversion
+    0   273   273  fg [kworker/R-ext4-rsv-conversion] kworker/R-ext4-rsv-conversion
+    0   274   274  fg [kworker/R-ext4-rsv-conversion] kworker/R-ext4-rsv-conversion
+    0   275   275  fg [kworker/R-ext4-rsv-conversion] kworker/R-ext4-rsv-conversion
+    0   276   276  fg [kworker/R-ext4-rsv-conversion] kworker/R-ext4-rsv-conversion
+    0   282   282  fg [kworker/R-cfg80211]        kworker/R-cfg80211
+    0   283   283  fg [kworker/1:2-virtio_vsock]  kworker/1:2-virtio_vsock
+    0   284   284  fg [sugov:0]                   sugov:0
+    0   285   285  fg [sugov:1]                   sugov:1
+    0   286   286  fg [sugov:2]                   sugov:2
+    0   287   287  fg [sugov:3]                   sugov:3
+    0   289   289  fg [irq/18-goldfish_pipe_dprctd] irq/18-goldfish_pipe_dprctd
+ 1092   290   290  fg prng_seeder                 prng_seeder
+ 1036   292   292     logd                        logd
+ 1036   292   294     logd                        logd
+ 1036   292   295     logd                        logd.writer
+ 1036   292   296     logd                        logd.control
+ 1036   292   298     logd                        logd.auditd
+ 1069   293   293     lmkd                        lmkd
+ 1069   293   300  fg lmkd                        lmkd_setprio
+ 1069   293   301  fg lmkd                        lmkd_reaper0
+ 1069   293   302  fg lmkd                        lmkd_reaper1
+ 1069   293   303  fg lmkd                        lmkd_watchdog
+ 1000   297   297  fg servicemanager              servicemanager
+ 1000   297   305  fg servicemanager              TracingMuxer
+    0   299   299  fg [psimon]                    psimon
+ 1000   304   304     hwservicemanager            hwservicemanage
+    0   306   306  fg qemu-props                  qemu-props
+    0   307   307  fg [kworker/2:2]               kworker/2:2
+    0   308   308  fg vold                        binder:308_2
+    0   308   311  fg vold                        binder:308_1
+    0   308   312  fg vold                        binder:308_3
+    0   308   313  fg vold                        binder:308_2
+    0   308   351  fg vold                        binder:308_4
+    0   310   310  fg [kworker/R-kdmflush/254:6]  kworker/R-kdmflush/254:6
+ 1000   317   317  fg android.system.suspend-service android.system.
+ 1000   317   319  fg android.system.suspend-service binder:317_1
+ 1000   317   320  fg android.system.suspend-service binder:317_2
+ 1000   317   567  fg android.system.suspend-service binder:317_3
+ 1017   318   318  fg keystore2                   keystore2
+ 1017   318   329  fg keystore2                   keystore2
+ 1017   318   331  fg keystore2                   binder:318_1
+ 1017   318   332  fg keystore2                   binder:318_2
+ 1017   318   333  fg keystore2                   keystore2
+ 1017   318   344  fg keystore2                   keystore2
+ 1017   318   361  fg keystore2                   keystore2
+ 1017   318  3120  fg keystore2                   binder:318_3
+ 1017   318  3121  fg keystore2                   binder:318_4
+ 9999   322   322  fg android.hardware.security.keymint-service android.hardwar
+ 1000   323   323  fg android.hardware.gatekeeper-service.nonsecure android.hardwar
+    0   345   345  fg [kworker/R-blk_crypto_wq]   kworker/R-blk_crypto_wq
+    0   347   347  fg [kworker/u17:1-blk_crypto_wq] kworker/u17:1-blk_crypto_wq
+    0   352   352  fg [jbd2/dm-6-8]               jbd2/dm-6-8
+    0   353   353  fg [kworker/R-ext4-rsv-conversion] kworker/R-ext4-rsv-conversion
+    0   355   355  fg [kworker/u17:2-fscrypt_read_queue] kworker/u17:2-fscrypt_read_queue
+ 1058   359   359     tombstoned                  tombstoned
+    0   451   451  fg netd                        binder:451_2
+    0   451   455  fg netd                        netd
+    0   451   470  fg netd                        netd
+    0   451   471  fg netd                        netd
+    0   451   472  fg netd                        netd
+    0   451   473  fg netd                        netd
+    0   451   474  fg netd                        NFLogListener
+    0   451   484  fg netd                        netd
+    0   451   485  fg netd                        binder:451_1
+    0   451   486  fg netd                        netd
+    0   451   487  fg netd                        binder:451_2
+    0   451  1021  fg netd                        doh-handler
+    0   451  1162  fg netd                        binder:451_3
+    0   451  1163  fg netd                        binder:451_4
+    0   451  2550  fg netd                        TlsVerify_100
+ 1066   452   452  fg statsd                      statsd
+ 1066   452   459  fg statsd                      binder:452_1
+ 1066   452   460  fg statsd                      binder:452_2
+ 1066   452   461  fg statsd                      statsd.writer
+ 1066   452   462  fg statsd                      statsd.reader
+ 1066   452   463  fg statsd                      statsd
+ 1066   452  1097  fg statsd                      binder:452_3
+ 1066   452  1211  fg statsd                      binder:452_4
+ 1066   452  1212  fg statsd                      binder:452_5
+ 1066   452  1213  fg statsd                      binder:452_6
+ 1066   452  1667  fg statsd                      binder:452_1
+    0   453   453  fg iptables-restore            iptables-restor
+    0   454   454  fg ip6tables-restore           ip6tables-resto
+    0   456   456  fg zygote64                    main
+    0   457   457  fg [kworker/3:2H-kverityd]     kworker/3:2H-kverityd
+ 1000   464   464  fg android.hidl.allocator@1.0-service allocator@1.0-s
+ 1041   465   465  fg android.hardware.audio.service audio.service
+ 1041   465   468  fg android.hardware.audio.service binder:465_1
+ 1041   465   469  fg android.hardware.audio.service binder:465_2
+ 1041   465   478  fg android.hardware.audio.service HwBinder:465_1
+ 1041   465   479  fg android.hardware.audio.service HwBinder:465_2
+ 1041   465   582  fg android.hardware.audio.service HwBinder:465_3
+ 1041   465   585  fg android.hardware.audio.service HwBinder:465_4
+ 1000   466   466  cd android.hardware.camera.provider@2.7-service-google camera.provider
+ 1000   466   524  cd android.hardware.camera.provider@2.7-service-google binder:466_1
+ 1000   466   525  cd android.hardware.camera.provider@2.7-service-google binder:466_2
+ 1000   467   467  fg android.hardware.health-service.example android.hardwar
+ 1013   475   475  fg android.hardware.media.c2-service-goldfish android.hardwar
+ 1013   475   526  fg android.hardware.media.c2-service-goldfish binder:475_1
+ 1013   475   527  fg android.hardware.media.c2-service-goldfish binder:475_2
+ 1013   475   626  fg android.hardware.media.c2-service-goldfish binder:475_2
+ 1013   475   627  fg android.hardware.media.c2-service-goldfish binder:475_2
+ 1013   475  1115  fg android.hardware.media.c2-service-goldfish binder:475_3
+ 1001   476   476  fg android.hardware.radio-service.ranchu android.hardwar
+ 1001   476   490  fg android.hardware.radio-service.ranchu android.hardwar
+ 1001   476   491  fg android.hardware.radio-service.ranchu binder:476_1
+ 1001   476   492  fg android.hardware.radio-service.ranchu binder:476_2
+ 1001   476  1504  fg android.hardware.radio-service.ranchu android.hardwar
+ 1001   476  1615  fg android.hardware.radio-service.ranchu binder:476_3
+    0   477   477  fg [kworker/0:2-rcu_gp]        kworker/0:2-rcu_gp
+ 1000   480   480     android.hardware.sensors-service.multihal android.hardwar
+ 1000   480   494     android.hardware.sensors-service.multihal android.hardwar
+ 1000   480   495     android.hardware.sensors-service.multihal android.hardwar
+ 1000   480   743     android.hardware.sensors-service.multihal android.hardwar
+ 1000   480   744     android.hardware.sensors-service.multihal android.hardwar
+ 1000   481   481  fg android.hardware.usb-service.example android.hardwar
+ 1000   481  1049  fg android.hardware.usb-service.example android.hardwar
+ 1010   482   482  fg android.hardware.wifi-service android.hardwar
+ 1010   482   496  fg android.hardware.wifi-service binder:482_1
+ 1010   482  1349  fg android.hardware.wifi-service binder:482_2
+ 1010   482  1350  fg android.hardware.wifi-service android.hardwar
+ 1002   483   483  fg android.hardware.bluetooth.ranging-service.default android.hardwar
+ 1002   488   488  fg android.hardware.bluetooth-service.default android.hardwar
+ 1002   488  1520  fg android.hardware.bluetooth-service.default android.hardwar
+ 1002   488  1529  fg android.hardware.bluetooth-service.default android.hardwar
+ 1000   489   489     android.hardware.graphics.composer3-service.ranchu android.hardwar
+ 1000   489   499     android.hardware.graphics.composer3-service.ranchu binder:489_1
+ 1000   489   563     android.hardware.graphics.composer3-service.ranchu _thread
+ 1000   489   566     android.hardware.graphics.composer3-service.ranchu binder:489_2
+ 9999   493   493  fg android.hardware.identity-service.example android.hardwar
+ 9999   497   497  fg android.hardware.lights-service.example android.hardwar
+ 1064   498   498  fg android.hardware.authsecret-service.example android.hardwar
+ 1013   500   500  fg android.hardware.cas-service.example android.hardwar
+ 1013   500   502  fg android.hardware.cas-service.example binder:500_1
+ 1013   500   503  fg android.hardware.cas-service.example binder:500_2
+ 1080   501   501  fg android.hardware.contexthub-service.example android.hardwar
+ 9999   504   504  fg android.hardware.power-service.example android.hardwar
+ 9999   504  1558  fg android.hardware.power-service.example android.hardwar
+ 1000   505   505  fg android.hardware.power.stats-service.example android.hardwar
+ 1000   506   506  fg android.hardware.rebootescrow-service.default android.hardwar
+ 9999   507   507  fg android.hardware.thermal-service.example android.hardwar
+ 1084   508   508  fg android.hardware.threadnetwork-service android.hardwar
+ 9999   509   509  fg android.hardware.vibrator-service.example android.hardwar
+ 1013   510   510  fg android.hardware.drm-service.widevine-rikers android.hardwar
+ 1041   511   511  fg audioserver                 audioserver
+ 1041   511   530  fg audioserver                 binder:511_1
+ 1041   511   531  fg audioserver                 binder:511_2
+ 1041   511   532  fg audioserver                 TimerQueue
+ 1041   511   546  fg audioserver                 HwBinder:511_1
+ 1041   511   547  fg audioserver                 HwBinder:511_2
+ 1041   511   548  fg audioserver                 AudioFlinger_Pa
+ 1041   511   550  fg audioserver                 ApmAudio
+ 1041   511   551  fg audioserver                 ApmOutput
+ 1041   511   554  fg audioserver                 TimerThread
+ 1041   511   558  fg audioserver                 AudioOut_D
+ 1041   511   559  fg audioserver                 HwBinder:511_3
+ 1041   511   569  fg audioserver                 AudioOut_15
+ 1041   511   737  fg audioserver                 binder:511_3
+ 1041   511  1269  fg audioserver                 binder:511_4
+ 1041   511  1801  fg audioserver                 binder:511_5
+ 1076   512   512  fg credstore                   credstore
+ 1076   512   517  fg credstore                   binder:512_1
+ 1072   513   513  fg gpuservice                  binder:513_2
+ 1072   513   520  fg gpuservice                  gpuservice
+ 1072   513   521  fg gpuservice                  binder:513_1
+ 1072   513   522  fg gpuservice                  TracingMuxer
+ 1072   513   523  fg gpuservice                  gpuservice
+ 1000   515   515     surfaceflinger              surfaceflinger
+ 1000   515   537  fg surfaceflinger              binder:515_1
+ 1000   515   538  fg surfaceflinger              binder:515_2
+ 1000   515   539  fg surfaceflinger              TracingMuxer
+ 1000   515   549     surfaceflinger              RenderEngine
+ 1000   515   568     surfaceflinger              HwcAsyncWorker
+ 1000   515   570     surfaceflinger              TimerDispatch
+ 1000   515   571     surfaceflinger              app
+ 1000   515   572     surfaceflinger              RegionSampling
+ 1000   515   573     surfaceflinger              RegSampIdle
+ 1000   515   574     surfaceflinger              TouchTimer
+ 1000   515   575     surfaceflinger              surfaceflinger
+ 1000   515   610     surfaceflinger              RE Completion
+ 1000   515   709  fg surfaceflinger              binder:515_3
+ 1000   515   710  fg surfaceflinger              binder:515_4
+ 1000   515   766  fg surfaceflinger              BckgrndExec WL
+ 1000   515  1465     surfaceflinger              BckgrndExec HP
+ 1000   515  1525  fg surfaceflinger              binder:515_5
+ 1000   515  1553     surfaceflinger              BckgrndExec LP
+ 1000   515  1650  fg surfaceflinger              TracingMuxer
+ 1000   528   528     android.hardware.graphics.allocator-service.ranchu android.hardwar
+ 1000   528   533     android.hardware.graphics.allocator-service.ranchu binder:528_1
+ 1000   528   564     android.hardware.graphics.allocator-service.ranchu binder:528_2
+ 1000   528  1709     android.hardware.graphics.allocator-service.ranchu binder:528_3
+ 1000   529   529  cd android.hardware.camera.provider.ranchu android.hardwar
+ 1000   529   534  cd android.hardware.camera.provider.ranchu binder:529_1
+ 1000   529   535  cd android.hardware.camera.provider.ranchu binder:529_2
+ 1083   536   536  fg android.hardware.uwb-service android.hardwar
+ 1083   536   540  fg android.hardware.uwb-service tokio-rt-worker
+ 1083   536   541  fg android.hardware.uwb-service tokio-rt-worker
+ 1083   536   542  fg android.hardware.uwb-service tokio-rt-worker
+ 1083   536   543  fg android.hardware.uwb-service tokio-rt-worker
+ 1083   536   544  fg android.hardware.uwb-service tokio-rt-worker
+ 1000   553   553     cpustatsd                   cpustatsd
+ 1019   555   555  fg drmserver                   drmserver
+ 1019   555   556  fg drmserver                   DrmManagerMetri
+ 1019   555   561  fg drmserver                   binder:555_1
+ 9999   557   557  fg traced_probes               traced_probes
+ 9999   557   562  fg traced_probes               traced_probes
+ 9999   560   560  fg traced                      traced
+ 9999   560   565  fg traced                      traced
+ 1047   578   578  cd cameraserver                cameraserver
+ 1047   578   614  cd cameraserver                HwBinder:578_1
+ 1047   578   615  cd cameraserver                HwBinder:578_2
+ 1047   578   636  cd cameraserver                binder:578_1
+ 1047   578   637  cd cameraserver                binder:578_2
+ 1047   578  1061  cd cameraserver                binder:578_3
+ 1047   578  1496  cd cameraserver                binder:578_4
+ 1000   588   588  fg idmap2d                     binder:588_2
+ 1000   588   594  fg idmap2d                     binder:588_1
+ 1000   588   739  fg idmap2d                     binder:588_3
+ 1000   588   740  fg idmap2d                     binder:588_4
+ 1000   588   741  fg idmap2d                     binder:588_5
+ 1067   589   589  fg incidentd                   binder:589_2
+ 1067   589   597  fg incidentd                   binder:589_1
+ 1067   589   599  fg incidentd                   binder:589_3
+    0   591   591  fg installd                    binder:591_2
+    0   591   598  fg installd                    binder:591_1
+    0   591   731  fg installd                    binder:591_3
+ 1040   592   592  fg media.extractor             mediaextractor
+ 1040   592   620  fg media.extractor             binder:592_1
+ 1040   592  1107  fg media.extractor             binder:592_2
+ 1040   592  1108  fg media.extractor             binder:592_3
+ 1040   592  1150  fg media.extractor             mediaCloser
+ 1040   592  1226  fg media.extractor             binder:592_4
+ 1013   593   593  fg media.metrics               mediametrics
+ 1013   593   602  fg media.metrics               binder:593_1
+ 1013   593   603  fg media.metrics               binder:593_2
+ 1013   593   604  fg media.metrics               mediametrics
+ 1013   593  1041  fg media.metrics               binder:593_3
+ 1013   593  1045  fg media.metrics               binder:593_4
+ 1013   593  1047  fg media.metrics               binder:593_5
+ 1013   593  1389  fg media.metrics               binder:593_6
+ 1013   593  1390  fg media.metrics               binder:593_7
+ 1013   593  1395  fg media.metrics               binder:593_8
+ 1013   595   595  fg mediaserver                 mediaserver
+ 1013   595   611  fg mediaserver                 binder:595_1
+ 1013   595   623  fg mediaserver                 binder:595_2
+ 1013   595  1116  fg mediaserver                 binder:595_3
+ 1013   595  1117  fg mediaserver                 binder:595_4
+    0   596   596     storaged                    storaged
+    0   596   726     storaged                    storaged
+    0   596   727     storaged                    binder:596_1
+    0   596   728     storaged                    binder:596_2
+ 1046   600   600  fg media.swcodec               mediaswcodec
+ 1046   600   624  fg media.swcodec               binder:600_1
+ 1046   600   625  fg media.swcodec               binder:600_2
+ 1046   600   629  fg media.swcodec               HwBinder:600_1
+ 1046   600   630  fg media.swcodec               binder:600_3
+ 1046   600   631  fg media.swcodec               HwBinder:600_2
+ 1046   600   632  fg media.swcodec               binder:600_1
+ 1046   600   633  fg media.swcodec               binder:600_1
+ 1046   600   634  fg media.swcodec               binder:600_4
+ 1046   600   635  fg media.swcodec               binder:600_5
+ 1046   600  1125  fg media.swcodec               binder:600_1
+ 1046   600  1159  fg media.swcodec               binder:600_6
+ 1046   600  1160  fg media.swcodec               binder:600_7
+ 1046   600  1169  fg media.swcodec               binder:600_8
+ 1046   600  2042  fg media.swcodec               binder:600_9
+ 1046   600  2047  fg media.swcodec               binder:600_A
+ 1046   600  2051  fg media.swcodec               binder:600_B
+ 1000   601   601     gatekeeperd                 gatekeeperd
+    0   638   638  fg [kworker/R-usbip_event]     kworker/R-usbip_event
+    0   644   644  fg [kworker/R-update_hdmi_ctrls_wq] kworker/R-update_hdmi_ctrls_wq
+    0   645   645  fg [kworker/R-update_svid_ctrls_wq] kworker/R-update_svid_ctrls_wq
+ 1002   646   646  fg bt_vhci_forwarder           bt_vhci_forward
+ 1000   651   651  fg system_server               system_server
+ 1000   651   660  fg system_server               Signal Catcher
+ 1000   651   661  fg system_server               perfetto_hprof_
+ 1000   651   662  fg system_server               socket_writer_q
+ 1000   651   663  fg system_server               Jit thread pool
+ 1000   651   664  fg system_server               HeapTaskDaemon
+ 1000   651   665  fg system_server               ReferenceQueueD
+ 1000   651   666  fg system_server               FinalizerDaemon
+ 1000   651   667  fg system_server               FinalizerWatchd
+ 1000   651   668  fg system_server               binder:651_1
+ 1000   651   669  fg system_server               binder:651_2
+ 1000   651   670  fg system_server               TracingMuxer
+ 1000   651   672  fg system_server               atchdog.monitor
+ 1000   651   673  fg system_server               android.fg
+ 1000   651   674  fg system_server               android.ui
+ 1000   651   675  fg system_server               android.io
+ 1000   651   676  ta system_server               android.display
+ 1000   651   677  ta system_server               android.anim
+ 1000   651   678  ta system_server               android.anim.lf
+ 1000   651   679  fg system_server               watchdog
+ 1000   651   680  fg system_server               PowerStatsServi
+ 1000   651   681     system_server               android.bg
+ 1000   651   682  fg system_server               ActivityManager
+ 1000   651   683  fg system_server               ActivityManager
+ 1000   651   684  fg system_server               ActivityManager
+ 1000   651   685  fg system_server               Thread-2
+ 1000   651   686  fg system_server               ActivityManager
+ 1000   651   687  fg system_server               ActivityManager
+ 1000   651   688  fg system_server               LowMemThread
+ 1000   651   689  fg system_server               BinderMonitor
+ 1000   651   690  fg system_server               OomAdjuster
+ 1000   651   691  fg system_server               AnrTimerService
+ 1000   651   692  fg system_server               ackgroundThread
+ 1000   651   693  fg system_server               batterystats-ha
+ 1000   651   694  fg system_server               AppOpHistoryHel
+ 1000   651   695  fg system_server               AppOpHistoryHel
+ 1000   651   696  fg system_server               bgres-controlle
+ 1000   651   697  fg system_server               Thread-3
+ 1000   651   698  fg system_server               FileObserver
+ 1000   651   699  fg system_server               CpuTracker
+ 1000   651   700  fg system_server               CriticalEventLo
+ 1000   651   701  fg system_server               DataLoaderManag
+ 1000   651   702  fg system_server               Thread-4
+ 1000   651   703  fg system_server               Thread-7
+ 1000   651   704  fg system_server               Thread-5
+ 1000   651   705  fg system_server               Thread-6
+ 1000   651   706  fg system_server               PowerManagerSer
+ 1000   651   707  fg system_server               BatteryStats_wa
+ 1000   651   714  fg system_server               PackageManagerB
+ 1000   651   715  fg system_server               DefaultPermGran
+ 1000   651   716  fg system_server               PackageManager
+ 1000   651   717  fg system_server               PermissionServi
+ 1000   651   732  fg system_server               PackageInstalle
+ 1000   651   733  fg system_server               ArtService-BgTh
+ 1000   651   734  fg system_server               binder:651_3
+ 1000   651   738  fg system_server               OverlayManager
+ 1000   651   742  fg system_server               ProcessedProtoL
+ 1000   651   745  fg system_server               SensorEventAckR
+ 1000   651   746  fg system_server               SensorService
+ 1000   651   747  fg system_server               HealthServiceBi
+ 1000   651   748  fg system_server               roid.usagestats
+ 1000   651   749  fg system_server               eduling.default
+ 1000   651   750  fg system_server               RollbackPackage
+ 1000   651   751  fg system_server               RollbackManager
+ 1000   651   752  fg system_server               NativeTombstone
+ 1000   651   753  fg system_server               AccountManagerS
+ 1000   651   754  fg system_server               SettingsProvide
+ 1000   651   755     system_server               CachedAppOptimi
+ 1000   651   756  fg system_server               HintManagerServ
+ 1000   651   757  fg system_server               oregroundThread
+ 1000   651   758  fg system_server               SupervisionServ
+ 1000   651   759  fg system_server               Thread-8
+ 1000   651   760  fg system_server               AlarmManager
+ 1000   651   761  fg system_server               CameraService_p
+ 1000   651   762  fg system_server               LazyTaskWriterT
+ 1000   651   763  fg system_server               SyncManager
+ 1000   651   764  ta system_server               InputDispatcher
+ 1000   651   765  ta system_server               InputReader
+ 1000   651   767  fg system_server               HwBinder:651_1
+ 1000   651   768  fg system_server               BluetoothSystem
+ 1000   651   769  fg system_server               HwBinder:651_2
+ 1000   651   772  fg system_server               NetworkWatchlis
+ 1000   651   773  fg system_server               IntrusionDetect
+ 1000   651   774  fg system_server               android.imms
+ 1000   651   775  fg system_server               android.imms2
+ 1000   651   776  fg system_server               ProtoLogConfigL
+ 1000   651   777  fg system_server               FlashNotificati
+ 1000   651   778  fg system_server               FlashNotificati
+ 1000   651   779  fg system_server               AccessibilityMa
+ 1000   651   780  fg system_server               StorageManagerS
+ 1000   651   784  fg system_server               LocaleManagerSe
+ 1000   651   785  fg system_server               AppWinLayoutSet
+ 1000   651   815  fg system_server               ackgroundThread
+ 1000   651  1005  fg system_server               binder:651_4
+ 1000   651  1006  fg system_server               LockSettingsSer
+ 1000   651  1007  fg system_server               BiometricsCallb
+ 1000   651  1008  fg system_server               MusicRecognitio
+ 1000   651  1009  fg system_server               odi-service-thr
+ 1000   651  1010  fg system_server               NetworkStats
+ 1000   651  1011  fg system_server               NetworkPolicy
+ 1000   651  1012  fg system_server               tworkPolicy.uid
+ 1000   651  1013  fg system_server               WifiHandlerThre
+ 1000   651  1014  fg system_server               WifiDiagnostics
+ 1000   651  1015  fg system_server               PasspointProvis
+ 1000   651  1016  fg system_server               ackgroundThread
+ 1000   651  1017  fg system_server               WifiScanningSer
+ 1000   651  1018  fg system_server               pacproxyservice
+ 1000   651  1019  fg system_server               ConnectivitySer
+ 1000   651  1020  fg system_server               ackgroundThread
+ 1000   651  1022  fg system_server               L2capNetworkPro
+ 1000   651  1023  fg system_server               NsdService
+ 1000   651  1024  fg system_server               oregroundThread
+ 1000   651  1025  fg system_server               VcnManagementSe
+ 1000   651  1026  fg system_server               VpnManagerServi
+ 1000   651  1027  fg system_server               BitmapOffloadTh
+ 1000   651  1028  fg system_server                Broadcasts
+ 1000   651  1029  fg system_server               onProviders.ECP
+ 1000   651  1030  fg system_server               ranker
+ 1000   651  1031  fg system_server               NMS Broadcasts
+ 1000   651  1032  fg system_server               DeviceStorageMo
+ 1000   651  1033  fg system_server               audioserver_lif
+ 1000   651  1034  fg system_server               AudioService Br
+ 1000   651  1035  fg system_server               AudioDeviceBrok
+ 1000   651  1036  fg system_server               AudioPortEventH
+ 1000   651  1037  fg system_server               AS.SfxWorker
+ 1000   651  1038  fg system_server               AudioService
+ 1000   651  1039  fg system_server               udioSvc.PlayMon
+ 1000   651  1040  fg system_server               ioSvc.FocusCtrl
+ 1000   651  1042  fg system_server               Thread-9
+ 1000   651  1043  fg system_server               pool-43-thread-
+ 1000   651  1044  fg system_server               SoundTriggerHal
+ 1000   651  1046  fg system_server               ConnectivityThr
+ 1000   651  1048  fg system_server               UEventObserver
+ 1000   651  1050  fg system_server               backup
+ 1000   651  1051  fg system_server               AppWidgetServic
+ 1000   651  1052  fg system_server               NetworkTimeUpda
+ 1000   651  1053  fg system_server               BlobStore
+ 1000   651  1054  fg system_server               Context Hub AID
+ 1000   651  1055  fg system_server               GraphicsStats-d
+ 1000   651  1057  fg system_server               pool-46-thread-
+ 1000   651  1058  fg system_server               pool-51-thread-
+ 1000   651  1059  fg system_server               SessionRecordTh
+ 1000   651  1060  fg system_server               MediaRouterServ
+ 1000   651  1062  fg system_server               FingerprintHand
+ 1000   651  1064  fg system_server               FaceHandler
+ 1000   651  1066     system_server               AgentAuthServic
+ 1000   651  1068  fg system_server               shortcut
+ 1000   651  1071  fg system_server               BicService
+ 1000   651  1072  fg system_server               BackgroundInsta
+ 1000   651  1074  fg system_server               SliceManagerSer
+ 1000   651  1075  fg system_server               StatsCompanionS
+ 1000   651  1077  fg system_server               SdkSandboxManag
+ 1000   651  1078  fg system_server               ackgroundThread
+ 1000   651  1079  fg system_server               ProfilingServic
+ 1000   651  1080  fg system_server               AnomalyRateLimi
+ 1000   651  1081  fg system_server               pool-60-thread-
+ 1000   651  1082  fg system_server               pool-62-thread-
+ 1000   651  1083  fg system_server               UprobeStatsBrid
+ 1000   651  1084  fg system_server               Thread-11
+ 1000   651  1085  fg system_server               ClipboardServic
+ 1000   651  1086  fg system_server               PhotonicModulat
+ 1000   651  1087  fg system_server               ThreadHandlerTh
+ 1000   651  1088  fg system_server               binder:651_5
+ 1000   651  1089  fg system_server               binder:651_6
+ 1000   651  1091  fg system_server               TaskSnapshotPer
+ 1000   651  1092  fg system_server               android.perm
+ 1000   651  1094  ta system_server               CameraManagerGl
+ 1000   651  1098     system_server               HealthServiceBi
+ 1000   651  1100  fg system_server               RescuePartyObse
+ 1000   651  1102  fg system_server               GameManagerServ
+ 1000   651  1103  fg system_server               UwbService
+ 1000   651  1104  fg system_server               RangingServiceH
+ 1000   651  1111  fg system_server               pool-67-thread-
+ 1000   651  1112  fg system_server               AppSearchBackgr
+ 1000   651  1113  fg system_server               ackgroundThread
+ 1000   651  1114  fg system_server               pool-75-thread-
+ 1000   651  1118  fg system_server               CCodecWatchdog
+ 1000   651  1119  fg system_server               NDK MediaCodec_
+ 1000   651  1120  fg system_server               NDK MediaCodec_
+ 1000   651  1124  fg system_server               android.ime.as
+ 1000   651  1126  fg system_server               Thread-14
+ 1000   651  1127  fg system_server               NetworkStatsObs
+ 1000   651  1140  fg system_server               binder:651_7
+ 1000   651  1157  fg system_server               Thread-15
+ 1000   651  1165  fg system_server               system_server
+ 1000   651  1171  fg system_server               binder:651_8
+ 1000   651  1196  fg system_server               EmergencyAfford
+ 1000   651  1217  fg system_server               anionService.bg
+ 1000   651  1219     system_server               MobileDataStats
+ 1000   651  1229  fg system_server               binder:651_9
+ 1000   651  1247  fg system_server               RoleControllerS
+ 1000   651  1260  fg system_server               pool-14-thread-
+ 1000   651  1291  fg system_server               binder:651_A
+ 1000   651  1343  fg system_server               binder:651_B
+ 1000   651  1348  fg system_server               binder:651_C
+ 1000   651  1351  fg system_server               binder:651_D
+ 1000   651  1352  fg system_server               binder:651_E
+ 1000   651  1368  fg system_server               TelecomSystem
+ 1000   651  1370  fg system_server               TelecomMetricsC
+ 1000   651  1371  fg system_server               telecomAudioCal
+ 1000   651  1372  fg system_server               CallAudioRouteC
+ 1000   651  1373  fg system_server               CallAudioModeSt
+ 1000   651  1374  fg system_server               CallAudioManage
+ 1000   651  1375  fg system_server               ConnectionSvrFo
+ 1000   651  1376  fg system_server               com.android.ser
+ 1000   651  1377  fg system_server               pool-86-thread-
+ 1000   651  1378  fg system_server               TelRemoveAcctsB
+ 1000   651  1379  fg system_server               hc-pt-0
+ 1000   651  1457  fg system_server               binder:651_F
+ 1000   651  1458  fg system_server               binder:651_10
+ 1000   651  1521  fg system_server               binder:651_11
+ 1000   651  1530     system_server               pool-39-thread-
+ 1000   651  1661  fg system_server               pool-19-thread-
+ 1000   651  1669  fg system_server               RedirectListene
+ 1000   651  1689  fg system_server               ConscryptStatsL
+ 1000   651  1690  fg system_server               OsuServerHandle
+ 1000   651  1691  fg system_server               pool-77-thread-
+ 1000   651  1703  fg system_server               UwbService
+ 1000   651  1704  fg system_server               UwbService
+ 1000   651  1705  fg system_server               UwbService
+ 1000   651  1706  fg system_server               UwbService
+ 1000   651  1707  fg system_server               Thread-37
+ 1000   651  1780  fg system_server               binder:651_12
+ 1000   651  1782  fg system_server               binder:651_13
+ 1000   651  1785  fg system_server               binder:651_14
+ 1000   651  1786  fg system_server               binder:651_15
+ 1000   651  1787  fg system_server               binder:651_16
+ 1000   651  1788  fg system_server               StorageUserConn
+ 1000   651  1795  fg system_server               binder:651_17
+ 1000   651  1796  fg system_server               binder:651_18
+ 1000   651  1798  fg system_server               binder:651_19
+ 1000   651  1799  fg system_server               binder:651_1A
+ 1000   651  1849  fg system_server               backup-0
+ 1000   651  1865  fg system_server               pool-226-thread
+ 1000   651  1867  fg system_server               pool-228-thread
+ 1000   651  1868  fg system_server               pool-227-thread
+ 1000   651  1869  fg system_server               pool-229-thread
+ 1000   651  1870  fg system_server               pool-68-thread-
+ 1000   651  1886  fg system_server               pool-228-thread
+ 1000   651  1887  fg system_server               pool-230-thread
+ 1000   651  1942  fg system_server               queued-work-loo
+ 1000   651  1956  fg system_server               pool-144-thread
+ 1000   651  1964  fg system_server               binder:651_1B
+ 1000   651  2018  fg system_server               pool-179-thread
+ 1000   651  2041  fg system_server               pool-211-thread
+ 1000   651  2069  fg system_server               pool-216-thread
+ 1000   651  2098  fg system_server               AdbDebuggingMan
+ 1000   651  2115  fg system_server               pool-225-thread
+ 1000   651  2153  fg system_server               AppSearchUserIn
+ 1000   651  2161  fg system_server               pool-365-thread
+ 1000   651  2189  fg system_server               pool-231-thread
+ 1000   651  2191  fg system_server               binder:651_1C
+ 1000   651  2192  fg system_server               binder:651_1D
+ 1000   651  2204  fg system_server               pool-244-thread
+ 1000   651  2216  fg system_server               binder:651_1E
+ 1000   651  2288  fg system_server               binder:651_1F
+ 1000   651  2290  fg system_server               binder:651_20
+ 1000   651  2306  fg system_server               pool-273-thread
+ 1000   651  2343  fg system_server               pool-52-thread-
+ 1000   651  2480  fg system_server               pool-300-thread
+ 1000   651  2490  fg system_server               pool-327-thread
+ 1000   651  2509  fg system_server               pool-354-thread
+ 1000   651  2510  fg system_server               pool-360-thread
+ 1000   651  2574  fg system_server               AsyncTask #2
+ 1000   651  2597  fg system_server               pool-367-thread
+ 1000   651  2600  fg system_server               pool-366-thread
+ 1000   651  2605  fg system_server               pool-364-thread
+ 1000   651  2723  fg system_server               pool-38-thread-
+ 1000   651  3402  fg system_server               pool-79-thread-
+ 1000   651  3598  fg system_server               LazyTaskWriterT
+ 1000   651  3602  fg system_server               AppFunctionSync
+ 1000   651  3604  fg system_server               AppFunctionCach
+ 1000   651  3606  fg system_server               pool-54-thread-
+ 1000   651  3607  fg system_server               pool-88-thread-
+ 1000   651  3609  fg system_server               hc-int-bg-0
+ 1000   651  3610  fg system_server               pool-75-thread-
+ 1000   651  3614  fg system_server               pool-402-thread
+ 1000   651  3615  fg system_server               pool-24-thread-
+ 1000   651  3616     system_server               AppInteractionS
+ 1000   651  3617  fg system_server               AsyncQueryWorke
+    0   657   657  fg [kworker/3:3H]              kworker/3:3H
+    0   658   658  fg [kworker/0:2H-kverityd]     kworker/0:2H-kverityd
+    0   736   736  fg [kworker/u17:3-fscrypt_read_queue] kworker/u17:3-fscrypt_read_queue
+    0   771   771  fg [vivid-000-tch-cap]         vivid-000-tch-cap
+ 1082   796   796  fg artd                        artd
+ 1082   796   809  fg artd                        binder:796_1
+ 1082   796   810  fg artd                        binder:796_2
+ 1082   796   813  fg artd                        binder:796_3
+ 1082   796   814  fg artd                        binder:796_4
+ 1082   796   817  fg artd                        binder:796_5
+ 1082   796   890  fg artd                        binder:796_6
+ 1000  1067  1067     android.hardware.biometrics.fingerprint-service.ranchu android.hardwar
+ 1000  1067  1069     android.hardware.biometrics.fingerprint-service.ranchu binder:1067_1
+ 1000  1067  1070     android.hardware.biometrics.fingerprint-service.ranchu binder:1067_2
+ 1000  1067  1073     android.hardware.biometrics.fingerprint-service.ranchu binder:1067_2
+ 1084  1095  1095  fg ot-daemon                   ot-daemon
+ 1084  1099  1099  fg ot-rcp                      ot-rcp
+10202  1128  1128  fg com.android.systemui        ndroid.systemui
+10202  1128  1129  fg com.android.systemui        Signal Catcher
+10202  1128  1130  fg com.android.systemui        perfetto_hprof_
+10202  1128  1131  fg com.android.systemui        ADB-JDWP Connec
+10202  1128  1132  fg com.android.systemui        Jit thread pool
+10202  1128  1133  fg com.android.systemui        HeapTaskDaemon
+10202  1128  1134  fg com.android.systemui        ReferenceQueueD
+10202  1128  1135  fg com.android.systemui        FinalizerDaemon
+10202  1128  1136  fg com.android.systemui        FinalizerWatchd
+10202  1128  1137  fg com.android.systemui        binder:1128_1
+10202  1128  1139  fg com.android.systemui        binder:1128_2
+10202  1128  1151  fg com.android.systemui        binder:1128_3
+10202  1128  1164  fg com.android.systemui        Profile Saver
+10202  1128  1181  fg com.android.systemui        TracingMuxer
+10202  1128  1188  fg com.android.systemui        wmshell.main
+10202  1128  1214  fg com.android.systemui        ProcessedProtoL
+10202  1128  1218  fg com.android.systemui        hell.background
+10202  1128  1227  fg com.android.systemui        wmshell.anim
+10202  1128  1228  fg com.android.systemui        android.bg
+10202  1128  1243  fg com.android.systemui        wmshell.desktop
+10202  1128  1248  fg com.android.systemui        DefaultDispatch
+10202  1128  1249  fg com.android.systemui        DefaultDispatch
+10202  1128  1251  fg com.android.systemui        ll.splashscreen
+10202  1128  1252  fg com.android.systemui        ll.splashworker
+10202  1128  1253  fg com.android.systemui        DefaultDispatch
+10202  1128  1262  fg com.android.systemui        DefaultDispatch
+10202  1128  1266  fg com.android.systemui        SysUiBg
+10202  1128  1267  fg com.android.systemui        BroadcastRunnin
+10202  1128  1271  fg com.android.systemui        binder:1128_4
+10202  1128  1316  fg com.android.systemui        UnfoldBg
+10202  1128  1331  fg com.android.systemui        plugin
+10202  1128  1337  fg com.android.systemui        SystemUIBg-1
+10202  1128  1338  fg com.android.systemui        SystemUIBg-2
+10202  1128  1339  fg com.android.systemui        SystemUIBg-3
+10202  1128  1340  fg com.android.systemui        SystemUIBg-4
+10202  1128  1341  fg com.android.systemui        IntrinsicQueueN
+10202  1128  1354  fg com.android.systemui        DefaultExecutor
+10202  1128  1355  fg com.android.systemui        pool-6-thread-1
+10202  1128  1362  fg com.android.systemui        queued-work-loo
+10202  1128  1369  fg com.android.systemui        async_sensor
+10202  1128  1380  fg com.android.systemui        MediaDataProces
+10202  1128  1382  fg com.android.systemui        pool-5-thread-1
+10202  1128  1404  fg com.android.systemui        AsyncTask #1
+10202  1128  1419  fg com.android.systemui        WifiPickerTrack
+10202  1128  1420  fg com.android.systemui        SharedConnectiv
+10202  1128  1421  fg com.android.systemui        ConnectivityThr
+10202  1128  1425  fg com.android.systemui        binder:1128_5
+10202  1128  1426  fg com.android.systemui        binder:1128_6
+10202  1128  1429  fg com.android.systemui        DefaultWallpape
+10202  1128  1431  fg com.android.systemui        SysUiLng
+10202  1128  1432  fg com.android.systemui        DefaultWallpape
+10202  1128  1433  fg com.android.systemui        ImageWallpaper
+10202  1128  1436  fg com.android.systemui        ScreenDecoratio
+10202  1128  1444  fg com.android.systemui        ProtoLogConfigL
+10202  1128  1445  fg com.android.systemui        hwuiTask0
+10202  1128  1446  fg com.android.systemui        hwuiTask1
+10202  1128  1447  fg com.android.systemui        WifiPickerTrack
+10202  1128  1448  fg com.android.systemui        SharedConnectiv
+10202  1128  1449  fg com.android.systemui        RenderThread
+10202  1128  1450  fg com.android.systemui        NoOpViewCapture
+10202  1128  1452  fg com.android.systemui        SurfaceSyncGrou
+10202  1128  1502  fg com.android.systemui        CameraManagerGl
+10202  1128  1532  fg com.android.systemui        NotifInflation
+10202  1128  1535  fg com.android.systemui        AudioPortEventH
+10202  1128  1544  fg com.android.systemui        VolumeDialogCon
+10202  1128  1547  fg com.android.systemui        TimeTick
+10202  1128  1550  fg com.android.systemui        binder:1128_7
+10202  1128  1551  fg com.android.systemui        Keyboard
+10202  1128  1552  fg com.android.systemui        binder:1128_8
+10202  1128  1562  fg com.android.systemui        ouncer.uithread
+10202  1128  1569  fg com.android.systemui        pool-11-thread-
+10202  1128  1574  fg com.android.systemui        CCodecWatchdog
+10202  1128  1575  fg com.android.systemui        NDK MediaCodec_
+10202  1128  1576  fg com.android.systemui        NDK MediaCodec_
+10202  1128  1602  fg com.android.systemui        AsyncLayoutInfl
+10202  1128  1611  fg com.android.systemui        binder:1128_9
+10202  1128  1624  fg com.android.systemui        binder:1128_A
+10202  1128  1647  fg com.android.systemui        pool-7-thread-1
+10202  1128  1804  fg com.android.systemui        binder:1128_B
+10202  1128  1945  fg com.android.systemui        pool-12-thread-
+10202  1128  1972  fg com.android.systemui        allocateBuffers
+10202  1128  2367  fg com.android.systemui        lottie-2-thread
+10202  1128  2390  fg com.android.systemui        binder:1128_C
+10202  1128  2492  fg com.android.systemui        binder:1128_D
+10202  1128  3056  fg com.android.systemui        binder:1128_2
+10202  1128  3070  fg com.android.systemui        allocateBuffers
+10202  1128  3105  fg com.android.systemui        allocateBuffers
+10202  1128  3435  fg com.android.systemui        binder:1128_E
+10222  1138  1138  fg com.google.android.permissioncontroller ssioncontroller
+10222  1138  1141  fg com.google.android.permissioncontroller Signal Catcher
+10222  1138  1142  fg com.google.android.permissioncontroller perfetto_hprof_
+10222  1138  1143  fg com.google.android.permissioncontroller Jit thread pool
+10222  1138  1144  fg com.google.android.permissioncontroller HeapTaskDaemon
+10222  1138  1145  fg com.google.android.permissioncontroller ReferenceQueueD
+10222  1138  1146  fg com.google.android.permissioncontroller FinalizerDaemon
+10222  1138  1147  fg com.google.android.permissioncontroller FinalizerWatchd
+10222  1138  1149  fg com.google.android.permissioncontroller binder:1138_1
+10222  1138  1152  fg com.google.android.permissioncontroller binder:1138_2
+10222  1138  1172  fg com.google.android.permissioncontroller Profile Saver
+10222  1138  1230  fg com.google.android.permissioncontroller pool-3-thread-1
+10222  1138  1234  fg com.google.android.permissioncontroller binder:1138_3
+10222  1138  1254  fg com.google.android.permissioncontroller pool-3-thread-2
+10222  1138  1255  fg com.google.android.permissioncontroller pool-3-thread-3
+10222  1138  1256  fg com.google.android.permissioncontroller pool-3-thread-4
+10222  1138  1257  fg com.google.android.permissioncontroller pool-3-thread-5
+10222  1138  1258  fg com.google.android.permissioncontroller pool-3-thread-6
+10222  1138  1259  fg com.google.android.permissioncontroller pool-3-thread-7
+10222  1138  1264  fg com.google.android.permissioncontroller pool-3-thread-8
+10222  1138  1265  fg com.google.android.permissioncontroller binder:1138_4
+10222  1138  1398  fg com.google.android.permissioncontroller DefaultDispatch
+10222  1138  1399  fg com.google.android.permissioncontroller DefaultDispatch
+10222  1138  1400  fg com.google.android.permissioncontroller DefaultDispatch
+10222  1138  1401  fg com.google.android.permissioncontroller DefaultDispatch
+10222  1138  1987  fg com.google.android.permissioncontroller binder:1138_5
+10222  1138  1988  fg com.google.android.permissioncontroller binder:1138_6
+ 1053  1195  1195  fg webview_zygote              webview_zygote
+ 1053  1195  1203  fg webview_zygote              HeapTaskDaemon
+ 1053  1195  1204  fg webview_zygote              ReferenceQueueD
+ 1053  1195  1205  fg webview_zygote              FinalizerDaemon
+ 1053  1195  1206  fg webview_zygote              FinalizerWatchd
+ 1021  1209  1209  fg android.hardware.gnss-service.ranchu android.hardwar
+ 1021  1209  1220  fg android.hardware.gnss-service.ranchu binder:1209_1
+ 1021  1209  1221  fg android.hardware.gnss-service.ranchu binder:1209_2
+ 1073  1231  1231  fg com.android.networkstack.process rkstack.process
+ 1073  1231  1232  fg com.android.networkstack.process Signal Catcher
+ 1073  1231  1233  fg com.android.networkstack.process perfetto_hprof_
+ 1073  1231  1236  fg com.android.networkstack.process Jit thread pool
+ 1073  1231  1237  fg com.android.networkstack.process HeapTaskDaemon
+ 1073  1231  1238  fg com.android.networkstack.process ReferenceQueueD
+ 1073  1231  1239  fg com.android.networkstack.process FinalizerDaemon
+ 1073  1231  1240  fg com.android.networkstack.process FinalizerWatchd
+ 1073  1231  1241  fg com.android.networkstack.process binder:1231_1
+ 1073  1231  1242  fg com.android.networkstack.process binder:1231_2
+ 1073  1231  1246  fg com.android.networkstack.process binder:1231_3
+ 1073  1231  1250  fg com.android.networkstack.process Profile Saver
+ 1073  1231  1261  fg com.android.networkstack.process RawPacketTracke
+ 1073  1231  1263  fg com.android.networkstack.process android.bg
+ 1073  1231  1268  fg com.android.networkstack.process NetworkStackNot
+ 1073  1231  1270  fg com.android.networkstack.process droid.tethering
+ 1073  1231  1272  fg com.android.networkstack.process TetheringMetric
+ 1073  1231  1403  fg com.android.networkstack.process IpClient.wlan0
+ 1073  1231  1417  fg com.android.networkstack.process binder:1231_4
+ 1073  1231  1418  fg com.android.networkstack.process binder:1231_5
+ 1073  1231  1680  fg com.android.networkstack.process pool-3-thread-1
+ 1073  1231  2359  fg com.android.networkstack.process binder:1231_6
+ 1073  1231  2374  fg com.android.networkstack.process NetworkMonitor/
+ 1073  1231  2391  fg com.android.networkstack.process ConnectivityThr
+ 1073  1231  2598  fg com.android.networkstack.process OkHttp Connecti
+ 1073  1231  2609  fg com.android.networkstack.process Okio Watchdog
+ 1073  1231  2708  fg com.android.networkstack.process ConscryptStatsL
+ 1073  1231  2719  fg com.android.networkstack.process binder:1231_7
+ 1073  1231  3652  fg com.android.networkstack.process NetworkMonitor/
+ 1073  1231  3682  fg com.android.networkstack.process OkHttp Connecti
+ 1068  1273  1273  fg com.android.se              com.android.se
+ 1068  1273  1280  fg com.android.se              Signal Catcher
+ 1068  1273  1288  fg com.android.se              perfetto_hprof_
+ 1068  1273  1289  fg com.android.se              Jit thread pool
+ 1068  1273  1290  fg com.android.se              HeapTaskDaemon
+ 1068  1273  1292  fg com.android.se              ReferenceQueueD
+ 1068  1273  1293  fg com.android.se              FinalizerDaemon
+ 1068  1273  1294  fg com.android.se              FinalizerWatchd
+ 1068  1273  1299  fg com.android.se              binder:1273_1
+ 1068  1273  1301  fg com.android.se              binder:1273_2
+ 1068  1273  1317  fg com.android.se              binder:1273_3
+ 1068  1273  1329  fg com.android.se              Profile Saver
+ 1001  1275  1275  fg com.android.phone           m.android.phone
+ 1001  1275  1276  fg com.android.phone           Signal Catcher
+ 1001  1275  1279  fg com.android.phone           perfetto_hprof_
+ 1001  1275  1283  fg com.android.phone           Jit thread pool
+ 1001  1275  1284  fg com.android.phone           HeapTaskDaemon
+ 1001  1275  1285  fg com.android.phone           ReferenceQueueD
+ 1001  1275  1286  fg com.android.phone           FinalizerDaemon
+ 1001  1275  1287  fg com.android.phone           FinalizerWatchd
+ 1001  1275  1300  fg com.android.phone           binder:1275_1
+ 1001  1275  1312  fg com.android.phone           binder:1275_2
+ 1001  1275  1315  fg com.android.phone           binder:1275_3
+ 1001  1275  1320  fg com.android.phone           Profile Saver
+ 1001  1275  1402  fg com.android.phone           queued-work-loo
+ 1001  1275  1405  fg com.android.phone           android.bg
+ 1001  1275  1451  fg com.android.phone           Ts43PhoneNumber
+ 1001  1275  1453  fg com.android.phone           ONS
+ 1001  1275  1515  fg com.android.phone           elephony.worker
+ 1001  1275  1517  fg com.android.phone           binder:1275_4
+ 1001  1275  1522  fg com.android.phone           SMSVC
+ 1001  1275  1523  fg com.android.phone           SMSVC
+ 1001  1275  1527  fg com.android.phone           PremiumSmsPolic
+ 1001  1275  1533  fg com.android.phone           CellBroadcastCo
+ 1001  1275  1548  fg com.android.phone           ConnectivityThr
+ 1001  1275  1563  fg com.android.phone           AsyncTask #1
+ 1001  1275  1564  fg com.android.phone           ImsResolver
+ 1001  1275  1565  fg com.android.phone           RcsProvisioning
+ 1001  1275  1572  fg com.android.phone           binder:1275_5
+ 1001  1275  1573  fg com.android.phone           binder:1275_6
+ 1001  1275  1579  fg com.android.phone           SatelliteAccess
+ 1001  1275  1580  fg com.android.phone           FakeRilThread
+ 1001  1275  1581  fg com.android.phone           SatelliteEntitl
+ 1001  1275  1584  fg com.android.phone           ImsStateCallbac
+ 1001  1275  1588  fg com.android.phone           ImsProvisioning
+ 1001  1275  1599  fg com.android.phone           TelecomAccountR
+ 1001  1275  1605  fg com.android.phone           pool-8-thread-1
+ 1001  1275  1606  fg com.android.phone           pool-9-thread-1
+ 1001  1275  1609  fg com.android.phone           binder:1275_7
+ 1001  1275  1616  fg com.android.phone           binder:1275_8
+ 1001  1275  1617  fg com.android.phone           binder:1275_9
+ 1001  1275  1619  fg com.android.phone           DataService
+ 1001  1275  1620  fg com.android.phone           RilMessageDecod
+ 1001  1275  1621  fg com.android.phone           Cat Icon Loader
+ 1001  1275  1622  fg com.android.phone           NetworkService
+ 1001  1275  1625  fg com.android.phone           binder:1275_A
+ 1001  1275  1626  fg com.android.phone           binder:1275_B
+ 1001  1275  1666  fg com.android.phone           AppOpsManagerNo
+ 1001  1275  1683  fg com.android.phone           Stk App Service
+ 1001  1275  1698  fg com.android.phone           binder:1275_C
+ 1001  1275  1699  fg com.android.phone           binder:1275_D
+ 1001  1275  1713  fg com.android.phone           pool-5-thread-1
+ 1001  1275  1985  fg com.android.phone           binder:1275_E
+ 1001  1275  2517  fg com.android.phone           VvmSimStateTrac
+ 1001  1275  2524  fg com.android.phone           binder:1275_F
+ 1001  1275  2714  fg com.android.phone           binder:1275_10
+ 1001  1275  3409  fg com.android.phone           OkHttp Connecti
+ 1001  1275  3420  fg com.android.phone           ConscryptStatsL
+ 1001  1275  3454  fg com.android.phone           Okio Watchdog
+10193  1281  1281  bg com.google.android.googlesdksetup .googlesdksetup
+10193  1281  1302  bg com.google.android.googlesdksetup Signal Catcher
+10193  1281  1303  bg com.google.android.googlesdksetup perfetto_hprof_
+10193  1281  1306  bg com.google.android.googlesdksetup Jit thread pool
+10193  1281  1307  bg com.google.android.googlesdksetup HeapTaskDaemon
+10193  1281  1308  bg com.google.android.googlesdksetup ReferenceQueueD
+10193  1281  1309  bg com.google.android.googlesdksetup FinalizerDaemon
+10193  1281  1310  bg com.google.android.googlesdksetup FinalizerWatchd
+10193  1281  1311  bg com.google.android.googlesdksetup binder:1281_1
+10193  1281  1313  bg com.google.android.googlesdksetup binder:1281_2
+10193  1281  1319  bg com.google.android.googlesdksetup binder:1281_3
+10193  1281  1324  bg com.google.android.googlesdksetup Profile Saver
+10193  1281  1332  bg com.google.android.googlesdksetup RenderThread
+10193  1281  1334  bg com.google.android.googlesdksetup TracingMuxer
+ 1002  1314  1314  fg com.google.android.bluetooth droid.bluetooth
+ 1002  1314  1321  fg com.google.android.bluetooth Signal Catcher
+ 1002  1314  1322  fg com.google.android.bluetooth perfetto_hprof_
+ 1002  1314  1323  fg com.google.android.bluetooth Jit thread pool
+ 1002  1314  1325  fg com.google.android.bluetooth HeapTaskDaemon
+ 1002  1314  1326  fg com.google.android.bluetooth ReferenceQueueD
+ 1002  1314  1327  fg com.google.android.bluetooth FinalizerDaemon
+ 1002  1314  1328  fg com.google.android.bluetooth FinalizerWatchd
+ 1002  1314  1333  fg com.google.android.bluetooth binder:1314_1
+ 1002  1314  1335  fg com.google.android.bluetooth binder:1314_2
+ 1002  1314  1345  fg com.google.android.bluetooth binder:1314_3
+ 1002  1314  1347  fg com.google.android.bluetooth Profile Saver
+ 1002  1314  1385  fg com.google.android.bluetooth DefaultDispatch
+ 1002  1314  1386  fg com.google.android.bluetooth DefaultDispatch
+ 1002  1314  1387  fg com.google.android.bluetooth DefaultDispatch
+ 1002  1314  1392  fg com.google.android.bluetooth ackgroundThread
+ 1002  1314  1427  fg com.google.android.bluetooth android.bg
+ 1002  1314  1506  fg com.google.android.bluetooth binder:1314_4
+ 1002  1314  1507  fg com.google.android.bluetooth bt_main_thread
+ 1002  1314  1510  fg com.google.android.bluetooth POSIX timer 0
+ 1002  1314  1511  fg com.google.android.bluetooth POSIX timer 1
+ 1002  1314  1512  fg com.google.android.bluetooth alarm_default_c
+ 1002  1314  1513  fg com.google.android.bluetooth alarm_dispatche
+ 1002  1314  1514  fg com.google.android.bluetooth gd_stack_thread
+ 1002  1314  1518  fg com.google.android.bluetooth TracingMuxer
+ 1002  1314  1537  fg com.google.android.bluetooth BT Service Call
+ 1002  1314  1539  fg com.google.android.bluetooth Thread-7
+ 1002  1314  1540  fg com.google.android.bluetooth Thread-8
+ 1002  1314  1541  fg com.google.android.bluetooth BluetoothActive
+ 1002  1314  1543  fg com.google.android.bluetooth AudioPortEventH
+ 1002  1314  1546  fg com.google.android.bluetooth bluetooth-scan
+ 1002  1314  1559  fg com.google.android.bluetooth binder:1314_5
+ 1002  1314  1567  fg com.google.android.bluetooth bt_main_thread
+ 1002  1314  1568  fg com.google.android.bluetooth btif_sock
+ 1002  1314  1570  fg com.google.android.bluetooth droid.bluetooth
+ 1002  1314  1571  fg com.google.android.bluetooth bluetooth-gatt
+ 1002  1314  1582  fg com.google.android.bluetooth bt_main_thread
+ 1002  1314  1585  fg com.google.android.bluetooth Thread-9
+ 1002  1314  1586  fg com.google.android.bluetooth Thread-10
+ 1002  1314  1587  fg com.google.android.bluetooth e.StateMachines
+ 1002  1314  1589  fg com.google.android.bluetooth e.StateMachines
+ 1002  1314  1590  fg com.google.android.bluetooth BluetoothMapHan
+ 1002  1314  1593  fg com.google.android.bluetooth Thread-11
+ 1002  1314  1594  fg com.google.android.bluetooth Thread-12
+ 1002  1314  1601  fg com.google.android.bluetooth PbapHandlerThre
+ 1002  1314  1603  fg com.google.android.bluetooth Thread-13
+ 1002  1314  1604  fg com.google.android.bluetooth Thread-14
+ 1002  1314  1607  fg com.google.android.bluetooth binder:1314_6
+ 1002  1314  1608  fg com.google.android.bluetooth binder:1314_7
+ 1002  1314  1610  fg com.google.android.bluetooth binder:1314_8
+ 1002  1314  1612  fg com.google.android.bluetooth queued-work-loo
+ 1002  1314  1613  fg com.google.android.bluetooth Thread-15
+ 1002  1314  1614  fg com.google.android.bluetooth Thread-16
+ 1002  1314  1694  fg com.google.android.bluetooth pool-3-thread-1
+ 1002  1314  2030  fg com.google.android.bluetooth binder:1314_9
+ 1002  1314  3340  fg com.google.android.bluetooth binder:1314_A
+    0  1367  1367  fg wpa_supplicant              wpa_supplicant
+ 1000  1394  1394  bg com.android.settings        ndroid.settings
+ 1000  1394  1406  bg com.android.settings        Signal Catcher
+ 1000  1394  1407  bg com.android.settings        perfetto_hprof_
+ 1000  1394  1408  bg com.android.settings        Jit thread pool
+ 1000  1394  1409  bg com.android.settings        HeapTaskDaemon
+ 1000  1394  1410  bg com.android.settings        ReferenceQueueD
+ 1000  1394  1411  bg com.android.settings        FinalizerDaemon
+ 1000  1394  1412  bg com.android.settings        FinalizerWatchd
+ 1000  1394  1413  bg com.android.settings        binder:1394_1
+ 1000  1394  1414  bg com.android.settings        binder:1394_2
+ 1000  1394  1424  bg com.android.settings        Profile Saver
+ 1000  1394  1470  bg com.android.settings        pool-4-thread-1
+ 1000  1394  1473  bg com.android.settings        pool-4-thread-2
+ 1000  1394  1485  bg com.android.settings        RxSchedulerPurg
+ 1000  1394  1486  bg com.android.settings        RxCachedWorkerP
+ 1000  1394  1487  bg com.android.settings        RxCachedThreadS
+ 1000  1394  1489  bg com.android.settings        pool-4-thread-3
+ 1000  1394  1491  bg com.android.settings        DefaultDispatch
+ 1000  1394  1492  bg com.android.settings        DefaultDispatch
+ 1000  1394  1493  bg com.android.settings        DefaultDispatch
+ 1000  1394  1494  bg com.android.settings        DefaultDispatch
+ 1000  1394  1495  bg com.android.settings        DefaultDispatch
+ 1000  1394  1497  bg com.android.settings        pool-4-thread-4
+ 1000  1394  1503  bg com.android.settings        queued-work-loo
+ 1000  1394  1509  bg com.android.settings        socket_writer_q
+ 1000  1394  1555  bg com.android.settings        binder:1394_3
+ 1000  1394  3551  bg com.android.settings        binder:1394_4
+10198  1430  1430  ta com.google.android.apps.nexuslauncher s.nexuslauncher
+10198  1430  1434  ta com.google.android.apps.nexuslauncher Signal Catcher
+10198  1430  1435  ta com.google.android.apps.nexuslauncher perfetto_hprof_
+10198  1430  1437  ta com.google.android.apps.nexuslauncher Jit thread pool
+10198  1430  1438  ta com.google.android.apps.nexuslauncher HeapTaskDaemon
+10198  1430  1439  ta com.google.android.apps.nexuslauncher ReferenceQueueD
+10198  1430  1440  ta com.google.android.apps.nexuslauncher FinalizerDaemon
+10198  1430  1441  ta com.google.android.apps.nexuslauncher FinalizerWatchd
+10198  1430  1442  ta com.google.android.apps.nexuslauncher binder:1430_1
+10198  1430  1443  ta com.google.android.apps.nexuslauncher binder:1430_2
+10198  1430  1454  ta com.google.android.apps.nexuslauncher Profile Saver
+10198  1430  1455  ta com.google.android.apps.nexuslauncher android.bg
+10198  1430  1456  ta com.google.android.apps.nexuslauncher TracingMuxer
+10198  1430  1460  ta com.google.android.apps.nexuslauncher RenderThread
+10198  1430  1462  ta com.google.android.apps.nexuslauncher binder:1430_3
+10198  1430  1463  ta com.google.android.apps.nexuslauncher BackgroundExecu
+10198  1430  1464  ta com.google.android.apps.nexuslauncher TASKBAR_UI_THRE
+10198  1430  1466  ta com.google.android.apps.nexuslauncher UiThreadHelper
+10198  1430  1467  ta com.google.android.apps.nexuslauncher DataThreadHelpe
+10198  1430  1468  ta com.google.android.apps.nexuslauncher launcher-loader
+10198  1430  1469  ta com.google.android.apps.nexuslauncher file-logger
+10198  1430  1472  ta com.google.android.apps.nexuslauncher ProtoLogConfigL
+10198  1430  1474  ta com.google.android.apps.nexuslauncher hwuiTask0
+10198  1430  1475  ta com.google.android.apps.nexuslauncher hwuiTask1
+10198  1430  1508  ta com.google.android.apps.nexuslauncher ProcessedProtoL
+10198  1430  1526  ta com.google.android.apps.nexuslauncher SurfaceSyncGrou
+10198  1430  1545  ta com.google.android.apps.nexuslauncher binder:1430_4
+10198  1430  1560  ta com.google.android.apps.nexuslauncher RenderThread
+10198  1430  1566  ta com.google.android.apps.nexuslauncher NoOpViewCapture
+10198  1430  1767  ta com.google.android.apps.nexuslauncher binder:1430_5
+10198  1430  1911  ta com.google.android.apps.nexuslauncher queued-work-loo
+10198  1430  1986  ta com.google.android.apps.nexuslauncher binder:1430_6
+10198  1430  2070  ta com.google.android.apps.nexuslauncher binder:1430_7
+10198  1430  2121  ta com.google.android.apps.nexuslauncher OSEManager
+10198  1430  2144  ta com.google.android.apps.nexuslauncher pool-3-thread-1
+10198  1430  2152  ta com.google.android.apps.nexuslauncher pool-3-thread-2
+10198  1430  2168  ta com.google.android.apps.nexuslauncher equicksearchbox
+10198  1430  2170  ta com.google.android.apps.nexuslauncher async-allocatio
+10198  1430  2196  ta com.google.android.apps.nexuslauncher TaskFragmentOve
+10198  1430  2386  ta com.google.android.apps.nexuslauncher onPool-worker-1
+10198  1430  2796  ta com.google.android.apps.nexuslauncher llpaper.recents
+10198  1430  2827  ta com.google.android.apps.nexuslauncher pool-8-thread-1
+10198  1430  2873  ta com.google.android.apps.nexuslauncher pool-8-thread-2
+10198  1430  2874  ta com.google.android.apps.nexuslauncher .apps.wellbeing
+10198  1430  2888  ta com.google.android.apps.nexuslauncher pool-3-thread-3
+10198  1430  2929  ta com.google.android.apps.nexuslauncher gle.android.gms
+10198  1430  2930  ta com.google.android.apps.nexuslauncher uncherconnector
+10198  1430  2931  ta com.google.android.apps.nexuslauncher allocateBuffers
+10198  1430  2934  ta com.google.android.apps.nexuslauncher .apps.pixel.psi
+10198  1430  2936  ta com.google.android.apps.nexuslauncher pool-3-thread-4
+10198  1430  2978  ta com.google.android.apps.nexuslauncher allocateBuffers
+10198  1430  3129  ta com.google.android.apps.nexuslauncher binder:1430_8
+10198  1430  3422  ta com.google.android.apps.nexuslauncher binder:1430_9
+10198  1430  3751  ta com.google.android.apps.nexuslauncher GrallocUploadTh
+10218  1471  1471  fg com.google.android.gms.persistent .gms.persistent
+10218  1471  1476  fg com.google.android.gms.persistent Signal Catcher
+10218  1471  1477  fg com.google.android.gms.persistent perfetto_hprof_
+10218  1471  1478  fg com.google.android.gms.persistent Jit thread pool
+10218  1471  1479  fg com.google.android.gms.persistent HeapTaskDaemon
+10218  1471  1480  fg com.google.android.gms.persistent ReferenceQueueD
+10218  1471  1481  fg com.google.android.gms.persistent FinalizerDaemon
+10218  1471  1482  fg com.google.android.gms.persistent FinalizerWatchd
+10218  1471  1483  fg com.google.android.gms.persistent binder:1471_1
+10218  1471  1484  fg com.google.android.gms.persistent binder:1471_2
+10218  1471  1488  fg com.google.android.gms.persistent binder:1471_3
+10218  1471  1490  fg com.google.android.gms.persistent Profile Saver
+10218  1471  1499  fg com.google.android.gms.persistent ProcessStablePh
+10218  1471  1500  fg com.google.android.gms.persistent SharedPreferenc
+10218  1471  1501  fg com.google.android.gms.persistent queued-work-loo
+10218  1471  1505  fg com.google.android.gms.persistent android.bg
+10218  1471  1627  fg com.google.android.gms.persistent lowpool[0]
+10218  1471  1630  fg com.google.android.gms.persistent GoogleApiHandle
+10218  1471  1642  fg com.google.android.gms.persistent actvpool[0]
+10218  1471  1644  fg com.google.android.gms.persistent actvpool[2]
+10218  1471  1649  fg com.google.android.gms.persistent GlobalDispatchi
+10218  1471  1681  fg com.google.android.gms.persistent lowpool[1]
+10218  1471  1685  fg com.google.android.gms.persistent GlobalScheduler
+10218  1471  1687  fg com.google.android.gms.persistent ice] processing
+10218  1471  1688  fg com.google.android.gms.persistent lowpool[2]
+10218  1471  1692  fg com.google.android.gms.persistent -Executor] idle
+10218  1471  1693  fg com.google.android.gms.persistent -Executor] idle
+10218  1471  1743  fg com.google.android.gms.persistent lowpool[3]
+10218  1471  1779  fg com.google.android.gms.persistent ConnectivityThr
+10218  1471  1854  fg com.google.android.gms.persistent highpool[2]
+10218  1471  1855  fg com.google.android.gms.persistent highpool[3]
+10218  1471  1885  fg com.google.android.gms.persistent binder:1471_4
+10218  1471  1921  fg com.google.android.gms.persistent lowpool[4]
+10218  1471  1922  fg com.google.android.gms.persistent lowpool[5]
+10218  1471  1923  fg com.google.android.gms.persistent lowpool[6]
+10218  1471  1924  fg com.google.android.gms.persistent lowpool[7]
+10218  1471  1951  fg com.google.android.gms.persistent binder:1471_5
+10218  1471  2002  fg com.google.android.gms.persistent highpool[4]
+10218  1471  2017  fg com.google.android.gms.persistent highpool[5]
+10218  1471  2040  fg com.google.android.gms.persistent netscheduler-qu
+10218  1471  2050  fg com.google.android.gms.persistent binder:1471_6
+10218  1471  2066  fg com.google.android.gms.persistent FlpThread
+10218  1471  2112  fg com.google.android.gms.persistent binder:1471_7
+10218  1471  2117  fg com.google.android.gms.persistent highpool[6]
+10218  1471  2118  fg com.google.android.gms.persistent highpool[7]
+10218  1471  2129  fg com.google.android.gms.persistent binder:1471_8
+10218  1471  2131  fg com.google.android.gms.persistent binder:1471_9
+10218  1471  2138  fg com.google.android.gms.persistent binder:1471_A
+10218  1471  2146  fg com.google.android.gms.persistent binder:1471_B
+10218  1471  2148  fg com.google.android.gms.persistent binder:1471_C
+10218  1471  2149  fg com.google.android.gms.persistent binder:1471_D
+10218  1471  2236  fg com.google.android.gms.persistent GoogleLocationS
+10218  1471  2295  fg com.google.android.gms.persistent highpool[8]
+10218  1471  2607  fg com.google.android.gms.persistent lowpool[8]
+10218  1471  2613  fg com.google.android.gms.persistent lowpool[9]
+10218  1471  2715  fg com.google.android.gms.persistent binder:1471_E
+10218  1471  2792  fg com.google.android.gms.persistent highpool[9]
+10218  1471  2814  fg com.google.android.gms.persistent -Executor] idle
+10218  1471  2825  fg com.google.android.gms.persistent DG
+10218  1471  2899  fg com.google.android.gms.persistent -Executor] idle
+10218  1471  3011  fg com.google.android.gms.persistent binder:1471_F
+10218  1471  3057  fg com.google.android.gms.persistent LIVER_BROADCAST
+10218  1471  3118  fg com.google.android.gms.persistent lowpool[10]
+10218  1471  3163  fg com.google.android.gms.persistent -Executor] idle
+10218  1471  3170  fg com.google.android.gms.persistent binder:1471_10
+10218  1471  3220  fg com.google.android.gms.persistent NearbyDiscovery
+10218  1471  3240  fg com.google.android.gms.persistent pool-307-thread
+10218  1471  3522  fg com.google.android.gms.persistent -Executor] idle
+10218  1471  3523  fg com.google.android.gms.persistent .BOOT_COMPLETED
+10218  1471  3524  fg com.google.android.gms.persistent -Executor] idle
+10218  1471  3636  fg com.google.android.gms.persistent NTAINER_UPDATED
+10218  1471  3639  fg com.google.android.gms.persistent octor.COMMITTED
+10218  1471  3643  fg com.google.android.gms.persistent DefaultDispatch
+10218  1471  3644  fg com.google.android.gms.persistent DefaultDispatch
+10218  1471  3645  fg com.google.android.gms.persistent DefaultDispatch
+10218  1471  3646  fg com.google.android.gms.persistent FileObserver
+10218  1471  3676  fg com.google.android.gms.persistent DefaultDispatch
+10218  1471  3691  fg com.google.android.gms.persistent DefaultDispatch
+10218  1471  3697  fg com.google.android.gms.persistent highpool[10]
+10218  1471  3698  fg com.google.android.gms.persistent highpool[11]
+10218  1471  3820  fg com.google.android.gms.persistent pool-427-thread
+10218  1471  3943  fg com.google.android.gms.persistent CronetInit
+10218  1471  3980  fg com.google.android.gms.persistent IntentService[W
+10218  1631  1631  fg com.google.android.gms      gle.android.gms
+10218  1631  1632  fg com.google.android.gms      Signal Catcher
+10218  1631  1633  fg com.google.android.gms      perfetto_hprof_
+10218  1631  1634  fg com.google.android.gms      Jit thread pool
+10218  1631  1635  fg com.google.android.gms      HeapTaskDaemon
+10218  1631  1636  fg com.google.android.gms      ReferenceQueueD
+10218  1631  1637  fg com.google.android.gms      FinalizerDaemon
+10218  1631  1638  fg com.google.android.gms      FinalizerWatchd
+10218  1631  1639  fg com.google.android.gms      binder:1631_1
+10218  1631  1640  fg com.google.android.gms      binder:1631_2
+10218  1631  1641  fg com.google.android.gms      binder:1631_3
+10218  1631  1648  fg com.google.android.gms      Profile Saver
+10218  1631  1659  fg com.google.android.gms      ProcessStablePh
+10218  1631  1660  fg com.google.android.gms      SharedPreferenc
+10218  1631  1664  fg com.google.android.gms      FileObserver
+10218  1631  1668  fg com.google.android.gms      OkHttpClientTra
+10218  1631  1684  fg com.google.android.gms      GoogleApiHandle
+10218  1631  1725  fg com.google.android.gms      actvpool[0]
+10218  1631  1727  fg com.google.android.gms      actvpool[2]
+10218  1631  1738  fg com.google.android.gms      highpool[0]
+10218  1631  1740  fg com.google.android.gms      GlobalDispatchi
+10218  1631  1771  fg com.google.android.gms      GlobalScheduler
+10218  1631  1819  fg com.google.android.gms      binder:1631_4
+10218  1631  1821  fg com.google.android.gms      android.bg
+10218  1631  1831  fg com.google.android.gms      lowpool[1]
+10218  1631  1832  fg com.google.android.gms      ice] processing
+10218  1631  1912  fg com.google.android.gms      -Executor] idle
+10218  1631  1914  fg com.google.android.gms      -Executor] idle
+10218  1631  1940  fg com.google.android.gms      lowpool[2]
+10218  1631  1952  fg com.google.android.gms      lowpool[3]
+10218  1631  1974  fg com.google.android.gms      queued-work-loo
+10218  1631  1991  fg com.google.android.gms      highpool[1]
+10218  1631  1997  fg com.google.android.gms      highpool[2]
+10218  1631  1998  fg com.google.android.gms      highpool[3]
+10218  1631  2163  fg com.google.android.gms      lowpool[4]
+10218  1631  2217  fg com.google.android.gms      binder:1631_5
+10218  1631  2218  fg com.google.android.gms      binder:1631_6
+10218  1631  2671  fg com.google.android.gms      lowpool[5]
+10218  1631  2753  fg com.google.android.gms      binder:1631_7
+10218  1631  2853  fg com.google.android.gms      -Executor] idle
+10218  1631  2854  fg com.google.android.gms      .BOOT_COMPLETED
+10218  1631  2855  fg com.google.android.gms      -Executor] idle
+10218  1631  2856  fg com.google.android.gms      -Executor] idle
+10218  1631  2857  fg com.google.android.gms      -Executor] idle
+10218  1631  2858  fg com.google.android.gms      -Executor] idle
+10218  1631  2859  fg com.google.android.gms      -Executor] idle
+10218  1631  2860  fg com.google.android.gms      -Executor] idle
+10218  1631  2905  fg com.google.android.gms      CredManRegistra
+10218  1631  3109  fg com.google.android.gms      -Executor] idle
+10218  1631  3110  fg com.google.android.gms      -Executor] idle
+10218  1631  3241  fg com.google.android.gms      binder:1631_8
+10218  1631  3244  fg com.google.android.gms      pool-68-thread-
+10218  1631  3252  fg com.google.android.gms      pool-68-thread-
+10218  1631  3313  fg com.google.android.gms      OkHttp Connecti
+10218  1631  3322  fg com.google.android.gms      binder:1631_9
+10218  1631  3323  fg com.google.android.gms      binder:1631_A
+10218  1631  3324  fg com.google.android.gms      highpool[6]
+10218  1631  3344  fg com.google.android.gms      ConscryptStatsL
+10218  1631  3345  fg com.google.android.gms      Okio Watchdog
+10218  1631  3346  fg com.google.android.gms      binder:1631_B
+10218  1631  3387  fg com.google.android.gms      pool-68-thread-
+10218  1631  3416  fg com.google.android.gms      binder:1631_C
+10218  1631  3423  fg com.google.android.gms      -Executor] idle
+10218  1631  3425  fg com.google.android.gms      -Executor] idle
+10218  1631  3440  fg com.google.android.gms      binder:1631_D
+10218  1631  3578  fg com.google.android.gms      DS_VERIFICATION
+10218  1631  3579  fg com.google.android.gms      NTAINER_UPDATED
+10218  1631  3580  fg com.google.android.gms      -Executor] idle
+10218  1631  3596  fg com.google.android.gms      highpool[7]
+10218  1631  3597  fg com.google.android.gms      highpool[8]
+10218  1631  3634  fg com.google.android.gms      pool-98-thread-
+10218  1631  3635  fg com.google.android.gms      grpc-timer-0
+10218  1631  3638  fg com.google.android.gms      grpc-default-ex
+10218  1631  3670  fg com.google.android.gms      binder:1631_E
+10218  1631  3699  fg com.google.android.gms      lowpool[6]
+10218  1631  3700  fg com.google.android.gms      lowpool[7]
+10218  1631  3701  fg com.google.android.gms      lowpool[8]
+10218  1631  3772  fg com.google.android.gms      grpc-shared-des
+10218  1631  3804  fg com.google.android.gms      -Executor] idle
+10218  1631  3805  fg com.google.android.gms      ConnectivityThr
+10218  1631  3828  fg com.google.android.gms      highpool[9]
+10218  1631  3830  fg com.google.android.gms      highpool[10]
+10218  1631  3831  fg com.google.android.gms      highpool[11]
+10218  1631  3832  fg com.google.android.gms      highpool[12]
+10218  1631  3834  fg com.google.android.gms      highpool[13]
+10218  1631  3835  fg com.google.android.gms      highpool[14]
+10218  1631  3836  fg com.google.android.gms      highpool[15]
+10218  1631  3838  fg com.google.android.gms      arch_disk_io_0
+10218  1631  3839  fg com.google.android.gms      highpool[16]
+10218  1631  3840  fg com.google.android.gms      highpool[17]
+10218  1631  3841  fg com.google.android.gms      highpool[18]
+10218  1631  3842  fg com.google.android.gms      highpool[19]
+10218  1631  3844  fg com.google.android.gms      highpool[20]
+10218  1631  3851  fg com.google.android.gms      highpool[21]
+10218  1631  3854  fg com.google.android.gms      arch_disk_io_1
+10218  1631  3855  fg com.google.android.gms      arch_disk_io_2
+10218  1631  3857  fg com.google.android.gms      DefaultExecutor
+10218  1631  3860  fg com.google.android.gms      -Executor] idle
+10218  1631  3861  fg com.google.android.gms      tion.NEW_MODULE
+10218  1631  3865  fg com.google.android.gms      -Executor] idle
+10218  1631  3866  fg com.google.android.gms      -Executor] idle
+10218  1631  3867  fg com.google.android.gms      -Executor] idle
+10218  1631  3868  fg com.google.android.gms      -Executor] idle
+10218  1631  3869  fg com.google.android.gms      -Executor] idle
+10218  1631  3882  fg com.google.android.gms      highpool[22]
+10218  1631  3926  fg com.google.android.gms      lowpool[9]
+10218  1631  3927  fg com.google.android.gms      lowpool[10]
+10218  1631  3928  fg com.google.android.gms      lowpool[11]
+10218  1631  3929  fg com.google.android.gms      lowpool[12]
+10218  1631  3930  fg com.google.android.gms      lowpool[13]
+10218  1631  3931  fg com.google.android.gms      lowpool[14]
+10218  1631  3932  fg com.google.android.gms      lowpool[15]
+10218  1631  3933  fg com.google.android.gms      lowpool[16]
+10224  1665  1665  bg com.google.android.cellbroadcastreceiver oadcastreceiver
+10224  1665  1670  bg com.google.android.cellbroadcastreceiver Signal Catcher
+10224  1665  1671  bg com.google.android.cellbroadcastreceiver perfetto_hprof_
+10224  1665  1672  bg com.google.android.cellbroadcastreceiver Jit thread pool
+10224  1665  1673  bg com.google.android.cellbroadcastreceiver HeapTaskDaemon
+10224  1665  1674  bg com.google.android.cellbroadcastreceiver ReferenceQueueD
+10224  1665  1675  bg com.google.android.cellbroadcastreceiver FinalizerDaemon
+10224  1665  1676  bg com.google.android.cellbroadcastreceiver FinalizerWatchd
+10224  1665  1677  bg com.google.android.cellbroadcastreceiver binder:1665_1
+10224  1665  1678  bg com.google.android.cellbroadcastreceiver binder:1665_2
+10224  1665  1682  bg com.google.android.cellbroadcastreceiver binder:1665_3
+10224  1665  1696  bg com.google.android.cellbroadcastreceiver Profile Saver
+10224  1665  1710  bg com.google.android.cellbroadcastreceiver binder:1665_4
+10224  1665  1744  bg com.google.android.cellbroadcastreceiver queued-work-loo
+10224  1665  3490  bg com.google.android.cellbroadcastreceiver SharedPreferenc
+10224  1665  3770  bg com.google.android.cellbroadcastreceiver AsyncTask #1
+10237  1702  1702  fg com.google.android.ext.services id.ext.services
+10237  1702  1714  fg com.google.android.ext.services Signal Catcher
+10237  1702  1715  fg com.google.android.ext.services perfetto_hprof_
+10237  1702  1717  fg com.google.android.ext.services Jit thread pool
+10237  1702  1719  fg com.google.android.ext.services HeapTaskDaemon
+10237  1702  1720  fg com.google.android.ext.services ReferenceQueueD
+10237  1702  1721  fg com.google.android.ext.services FinalizerDaemon
+10237  1702  1722  fg com.google.android.ext.services FinalizerWatchd
+10237  1702  1723  fg com.google.android.ext.services binder:1702_1
+10237  1702  1730  fg com.google.android.ext.services binder:1702_2
+10237  1702  1736  fg com.google.android.ext.services binder:1702_3
+10237  1702  1760  fg com.google.android.ext.services Profile Saver
+10237  1702  1897  fg com.google.android.ext.services binder:1702_4
+10237  1702  3991  fg com.google.android.ext.services binder:1702_5
+10127  1739  1739  bg com.android.cellbroadcastreceiver oadcastreceiver
+10127  1739  1745  bg com.android.cellbroadcastreceiver Signal Catcher
+10127  1739  1746  bg com.android.cellbroadcastreceiver perfetto_hprof_
+10127  1739  1747  bg com.android.cellbroadcastreceiver Jit thread pool
+10127  1739  1755  bg com.android.cellbroadcastreceiver HeapTaskDaemon
+10127  1739  1756  bg com.android.cellbroadcastreceiver ReferenceQueueD
+10127  1739  1757  bg com.android.cellbroadcastreceiver FinalizerDaemon
+10127  1739  1758  bg com.android.cellbroadcastreceiver FinalizerWatchd
+10127  1739  1759  bg com.android.cellbroadcastreceiver binder:1739_1
+10127  1739  1762  bg com.android.cellbroadcastreceiver binder:1739_2
+10127  1739  1805  bg com.android.cellbroadcastreceiver binder:1739_3
+10127  1739  1808  bg com.android.cellbroadcastreceiver Profile Saver
+10127  1739  3504  bg com.android.cellbroadcastreceiver SharedPreferenc
+10127  1739  3575  bg com.android.cellbroadcastreceiver binder:1739_4
+10177  1765  1765  ta com.google.android.inputmethod.latin putmethod.latin
+10177  1765  1768  ta com.google.android.inputmethod.latin Signal Catcher
+10177  1765  1769  ta com.google.android.inputmethod.latin perfetto_hprof_
+10177  1765  1770  ta com.google.android.inputmethod.latin ADB-JDWP Connec
+10177  1765  1772  ta com.google.android.inputmethod.latin Jit thread pool
+10177  1765  1773  ta com.google.android.inputmethod.latin HeapTaskDaemon
+10177  1765  1774  ta com.google.android.inputmethod.latin ReferenceQueueD
+10177  1765  1775  ta com.google.android.inputmethod.latin FinalizerDaemon
+10177  1765  1776  ta com.google.android.inputmethod.latin FinalizerWatchd
+10177  1765  1777  ta com.google.android.inputmethod.latin binder:1765_1
+10177  1765  1778  ta com.google.android.inputmethod.latin binder:1765_2
+10177  1765  1791  ta com.google.android.inputmethod.latin binder:1765_3
+10177  1765  1797  ta com.google.android.inputmethod.latin Profile Saver
+10177  1765  1873  ta com.google.android.inputmethod.latin SharedPreferenc
+10177  1765  1977  ta com.google.android.inputmethod.latin Back-P10-1
+10177  1765  1980  ta com.google.android.inputmethod.latin Back-P10-2
+10177  1765  1984  ta com.google.android.inputmethod.latin queued-work-loo
+10177  1765  1994  ta com.google.android.inputmethod.latin Back-P10-3
+10177  1765  1995  ta com.google.android.inputmethod.latin Back-P10-4
+10177  1765  2000  ta com.google.android.inputmethod.latin Light-P0-1
+10177  1765  2052  ta com.google.android.inputmethod.latin Light-P0-2
+10177  1765  2053  ta com.google.android.inputmethod.latin ExeSeq-P10-1
+10177  1765  2055  ta com.google.android.inputmethod.latin ExeSeq-P10-1
+10177  1765  2056  ta com.google.android.inputmethod.latin handlerThread
+10177  1765  2057  ta com.google.android.inputmethod.latin ExeSeq-P0-1
+10177  1765  2058  ta com.google.android.inputmethod.latin Primes-1
+10177  1765  2059  ta com.google.android.inputmethod.latin Primes-nativecr
+10177  1765  2060  ta com.google.android.inputmethod.latin binder:1765_4
+10177  1765  2061  ta com.google.android.inputmethod.latin sp-control-1
+10177  1765  2062  ta com.google.android.inputmethod.latin GoogleApiHandle
+10177  1765  2064  ta com.google.android.inputmethod.latin Block-P11-1
+10177  1765  2068  ta com.google.android.inputmethod.latin binder:1765_5
+10177  1765  2096  ta com.google.android.inputmethod.latin ExeSeq-P0-1
+10177  1765  2101  ta com.google.android.inputmethod.latin ImeScheduler-0
+10177  1765  2102  ta com.google.android.inputmethod.latin Block-P11-2
+10177  1765  2103  ta com.google.android.inputmethod.latin Block-P11-3
+10177  1765  2104  ta com.google.android.inputmethod.latin Block-P11-4
+10177  1765  2105  ta com.google.android.inputmethod.latin Block-P11-5
+10177  1765  2106  ta com.google.android.inputmethod.latin Block-P11-6
+10177  1765  2107  ta com.google.android.inputmethod.latin Block-P11-7
+10177  1765  2108  ta com.google.android.inputmethod.latin Block-P11-8
+10177  1765  2109  ta com.google.android.inputmethod.latin Block-P11-9
+10177  1765  2110  ta com.google.android.inputmethod.latin Block-P11-10
+10177  1765  2111  ta com.google.android.inputmethod.latin Block-P11-11
+10177  1765  2113  ta com.google.android.inputmethod.latin Block-P11-12
+10177  1765  2114  ta com.google.android.inputmethod.latin Block-P11-13
+10177  1765  2116  ta com.google.android.inputmethod.latin Block-P11-14
+10177  1765  2119  ta com.google.android.inputmethod.latin Block-P11-15
+10177  1765  2120  ta com.google.android.inputmethod.latin Block-P11-16
+10177  1765  2122  ta com.google.android.inputmethod.latin TracingMuxer
+10177  1765  2124  ta com.google.android.inputmethod.latin hwuiTask0
+10177  1765  2125  ta com.google.android.inputmethod.latin hwuiTask1
+10177  1765  2126  ta com.google.android.inputmethod.latin RenderThread
+10177  1765  2128  ta com.google.android.inputmethod.latin TracingMuxer
+10177  1765  2167  ta com.google.android.inputmethod.latin SplitInstallSer
+10177  1765  2171  ta com.google.android.inputmethod.latin mdd-control-1
+10177  1765  2172  ta com.google.android.inputmethod.latin ProcessStablePh
+10177  1765  2190  ta com.google.android.inputmethod.latin GmsDynamite
+10177  1765  2223  ta com.google.android.inputmethod.latin ExeSeq-P11-1
+10177  1765  2235  ta com.google.android.inputmethod.latin DecoderWrapper-
+10177  1765  2238  ta com.google.android.inputmethod.latin ernal.Finalizer
+10177  1765  2255  ta com.google.android.inputmethod.latin DFacilitator-1
+10177  1765  2256  ta com.google.android.inputmethod.latin sp-download-1
+10177  1765  2294  ta com.google.android.inputmethod.latin Primes-2
+10177  1765  2297  ta com.google.android.inputmethod.latin CronetInit
+10177  1765  2309  ta com.google.android.inputmethod.latin ThreadPoolServi
+10177  1765  2310  ta com.google.android.inputmethod.latin ThreadPoolForeg
+10177  1765  2311  ta com.google.android.inputmethod.latin CronetNet
+10177  1765  2314  ta com.google.android.inputmethod.latin ThreadPoolForeg
+10177  1765  2342  ta com.google.android.inputmethod.latin ThreadPoolForeg
+10177  1765  2356  ta com.google.android.inputmethod.latin CronetFile
+10177  1765  2751  ta com.google.android.inputmethod.latin acii Dispatcher
+10177  1765  2861  ta com.google.android.inputmethod.latin ConscryptStatsL
+10177  1765  2862  ta com.google.android.inputmethod.latin www.gstatic.com
+10177  1765  2863  ta com.google.android.inputmethod.latin acii TaskRunner
+10177  1765  2865  ta com.google.android.inputmethod.latin i dl.google.com
+10177  1765  2866  ta com.google.android.inputmethod.latin Okio Watchdog
+10177  1765  2871  ta com.google.android.inputmethod.latin www.gstatic.com
+10177  1765  2872  ta com.google.android.inputmethod.latin acii TaskRunner
+10177  1765  2989  ta com.google.android.inputmethod.latin acii Dispatcher
+10177  1765  3033  ta com.google.android.inputmethod.latin acii TaskRunner
+10177  1765  3034  ta com.google.android.inputmethod.latin acii TaskRunner
+10177  1765  3160  ta com.google.android.inputmethod.latin ConsentVerifier
+10177  1765  3179  ta com.google.android.inputmethod.latin ConnectivityThr
+10177  1765  3319  ta com.google.android.inputmethod.latin binder:1765_6
+10177  1765  3357  ta com.google.android.inputmethod.latin acii Dispatcher
+10177  1765  3374  ta com.google.android.inputmethod.latin acii TaskRunner
+10216  1802  1802  fg com.google.android.providers.media.module rs.media.module
+10216  1802  1809  fg com.google.android.providers.media.module Signal Catcher
+10216  1802  1810  fg com.google.android.providers.media.module perfetto_hprof_
+10216  1802  1812  fg com.google.android.providers.media.module Jit thread pool
+10216  1802  1813  fg com.google.android.providers.media.module HeapTaskDaemon
+10216  1802  1814  fg com.google.android.providers.media.module ReferenceQueueD
+10216  1802  1815  fg com.google.android.providers.media.module FinalizerDaemon
+10216  1802  1816  fg com.google.android.providers.media.module FinalizerWatchd
+10216  1802  1817  fg com.google.android.providers.media.module binder:1802_1
+10216  1802  1818  fg com.google.android.providers.media.module binder:1802_2
+10216  1802  1844  fg com.google.android.providers.media.module binder:1802_3
+10216  1802  1871  fg com.google.android.providers.media.module Profile Saver
+10216  1802  1941  fg com.google.android.providers.media.module MediaBackground
+10216  1802  1946  fg com.google.android.providers.media.module MediaDbOpsBackg
+10216  1802  1950  fg com.google.android.providers.media.module ackgroundThread
+10216  1802  1976  fg com.google.android.providers.media.module queued-work-loo
+10216  1802  1996  fg com.google.android.providers.media.module fg
+10216  1802  2019  fg com.google.android.providers.media.module DefaultDispatch
+10216  1802  2020  fg com.google.android.providers.media.module DefaultDispatch
+10216  1802  2029  fg com.google.android.providers.media.module DefaultDispatch
+10216  1802  2035  fg com.google.android.providers.media.module DefaultDispatch
+10216  1802  2073  fg com.google.android.providers.media.module android.bg
+10216  1802  2134  fg com.google.android.providers.media.module CCodecWatchdog
+10216  1802  2139  fg com.google.android.providers.media.module CodecLooper
+10216  1802  2140  fg com.google.android.providers.media.module CodecLooper
+10216  1802  2147  fg com.google.android.providers.media.module binder:1802_4
+10216  1802  2151  fg com.google.android.providers.media.module binder:1802_5
+10216  1802  2166  fg com.google.android.providers.media.module emulated;0
+10216  1802  2174  fg com.google.android.providers.media.module emulated;0
+10216  1802  2182  fg com.google.android.providers.media.module Thread-7
+10216  1802  2183  fg com.google.android.providers.media.module Thread-9
+10216  1802  3215  fg com.google.android.providers.media.module binder:1802_6
+10216  1802  3570  fg com.google.android.providers.media.module Thread-8
+10216  1802  3600  fg com.google.android.providers.media.module SharedPreferenc
+10216  1802  3650  fg com.google.android.providers.media.module AppOpsManagerNo
+10152  1820  1820  fg com.google.android.googlequicksearchbox:interactor hbox:interactor
+10152  1820  1822  fg com.google.android.googlequicksearchbox:interactor Signal Catcher
+10152  1820  1823  fg com.google.android.googlequicksearchbox:interactor perfetto_hprof_
+10152  1820  1824  fg com.google.android.googlequicksearchbox:interactor Jit thread pool
+10152  1820  1825  fg com.google.android.googlequicksearchbox:interactor HeapTaskDaemon
+10152  1820  1826  fg com.google.android.googlequicksearchbox:interactor ReferenceQueueD
+10152  1820  1827  fg com.google.android.googlequicksearchbox:interactor FinalizerDaemon
+10152  1820  1828  fg com.google.android.googlequicksearchbox:interactor FinalizerWatchd
+10152  1820  1829  fg com.google.android.googlequicksearchbox:interactor binder:1820_1
+10152  1820  1834  fg com.google.android.googlequicksearchbox:interactor binder:1820_2
+10152  1820  1836  fg com.google.android.googlequicksearchbox:interactor binder:1820_3
+10152  1820  1878  fg com.google.android.googlequicksearchbox:interactor Profile Saver
+10152  1820  1915  fg com.google.android.googlequicksearchbox:interactor Scheduler Threa
+10152  1820  1917  fg com.google.android.googlequicksearchbox:interactor Blocking Thread
+10152  1820  1918  fg com.google.android.googlequicksearchbox:interactor Primes-1
+10152  1820  1919  fg com.google.android.googlequicksearchbox:interactor Primes-nativecr
+10152  1820  1920  fg com.google.android.googlequicksearchbox:interactor Blocking Thread
+10152  1820  1926  fg com.google.android.googlequicksearchbox:interactor Blocking Thread
+10152  1820  1932  fg com.google.android.googlequicksearchbox:interactor GoogleApiHandle
+10152  1820  1944  fg com.google.android.googlequicksearchbox:interactor Blocking Thread
+10152  1820  1968  fg com.google.android.googlequicksearchbox:interactor Blocking Thread
+10152  1820  1969  fg com.google.android.googlequicksearchbox:interactor Blocking Thread
+10152  1820  1975  fg com.google.android.googlequicksearchbox:interactor Blocking Thread
+10152  1820  2037  fg com.google.android.googlequicksearchbox:interactor Lite Thread #0
+10152  1820  2038  fg com.google.android.googlequicksearchbox:interactor Lite Thread #1
+10152  1820  2043  fg com.google.android.googlequicksearchbox:interactor BG Thread #0
+10152  1820  2044  fg com.google.android.googlequicksearchbox:interactor BG Thread #1
+10152  1820  2045  fg com.google.android.googlequicksearchbox:interactor BG Thread #2
+10152  1820  2046  fg com.google.android.googlequicksearchbox:interactor Lite Thread #0
+10152  1820  2065  fg com.google.android.googlequicksearchbox:interactor FileObserver
+10152  1820  2071  fg com.google.android.googlequicksearchbox:interactor BG Thread #3
+10152  1820  2074  fg com.google.android.googlequicksearchbox:interactor ProtoDataStore-
+10152  1820  2090  fg com.google.android.googlequicksearchbox:interactor AudioPortEventH
+10152  1820  2219  fg com.google.android.googlequicksearchbox:interactor Blocking Thread
+10152  1820  2220  fg com.google.android.googlequicksearchbox:interactor Blocking Thread
+10152  1820  2221  fg com.google.android.googlequicksearchbox:interactor Blocking Thread
+10152  1820  2222  fg com.google.android.googlequicksearchbox:interactor Blocking Thread
+10152  1820  2724  fg com.google.android.googlequicksearchbox:interactor binder:1820_4
+10152  1820  2754  fg com.google.android.googlequicksearchbox:interactor Primes-2
+10152  1820  2755  fg com.google.android.googlequicksearchbox:interactor binder:1820_5
+10152  1820  3702  fg com.google.android.googlequicksearchbox:interactor Blocking Thread
+10152  1820  3703  fg com.google.android.googlequicksearchbox:interactor Blocking Thread
+10152  1820  3984  fg com.google.android.googlequicksearchbox:interactor binder:1820_6
+10157  1830  1830  fg com.google.android.as       ogle.android.as
+10157  1830  1833  fg com.google.android.as       Signal Catcher
+10157  1830  1835  fg com.google.android.as       perfetto_hprof_
+10157  1830  1837  fg com.google.android.as       Jit thread pool
+10157  1830  1838  fg com.google.android.as       HeapTaskDaemon
+10157  1830  1839  fg com.google.android.as       ReferenceQueueD
+10157  1830  1840  fg com.google.android.as       FinalizerDaemon
+10157  1830  1841  fg com.google.android.as       FinalizerWatchd
+10157  1830  1842  fg com.google.android.as       binder:1830_1
+10157  1830  1843  fg com.google.android.as       binder:1830_2
+10157  1830  1882  fg com.google.android.as       Profile Saver
+10157  1830  2003  fg com.google.android.as       android.bg
+10157  1830  2004  fg com.google.android.as       aiai-app-predic
+10157  1830  2005  fg com.google.android.as       BG Thread #0
+10157  1830  2006  fg com.google.android.as       aiai-speech-rs-
+10157  1830  2021  fg com.google.android.as       arch_disk_io_0
+10157  1830  2024  fg com.google.android.as       aiai-sp-0
+10157  1830  2027  fg com.google.android.as       aiai-min-shared
+10157  1830  2028  fg com.google.android.as       arch_disk_io_1
+10157  1830  2033  fg com.google.android.as       arch_disk_io_2
+10157  1830  2034  fg com.google.android.as       arch_disk_io_3
+10157  1830  2049  fg com.google.android.as       aiai-tc-0
+10157  1830  2094  fg com.google.android.as       WM.task-1
+10157  1830  2123  fg com.google.android.as       aiai-normal-sha
+10157  1830  2130  fg com.google.android.as       binder:1830_3
+10157  1830  2132  fg com.google.android.as       WM.task-2
+10157  1830  2136  fg com.google.android.as       WM.task-3
+10157  1830  2137  fg com.google.android.as       aiai-speech-rs-
+10157  1830  2145  fg com.google.android.as       superpacks-cont
+10157  1830  2164  fg com.google.android.as       Background #0
+10157  1830  2177  fg com.google.android.as       aiai-brella-0
+10157  1830  2178  fg com.google.android.as       DefaultDispatch
+10157  1830  2179  fg com.google.android.as       DefaultDispatch
+10157  1830  2180  fg com.google.android.as       grpc-timer-0
+10157  1830  2184  fg com.google.android.as       aiai-smartspace
+10157  1830  2205  fg com.google.android.as       aiai-captions-l
+10157  1830  2271  fg com.google.android.as       aiai-pecan-0
+10157  1830  2277  fg com.google.android.as       binder:1830_4
+10157  1830  2293  fg com.google.android.as       aiai-nls-0
+10157  1830  2303  fg com.google.android.as       aiai-chronicle-
+10157  1830  2334  fg com.google.android.as       Background #1
+10157  1830  2335  fg com.google.android.as       CameraManagerGl
+10157  1830  2351  fg com.google.android.as       aiai-vc-0
+10157  1830  2352  fg com.google.android.as       aiai-autofill-0
+10157  1830  2365  fg com.google.android.as       Background #2
+10157  1830  2383  fg com.google.android.as       aiai-notificati
+10157  1830  2414  fg com.google.android.as       androidx.work-1
+10157  1830  2416  fg com.google.android.as       grpc-default-ex
+10157  1830  2417  fg com.google.android.as       grpc-default-ex
+10157  1830  2418  fg com.google.android.as       grpc-default-ex
+10157  1830  2419  fg com.google.android.as       grpc-default-ex
+10157  1830  2420  fg com.google.android.as       grpc-default-ex
+10157  1830  2421  fg com.google.android.as       grpc-default-ex
+10157  1830  2422  fg com.google.android.as       grpc-default-ex
+10157  1830  2423  fg com.google.android.as       grpc-default-ex
+10157  1830  2424  fg com.google.android.as       grpc-default-ex
+10157  1830  2429  fg com.google.android.as       binder:1830_5
+10157  1830  2430  fg com.google.android.as       pcs-fl-0
+10157  1830  2431  fg com.google.android.as       grpc-default-ex
+10157  1830  2448  fg com.google.android.as       binder:1830_6
+10157  1830  2449  fg com.google.android.as       grpc-default-ex
+10157  1830  2450  fg com.google.android.as       grpc-default-ex
+10157  1830  2451  fg com.google.android.as       grpc-default-ex
+10157  1830  2452  fg com.google.android.as       grpc-default-ex
+10157  1830  2453  fg com.google.android.as       grpc-default-ex
+10157  1830  2465  fg com.google.android.as       grpc-default-ex
+10157  1830  2466  fg com.google.android.as       binder:1830_7
+10157  1830  2467  fg com.google.android.as       grpc-default-ex
+10157  1830  2468  fg com.google.android.as       grpc-default-ex
+10157  1830  2469  fg com.google.android.as       grpc-default-ex
+10157  1830  2470  fg com.google.android.as       grpc-default-ex
+10157  1830  2471  fg com.google.android.as       grpc-default-ex
+10157  1830  2472  fg com.google.android.as       grpc-default-ex
+10157  1830  2473  fg com.google.android.as       grpc-default-ex
+10157  1830  2474  fg com.google.android.as       grpc-default-ex
+10157  1830  2475  fg com.google.android.as       grpc-default-ex
+10157  1830  2476  fg com.google.android.as       grpc-default-ex
+10157  1830  2477  fg com.google.android.as       grpc-default-ex
+10157  1830  2478  fg com.google.android.as       grpc-default-ex
+10157  1830  2479  fg com.google.android.as       grpc-default-ex
+10157  1830  2481  fg com.google.android.as       binder:1830_8
+10157  1830  2484  fg com.google.android.as       aiai-geller-0
+10157  1830  2485  fg com.google.android.as       aiai-overview-0
+10157  1830  2486  fg com.google.android.as       aiai-echo-searc
+10157  1830  2501  fg com.google.android.as       queued-work-loo
+10157  1830  2507  fg com.google.android.as       aiai-captions-r
+10157  1830  2508  fg com.google.android.as       aiai-fedass-0
+10157  1830  2518  fg com.google.android.as       aiai-translate-
+10157  1830  2548  fg com.google.android.as       DefaultDispatch
+10157  1830  2551  fg com.google.android.as       otp-aiai-notifi
+10157  1830  2601  fg com.google.android.as       greco
+10157  1830  2602  fg com.google.android.as       greco
+10157  1830  2893  fg com.google.android.as       vkp-mediapipe-0
+10157  1830  2894  fg com.google.android.as       vkp-mediapipe-1
+10157  1830  2895  fg com.google.android.as       ocr_det_0
+10157  1830  2896  fg com.google.android.as       ocr_segm
+10157  1830  2897  fg com.google.android.as       ocr_segm
+10157  1830  3028  fg com.google.android.as       aiai-echo-searc
+10157  1830  3029  fg com.google.android.as       aiai-echo-searc
+10157  1830  3043  fg com.google.android.as       AsyncTask #1
+10157  1830  3044  fg com.google.android.as       aiai-echo-searc
+10157  1830  3048  fg com.google.android.as       binder:1830_9
+10157  1830  3080  fg com.google.android.as       androidx.work-2
+10157  1830  3081  fg com.google.android.as       androidx.work-3
+10157  1830  3082  fg com.google.android.as       glide-active-re
+10157  1830  3122  fg com.google.android.as       aiai-tulip-tts-
+10157  1830  3327  fg com.google.android.as       otp-aiai-notifi
+10157  1830  3371  fg com.google.android.as       otp-aiai-notifi
+10157  1830  3394  fg com.google.android.as       otp-aiai-notifi
+10157  1830  3403  fg com.google.android.as       binder:1830_A
+10157  1830  3431  fg com.google.android.as       aiai-cc-datasha
+10157  1830  3432  fg com.google.android.as       binder:1830_B
+10157  1830  3862  fg com.google.android.as       aiai-dl-0
+10135  1879  1879  bg com.android.printspooler    id.printspooler
+10135  1879  1888  bg com.android.printspooler    Signal Catcher
+10135  1879  1889  bg com.android.printspooler    perfetto_hprof_
+10135  1879  1890  bg com.android.printspooler    Jit thread pool
+10135  1879  1891  bg com.android.printspooler    HeapTaskDaemon
+10135  1879  1892  bg com.android.printspooler    ReferenceQueueD
+10135  1879  1893  bg com.android.printspooler    FinalizerDaemon
+10135  1879  1894  bg com.android.printspooler    FinalizerWatchd
+10135  1879  1895  bg com.android.printspooler    binder:1879_1
+10135  1879  1896  bg com.android.printspooler    binder:1879_2
+10135  1879  1925  bg com.android.printspooler    Profile Saver
+10135  1879  1970  bg com.android.printspooler    binder:1879_3
+10135  1879  2590  bg com.android.printspooler    AsyncTask #1
+    0  1881  1881  fg [kworker/1:3]               kworker/1:3
+ 1000  1899  1899  fg com.android.emulator.multidisplay or.multidisplay
+ 1000  1899  1901  fg com.android.emulator.multidisplay Signal Catcher
+ 1000  1899  1904  fg com.android.emulator.multidisplay perfetto_hprof_
+ 1000  1899  1905  fg com.android.emulator.multidisplay Jit thread pool
+ 1000  1899  1906  fg com.android.emulator.multidisplay HeapTaskDaemon
+ 1000  1899  1907  fg com.android.emulator.multidisplay ReferenceQueueD
+ 1000  1899  1908  fg com.android.emulator.multidisplay FinalizerDaemon
+ 1000  1899  1909  fg com.android.emulator.multidisplay FinalizerWatchd
+ 1000  1899  1910  fg com.android.emulator.multidisplay binder:1899_1
+ 1000  1899  1938  fg com.android.emulator.multidisplay binder:1899_2
+ 1000  1899  1939  fg com.android.emulator.multidisplay binder:1899_3
+ 1000  1899  1949  fg com.android.emulator.multidisplay Profile Saver
+ 1000  1899  2903  fg com.android.emulator.multidisplay android.bg
+ 1000  1899  2921  fg com.android.emulator.multidisplay MultiDisplaySer
+10166  1916  1916  fg com.google.android.apps.wellbeing .apps.wellbeing
+10166  1916  1927  fg com.google.android.apps.wellbeing Signal Catcher
+10166  1916  1928  fg com.google.android.apps.wellbeing perfetto_hprof_
+10166  1916  1933  fg com.google.android.apps.wellbeing Jit thread pool
+10166  1916  1934  fg com.google.android.apps.wellbeing HeapTaskDaemon
+10166  1916  1935  fg com.google.android.apps.wellbeing ReferenceQueueD
+10166  1916  1936  fg com.google.android.apps.wellbeing FinalizerDaemon
+10166  1916  1937  fg com.google.android.apps.wellbeing FinalizerWatchd
+10166  1916  1943  fg com.google.android.apps.wellbeing binder:1916_1
+10166  1916  1947  fg com.google.android.apps.wellbeing binder:1916_2
+10166  1916  1967  fg com.google.android.apps.wellbeing binder:1916_3
+10166  1916  2007  fg com.google.android.apps.wellbeing Profile Saver
+10166  1916  2097  fg com.google.android.apps.wellbeing Blocking Thread
+10166  1916  2127  fg com.google.android.apps.wellbeing Scheduler Threa
+10166  1916  2159  fg com.google.android.apps.wellbeing Blocking Thread
+10166  1916  2160  fg com.google.android.apps.wellbeing BG Thread #0
+10166  1916  2162  fg com.google.android.apps.wellbeing GoogleApiHandle
+10166  1916  2173  fg com.google.android.apps.wellbeing Blocking Thread
+10166  1916  2175  fg com.google.android.apps.wellbeing BG Thread #1
+10166  1916  2185  fg com.google.android.apps.wellbeing BG Thread #2
+10166  1916  2186  fg com.google.android.apps.wellbeing BG Thread #3
+10166  1916  2187  fg com.google.android.apps.wellbeing Lite Thread #0
+10166  1916  2188  fg com.google.android.apps.wellbeing Lite Thread #0
+10166  1916  2193  fg com.google.android.apps.wellbeing Lite Thread #1
+10166  1916  2194  fg com.google.android.apps.wellbeing Blocking Thread
+10166  1916  2195  fg com.google.android.apps.wellbeing Blocking Thread
+10166  1916  2200  fg com.google.android.apps.wellbeing Blocking Thread
+10166  1916  2201  fg com.google.android.apps.wellbeing Blocking Thread
+10166  1916  2202  fg com.google.android.apps.wellbeing Blocking Thread
+10166  1916  2203  fg com.google.android.apps.wellbeing Blocking Thread
+10166  1916  2239  fg com.google.android.apps.wellbeing ernal.Finalizer
+10166  1916  2284  fg com.google.android.apps.wellbeing Blocking Thread
+10166  1916  2285  fg com.google.android.apps.wellbeing Blocking Thread
+10166  1916  2287  fg com.google.android.apps.wellbeing Blocking Thread
+10166  1916  2307  fg com.google.android.apps.wellbeing binder:1916_4
+10166  1916  2308  fg com.google.android.apps.wellbeing binder:1916_5
+10166  1916  2943  fg com.google.android.apps.wellbeing GmsDynamite
+10166  1916  3445  fg com.google.android.apps.wellbeing binder:1916_6
+10166  1916  3572  fg com.google.android.apps.wellbeing ConsentVerifier
+10166  1916  3624  fg com.google.android.apps.wellbeing binder:1916_7
+ 1000  1948  1948  bg com.android.keychain        ndroid.keychain
+ 1000  1948  1954  bg com.android.keychain        Signal Catcher
+ 1000  1948  1955  bg com.android.keychain        perfetto_hprof_
+ 1000  1948  1957  bg com.android.keychain        Jit thread pool
+ 1000  1948  1958  bg com.android.keychain        HeapTaskDaemon
+ 1000  1948  1959  bg com.android.keychain        ReferenceQueueD
+ 1000  1948  1960  bg com.android.keychain        FinalizerDaemon
+ 1000  1948  1961  bg com.android.keychain        FinalizerWatchd
+ 1000  1948  1962  bg com.android.keychain        binder:1948_1
+ 1000  1948  1963  bg com.android.keychain        binder:1948_2
+ 1000  1948  1990  bg com.android.keychain        binder:1948_3
+ 1000  1948  3126  bg com.android.keychain        binder:1948_4
+ 2000  2075  2075  fg adbd                        adbd
+ 2000  2075  2077  fg adbd                        adbd
+ 2000  2075  2078  fg adbd                        adbd auth
+ 2000  2075  2079  fg adbd                        server_socket
+ 2000  2075  2080  fg adbd                        server_socket
+ 2000  2075  2081  fg adbd                        jdwp control
+ 2000  2075  2142  fg adbd                        adbd
+ 2000  2075  2143  fg adbd                        adbd
+ 2000  2075  2197  fg adbd                        adbd
+ 2000  2075  2198  fg adbd                        adbd
+ 2000  2075  3986  fg adbd                        shell svc 3985
+10152  2076  2076  fg com.google.android.googlequicksearchbox:search earchbox:search
+10152  2076  2082  fg com.google.android.googlequicksearchbox:search Signal Catcher
+10152  2076  2083  fg com.google.android.googlequicksearchbox:search perfetto_hprof_
+10152  2076  2084  fg com.google.android.googlequicksearchbox:search Jit thread pool
+10152  2076  2085  fg com.google.android.googlequicksearchbox:search HeapTaskDaemon
+10152  2076  2086  fg com.google.android.googlequicksearchbox:search ReferenceQueueD
+10152  2076  2087  fg com.google.android.googlequicksearchbox:search FinalizerDaemon
+10152  2076  2088  fg com.google.android.googlequicksearchbox:search FinalizerWatchd
+10152  2076  2089  fg com.google.android.googlequicksearchbox:search binder:2076_1
+10152  2076  2091  fg com.google.android.googlequicksearchbox:search binder:2076_2
+10152  2076  2154  fg com.google.android.googlequicksearchbox:search binder:2076_3
+10152  2076  2156  fg com.google.android.googlequicksearchbox:search Profile Saver
+10152  2076  2158  fg com.google.android.googlequicksearchbox:search SharedPreferenc
+10152  2076  2273  fg com.google.android.googlequicksearchbox:search BG Thread #0
+10152  2076  2274  fg com.google.android.googlequicksearchbox:search Primes-1
+10152  2076  2275  fg com.google.android.googlequicksearchbox:search Primes-nativecr
+10152  2076  2276  fg com.google.android.googlequicksearchbox:search Blocking Thread
+10152  2076  2281  fg com.google.android.googlequicksearchbox:search GoogleApiHandle
+10152  2076  2282  fg com.google.android.googlequicksearchbox:search Scheduler Threa
+10152  2076  2289  fg com.google.android.googlequicksearchbox:search BG Thread #1
+10152  2076  2291  fg com.google.android.googlequicksearchbox:search Blocking Thread
+10152  2076  2292  fg com.google.android.googlequicksearchbox:search Blocking Thread
+10152  2076  2296  fg com.google.android.googlequicksearchbox:search FileObserver
+10152  2076  2304  fg com.google.android.googlequicksearchbox:search Blocking Thread
+10152  2076  2320  fg com.google.android.googlequicksearchbox:search BG Thread #2
+10152  2076  2321  fg com.google.android.googlequicksearchbox:search BG Thread #3
+10152  2076  2322  fg com.google.android.googlequicksearchbox:search ernal.Finalizer
+10152  2076  2336  fg com.google.android.googlequicksearchbox:search Lite Thread #0
+10152  2076  2337  fg com.google.android.googlequicksearchbox:search Lite Thread #0
+10152  2076  2338  fg com.google.android.googlequicksearchbox:search Lite Thread #1
+10152  2076  2363  fg com.google.android.googlequicksearchbox:search Blocking Thread
+10152  2076  2364  fg com.google.android.googlequicksearchbox:search Blocking Thread
+10152  2076  2387  fg com.google.android.googlequicksearchbox:search ProtoDataStore-
+10152  2076  2464  fg com.google.android.googlequicksearchbox:search Blocking Thread
+10152  2076  2503  fg com.google.android.googlequicksearchbox:search SharedPreferenc
+10152  2076  2512  fg com.google.android.googlequicksearchbox:search SharedPreferenc
+10152  2076  2606  fg com.google.android.googlequicksearchbox:search binder:2076_4
+10152  2076  2614  fg com.google.android.googlequicksearchbox:search binder:2076_5
+10152  2076  2615  fg com.google.android.googlequicksearchbox:search binder:2076_6
+10152  2076  2616  fg com.google.android.googlequicksearchbox:search Blocking Thread
+10152  2076  2617  fg com.google.android.googlequicksearchbox:search Blocking Thread
+10152  2076  2619  fg com.google.android.googlequicksearchbox:search Blocking Thread
+10152  2076  2620  fg com.google.android.googlequicksearchbox:search Blocking Thread
+10152  2076  2622  fg com.google.android.googlequicksearchbox:search Blocking Thread
+10152  2076  2623  fg com.google.android.googlequicksearchbox:search Blocking Thread
+10152  2076  2627  fg com.google.android.googlequicksearchbox:search Blocking Thread
+10152  2076  2630  fg com.google.android.googlequicksearchbox:search Blocking Thread
+10152  2076  2631  fg com.google.android.googlequicksearchbox:search Blocking Thread
+10152  2076  2632  fg com.google.android.googlequicksearchbox:search Blocking Thread
+10152  2076  2633  fg com.google.android.googlequicksearchbox:search Blocking Thread
+10152  2076  2635  fg com.google.android.googlequicksearchbox:search Blocking Thread
+10152  2076  2636  fg com.google.android.googlequicksearchbox:search Blocking Thread
+10152  2076  2642  fg com.google.android.googlequicksearchbox:search Blocking Thread
+10152  2076  2643  fg com.google.android.googlequicksearchbox:search Blocking Thread
+10152  2076  2644  fg com.google.android.googlequicksearchbox:search binder:2076_7
+10152  2076  2645  fg com.google.android.googlequicksearchbox:search binder:2076_8
+10152  2076  2646  fg com.google.android.googlequicksearchbox:search Blocking Thread
+10152  2076  2647  fg com.google.android.googlequicksearchbox:search Blocking Thread
+10152  2076  2648  fg com.google.android.googlequicksearchbox:search Blocking Thread
+10152  2076  2649  fg com.google.android.googlequicksearchbox:search Blocking Thread
+10152  2076  2653  fg com.google.android.googlequicksearchbox:search Blocking Thread
+10152  2076  2663  fg com.google.android.googlequicksearchbox:search Blocking Thread
+10152  2076  2665  fg com.google.android.googlequicksearchbox:search Blocking Thread
+10152  2076  2667  fg com.google.android.googlequicksearchbox:search Blocking Thread
+10152  2076  2669  fg com.google.android.googlequicksearchbox:search Blocking Thread
+10152  2076  2721  fg com.google.android.googlequicksearchbox:search android.bg
+10152  2076  2756  fg com.google.android.googlequicksearchbox:search binder:2076_9
+10152  2076  2757  fg com.google.android.googlequicksearchbox:search binder:2076_A
+10152  2076  2765  fg com.google.android.googlequicksearchbox:search binder:2076_B
+10152  2076  2766  fg com.google.android.googlequicksearchbox:search binder:2076_C
+10152  2076  2767  fg com.google.android.googlequicksearchbox:search Blocking Thread
+10152  2076  2768  fg com.google.android.googlequicksearchbox:search Blocking Thread
+10152  2076  2769  fg com.google.android.googlequicksearchbox:search Blocking Thread
+10152  2076  2770  fg com.google.android.googlequicksearchbox:search Blocking Thread
+10152  2076  2771  fg com.google.android.googlequicksearchbox:search Blocking Thread
+10152  2076  2772  fg com.google.android.googlequicksearchbox:search Blocking Thread
+10152  2076  2773  fg com.google.android.googlequicksearchbox:search binder:2076_D
+10152  2076  2774  fg com.google.android.googlequicksearchbox:search Blocking Thread
+10152  2076  2776  fg com.google.android.googlequicksearchbox:search Blocking Thread
+10152  2076  2779  fg com.google.android.googlequicksearchbox:search Blocking Thread
+10152  2076  2780  fg com.google.android.googlequicksearchbox:search Blocking Thread
+10152  2076  2786  fg com.google.android.googlequicksearchbox:search Blocking Thread
+10152  2076  2933  fg com.google.android.googlequicksearchbox:search DG
+10152  2076  3040  fg com.google.android.googlequicksearchbox:search Primes-2
+10152  2076  3320  fg com.google.android.googlequicksearchbox:search binder:2076_E
+10152  2076  3442  fg com.google.android.googlequicksearchbox:search ConnectivityThr
+10152  2076  3456  fg com.google.android.googlequicksearchbox:search ConsentVerifier
+10152  2199  2199  fg com.google.android.googlequicksearchbox:googleapp chbox:googleapp
+10152  2199  2206  fg com.google.android.googlequicksearchbox:googleapp Metrics Backgro
+10152  2199  2207  fg com.google.android.googlequicksearchbox:googleapp Signal Catcher
+10152  2199  2208  fg com.google.android.googlequicksearchbox:googleapp perfetto_hprof_
+10152  2199  2209  fg com.google.android.googlequicksearchbox:googleapp Jit thread pool
+10152  2199  2210  fg com.google.android.googlequicksearchbox:googleapp HeapTaskDaemon
+10152  2199  2211  fg com.google.android.googlequicksearchbox:googleapp ReferenceQueueD
+10152  2199  2212  fg com.google.android.googlequicksearchbox:googleapp FinalizerDaemon
+10152  2199  2213  fg com.google.android.googlequicksearchbox:googleapp FinalizerWatchd
+10152  2199  2214  fg com.google.android.googlequicksearchbox:googleapp binder:2199_1
+10152  2199  2215  fg com.google.android.googlequicksearchbox:googleapp binder:2199_2
+10152  2199  2225  fg com.google.android.googlequicksearchbox:googleapp binder:2199_3
+10152  2199  2270  fg com.google.android.googlequicksearchbox:googleapp Profile Saver
+10152  2199  2280  fg com.google.android.googlequicksearchbox:googleapp SharedPreferenc
+10152  2199  2300  fg com.google.android.googlequicksearchbox:googleapp BG Thread #0
+10152  2199  2305  fg com.google.android.googlequicksearchbox:googleapp GoogleApiHandle
+10152  2199  2317  fg com.google.android.googlequicksearchbox:googleapp Primes-1
+10152  2199  2323  fg com.google.android.googlequicksearchbox:googleapp Primes-nativecr
+10152  2199  2324  fg com.google.android.googlequicksearchbox:googleapp Blocking Thread
+10152  2199  2327  fg com.google.android.googlequicksearchbox:googleapp Scheduler Threa
+10152  2199  2329  fg com.google.android.googlequicksearchbox:googleapp Blocking Thread
+10152  2199  2330  fg com.google.android.googlequicksearchbox:googleapp Blocking Thread
+10152  2199  2332  fg com.google.android.googlequicksearchbox:googleapp Blocking Thread
+10152  2199  2333  fg com.google.android.googlequicksearchbox:googleapp Blocking Thread
+10152  2199  2371  fg com.google.android.googlequicksearchbox:googleapp Lite Thread #0
+10152  2199  2375  fg com.google.android.googlequicksearchbox:googleapp BG Thread #1
+10152  2199  2376  fg com.google.android.googlequicksearchbox:googleapp ernal.Finalizer
+10152  2199  2377  fg com.google.android.googlequicksearchbox:googleapp BG Thread #2
+10152  2199  2378  fg com.google.android.googlequicksearchbox:googleapp BG Thread #3
+10152  2199  2427  fg com.google.android.googlequicksearchbox:googleapp Lite Thread #0
+10152  2199  2428  fg com.google.android.googlequicksearchbox:googleapp Lite Thread #1
+10152  2199  2463  fg com.google.android.googlequicksearchbox:googleapp Blocking Thread
+10152  2199  2482  fg com.google.android.googlequicksearchbox:googleapp yte-bg5-1
+10152  2199  2483  fg com.google.android.googlequicksearchbox:googleapp yte-bg5-2
+10152  2199  2487  fg com.google.android.googlequicksearchbox:googleapp android.bg
+10152  2199  2519  fg com.google.android.googlequicksearchbox:googleapp Blocking Thread
+10152  2199  2520  fg com.google.android.googlequicksearchbox:googleapp binder:2199_4
+10152  2199  2521  fg com.google.android.googlequicksearchbox:googleapp binder:2199_5
+10152  2199  2528  fg com.google.android.googlequicksearchbox:googleapp Blocking Thread
+10152  2199  2664  fg com.google.android.googlequicksearchbox:googleapp GmsDynamite
+10152  2199  2711  fg com.google.android.googlequicksearchbox:googleapp FileObserver
+10152  2199  2720  fg com.google.android.googlequicksearchbox:googleapp ProtoDataStore-
+10152  2199  2944  fg com.google.android.googlequicksearchbox:googleapp DG
+10152  2199  3090  fg com.google.android.googlequicksearchbox:googleapp Primes-2
+10152  2199  3350  fg com.google.android.googlequicksearchbox:googleapp CronetInit
+10152  2199  3352  fg com.google.android.googlequicksearchbox:googleapp ThreadPoolServi
+10152  2199  3353  fg com.google.android.googlequicksearchbox:googleapp ThreadPoolForeg
+10152  2199  3354  fg com.google.android.googlequicksearchbox:googleapp ThreadPoolForeg
+10152  2199  3356  fg com.google.android.googlequicksearchbox:googleapp ThreadPoolForeg
+10152  2199  3367  fg com.google.android.googlequicksearchbox:googleapp CronetNet
+10152  2199  3380  fg com.google.android.googlequicksearchbox:googleapp binder:2199_6
+10152  2199  3382  fg com.google.android.googlequicksearchbox:googleapp Blocking Thread
+10152  2199  3388  fg com.google.android.googlequicksearchbox:googleapp Blocking Thread
+10152  2199  3400  fg com.google.android.googlequicksearchbox:googleapp CronetFile
+10152  2199  3417  fg com.google.android.googlequicksearchbox:googleapp Blocking Thread
+10152  2199  3418  fg com.google.android.googlequicksearchbox:googleapp Blocking Thread
+10152  2199  3419  fg com.google.android.googlequicksearchbox:googleapp Blocking Thread
+10152  2199  3546  fg com.google.android.googlequicksearchbox:googleapp ConscryptStatsL
+10152  2199  3870  fg com.google.android.googlequicksearchbox:googleapp ConsentVerifier
+10154  2224  2224  fg com.android.vending         android.vending
+10154  2224  2226  fg com.android.vending         Signal Catcher
+10154  2224  2227  fg com.android.vending         perfetto_hprof_
+10154  2224  2228  fg com.android.vending         Jit thread pool
+10154  2224  2229  fg com.android.vending         HeapTaskDaemon
+10154  2224  2230  fg com.android.vending         ReferenceQueueD
+10154  2224  2231  fg com.android.vending         FinalizerDaemon
+10154  2224  2232  fg com.android.vending         FinalizerWatchd
+10154  2224  2233  fg com.android.vending         binder:2224_1
+10154  2224  2234  fg com.android.vending         binder:2224_2
+10154  2224  2254  fg com.android.vending         binder:2224_3
+10154  2224  2278  fg com.android.vending         Profile Saver
+10154  2224  2362  fg com.android.vending         SharedPreferenc
+10154  2224  2384  fg com.android.vending         Monitor Thread 
+10154  2224  2403  fg com.android.vending         LightweightExec
+10154  2224  2404  fg com.android.vending         LightweightExec
+10154  2224  2405  fg com.android.vending         LightweightExec
+10154  2224  2439  fg com.android.vending         BlockingExecuto
+10154  2224  2447  fg com.android.vending         BlockingExecuto
+10154  2224  2922  fg com.android.vending         Primes-1
+10154  2224  2926  fg com.android.vending         ValueStore-0 (v
+10154  2224  2937  fg com.android.vending         FileObserver
+10154  2224  2938  fg com.android.vending         ValueStore-1 (v
+10154  2224  2939  fg com.android.vending         ValueStore-2 (v
+10154  2224  2967  fg com.android.vending         ValueStore-3 (v
+10154  2224  3007  fg com.android.vending         bgExecutor #0 (
+10154  2224  3008  fg com.android.vending         Scheduler Threa
+10154  2224  3035  fg com.android.vending         ProtoDataStore-
+10154  2224  3036  fg com.android.vending         SequenceEventBu
+10154  2224  3039  fg com.android.vending         bgExecutor #1 (
+10154  2224  3051  fg com.android.vending         BlockingExecuto
+10154  2224  3077  fg com.android.vending         queued-work-loo
+10154  2224  3078  fg com.android.vending         Db-scheduler_ma
+10154  2224  3079  fg com.android.vending         binder:2224_4
+10154  2224  3091  fg com.android.vending         CronetInit
+10154  2224  3092  fg com.android.vending         ThreadPoolServi
+10154  2224  3093  fg com.android.vending         ThreadPoolForeg
+10154  2224  3094  fg com.android.vending         ThreadPoolForeg
+10154  2224  3095  fg com.android.vending         CronetNet
+10154  2224  3097  fg com.android.vending         bgExecutor #2 (
+10154  2224  3099  fg com.android.vending         Thread-2
+10154  2224  3106  fg com.android.vending         bgExecutor #3 (
+10154  2224  3107  fg com.android.vending         BlockingExecuto
+10154  2224  3108  fg com.android.vending         bodr
+10154  2224  3113  fg com.android.vending         Thread-3
+10154  2224  3114  fg com.android.vending         Thread-4
+10154  2224  3115  fg com.android.vending         Thread-5
+10154  2224  3116  fg com.android.vending         Thread-6
+10154  2224  3117  fg com.android.vending         ThreadPoolForeg
+10154  2224  3130  fg com.android.vending         CronetFile
+10154  2224  3131  fg com.android.vending         Thread-7
+10154  2224  3132  fg com.android.vending         Thread-8
+10154  2224  3133  fg com.android.vending         Thread-9
+10154  2224  3134  fg com.android.vending         Thread-10
+10154  2224  3135  fg com.android.vending         Thread-11
+10154  2224  3136  fg com.android.vending         tentative-gc-ru
+10154  2224  3137  fg com.android.vending         .db (v85304530)
+10154  2224  3138  fg com.android.vending         VerifyAppsDataS
+10154  2224  3145  fg com.android.vending         FinskyEventLog 
+10154  2224  3146  fg com.android.vending         Thread-12
+10154  2224  3147  fg com.android.vending         Thread-13
+10154  2224  3148  fg com.android.vending         Thread-14
+10154  2224  3149  fg com.android.vending         Thread-15
+10154  2224  3150  fg com.android.vending         Thread-16
+10154  2224  3151  fg com.android.vending         .db (v85304530)
+10154  2224  3152  fg com.android.vending         AppAccessRiskDi
+10154  2224  3153  fg com.android.vending         GoogleApiHandle
+10154  2224  3156  fg com.android.vending         FinskyApp
+10154  2224  3157  fg com.android.vending         .db (v85304530)
+10154  2224  3164  fg com.android.vending         arch_disk_io_0
+10154  2224  3169  fg com.android.vending         arch_disk_io_1
+10154  2224  3171  fg com.android.vending         ProcessStablePh
+10154  2224  3175  fg com.android.vending         AsyncTask #1
+10154  2224  3197  fg com.android.vending         WriteThroughIns
+10154  2224  3198  fg com.android.vending         OkHttp Connecti
+10154  2224  3200  fg com.android.vending         Db-split_instal
+10154  2224  3203  fg com.android.vending         ConscryptStatsL
+10154  2224  3204  fg com.android.vending         .db (v85304530)
+10154  2224  3205  fg com.android.vending         Okio Watchdog
+10154  2224  3207  fg com.android.vending         DG
+10154  2224  3211  fg com.android.vending         SplitInstallBac
+10154  2224  3273  fg com.android.vending         CustomFlagUpdat
+10154  2224  3285  fg com.android.vending         RefQueueWorker@
+10154  2224  3339  fg com.android.vending         AdIdClientAutoD
+10154  2224  3361  fg com.android.vending         binder:2224_5
+10154  2224  3472  fg com.android.vending         BlockingExecuto
+10154  2224  3493  fg com.android.vending         PackageInstalle
+10154  2224  3500  fg com.android.vending         InstallQueueDat
+10154  2224  3505  fg com.android.vending         SimChangeExecut
+10154  2224  3518  fg com.android.vending         Db-session_mana
+10154  2224  3526  fg com.android.vending         SessionManager 
+10154  2224  3529  fg com.android.vending         DefaultDispatch
+10154  2224  3530  fg com.android.vending         DefaultDispatch
+10154  2224  3592  fg com.android.vending         Primes-2
+10154  2224  3608  fg com.android.vending         PhoneskySchedul
+10154  2224  3623  fg com.android.vending         binder:2224_6
+10154  2224  3630  fg com.android.vending         arch_disk_io_2
+10154  2224  3631  fg com.android.vending         arch_disk_io_3
+10154  2224  3704  fg com.android.vending         ScionFrontendAp
+10154  2224  3705  fg com.android.vending         Firebase-Messag
+10154  2224  3706  fg com.android.vending         Firebase-Messag
+10154  2224  3707  fg com.android.vending         Firebase Backgr
+10154  2224  3708  fg com.android.vending         TAG
+10154  2224  3711  fg com.android.vending         Firebase Backgr
+10154  2224  3712  fg com.android.vending         Firebase Blocki
+10154  2224  3713  fg com.android.vending         Firebase Backgr
+10154  2224  3714  fg com.android.vending         MessengerIpcCli
+10154  2224  3718  fg com.android.vending         GmsDynamite
+10154  2224  3740  fg com.android.vending         Firebase Backgr
+10154  2224  3741  fg com.android.vending         firebase-iid-ex
+10154  2224  3757  fg com.android.vending         OkHttp Connecti
+10154  2224  3774  fg com.android.vending         GoogleApiHandle
+10154  2224  3785  fg com.android.vending         BlockingExecuto
+10154  2224  3800  fg com.android.vending         Measurement Wor
+10154  2224  3807  fg com.android.vending         Firebase-Messag
+10154  2224  3808  fg com.android.vending         Firebase-Messag
+10154  2224  3825  fg com.android.vending         firebase-iid-ex
+10154  2224  3864  fg com.android.vending         ProcessStablePh
+10154  2224  3876  fg com.android.vending         punchpool-28-th
+10154  2224  3919  fg com.android.vending         ConnectivityThr
+10154  2224  3955  fg com.android.vending         ernal.Finalizer
+10154  2224  3957  fg com.android.vending         grpc-timer-0
+10154  2224  3958  fg com.android.vending         grpc-default-ex
+10154  2224  3987  fg com.android.vending         grpc-default-ex
+10154  2224  3988  fg com.android.vending         grpc-okhttp-0
+10154  2224  3989  fg com.android.vending         grpc-okhttp-1
+10154  2224  3990  fg com.android.vending         grpc-default-ex
+10163  2237  2237  fg com.google.android.as.oss   .android.as.oss
+10163  2237  2240  fg com.google.android.as.oss   Signal Catcher
+10163  2237  2241  fg com.google.android.as.oss   perfetto_hprof_
+10163  2237  2242  fg com.google.android.as.oss   Jit thread pool
+10163  2237  2243  fg com.google.android.as.oss   HeapTaskDaemon
+10163  2237  2244  fg com.google.android.as.oss   ReferenceQueueD
+10163  2237  2245  fg com.google.android.as.oss   FinalizerDaemon
+10163  2237  2246  fg com.google.android.as.oss   FinalizerWatchd
+10163  2237  2247  fg com.google.android.as.oss   binder:2237_1
+10163  2237  2264  fg com.google.android.as.oss   binder:2237_2
+10163  2237  2265  fg com.google.android.as.oss   binder:2237_3
+10163  2237  2272  fg com.google.android.as.oss   Profile Saver
+10163  2237  2301  fg com.google.android.as.oss   pcs-fl-0
+10163  2237  2302  fg com.google.android.as.oss   pcs-pi-enc-0
+10163  2237  2325  fg com.google.android.as.oss   pool-4-thread-1
+10163  2237  2326  fg com.google.android.as.oss   GoogleApiHandle
+10163  2237  2357  fg com.google.android.as.oss   WM.task-1
+10163  2237  2360  fg com.google.android.as.oss   ProcessStablePh
+10163  2237  2370  fg com.google.android.as.oss   brella-pds-0
+10163  2237  2409  fg com.google.android.as.oss   WM.task-2
+10163  2237  2410  fg com.google.android.as.oss   WM.task-3
+10163  2237  2415  fg com.google.android.as.oss   grpc-timer-0
+10163  2237  2425  fg com.google.android.as.oss   grpc-default-ex
+10163  2237  2426  fg com.google.android.as.oss   grpc-default-ex
+10163  2237  2433  fg com.google.android.as.oss   binder:2237_4
+10163  2237  2434  fg com.google.android.as.oss   grpc-default-ex
+10163  2237  2435  fg com.google.android.as.oss   grpc-default-ex
+10163  2237  2436  fg com.google.android.as.oss   grpc-default-ex
+10163  2237  2437  fg com.google.android.as.oss   grpc-default-ex
+10163  2237  2438  fg com.google.android.as.oss   grpc-default-ex
+10163  2237  2440  fg com.google.android.as.oss   grpc-default-ex
+10163  2237  2441  fg com.google.android.as.oss   grpc-default-ex
+10163  2237  2442  fg com.google.android.as.oss   grpc-default-ex
+10163  2237  2443  fg com.google.android.as.oss   grpc-default-ex
+10163  2237  2444  fg com.google.android.as.oss   grpc-default-ex
+10163  2237  2445  fg com.google.android.as.oss   grpc-default-ex
+10163  2237  2446  fg com.google.android.as.oss   grpc-default-ex
+10163  2237  2454  fg com.google.android.as.oss   binder:2237_5
+10163  2237  2455  fg com.google.android.as.oss   grpc-default-ex
+10163  2237  2456  fg com.google.android.as.oss   grpc-default-ex
+10163  2237  2457  fg com.google.android.as.oss   grpc-default-ex
+10163  2237  2458  fg com.google.android.as.oss   grpc-default-ex
+10163  2237  2459  fg com.google.android.as.oss   grpc-default-ex
+10163  2237  2460  fg com.google.android.as.oss   grpc-default-ex
+10163  2237  2461  fg com.google.android.as.oss   grpc-default-ex
+10163  2237  2462  fg com.google.android.as.oss   binder:2237_6
+10163  2237  2488  fg com.google.android.as.oss   ConnectivityThr
+10163  2237  2717  fg com.google.android.as.oss   pool-8-thread-1
+10163  2237  2718  fg com.google.android.as.oss   CronetInit
+10163  2237  2749  fg com.google.android.as.oss   ThreadPoolServi
+10163  2237  2750  fg com.google.android.as.oss   ThreadPoolForeg
+10163  2237  2789  fg com.google.android.as.oss   ThreadPoolForeg
+10163  2237  2810  fg com.google.android.as.oss   CronetNet
+10163  2237  2875  fg com.google.android.as.oss   arch_disk_io_0
+10163  2237  2878  fg com.google.android.as.oss   arch_disk_io_1
+10163  2237  2879  fg com.google.android.as.oss   arch_disk_io_2
+10163  2237  2881  fg com.google.android.as.oss   ThreadPoolForeg
+10163  2237  2898  fg com.google.android.as.oss   CronetFile
+10163  2237  2940  fg com.google.android.as.oss   ConscryptStatsL
+10163  2237  3300  fg com.google.android.as.oss   pool-3-thread-1
+10163  2237  3945  fg com.google.android.as.oss   .googleapis.com
+10163  2237  3946  fg com.google.android.as.oss   nhk TaskRunner
+10163  2237  3947  fg com.google.android.as.oss   Okio Watchdog
+10163  2237  3948  fg com.google.android.as.oss   nhk TaskRunner
+10163  2237  3951  fg com.google.android.as.oss   nhk TaskRunner
+10163  2237  3952  fg com.google.android.as.oss   nhk TaskRunner
+10111  2248  2248  fg android.process.acore       d.process.acore
+10111  2248  2250  fg android.process.acore       Metrics Backgro
+10111  2248  2251  fg android.process.acore       Signal Catcher
+10111  2248  2252  fg android.process.acore       perfetto_hprof_
+10111  2248  2253  fg android.process.acore       Jit thread pool
+10111  2248  2257  fg android.process.acore       HeapTaskDaemon
+10111  2248  2258  fg android.process.acore       ReferenceQueueD
+10111  2248  2259  fg android.process.acore       FinalizerDaemon
+10111  2248  2260  fg android.process.acore       FinalizerWatchd
+10111  2248  2261  fg android.process.acore       binder:2248_1
+10111  2248  2262  fg android.process.acore       binder:2248_2
+10111  2248  2283  fg android.process.acore       Profile Saver
+10111  2248  2354  fg android.process.acore       SharedPreferenc
+10111  2248  2358  fg android.process.acore       Worker-1
+10111  2248  2372  fg android.process.acore       pool-4-thread-1
+10111  2248  2373  fg android.process.acore       PeopleChangeObs
+10111  2248  2379  fg android.process.acore       Worker-1
+10111  2248  2380  fg android.process.acore       android.bg
+10111  2248  2395  fg android.process.acore       Worker-1
+10111  2248  2402  fg android.process.acore       queued-work-loo
+10111  2248  2406  fg android.process.acore       Worker-1
+10111  2248  2491  fg android.process.acore       Worker-1
+10111  2248  2515  fg android.process.acore       binder:2248_3
+10111  2248  2516  fg android.process.acore       binder:2248_4
+10111  2248  2534  fg android.process.acore       binder:2248_5
+10111  2248  2599  fg android.process.acore       binder:2248_6
+10111  2248  2820  fg android.process.acore       binder:2248_7
+10111  2248  3214  fg android.process.acore       binder:2248_8
+10111  2248  3218  fg android.process.acore       Worker-1
+10111  2248  3342  fg android.process.acore       binder:2248_9
+ 1000  2328  2328  bg com.android.localtransport  .localtransport
+ 1000  2328  2344  bg com.android.localtransport  Signal Catcher
+ 1000  2328  2345  bg com.android.localtransport  perfetto_hprof_
+ 1000  2328  2346  bg com.android.localtransport  Jit thread pool
+ 1000  2328  2347  bg com.android.localtransport  HeapTaskDaemon
+ 1000  2328  2348  bg com.android.localtransport  ReferenceQueueD
+ 1000  2328  2349  bg com.android.localtransport  FinalizerDaemon
+ 1000  2328  2350  bg com.android.localtransport  FinalizerWatchd
+ 1000  2328  2353  bg com.android.localtransport  binder:2328_1
+ 1000  2328  2355  bg com.android.localtransport  binder:2328_2
+ 1000  2328  2368  bg com.android.localtransport  Profile Saver
+ 1000  2328  2369  bg com.android.localtransport  binder:2328_3
+10115  2494  2494  bg com.android.managedprovisioning gedprovisioning
+10115  2494  2495  bg com.android.managedprovisioning Signal Catcher
+10115  2494  2496  bg com.android.managedprovisioning perfetto_hprof_
+10115  2494  2497  bg com.android.managedprovisioning Jit thread pool
+10115  2494  2498  bg com.android.managedprovisioning HeapTaskDaemon
+10115  2494  2499  bg com.android.managedprovisioning ReferenceQueueD
+10115  2494  2500  bg com.android.managedprovisioning FinalizerDaemon
+10115  2494  2502  bg com.android.managedprovisioning FinalizerWatchd
+10115  2494  2504  bg com.android.managedprovisioning binder:2494_1
+10115  2494  2506  bg com.android.managedprovisioning binder:2494_2
+10115  2494  2535  bg com.android.managedprovisioning Profile Saver
+10115  2494  3771  bg com.android.managedprovisioning binder:2494_3
+10214  2552  2552  bg com.google.android.photopicker oid.photopicker
+10214  2552  2553  bg com.google.android.photopicker Metrics Backgro
+10214  2552  2554  bg com.google.android.photopicker Signal Catcher
+10214  2552  2555  bg com.google.android.photopicker perfetto_hprof_
+10214  2552  2557  bg com.google.android.photopicker Jit thread pool
+10214  2552  2558  bg com.google.android.photopicker HeapTaskDaemon
+10214  2552  2561  bg com.google.android.photopicker ReferenceQueueD
+10214  2552  2562  bg com.google.android.photopicker FinalizerDaemon
+10214  2552  2563  bg com.google.android.photopicker FinalizerWatchd
+10214  2552  2569  bg com.google.android.photopicker binder:2552_1
+10214  2552  2570  bg com.google.android.photopicker binder:2552_2
+10214  2552  2573  bg com.google.android.photopicker binder:2552_3
+10214  2552  2586  bg com.google.android.photopicker Profile Saver
+10151  2572  2572  bg com.google.android.apps.restore id.apps.restore
+10151  2572  2575  bg com.google.android.apps.restore Signal Catcher
+10151  2572  2576  bg com.google.android.apps.restore perfetto_hprof_
+10151  2572  2577  bg com.google.android.apps.restore Jit thread pool
+10151  2572  2578  bg com.google.android.apps.restore HeapTaskDaemon
+10151  2572  2579  bg com.google.android.apps.restore ReferenceQueueD
+10151  2572  2580  bg com.google.android.apps.restore FinalizerDaemon
+10151  2572  2581  bg com.google.android.apps.restore FinalizerWatchd
+10151  2572  2582  bg com.google.android.apps.restore binder:2572_1
+10151  2572  2612  bg com.google.android.apps.restore binder:2572_2
+10151  2572  2624  bg com.google.android.apps.restore Profile Saver
+10151  2572  2634  bg com.google.android.apps.restore Blocking Thread
+10151  2572  2637  bg com.google.android.apps.restore Scheduler Threa
+10151  2572  2638  bg com.google.android.apps.restore BG Thread #0
+10151  2572  2639  bg com.google.android.apps.restore BG Thread #1
+10151  2572  2650  bg com.google.android.apps.restore Lite Thread #0
+10151  2572  2662  bg com.google.android.apps.restore GoogleApiHandle
+10151  2572  2672  bg com.google.android.apps.restore Blocking Thread
+10151  2572  2673  bg com.google.android.apps.restore binder:2572_3
+10151  2572  2674  bg com.google.android.apps.restore BG Thread #2
+10151  2572  2675  bg com.google.android.apps.restore BG Thread #3
+10151  2572  2676  bg com.google.android.apps.restore Blocking Thread
+10151  2572  2677  bg com.google.android.apps.restore Blocking Thread
+10151  2572  2679  bg com.google.android.apps.restore Lite Thread #0
+10151  2572  2681  bg com.google.android.apps.restore Blocking Thread
+10151  2572  2692  bg com.google.android.apps.restore Blocking Thread
+10151  2572  2694  bg com.google.android.apps.restore Blocking Thread
+10151  2572  2725  bg com.google.android.apps.restore Blocking Thread
+10151  2572  2726  bg com.google.android.apps.restore Blocking Thread
+10151  2572  2727  bg com.google.android.apps.restore Blocking Thread
+10151  2572  2728  bg com.google.android.apps.restore Blocking Thread
+10151  2572  2729  bg com.google.android.apps.restore Blocking Thread
+10151  2572  2730  bg com.google.android.apps.restore Blocking Thread
+10151  2572  2731  bg com.google.android.apps.restore Blocking Thread
+10151  2572  2734  bg com.google.android.apps.restore Blocking Thread
+10151  2572  2735  bg com.google.android.apps.restore Blocking Thread
+10151  2572  2736  bg com.google.android.apps.restore Blocking Thread
+10151  2572  3012  bg com.google.android.apps.restore Lite Thread #1
+10151  2572  3286  bg com.google.android.apps.restore SharedPreferenc
+10151  2572  3837  bg com.google.android.apps.restore binder:2572_4
+10151  2572  3953  bg com.google.android.apps.restore binder:2572_5
+10165  2651  2651  bg com.google.android.partnersetup id.partnersetup
+10165  2651  2652  bg com.google.android.partnersetup Signal Catcher
+10165  2651  2654  bg com.google.android.partnersetup perfetto_hprof_
+10165  2651  2655  bg com.google.android.partnersetup Jit thread pool
+10165  2651  2656  bg com.google.android.partnersetup HeapTaskDaemon
+10165  2651  2657  bg com.google.android.partnersetup ReferenceQueueD
+10165  2651  2658  bg com.google.android.partnersetup FinalizerDaemon
+10165  2651  2659  bg com.google.android.partnersetup FinalizerWatchd
+10165  2651  2660  bg com.google.android.partnersetup binder:2651_1
+10165  2651  2661  bg com.google.android.partnersetup binder:2651_2
+10165  2651  2666  bg com.google.android.partnersetup Profile Saver
+10165  2651  2668  bg com.google.android.partnersetup SharedPreferenc
+10165  2651  2670  bg com.google.android.partnersetup Primes-1
+10165  2651  2678  bg com.google.android.partnersetup binder:2651_3
+10165  2651  2709  bg com.google.android.partnersetup GoogleApiHandle
+10165  2651  2805  bg com.google.android.partnersetup binder:2651_4
+10165  2651  2807  bg com.google.android.partnersetup Blocking Thread
+10165  2651  3306  bg com.google.android.partnersetup Primes-2
+10165  2651  3308  bg com.google.android.partnersetup Blocking Thread
+10165  2651  3309  bg com.google.android.partnersetup Blocking Thread
+10165  2651  3310  bg com.google.android.partnersetup Scheduler Threa
+10165  2651  3468  bg com.google.android.partnersetup binder:2651_5
+10186  2680  2680  bg com.google.android.tts      gle.android.tts
+10186  2680  2682  bg com.google.android.tts      Signal Catcher
+10186  2680  2683  bg com.google.android.tts      perfetto_hprof_
+10186  2680  2684  bg com.google.android.tts      ADB-JDWP Connec
+10186  2680  2685  bg com.google.android.tts      Jit thread pool
+10186  2680  2686  bg com.google.android.tts      HeapTaskDaemon
+10186  2680  2687  bg com.google.android.tts      ReferenceQueueD
+10186  2680  2688  bg com.google.android.tts      FinalizerDaemon
+10186  2680  2689  bg com.google.android.tts      FinalizerWatchd
+10186  2680  2690  bg com.google.android.tts      binder:2680_1
+10186  2680  2691  bg com.google.android.tts      binder:2680_2
+10186  2680  2693  bg com.google.android.tts      binder:2680_3
+10186  2680  2696  bg com.google.android.tts      Profile Saver
+10186  2680  2742  bg com.google.android.tts      Blocking Thread
+10186  2680  2812  bg com.google.android.tts      SharedPreferenc
+10186  2680  2813  bg com.google.android.tts      GoogleApiHandle
+10186  2680  2869  bg com.google.android.tts      Scheduler Threa
+10186  2680  2877  bg com.google.android.tts      Blocking Thread
+10186  2680  2880  bg com.google.android.tts      BG Thread #0
+10186  2680  2883  bg com.google.android.tts      Blocking Thread
+10186  2680  2884  bg com.google.android.tts      BG Thread #1
+10186  2680  2885  bg com.google.android.tts      BG Thread #2
+10186  2680  2886  bg com.google.android.tts      BG Thread #3
+10186  2680  2887  bg com.google.android.tts      Lite Thread #0
+10186  2680  2900  bg com.google.android.tts      Blocking Thread
+10186  2680  2901  bg com.google.android.tts      Blocking Thread
+10186  2680  2902  bg com.google.android.tts      Blocking Thread
+10186  2680  2910  bg com.google.android.tts      grpc-timer-0
+10186  2680  2923  bg com.google.android.tts      voice-downloade
+10186  2680  2932  bg com.google.android.tts      superpacks-cont
+10186  2680  2948  bg com.google.android.tts      Blocking Thread
+10186  2680  2949  bg com.google.android.tts      Lite Thread #0
+10186  2680  3047  bg com.google.android.tts      binder:2680_4
+10186  2680  3052  bg com.google.android.tts      grpc-default-ex
+10186  2680  3053  bg com.google.android.tts      grpc-default-ex
+10186  2680  3058  bg com.google.android.tts      GmsDynamite
+10186  2680  3076  bg com.google.android.tts      Lite Thread #1
+10186  2680  3100  bg com.google.android.tts      binder:2680_5
+10186  2680  3202  bg com.google.android.tts      superpacks-task
+10186  2680  3206  bg com.google.android.tts      binder:2680_6
+10186  2680  3253  bg com.google.android.tts      ConsentVerifier
+10186  2680  3321  bg com.google.android.tts      binder:2680_7
+10186  2680  3368  bg com.google.android.tts      ExoPlayer:Backg
+10186  2680  3369  bg com.google.android.tts      ExoPlayer:Playb
+10186  2680  3370  bg com.google.android.tts      ExoPlayer:Playb
+10186  2680  3547  bg com.google.android.tts      Blocking Thread
+10186  2680  3548  bg com.google.android.tts      Blocking Thread
+10186  2680  3549  bg com.google.android.tts      Blocking Thread
+10116  2695  2695  bg com.android.externalstorage externalstorage
+10116  2695  2697  bg com.android.externalstorage Signal Catcher
+10116  2695  2698  bg com.android.externalstorage perfetto_hprof_
+10116  2695  2699  bg com.android.externalstorage Jit thread pool
+10116  2695  2700  bg com.android.externalstorage HeapTaskDaemon
+10116  2695  2701  bg com.android.externalstorage ReferenceQueueD
+10116  2695  2702  bg com.android.externalstorage FinalizerDaemon
+10116  2695  2703  bg com.android.externalstorage FinalizerWatchd
+10116  2695  2704  bg com.android.externalstorage binder:2695_1
+10116  2695  2705  bg com.android.externalstorage binder:2695_2
+10116  2695  2706  bg com.android.externalstorage Profile Saver
+10116  2695  2716  bg com.android.externalstorage binder:2695_3
+10110  2732  2732  fg android.process.media       d.process.media
+10110  2732  2737  fg android.process.media       Signal Catcher
+10110  2732  2738  fg android.process.media       perfetto_hprof_
+10110  2732  2739  fg android.process.media       Jit thread pool
+10110  2732  2740  fg android.process.media       HeapTaskDaemon
+10110  2732  2741  fg android.process.media       ReferenceQueueD
+10110  2732  2743  fg android.process.media       FinalizerDaemon
+10110  2732  2744  fg android.process.media       FinalizerWatchd
+10110  2732  2745  fg android.process.media       binder:2732_1
+10110  2732  2746  fg android.process.media       binder:2732_2
+10110  2732  2763  fg android.process.media       binder:2732_3
+10110  2732  2764  fg android.process.media       Profile Saver
+10110  2732  2966  fg android.process.media       android.bg
+10110  2732  3013  fg android.process.media       sAsyncHandlerTh
+10110  2732  3274  fg android.process.media       binder:2732_4
+10110  2732  3386  fg android.process.media       OkHttp Connecti
+10110  2732  3392  fg android.process.media       ConscryptStatsL
+10110  2732  3393  fg android.process.media       Okio Watchdog
+10110  2732  3543  fg android.process.media       binder:2732_5
+10110  2732  3544  fg android.process.media       binder:2732_6
+10110  2732  3581  fg android.process.media       OkHttp Connecti
+10110  2732  3651  fg android.process.media       binder:2732_7
+10110  2732  3749  fg android.process.media       OkHttp Connecti
+10110  2732  3827  fg android.process.media       Thread-5
+10110  2732  3923  fg android.process.media       OkHttp Connecti
+10110  2732  3960  fg android.process.media       Thread-6
+    0  2823  2823  fg [kworker/1:4]               kworker/1:4
+10192  2826  2826  bg com.google.android.apps.wallpaper .apps.wallpaper
+10192  2826  2843  bg com.google.android.apps.wallpaper Signal Catcher
+10192  2826  2844  bg com.google.android.apps.wallpaper perfetto_hprof_
+10192  2826  2845  bg com.google.android.apps.wallpaper Jit thread pool
+10192  2826  2846  bg com.google.android.apps.wallpaper HeapTaskDaemon
+10192  2826  2847  bg com.google.android.apps.wallpaper ReferenceQueueD
+10192  2826  2848  bg com.google.android.apps.wallpaper FinalizerDaemon
+10192  2826  2849  bg com.google.android.apps.wallpaper FinalizerWatchd
+10192  2826  2850  bg com.google.android.apps.wallpaper binder:2826_1
+10192  2826  2851  bg com.google.android.apps.wallpaper binder:2826_2
+10192  2826  2852  bg com.google.android.apps.wallpaper binder:2826_3
+10192  2826  2870  bg com.google.android.apps.wallpaper Profile Saver
+10192  2826  2904  bg com.google.android.apps.wallpaper Thread-2
+10192  2826  2906  bg com.google.android.apps.wallpaper Thread-3
+10192  2826  2907  bg com.google.android.apps.wallpaper Thread-4
+10192  2826  2908  bg com.google.android.apps.wallpaper Thread-5
+10192  2826  2909  bg com.google.android.apps.wallpaper Thread-6
+10192  2826  2915  bg com.google.android.apps.wallpaper DefaultDispatch
+10192  2826  2916  bg com.google.android.apps.wallpaper DefaultDispatch
+10192  2826  2917  bg com.google.android.apps.wallpaper DefaultDispatch
+10192  2826  2918  bg com.google.android.apps.wallpaper DefaultDispatch
+10192  2826  2919  bg com.google.android.apps.wallpaper DefaultDispatch
+10192  2826  2920  bg com.google.android.apps.wallpaper DefaultDispatch
+10192  2826  2927  bg com.google.android.apps.wallpaper binder:2826_4
+10192  2826  2928  bg com.google.android.apps.wallpaper BroadcastRunnin
+10192  2826  2945  bg com.google.android.apps.wallpaper queued-work-loo
+10192  2826  2959  bg com.google.android.apps.wallpaper DefaultDispatch
+10192  2826  2960  bg com.google.android.apps.wallpaper DefaultDispatch
+10192  2826  2961  bg com.google.android.apps.wallpaper DefaultDispatch
+10192  2826  2962  bg com.google.android.apps.wallpaper DefaultDispatch
+10192  2826  2964  bg com.google.android.apps.wallpaper pool-10-thread-
+10192  2826  2982  bg com.google.android.apps.wallpaper grpc-timer-0
+10192  2826  3037  bg com.google.android.apps.wallpaper OkHttp Connecti
+10192  2826  3069  bg com.google.android.apps.wallpaper ConscryptStatsL
+10192  2826  3084  bg com.google.android.apps.wallpaper Okio Watchdog
+10192  2826  3086  bg com.google.android.apps.wallpaper DefaultDispatch
+10192  2826  3087  bg com.google.android.apps.wallpaper DefaultDispatch
+10192  2826  3088  bg com.google.android.apps.wallpaper DefaultDispatch
+10192  2826  3089  bg com.google.android.apps.wallpaper DefaultDispatch
+10192  2826  3177  bg com.google.android.apps.wallpaper binder:2826_5
+10192  2826  3235  bg com.google.android.apps.wallpaper grpc-default-ex
+10192  2826  3236  bg com.google.android.apps.wallpaper grpc-default-ex
+10192  2826  3343  bg com.google.android.apps.wallpaper binder:2826_6
+10192  2826  3408  bg com.google.android.apps.wallpaper AsyncTask #2
+10192  2826  3560  bg com.google.android.apps.wallpaper pool-3-thread-1
+10218  2946  2946  fg com.google.android.gms.unstable id.gms.unstable
+10218  2946  2950  fg com.google.android.gms.unstable Signal Catcher
+10218  2946  2951  fg com.google.android.gms.unstable perfetto_hprof_
+10218  2946  2952  fg com.google.android.gms.unstable Jit thread pool
+10218  2946  2953  fg com.google.android.gms.unstable HeapTaskDaemon
+10218  2946  2954  fg com.google.android.gms.unstable ReferenceQueueD
+10218  2946  2955  fg com.google.android.gms.unstable FinalizerDaemon
+10218  2946  2956  fg com.google.android.gms.unstable FinalizerWatchd
+10218  2946  2957  fg com.google.android.gms.unstable binder:2946_1
+10218  2946  2958  fg com.google.android.gms.unstable binder:2946_2
+10218  2946  2995  fg com.google.android.gms.unstable Profile Saver
+10218  2946  3050  fg com.google.android.gms.unstable ProcessStablePh
+10218  2946  3054  fg com.google.android.gms.unstable SharedPreferenc
+10218  2946  3102  fg com.google.android.gms.unstable lowpool[0]
+10218  2946  3103  fg com.google.android.gms.unstable android.bg
+10218  2946  3112  fg com.google.android.gms.unstable GoogleApiHandle
+10218  2946  3125  fg com.google.android.gms.unstable FileObserver
+10218  2946  3139  fg com.google.android.gms.unstable actvpool[0]
+10218  2946  3140  fg com.google.android.gms.unstable actvpool[1]
+10218  2946  3141  fg com.google.android.gms.unstable actvpool[2]
+10218  2946  3142  fg com.google.android.gms.unstable GlobalDispatchi
+10218  2946  3143  fg com.google.android.gms.unstable highpool[0]
+10218  2946  3144  fg com.google.android.gms.unstable GlobalScheduler
+10218  2946  3161  fg com.google.android.gms.unstable binder:2946_3
+10218  2946  3162  fg com.google.android.gms.unstable binder:2946_4
+10218  2946  3186  fg com.google.android.gms.unstable lowpool[1]
+10218  2946  3187  fg com.google.android.gms.unstable IntentService[D
+10218  2946  3279  fg com.google.android.gms.unstable CronetInit
+10218  2946  3287  fg com.google.android.gms.unstable ThreadPoolServi
+10218  2946  3288  fg com.google.android.gms.unstable ThreadPoolForeg
+10218  2946  3289  fg com.google.android.gms.unstable ThreadPoolForeg
+10218  2946  3291  fg com.google.android.gms.unstable CronetNet
+10218  2946  3294  fg com.google.android.gms.unstable binder:2946_5
+10218  2946  3295  fg com.google.android.gms.unstable highpool[1]
+10218  2946  3296  fg com.google.android.gms.unstable highpool[2]
+10218  2946  3301  fg com.google.android.gms.unstable highpool[3]
+10218  2946  3302  fg com.google.android.gms.unstable lowpool[2]
+10218  2946  3305  fg com.google.android.gms.unstable ThreadPoolForeg
+10218  2946  3314  fg com.google.android.gms.unstable CronetFile
+10218  2946  3351  fg com.google.android.gms.unstable ConscryptStatsL
+10218  2946  3391  fg com.google.android.gms.unstable binder:2946_6
+10218  2946  3396  fg com.google.android.gms.unstable lowpool[3]
+10218  2946  3451  fg com.google.android.gms.unstable Verification th
+10218  2946  3521  fg com.google.android.gms.unstable binder:2946_7
+10218  2946  3595  fg com.google.android.gms.unstable binder:2946_8
+10218  2946  3679  fg com.google.android.gms.unstable binder:2946_9
+10218  2946  3685  fg com.google.android.gms.unstable binder:2946_A
+10204  2979  2979  bg com.android.carrierconfig   d.carrierconfig
+10204  2979  2980  bg com.android.carrierconfig   Signal Catcher
+10204  2979  2981  bg com.android.carrierconfig   perfetto_hprof_
+10204  2979  2983  bg com.android.carrierconfig   Jit thread pool
+10204  2979  2984  bg com.android.carrierconfig   HeapTaskDaemon
+10204  2979  2985  bg com.android.carrierconfig   ReferenceQueueD
+10204  2979  2986  bg com.android.carrierconfig   FinalizerDaemon
+10204  2979  2987  bg com.android.carrierconfig   FinalizerWatchd
+10204  2979  3026  bg com.android.carrierconfig   binder:2979_1
+10204  2979  3027  bg com.android.carrierconfig   binder:2979_2
+10204  2979  3042  bg com.android.carrierconfig   binder:2979_3
+10204  2979  3045  bg com.android.carrierconfig   binder:2979_4
+10204  2979  3101  bg com.android.carrierconfig   Profile Saver
+10219  2993  2993  bg com.google.android.rkpdapp  android.rkpdapp
+10219  2993  2996  bg com.google.android.rkpdapp  Signal Catcher
+10219  2993  2997  bg com.google.android.rkpdapp  perfetto_hprof_
+10219  2993  2998  bg com.google.android.rkpdapp  Jit thread pool
+10219  2993  2999  bg com.google.android.rkpdapp  HeapTaskDaemon
+10219  2993  3000  bg com.google.android.rkpdapp  ReferenceQueueD
+10219  2993  3001  bg com.google.android.rkpdapp  FinalizerDaemon
+10219  2993  3002  bg com.google.android.rkpdapp  FinalizerWatchd
+10219  2993  3003  bg com.google.android.rkpdapp  binder:2993_1
+10219  2993  3004  bg com.google.android.rkpdapp  binder:2993_2
+10219  2993  3006  bg com.google.android.rkpdapp  binder:2993_3
+10219  2993  3009  bg com.google.android.rkpdapp  Profile Saver
+10219  2993  3031  bg com.google.android.rkpdapp  DefaultDispatch
+10219  2993  3032  bg com.google.android.rkpdapp  DefaultDispatch
+10219  2993  3055  bg com.google.android.rkpdapp  SharedPreferenc
+10219  2993  3065  bg com.google.android.rkpdapp  queued-work-loo
+10219  2993  3071  bg com.google.android.rkpdapp  DefaultDispatch
+10219  2993  3073  bg com.google.android.rkpdapp  OkHttp Connecti
+10219  2993  3074  bg com.google.android.rkpdapp  ConscryptStatsL
+10219  2993  3075  bg com.google.android.rkpdapp  Okio Watchdog
+10219  2993  3159  bg com.google.android.rkpdapp  binder:2993_4
+10219  2993  3767  bg com.google.android.rkpdapp  pool-4-thread-1
+10219  2993  3768  bg com.google.android.rkpdapp  pool-4-thread-1
+10176  3010  3010  bg com.google.android.apps.photos oid.apps.photos
+10176  3010  3014  bg com.google.android.apps.photos Signal Catcher
+10176  3010  3015  bg com.google.android.apps.photos perfetto_hprof_
+10176  3010  3016  bg com.google.android.apps.photos Jit thread pool
+10176  3010  3017  bg com.google.android.apps.photos HeapTaskDaemon
+10176  3010  3018  bg com.google.android.apps.photos ReferenceQueueD
+10176  3010  3019  bg com.google.android.apps.photos FinalizerDaemon
+10176  3010  3020  bg com.google.android.apps.photos FinalizerWatchd
+10176  3010  3021  bg com.google.android.apps.photos binder:3010_1
+10176  3010  3022  bg com.google.android.apps.photos binder:3010_2
+10176  3010  3038  bg com.google.android.apps.photos Profile Saver
+10176  3010  3180  bg com.google.android.apps.photos SharedPreferenc
+10176  3010  3181  bg com.google.android.apps.photos PFDCallbacks
+10176  3010  3188  bg com.google.android.apps.photos Primes-1
+10176  3010  3196  bg com.google.android.apps.photos ProcessStablePh
+10176  3010  3208  bg com.google.android.apps.photos Primes-nativecr
+10176  3010  3209  bg com.google.android.apps.photos GoogleApiHandle
+10176  3010  3210  bg com.google.android.apps.photos ptz-scheduled
+10176  3010  3212  bg com.google.android.apps.photos ptz-ui-1
+10176  3010  3216  bg com.google.android.apps.photos binder:3010_3
+10176  3010  3217  bg com.google.android.apps.photos binder:3010_4
+10176  3010  3219  bg com.google.android.apps.photos WM.task-1
+10176  3010  3230  bg com.google.android.apps.photos ptz-ui-2
+10176  3010  3231  bg com.google.android.apps.photos glide-active-re
+10176  3010  3232  bg com.google.android.apps.photos ConnectivityThr
+10176  3010  3234  bg com.google.android.apps.photos grpc-timer-0
+10176  3010  3237  bg com.google.android.apps.photos grpc-default-ex
+10176  3010  3248  bg com.google.android.apps.photos WM.task-2
+10176  3010  3249  bg com.google.android.apps.photos WM.task-3
+10176  3010  3315  bg com.google.android.apps.photos ptz-ui-3
+10176  3010  3378  bg com.google.android.apps.photos ptz-ui-4
+10176  3010  3381  bg com.google.android.apps.photos queued-work-loo
+10176  3010  3405  bg com.google.android.apps.photos ptz-fgd-1
+10176  3010  3459  bg com.google.android.apps.photos GmsDynamite
+10176  3010  3553  bg com.google.android.apps.photos DefaultDispatch
+10176  3010  3554  bg com.google.android.apps.photos DefaultDispatch
+10176  3010  3559  bg com.google.android.apps.photos ptz-logging-1
+10176  3010  3574  bg com.google.android.apps.photos ptz-bgd-1
+10176  3010  3833  bg com.google.android.apps.photos DefaultExecutor
+10123  3213  3213  bg com.android.providers.calendar viders.calendar
+10123  3213  3221  bg com.android.providers.calendar Signal Catcher
+10123  3213  3222  bg com.android.providers.calendar perfetto_hprof_
+10123  3213  3223  bg com.android.providers.calendar Jit thread pool
+10123  3213  3224  bg com.android.providers.calendar HeapTaskDaemon
+10123  3213  3225  bg com.android.providers.calendar ReferenceQueueD
+10123  3213  3226  bg com.android.providers.calendar FinalizerDaemon
+10123  3213  3227  bg com.android.providers.calendar FinalizerWatchd
+10123  3213  3228  bg com.android.providers.calendar binder:3213_1
+10123  3213  3229  bg com.android.providers.calendar binder:3213_2
+10123  3213  3233  bg com.android.providers.calendar binder:3213_3
+10123  3213  3239  bg com.android.providers.calendar Profile Saver
+10123  3213  3269  bg com.android.providers.calendar SharedPreferenc
+10123  3213  3341  bg com.android.providers.calendar binder:3213_4
+10207  3250  3250  fg com.google.android.adservices.api .adservices.api
+10207  3250  3256  fg com.google.android.adservices.api Signal Catcher
+10207  3250  3257  fg com.google.android.adservices.api perfetto_hprof_
+10207  3250  3258  fg com.google.android.adservices.api Jit thread pool
+10207  3250  3264  fg com.google.android.adservices.api HeapTaskDaemon
+10207  3250  3265  fg com.google.android.adservices.api ReferenceQueueD
+10207  3250  3277  fg com.google.android.adservices.api FinalizerDaemon
+10207  3250  3278  fg com.google.android.adservices.api FinalizerWatchd
+10207  3250  3280  fg com.google.android.adservices.api binder:3250_1
+10207  3250  3281  fg com.google.android.adservices.api binder:3250_2
+10207  3250  3297  fg com.google.android.adservices.api binder:3250_3
+10207  3250  3299  fg com.google.android.adservices.api binder:3250_4
+10207  3250  3312  fg com.google.android.adservices.api Profile Saver
+10207  3250  3325  fg com.google.android.adservices.api binder:3250_5
+10207  3250  3347  fg com.google.android.adservices.api SharedPreferenc
+10207  3250  3372  fg com.google.android.adservices.api background-0
+10207  3250  3373  fg com.google.android.adservices.api background-1
+10154  3251  3251  fg com.android.vending:background ding:background
+10154  3251  3254  fg com.android.vending:background Signal Catcher
+10154  3251  3255  fg com.android.vending:background perfetto_hprof_
+10154  3251  3259  fg com.android.vending:background Jit thread pool
+10154  3251  3260  fg com.android.vending:background HeapTaskDaemon
+10154  3251  3261  fg com.android.vending:background ReferenceQueueD
+10154  3251  3262  fg com.android.vending:background FinalizerDaemon
+10154  3251  3263  fg com.android.vending:background FinalizerWatchd
+10154  3251  3267  fg com.android.vending:background binder:3251_1
+10154  3251  3268  fg com.android.vending:background binder:3251_2
+10154  3251  3276  fg com.android.vending:background binder:3251_3
+10154  3251  3293  fg com.android.vending:background Profile Saver
+10154  3251  3304  fg com.android.vending:background SharedPreferenc
+10154  3251  3348  fg com.android.vending:background Monitor Thread 
+10154  3251  3349  fg com.android.vending:background ValueStore-0 (v
+10154  3251  3363  fg com.android.vending:background FileObserver
+10154  3251  3364  fg com.android.vending:background ValueStore-1 (v
+10154  3251  3365  fg com.android.vending:background ValueStore-2 (v
+10154  3251  3366  fg com.android.vending:background ValueStore-3 (v
+10154  3251  3395  fg com.android.vending:background Primes-1
+10154  3251  3406  fg com.android.vending:background bgExecutor #0 (
+10154  3251  3410  fg com.android.vending:background bgExecutor #1 (
+10154  3251  3411  fg com.android.vending:background LightweightExec
+10154  3251  3412  fg com.android.vending:background bgExecutor #2 (
+10154  3251  3413  fg com.android.vending:background binder:3251_4
+10154  3251  3421  fg com.android.vending:background installer-v2-ex
+10154  3251  3433  fg com.android.vending:background Scheduler Threa
+10154  3251  3434  fg com.android.vending:background bgExecutor #3 (
+10154  3251  3436  fg com.android.vending:background BlockingExecuto
+10154  3251  3437  fg com.android.vending:background Prototype
+10154  3251  3444  fg com.android.vending:background .db (v85304530)
+10154  3251  3446  fg com.android.vending:background LightweightExec
+10154  3251  3447  fg com.android.vending:background LightweightExec
+10154  3251  3489  fg com.android.vending:background PackageInstalle
+10154  3251  3491  fg com.android.vending:background InstallQueueUsi
+10154  3251  3492  fg com.android.vending:background ConnectivityThr
+10154  3251  3502  fg com.android.vending:background InstallQueueDat
+10154  3251  3503  fg com.android.vending:background .db (v85304530)
+10154  3251  3527  fg com.android.vending:background Db-scheduler_ba
+10154  3251  3532  fg com.android.vending:background CronetInit
+10154  3251  3533  fg com.android.vending:background ThreadPoolServi
+10154  3251  3534  fg com.android.vending:background ThreadPoolForeg
+10154  3251  3536  fg com.android.vending:background CronetNet
+10154  3251  3537  fg com.android.vending:background Thread-2
+10154  3251  3538  fg com.android.vending:background Thread-3
+10154  3251  3539  fg com.android.vending:background Thread-4
+10154  3251  3540  fg com.android.vending:background Thread-5
+10154  3251  3541  fg com.android.vending:background Thread-6
+10154  3251  3542  fg com.android.vending:background tentative-gc-ru
+10154  3251  3545  fg com.android.vending:background ThreadPoolForeg
+10154  3251  3550  fg com.android.vending:background ThreadPoolForeg
+10154  3251  3556  fg com.android.vending:background CronetFile
+10218  3424  3424  bg com.google.android.gms.ui   .android.gms.ui
+10218  3424  3426  bg com.google.android.gms.ui   Signal Catcher
+10218  3424  3427  bg com.google.android.gms.ui   perfetto_hprof_
+10218  3424  3428  bg com.google.android.gms.ui   Jit thread pool
+10218  3424  3429  bg com.google.android.gms.ui   HeapTaskDaemon
+10218  3424  3430  bg com.google.android.gms.ui   ReferenceQueueD
+10218  3424  3438  bg com.google.android.gms.ui   FinalizerDaemon
+10218  3424  3439  bg com.google.android.gms.ui   FinalizerWatchd
+10218  3424  3452  bg com.google.android.gms.ui   binder:3424_1
+10218  3424  3453  bg com.google.android.gms.ui   binder:3424_2
+10218  3424  3455  bg com.google.android.gms.ui   binder:3424_3
+10218  3424  3470  bg com.google.android.gms.ui   Profile Saver
+10218  3424  3474  bg com.google.android.gms.ui   ProcessStablePh
+10218  3424  3475  bg com.google.android.gms.ui   SharedPreferenc
+10218  3424  3476  bg com.google.android.gms.ui   lowpool[0]
+10218  3424  3477  bg com.google.android.gms.ui   android.bg
+10218  3424  3481  bg com.google.android.gms.ui   FileObserver
+10218  3424  3482  bg com.google.android.gms.ui   GoogleApiHandle
+10218  3424  3494  bg com.google.android.gms.ui   actvpool[0]
+10218  3424  3495  bg com.google.android.gms.ui   actvpool[1]
+10218  3424  3496  bg com.google.android.gms.ui   actvpool[2]
+10218  3424  3497  bg com.google.android.gms.ui   highpool[0]
+10218  3424  3498  bg com.google.android.gms.ui   GlobalScheduler
+10218  3424  3501  bg com.google.android.gms.ui   GlobalDispatchi
+10218  3424  3508  bg com.google.android.gms.ui   RenderThread
+10218  3424  3519  bg com.google.android.gms.ui   TracingMuxer
+10218  3424  3528  bg com.google.android.gms.ui   lowpool[1]
+10161  3448  3448  bg com.android.imsserviceentitlement viceentitlement
+10161  3448  3457  bg com.android.imsserviceentitlement Signal Catcher
+10161  3448  3458  bg com.android.imsserviceentitlement perfetto_hprof_
+10161  3448  3460  bg com.android.imsserviceentitlement Jit thread pool
+10161  3448  3461  bg com.android.imsserviceentitlement HeapTaskDaemon
+10161  3448  3462  bg com.android.imsserviceentitlement ReferenceQueueD
+10161  3448  3463  bg com.android.imsserviceentitlement FinalizerDaemon
+10161  3448  3464  bg com.android.imsserviceentitlement FinalizerWatchd
+10161  3448  3466  bg com.android.imsserviceentitlement binder:3448_1
+10161  3448  3467  bg com.android.imsserviceentitlement binder:3448_2
+10161  3448  3471  bg com.android.imsserviceentitlement binder:3448_3
+10161  3448  3484  bg com.android.imsserviceentitlement Profile Saver
+10161  3448  3790  bg com.android.imsserviceentitlement binder:3448_4
+10161  3448  3794  bg com.android.imsserviceentitlement AsyncTask #1
+10119  3507  3507  bg com.google.android.documentsui oid.documentsui
+10119  3507  3509  bg com.google.android.documentsui Signal Catcher
+10119  3507  3510  bg com.google.android.documentsui perfetto_hprof_
+10119  3507  3511  bg com.google.android.documentsui Jit thread pool
+10119  3507  3512  bg com.google.android.documentsui HeapTaskDaemon
+10119  3507  3513  bg com.google.android.documentsui ReferenceQueueD
+10119  3507  3514  bg com.google.android.documentsui FinalizerDaemon
+10119  3507  3515  bg com.google.android.documentsui FinalizerWatchd
+10119  3507  3516  bg com.google.android.documentsui binder:3507_1
+10119  3507  3517  bg com.google.android.documentsui binder:3507_2
+10119  3507  3535  bg com.google.android.documentsui Profile Saver
+10119  3507  3558  bg com.google.android.documentsui AsyncTask #1
+10119  3507  3563  bg com.google.android.documentsui pool-3-thread-1
+10119  3507  3564  bg com.google.android.documentsui pool-3-thread-2
+10119  3507  3565  bg com.google.android.documentsui pool-3-thread-3
+10119  3507  3566  bg com.google.android.documentsui pool-3-thread-4
+10119  3507  3567  bg com.google.android.documentsui pool-3-thread-5
+10119  3507  3568  bg com.google.android.documentsui pool-3-thread-6
+10119  3507  3569  bg com.google.android.documentsui SharedPreferenc
+10150  3577  3577  fg com.google.android.dialer   .android.dialer
+10150  3577  3582  fg com.google.android.dialer   Signal Catcher
+10150  3577  3583  fg com.google.android.dialer   perfetto_hprof_
+10150  3577  3584  fg com.google.android.dialer   ADB-JDWP Connec
+10150  3577  3585  fg com.google.android.dialer   Jit thread pool
+10150  3577  3586  fg com.google.android.dialer   HeapTaskDaemon
+10150  3577  3587  fg com.google.android.dialer   ReferenceQueueD
+10150  3577  3588  fg com.google.android.dialer   FinalizerDaemon
+10150  3577  3589  fg com.google.android.dialer   FinalizerWatchd
+10150  3577  3590  fg com.google.android.dialer   binder:3577_1
+10150  3577  3591  fg com.google.android.dialer   binder:3577_2
+10150  3577  3593  fg com.google.android.dialer   binder:3577_3
+10150  3577  3601  fg com.google.android.dialer   Profile Saver
+10150  3577  3611  fg com.google.android.dialer   android.bg
+10150  3577  3625  fg com.google.android.dialer   Blocking Thread
+10150  3577  3626  fg com.google.android.dialer   GoogleApiHandle
+10150  3577  3628  fg com.google.android.dialer   Scheduler Threa
+10150  3577  3632  fg com.google.android.dialer   Blocking Thread
+10150  3577  3633  fg com.google.android.dialer   Blocking Thread
+10150  3577  3647  fg com.google.android.dialer   BG Thread #0
+10150  3577  3648  fg com.google.android.dialer   BG Thread #1
+10150  3577  3649  fg com.google.android.dialer   Lite Thread #0
+10150  3577  3653  fg com.google.android.dialer   BG Thread #2
+10150  3577  3654  fg com.google.android.dialer   BG Thread #3
+10150  3577  3655  fg com.google.android.dialer   Blocking Thread
+10150  3577  3656  fg com.google.android.dialer   Lite Thread #1
+10150  3577  3657  fg com.google.android.dialer   Blocking Thread
+10150  3577  3658  fg com.google.android.dialer   SharedPreferenc
+10150  3577  3660  fg com.google.android.dialer   Blocking Thread
+10150  3577  3661  fg com.google.android.dialer   Lite Thread #0
+10150  3577  3662  fg com.google.android.dialer   Blocking Thread
+10150  3577  3663  fg com.google.android.dialer   AsyncQueryWorke
+10150  3577  3664  fg com.google.android.dialer   Blocking Thread
+10150  3577  3665  fg com.google.android.dialer   Blocking Thread
+10150  3577  3666  fg com.google.android.dialer   Blocking Thread
+10150  3577  3667  fg com.google.android.dialer   DG
+10150  3577  3743  fg com.google.android.dialer   Blocking Thread
+10150  3577  3744  fg com.google.android.dialer   Blocking Thread
+10150  3577  3784  fg com.google.android.dialer   ernal.Finalizer
+10150  3577  3799  fg com.google.android.dialer   queued-work-loo
+10133  3683  3683  bg com.android.carrierdefaultapp rrierdefaultapp
+10133  3683  3721  bg com.android.carrierdefaultapp Signal Catcher
+10133  3683  3722  bg com.android.carrierdefaultapp perfetto_hprof_
+10133  3683  3725  bg com.android.carrierdefaultapp Jit thread pool
+10133  3683  3733  bg com.android.carrierdefaultapp HeapTaskDaemon
+10133  3683  3734  bg com.android.carrierdefaultapp ReferenceQueueD
+10133  3683  3735  bg com.android.carrierdefaultapp FinalizerDaemon
+10133  3683  3736  bg com.android.carrierdefaultapp FinalizerWatchd
+10133  3683  3738  bg com.android.carrierdefaultapp binder:3683_1
+10133  3683  3739  bg com.android.carrierdefaultapp binder:3683_2
+10133  3683  3750  bg com.android.carrierdefaultapp binder:3683_3
+10133  3683  3760  bg com.android.carrierdefaultapp Profile Saver
+ 1027  3686  3686  fg com.google.android.nfc      gle.android.nfc
+ 1027  3686  3723  fg com.google.android.nfc      Signal Catcher
+ 1027  3686  3726  fg com.google.android.nfc      perfetto_hprof_
+ 1027  3686  3727  fg com.google.android.nfc      Jit thread pool
+ 1027  3686  3728  fg com.google.android.nfc      HeapTaskDaemon
+ 1027  3686  3729  fg com.google.android.nfc      ReferenceQueueD
+ 1027  3686  3730  fg com.google.android.nfc      FinalizerDaemon
+ 1027  3686  3731  fg com.google.android.nfc      FinalizerWatchd
+ 1027  3686  3732  fg com.google.android.nfc      binder:3686_1
+ 1027  3686  3737  fg com.google.android.nfc      binder:3686_2
+ 1027  3686  3753  fg com.google.android.nfc      Profile Saver
+ 1027  3686  3763  fg com.google.android.nfc      NfcBroadcastThr
+ 1027  3686  3764  fg com.google.android.nfc      NfcEventLog
+ 1027  3686  3766  fg com.google.android.nfc      gle.android.nfc
+    0  3719  3719  fg [kworker/0:3-events]        kworker/0:3-events
+10149  3773  3773  bg com.android.traceur         android.traceur
+10149  3773  3775  bg com.android.traceur         Signal Catcher
+10149  3773  3776  bg com.android.traceur         perfetto_hprof_
+10149  3773  3777  bg com.android.traceur         Jit thread pool
+10149  3773  3778  bg com.android.traceur         HeapTaskDaemon
+10149  3773  3779  bg com.android.traceur         ReferenceQueueD
+10149  3773  3780  bg com.android.traceur         FinalizerDaemon
+10149  3773  3781  bg com.android.traceur         FinalizerWatchd
+10149  3773  3782  bg com.android.traceur         binder:3773_1
+10149  3773  3783  bg com.android.traceur         binder:3773_2
+10149  3773  3795  bg com.android.traceur         Profile Saver
+10149  3773  3801  bg com.android.traceur         SharedPreferenc
+10149  3773  3802  bg com.android.traceur         pool-4-thread-1
+10180  3811  3811  bg com.android.camera2         android.camera2
+10180  3811  3813  bg com.android.camera2         Signal Catcher
+10180  3811  3814  bg com.android.camera2         perfetto_hprof_
+10180  3811  3815  bg com.android.camera2         Jit thread pool
+10180  3811  3816  bg com.android.camera2         HeapTaskDaemon
+10180  3811  3817  bg com.android.camera2         ReferenceQueueD
+10180  3811  3818  bg com.android.camera2         FinalizerDaemon
+10180  3811  3819  bg com.android.camera2         FinalizerWatchd
+10180  3811  3821  bg com.android.camera2         binder:3811_1
+10180  3811  3822  bg com.android.camera2         binder:3811_2
+10180  3811  3826  bg com.android.camera2         binder:3811_3
+10180  3811  3829  bg com.android.camera2         Profile Saver
+10180  3811  3850  bg com.android.camera2         SharedPreferenc
+10180  3811  3853  bg com.android.camera2         queued-work-loo
+10124  3884  3884  bg com.android.devicediagnostics vicediagnostics
+10124  3884  3890  bg com.android.devicediagnostics Metrics Backgro
+10124  3884  3891  bg com.android.devicediagnostics Signal Catcher
+10124  3884  3892  bg com.android.devicediagnostics perfetto_hprof_
+10124  3884  3893  bg com.android.devicediagnostics Jit thread pool
+10124  3884  3894  bg com.android.devicediagnostics HeapTaskDaemon
+10124  3884  3895  bg com.android.devicediagnostics ReferenceQueueD
+10124  3884  3896  bg com.android.devicediagnostics FinalizerDaemon
+10124  3884  3897  bg com.android.devicediagnostics FinalizerWatchd
+10124  3884  3898  bg com.android.devicediagnostics binder:3884_1
+10124  3884  3899  bg com.android.devicediagnostics binder:3884_2
+10124  3884  3902  bg com.android.devicediagnostics binder:3884_3
+10124  3884  3918  bg com.android.devicediagnostics Profile Saver
+ 1000  3942  3942  bg com.android.dynsystem       droid.dynsystem
+ 1000  3942  3969  bg com.android.dynsystem       Signal Catcher
+ 1000  3942  3970  bg com.android.dynsystem       perfetto_hprof_
+ 1000  3942  3972  bg com.android.dynsystem       Jit thread pool
+ 1000  3942  3973  bg com.android.dynsystem       HeapTaskDaemon
+ 1000  3942  3974  bg com.android.dynsystem       ReferenceQueueD
+ 1000  3942  3975  bg com.android.dynsystem       FinalizerDaemon
+ 1000  3942  3976  bg com.android.dynsystem       FinalizerWatchd
+ 1000  3942  3977  bg com.android.dynsystem       binder:3942_1
+ 1000  3942  3978  bg com.android.dynsystem       binder:3942_2
+ 1000  3942  3979  bg com.android.dynsystem       binder:3942_3
+ 1000  3942  3983  bg com.android.dynsystem       Profile Saver
+ 2000  3985  3985  fg ps                          ps
+ 1000  3992  3992  fg com.android.dynsystem:dynsystem ystem:dynsystem
+ 1000  3992  3993  fg com.android.dynsystem:dynsystem Signal Catcher
+ 1000  3992  3994  fg com.android.dynsystem:dynsystem perfetto_hprof_
+ 1000  3992  3995  fg com.android.dynsystem:dynsystem Jit thread pool
+ 1000  3992  3996  fg com.android.dynsystem:dynsystem HeapTaskDaemon
+ 1000  3992  3997  fg com.android.dynsystem:dynsystem ReferenceQueueD
+ 1000  3992  3998  fg com.android.dynsystem:dynsystem FinalizerDaemon
+ 1000  3992  3999  fg com.android.dynsystem:dynsystem FinalizerWatchd
+ 1000  3992  4010  fg com.android.dynsystem:dynsystem binder:3992_1
+ 1000  3992  4011  fg com.android.dynsystem:dynsystem binder:3992_2
+ 1000  3992  4012  fg com.android.dynsystem:dynsystem binder:3992_3
+ 1000  3992  4015  fg com.android.dynsystem:dynsystem Profile Saver
+ 1027  4000  4000  fg com.android.nfc             com.android.nfc
+ 1027  4000  4001  fg com.android.nfc             Signal Catcher
+ 1027  4000  4002  fg com.android.nfc             perfetto_hprof_
+ 1027  4000  4003  fg com.android.nfc             Jit thread pool
+ 1027  4000  4004  fg com.android.nfc             HeapTaskDaemon
+ 1027  4000  4005  fg com.android.nfc             ReferenceQueueD
+ 1027  4000  4006  fg com.android.nfc             FinalizerDaemon
+ 1027  4000  4007  fg com.android.nfc             FinalizerWatchd
+ 1027  4000  4008  fg com.android.nfc             binder:4000_1
+ 1027  4000  4009  fg com.android.nfc             binder:4000_2
+ 1027  4000  4013  fg com.android.nfc             binder:4000_3

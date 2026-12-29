@@ -1,0 +1,439 @@
+== system
+Linux localhost 6.12.81-android16-6-g4f69fc7b210c-ab16167562 #1 SMP PREEMPT Tue Aug 25 07:36:40 UTC 2026 x86_64 Toybox
+user
+17
+uid=2000(shell) gid=2000(shell) groups=2000(shell),1004(input),1007(log),1011(adb),1015(sdcard_rw),1028(sdcard_r),1078(ext_data_rw),1079(ext_obb_rw),3001(net_bt_admin),3002(net_bt),3003(inet),3006(net_bw_stats),3009(readproc),3011(uhid),3012(readtracefs) context=u:r:shell:s0
+4
+100
+311
+32768
+# CONFIG_HZ_PERIODIC is not set
+CONFIG_TICK_CPU_ACCOUNTING=y
+# CONFIG_VIRT_CPU_ACCOUNTING_GEN is not set
+CONFIG_TASK_DELAY_ACCT=y
+CONFIG_CGROUP_CPUACCT=y
+# CONFIG_HZ_100 is not set
+CONFIG_HZ_250=y
+# CONFIG_HZ_300 is not set
+# CONFIG_HZ_1000 is not set
+CONFIG_HZ=250
+CONFIG_ACPI_CPU_FREQ_PSS=y
+CONFIG_CPU_FREQ=y
+CONFIG_CPU_FREQ_GOV_ATTR_SET=y
+CONFIG_CPU_FREQ_GOV_COMMON=y
+CONFIG_CPU_FREQ_STAT=y
+CONFIG_CPU_FREQ_TIMES=y
+# CONFIG_CPU_FREQ_DEFAULT_GOV_PERFORMANCE is not set
+# CONFIG_CPU_FREQ_DEFAULT_GOV_POWERSAVE is not set
+# CONFIG_CPU_FREQ_DEFAULT_GOV_USERSPACE is not set
+CONFIG_CPU_FREQ_DEFAULT_GOV_SCHEDUTIL=y
+CONFIG_CPU_FREQ_GOV_PERFORMANCE=y
+CONFIG_CPU_FREQ_GOV_POWERSAVE=y
+# CONFIG_CPU_FREQ_GOV_USERSPACE is not set
+# CONFIG_CPU_FREQ_GOV_ONDEMAND is not set
+CONFIG_CPU_FREQ_GOV_CONSERVATIVE=y
+CONFIG_CPU_FREQ_GOV_SCHEDUTIL=y
+CONFIG_HAVE_VIRT_CPU_ACCOUNTING_GEN=y
+CONFIG_UID_SYS_STATS=y
+CONFIG_CPU_FREQ_THERMAL=y
+CONFIG_SCHED_INFO=y
+CONFIG_SCHEDSTATS=y
+== taktowanie
+policy0/related_cpus:0
+policy1/related_cpus:1
+policy2/related_cpus:2
+policy3/related_cpus:3
+policy0/cpuinfo_max_freq:2
+policy1/cpuinfo_max_freq:2
+policy2/cpuinfo_max_freq:2
+policy3/cpuinfo_max_freq:2
+policy0/cpuinfo_min_freq:1
+policy1/cpuinfo_min_freq:1
+policy2/cpuinfo_min_freq:1
+policy3/cpuinfo_min_freq:1
+policy0/scaling_cur_freq:1
+policy1/scaling_cur_freq:1
+policy2/scaling_cur_freq:1
+policy3/scaling_cur_freq:1
+policy0/scaling_max_freq:2
+policy1/scaling_max_freq:2
+policy2/scaling_max_freq:2
+policy3/scaling_max_freq:2
+policy0/scaling_driver:dummy
+policy1/scaling_driver:dummy
+policy2/scaling_driver:dummy
+policy3/scaling_driver:dummy
+policy0/stats/time_in_state:1 4031
+policy0/stats/time_in_state:2 0
+policy1/stats/time_in_state:1 4031
+policy1/stats/time_in_state:2 0
+policy2/stats/time_in_state:1 4031
+policy2/stats/time_in_state:2 0
+policy3/stats/time_in_state:1 4031
+policy3/stats/time_in_state:2 0
+0-3
+cache
+cpufreq
+driver
+firmware_node
+hotplug
+power
+subsystem
+topology
+uevent
+cat: /sys/devices/system/cpu/cpu*/cpu_capacity: No such file or directory
+== pliki watku obcej apki
+ls: /proc/1128/task/1128/cwd: Permission denied
+ls: /proc/1128/task/1128/root: Permission denied
+ls: /proc/1128/task/1128/exe: Permission denied
+total 0
+dr-xr-xr-x  7 u0_a202 u0_a202   0 2026-12-29 19:43 .
+dr-xr-xr-x 90 u0_a202 u0_a202   0 2026-12-29 19:43 ..
+-r--r--r--  1 u0_a202 u0_a202   0 2026-12-29 19:43 arch_status
+dr-xr-xr-x  2 u0_a202 u0_a202   0 2026-12-29 19:43 attr
+-r--------  1 u0_a202 u0_a202   0 2026-12-29 19:43 auxv
+-r--r--r--  1 u0_a202 u0_a202   0 2026-12-29 19:43 cgroup
+--w-------  1 u0_a202 u0_a202   0 2026-12-29 19:43 clear_refs
+-r--r--r--  1 u0_a202 u0_a202   0 2026-12-29 19:43 cmdline
+-rw-r--r--  1 u0_a202 u0_a202   0 2026-12-29 19:43 comm
+-r--r--r--  1 u0_a202 u0_a202   0 2026-12-29 19:43 cpuset
+-r--------  1 u0_a202 u0_a202   0 2026-12-29 19:43 environ
+dr-x------  2 u0_a202 u0_a202 426 2026-12-29 19:43 fd
+dr-xr-xr-x  2 u0_a202 u0_a202   0 2026-12-29 19:43 fdinfo
+-r--------  1 u0_a202 u0_a202   0 2026-12-29 19:43 io
+-r--r--r--  1 u0_a202 u0_a202   0 2026-12-29 19:43 limits
+-rw-r--r--  1 u0_a202 u0_a202   0 2026-12-29 19:43 loginuid
+-r--r--r--  1 u0_a202 u0_a202   0 2026-12-29 19:43 maps
+-rw-------  1 u0_a202 u0_a202   0 2026-12-29 19:43 mem
+-r--r--r--  1 u0_a202 u0_a202   0 2026-12-29 19:43 mountinfo
+-r--r--r--  1 u0_a202 u0_a202   0 2026-12-29 19:43 mounts
+dr-xr-xr-x 65 u0_a202 u0_a202   0 2026-12-29 19:43 net
+dr-x--x--x  2 u0_a202 u0_a202   0 2026-12-29 19:43 ns
+-rw-r--r--  1 u0_a202 u0_a202   0 2026-12-29 19:43 oom_adj
+-r--r--r--  1 u0_a202 u0_a202   0 2026-12-29 19:43 oom_score
+-rw-r--r--  1 u0_a202 u0_a202   0 2026-12-29 19:43 oom_score_adj
+-r--------  1 u0_a202 u0_a202   0 2026-12-29 19:43 pagemap
+-r--------  1 u0_a202 u0_a202   0 2026-12-29 19:43 personality
+-rw-r--r--  1 u0_a202 u0_a202   0 2026-12-29 19:43 sched
+-r--r--r--  1 u0_a202 u0_a202   0 2026-12-29 19:43 schedstat
+-r--r--r--  1 u0_a202 u0_a202   0 2026-12-29 19:43 sessionid
+-r--r--r--  1 u0_a202 u0_a202   0 2026-12-29 19:43 smaps
+-r--r--r--  1 u0_a202 u0_a202   0 2026-12-29 19:43 smaps_rollup
+-r--------  1 u0_a202 u0_a202   0 2026-12-29 19:43 stack
+-r--r--r--  1 u0_a202 u0_a202   0 2026-12-29 19:43 stat
+-r--r--r--  1 u0_a202 u0_a202   0 2026-12-29 19:43 statm
+-r--r--r--  1 u0_a202 u0_a202   0 2026-12-29 19:43 status
+-r--------  1 u0_a202 u0_a202   0 2026-12-29 19:43 syscall
+-r--r--r--  1 u0_a202 u0_a202   0 2026-12-29 19:43 time_in_state
+-r--r--r--  1 u0_a202 u0_a202   0 2026-12-29 19:43 wchan
+--- stat
+1128 (ndroid.systemui) S 456 456 0 0 -1 4194624 17141 0 270 0 101 21 0 0 20 0 88 0 2128 14995689472 76188 18446744073709551615 1 1 0 0 0 0 4612 1 1073775864 0 0 0 17 3 0 0 0 0 0 0 0 0 0 0 0 0 0
+--- schedstat
+1228566129 10660530835 3234
+--- status
+Name:	ndroid.systemui
+Umask:	0077
+State:	S (sleeping)
+Tgid:	1128
+Ngid:	0
+Pid:	1128
+PPid:	456
+TracerPid:	0
+Uid:	10202	10202	10202	10202
+Gid:	10202	10202	10202	10202
+FDSize:	512
+Groups:	1065 1077 3001 3002 3003 3006 9997 20202 50202 
+Kthread:	0
+VmPeak:	15392612 kB
+VmSize:	14644228 kB
+VmLck:	       0 kB
+VmPin:	       0 kB
+VmHWM:	  305440 kB
+VmRSS:	  305440 kB
+RssAnon:	  122976 kB
+RssFile:	  180204 kB
+RssShmem:	    2260 kB
+VmData:	  915484 kB
+VmStk:	    8192 kB
+VmExe:	       8 kB
+VmLib:	  173876 kB
+VmPTE:	    1624 kB
+VmSwap:	       0 kB
+CoreDumping:	0
+THP_enabled:	1
+untag_mask:	0xffffffffffffffff
+Threads:	88
+SigQ:	0/15621
+SigPnd:	0000000000000000
+ShdPnd:	0000000000000000
+SigBlk:	0000000080001204
+SigIgn:	0000000000000001
+SigCgt:	0000006e400084f8
+CapInh:	0000000000000000
+CapPrm:	0000000000000000
+CapEff:	0000000000000000
+CapBnd:	0000000000000000
+CapAmb:	0000000000000000
+NoNewPrivs:	0
+Seccomp:	2
+Seccomp_filters:	1
+Speculation_Store_Bypass:	vulnerable
+SpeculationIndirectBranch:	always enabled
+Cpus_allowed:	f
+Cpus_allowed_list:	0-3
+Mems_allowed:	1
+Mems_allowed_list:	0
+voluntary_ctxt_switches:	882
+nonvoluntary_ctxt_switches:	2352
+--- comm
+ndroid.systemui
+--- time_in_state
+cpu0
+1 25
+2 0
+cpu1
+1 23
+2 0
+cpu2
+1 28
+2 0
+cpu3
+1 33
+2 0
+--- wchan
+0--- syscall
+head: /proc/1128/task/1128/syscall: Permission denied
+--- stack
+head: /proc/1128/task/1128/stack: Permission denied
+--- children
+head: /proc/1128/task/1128/children: No such file or directory
+--- cgroup
+3:cpuset:/foreground
+2:cpu:/foreground
+1:blkio:/
+0::/apps/uid_10202/pid_1128
+--- cpuset
+/foreground
+--- timerslack_ns
+head: /proc/1128/task/1128/timerslack_ns: No such file or directory
+--- latency
+head: /proc/1128/task/1128/latency: No such file or directory
+--- proc oom_score_adj
+-800
+--- proc cpuset
+/foreground
+--- proc cgroup
+3:cpuset:/foreground
+2:cpu:/foreground
+1:blkio:/
+0::/apps/uid_10202/pid_1128
+--- proc timerslack_ns
+cat: /proc/1128/timerslack_ns: Operation not permitted
+== pliki system_server
+651 (system_server) S 456 456 0 0 -1 4194624 234405 0 337 0 368 143 0 0 18 -2 280 0 857 17645662208 132357 18446744073709551615 1 1 0 0 0 0 4612 1 1073775864 0 0 0 17 2 0 0 0 0 0 0 0 0 0 0 0 0 0
+5123495729 6013388276 8091
+/foreground
+280
+515 (surfaceflinger) S 1 515 0 0 -1 4194560 2065 0 103 0 8 10 0 0 -3 -8 20 0 652 11273093120 10426 18446744073709551615 1 1 0 0 0 0 0 4096 1073775864 0 0 0 17 0 2 1 0 0 0 0 0 0 0 0 0 0 0
+audioserver 511
+511 (audioserver) S 1 511 0 0 -1 4194560 3825 0 139 0 3 2 0 0 4 -16 16 0 649 11405946880 7082 18446744073709551615 1 1 0 0 0 0 0 4096 1073775864 0 0 0 17 1 0 0 0 0 0 0 0 0 0 0 0 0 0
+media.swcodec 600
+600 (mediaswcodec) S 1 600 0 0 -1 4194560 3448 0 120 0 2 3 0 0 20 0 17 0 689 11983966208 10288 18446744073709551615 1 1 0 0 0 0 0 4096 1073775864 0 0 0 17 1 0 0 0 0 0 0 0 0 0 0 0 0 0
+mediaserver 595
+595 (mediaserver) S 1 595 0 0 -1 4194560 3103 0 13 0 2 1 0 0 20 0 5 0 688 11560931328 7168 18446744073709551615 1 1 0 0 0 0 0 4096 1073775864 0 0 0 17 2 0 0 0 0 0 0 0 0 0 0 0 0 0
+media.codec
+head: /proc//task//stat: No such file or directory
+cameraserver 578
+578 (cameraserver) S 1 578 0 0 -1 4194560 3084 0 50 0 1 2 0 0 20 0 7 0 684 11537018880 6741 18446744073709551615 1 1 0 0 0 0 0 4096 1073775864 0 0 0 17 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+2 (kthreadd) S 0 0 0 0 -1 2129984 0 0 0 0 0 0 0 0 20 0 1 0 10 0 0 18446744073709551615 0 0 0 0 0 0 0 2147483647 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+3232875 19153524 199
+2719 proba/out/watki0.txt
+/usr/bin/ffmpeg
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [version]:	SVT-AV1 Encoder Lib v2.3.0
+Svt[info]: SVT [build]  :	GCC 15.2.0	 64 bit
+Svt[info]: -------------------------------------------
+Svt[warn]: Preset M12 is mapped to M11.
+Svt[info]: Level of Parallelism: 3
+Svt[info]: Number of PPCS 59
+Svt[info]: [asm level on system : up to avx512]
+Svt[info]: [asm level selected : up to avx512]
+Svt[info]: -------------------------------------------
+Svt[info]: SVT [config]: main profile	tier (auto)	level (auto)
+Svt[info]: SVT [config]: width / height / fps numerator / fps denominator 		: 1280 / 720 / 60 / 1
+Svt[info]: SVT [config]: bit-depth / color format 					: 8 / YUV420
+Svt[info]: SVT [config]: preset / tune / pred struct 					: 11 / PSNR / random access
+Svt[info]: SVT [config]: gop size / mini-gop size / key-frame type 			: 321 / 16 / key frame
+Svt[info]: SVT [config]: BRC mode / target bitrate (kbps)				: VBR / 4000 
+Svt[info]: SVT [config]: AQ mode / variance boost 					: 2 / 0
+Svt[info]: -------------------------------------------
+total 23800
+drwxr-xr-x 2 runner runner     4096 Dec 29 19:44 .
+drwxr-xr-x 4 runner runner     4096 Dec 29 19:42 ..
+-rw-r--r-- 1 runner runner  4442343 Dec 29 19:44 av1.mp4
+-rw-r--r-- 1 runner runner      406 Dec 29 19:42 css.html
+-rw-r--r-- 1 runner runner      283 Dec 29 19:42 film.html
+-rw-r--r-- 1 runner runner 11973029 Dec 29 19:44 film.mp4
+-rw-r--r-- 1 runner runner  7917902 Dec 29 19:44 film.webm
+-rw-r--r-- 1 runner runner       76 Dec 29 19:42 spokoj.html
+-rw-r--r-- 1 runner runner      410 Dec 29 19:42 szyfr.html
+-rw-r--r-- 1 runner runner      290 Dec 29 19:42 wasm.html
+8000
+== chrome szyfr
+WaitTime: 1698
+Complete
+
+  456   456  0.3 main            zygote64
+ 1367  1367  0.0 wpa_supplicant  wpa_supplicant
+ 1195  1195  0.0 webview_zygote  webview_zygote
+ 1195  1206  0.0 FinalizerWatchd webview_zygote
+ 1195  1205  0.0 FinalizerDaemon webview_zygote
+ 1195  1204  0.0 ReferenceQueueD webview_zygote
+ 1195  1203  0.0 HeapTaskDaemon  webview_zygote
+  308   351  0.0 binder:308_4    vold
+  308   313  0.0 binder:308_2    vold
+  308   312  0.0 binder:308_3    vold
+  308   311  0.0 binder:308_1    vold
+  308   308  0.0 binder:308_2    vold
+  103   103  0.0 ueventd         ueventd
+  557   562  0.0 traced_probes   traced_probes
+  557   557  0.0 traced_probes   traced_probes
+  560   565  0.0 traced          traced
+  560   560  0.0 traced          traced
+ 5701  5701  2.6 top             top
+  359   359  0.0 tombstoned      tombstoned
+  651  3607  2.6 pool-88-thread- system_server
+  651  1785  0.6 binder:651_14   system_server
+  651  1782  0.6 binder:651_13   system_server
+  651  1033  0.3 audioserver_lif system_server
+  651  1011  0.3 NetworkPolicy   system_server
+  651   768  0.3 BluetoothSystem system_server
+  651   714  0.3 PackageManagerB system_server
+  651   696  0.3 bgres-controlle system_server
+  651   683  0.3 ActivityManager system_server
+  651   684  0.3 ActivityManager system_server
+== chrome css
+WaitTime: 319
+Complete
+
+  456   456  0.3 main            zygote64
+ 1367  1367  0.0 wpa_supplicant  wpa_supplicant
+ 1195  1205  0.0 FinalizerDaemon webview_zygote
+ 1195  1204  0.0 ReferenceQueueD webview_zygote
+ 1195  1195  0.0 webview_zygote  webview_zygote
+ 1195  1206  0.0 FinalizerWatchd webview_zygote
+ 1195  1203  0.0 HeapTaskDaemon  webview_zygote
+  308   351  0.0 binder:308_4    vold
+  308   313  0.0 binder:308_2    vold
+  308   312  0.0 binder:308_3    vold
+  308   311  0.0 binder:308_1    vold
+  308   308  0.0 binder:308_2    vold
+  103   103  0.0 ueventd         ueventd
+  557   562  0.0 traced_probes   traced_probes
+  557   557  0.0 traced_probes   traced_probes
+  560   565  0.0 traced          traced
+  560   560  0.0 traced          traced
+ 5955  5955  1.0 top             top
+  359   359  0.0 tombstoned      tombstoned
+  651  2161 20.3 pool-365-thread system_server
+  651  2204  9.3 pool-244-thread system_server
+  651  1956  3.6 pool-144-thread system_server
+  651  3606  2.6 pool-54-thread- system_server
+  651  1291  1.3 binder:651_A    system_server
+  651  1351  1.0 binder:651_D    system_server
+  651   664  1.0 HeapTaskDaemon  system_server
+  651  1457  0.6 binder:651_F    system_server
+  651  1088  0.3 binder:651_5    system_server
+  651   755  0.3 CachedAppOptimi system_server
+== chrome film
+WaitTime: 28
+Complete
+
+  456   456  0.3 main            zygote64
+ 1367  1367  0.0 wpa_supplicant  wpa_supplicant
+ 1195  1195  0.0 webview_zygote  webview_zygote
+ 1195  1203  0.0 HeapTaskDaemon  webview_zygote
+ 1195  1206  0.0 FinalizerWatchd webview_zygote
+ 1195  1204  0.0 ReferenceQueueD webview_zygote
+ 1195  1205  0.0 FinalizerDaemon webview_zygote
+  308   351  0.0 binder:308_4    vold
+  308   313  0.0 binder:308_2    vold
+  308   312  0.0 binder:308_3    vold
+  308   311  0.0 binder:308_1    vold
+  308   308  0.0 binder:308_2    vold
+  103   103  0.0 ueventd         ueventd
+  557   562  0.0 traced_probes   traced_probes
+  557   557  0.0 traced_probes   traced_probes
+  560   565  0.0 traced          traced
+  560   560  0.0 traced          traced
+ 6126  6126  2.0 top             top
+  359   359  0.0 tombstoned      tombstoned
+  651  1782  1.3 binder:651_13   system_server
+  651   664  1.3 HeapTaskDaemon  system_server
+  651  1247  0.6 RoleControllerS system_server
+  651  1229  0.6 binder:651_9    system_server
+  651   675  0.6 android.io      system_server
+  651  1457  0.3 binder:651_F    system_server
+  651  1291  0.3 binder:651_A    system_server
+  651  1019  0.3 ConnectivitySer system_server
+  651   779  0.3 AccessibilityMa system_server
+  651   716  0.3 PackageManager  system_server
+== chrome wasm
+WaitTime: 73
+Complete
+
+  456   456  0.0 main            zygote64
+ 1367  1367  0.0 wpa_supplicant  wpa_supplicant
+ 1195  1205  0.0 FinalizerDaemon webview_zygote
+ 1195  1203  0.0 HeapTaskDaemon  webview_zygote
+ 1195  1195  0.0 webview_zygote  webview_zygote
+ 1195  1204  0.0 ReferenceQueueD webview_zygote
+ 1195  1206  0.0 FinalizerWatchd webview_zygote
+  308   351  0.0 binder:308_4    vold
+  308   313  0.0 binder:308_2    vold
+  308   311  0.0 binder:308_1    vold
+  308   312  0.0 binder:308_3    vold
+  308   308  0.0 binder:308_2    vold
+  103   103  0.0 ueventd         ueventd
+  557   562  0.0 traced_probes   traced_probes
+  557   557  0.0 traced_probes   traced_probes
+  560   565  0.0 traced          traced
+  560   560  0.0 traced          traced
+ 6463  6463  1.3 top             top
+  359   359  0.0 tombstoned      tombstoned
+  651  1457  0.6 binder:651_F    system_server
+  651  1229  0.6 binder:651_9    system_server
+  651  2288  0.3 binder:651_1F   system_server
+  651  1795  0.3 binder:651_17   system_server
+  651  1782  0.3 binder:651_13   system_server
+  651  1219  0.3 MobileDataStats system_server
+  651  1088  0.3 binder:651_5    system_server
+  651   748  0.3 roid.usagestats system_server
+  651   734  0.3 binder:651_3    system_server
+  651   683  0.3 ActivityManager system_server
+== kopia i aktualizacje
+267
+Starting: Intent { act=android.intent.action.VIEW dat=https://www.youtube.com/... }
+Starting: Intent { act=android.intent.action.VIEW dat=geo: }
+== dobrowolne przerwy
+5286 .android.chrome voluntary_ctxt_switches:	5093 nonvoluntary_ctxt_switches:	1954  1166531674 3032743765 7047
+5286 Signal Catcher voluntary_ctxt_switches:	1 nonvoluntary_ctxt_switches:	0  99849 728877 1
+5286 perfetto_hprof_ voluntary_ctxt_switches:	1 nonvoluntary_ctxt_switches:	0  274900 840023 1
+5286 Jit thread pool voluntary_ctxt_switches:	13 nonvoluntary_ctxt_switches:	3  2260052 65014841 16
+5286 HeapTaskDaemon voluntary_ctxt_switches:	10 nonvoluntary_ctxt_switches:	49  54759223 154977299 59
+5286 ReferenceQueueD voluntary_ctxt_switches:	3 nonvoluntary_ctxt_switches:	129  2902842 17264490 132
+5286 FinalizerDaemon voluntary_ctxt_switches:	5 nonvoluntary_ctxt_switches:	0  3071053 7193200 5
+5286 FinalizerWatchd voluntary_ctxt_switches:	7 nonvoluntary_ctxt_switches:	0  155791 14876959 7
+5286 binder:5286_1 voluntary_ctxt_switches:	397 nonvoluntary_ctxt_switches:	112  77032637 843037342 508
+5286 binder:5286_2 voluntary_ctxt_switches:	1062 nonvoluntary_ctxt_switches:	291  131938550 1761353775 1353
+5286 binder:5286_3 voluntary_ctxt_switches:	858 nonvoluntary_ctxt_switches:	266  127511717 1832163946 1124
+5286 binder:5286_4 voluntary_ctxt_switches:	759 nonvoluntary_ctxt_switches:	218  127364481 1212710683 977
+5286 Profile Saver voluntary_ctxt_switches:	5 nonvoluntary_ctxt_switches:	7  5266633 100886730 12
+5286 android.bg voluntary_ctxt_switches:	59 nonvoluntary_ctxt_switches:	21  7503993 16927422450 80
+5286 RenderThread voluntary_ctxt_switches:	149 nonvoluntary_ctxt_switches:	965  1355440768 1576375051 1114
+5286 TracingMuxer voluntary_ctxt_switches:	4 nonvoluntary_ctxt_switches:	7  462040 4974660 11
+5286 GoogleApiHandle voluntary_ctxt_switches:	98 nonvoluntary_ctxt_switches:	50  18369726 421989400 148
+5286 binder:5286_5 voluntary_ctxt_switches:	396 nonvoluntary_ctxt_switches:	85  25192891 402589128 481
+5286 queued-work-loo voluntary_ctxt_switches:	183 nonvoluntary_ctxt_switches:	50  48516303 402736533 233
+5286 SAFE_BROWSING_A voluntary_ctxt_switches:	26 nonvoluntary_ctxt_switches:	3  1790394 76288425 29
+kod 0
