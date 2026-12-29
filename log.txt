@@ -1,0 +1,359 @@
+typ userdebug android 16
+== limit pobierania
+  NetworkAgentInfo{network{100}  handle{432902426637}  ni{WIFI CONNECTED extra: } created=2026-12-29T19:00:11.830Z Score(Policies : TRANSPORT_PRIMARY&EVER_EVALUATED&IS_UNMETERED&EVER_VALIDATED&IS_VALIDATED ; KeepConnected : 0)  created 61415 firstValidated 65561 lastValidated 65561  lp{{InterfaceNam
+  NetworkAgentInfo{network{101}  handle{437197393933}  ni{MOBILE[LTE] CONNECTED extra: epc.tmobile.com} created=2026-12-29T19:00:19.922Z Score(Policies : TRANSPORT_PRIMARY&EVER_EVALUATED&EVER_VALIDATED&IS_VALIDATED ; KeepConnected : 0)  created 69204 firstValidated 74640 lastValidated 74640  lp{{Int
+  CGROUP_INET_INGRESS: 14
+IngressToVpnAddressFiltering: true
+pobieranie  /system/bin/sh: curl: inaccessible or not found 0.0 s
+  CGROUP_INET_INGRESS: 14
+IngressToVpnAddressFiltering: true
+qdisc noqueue 0: dev lo root refcnt 2 
+qdisc noqueue 0: dev dummy0 root refcnt 2 
+qdisc pfifo_fast 0: dev eth0 root refcnt 2 bands 3 priomap  1 2 2 2 1 2 0 0 1 1 1 1 1 1 1 1
+qdisc clsact ffff: dev eth0 parent ffff:fff1 
+qdisc noqueue 0: dev wlan0 root refcnt 2 
+pobieranie  /system/bin/sh: curl: inaccessible or not found 0.0 s
+pobieranie  /system/bin/sh: curl: inaccessible or not found 0.0 s
+== zadania elastyczne
+  FlexibilityController:
+    fc_applied_constraints=0 (nothing)
+    fc_flexibility_deadline_proximity_limit_ms=900000 
+    fc_fallback_flexibility_deadline_ms=86400000 
+    fc_fallback_flexibility_deadlines={100=172800000, 200=86400000, 300=43200000, 400=21600000, 500=3600000} 
+    fc_fallback_flexibility_deadline_scores={100=1, 200=2, 300=3, 400=4, 500=5} 
+    fc_fallback_flexibility_deadline_additional_score_time_factors={100=60000, 200=60000, 300=120000, 400=180000, 500=0} 
+    fc_min_time_between_flexibility_alarms_ms=60000 
+    fc_percents_to_drop_flexible_constraints={100=[I@bc8c718, 200=[I@5b64571, 300=[I@e2a2f56, 400=[I@4e68bd7, 500=[I@40f3cc4} 
+    fc_rescheduled_job_deadline_ms=3600000 
+    fc_max_rescheduled_deadline_ms=86400000 
+    fc_unseen_constraint_grace_period_ms=259200000 
+  
+  ConnectivityController:
+    conn_avoid_undefined_transport_affinity=false 
+--
+    Required constraints: TIMING_DELAY DEADLINE FLEXIBILITY [0xc0200000]
+    Dynamic constraints:
+    Satisfied constraints: FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x3600000]
+    Unsatisfied constraints: TIMING_DELAY DEADLINE [0xc0000000]
+    Num Required Flexible constraints: 0
+    Num Dropped Flexible constraints: 0
+    Constraint history:
+      -25s425ms = FLEXIBILITY [0x200000]
+      -25s425ms = FLEXIBILITY BACKGROUND_NOT_RESTRICTED [0x600000]
+      -25s425ms = FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED [0x2600000]
+      -25s425ms = FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x3600000]
+    Uid: active
+    Tracking: TIME QUOTA
+    Implicit constraints:
+      readyNotDozing: true
+      readyNotRestrictedInBg: true
+      readyDeadlineSatisfied: false
+--
+      PERIODIC: interval=+1d0h0m0s0ms flex=+1d0h0m0s0ms
+      PERSISTED
+      Priority: 300 [DEFAULT]
+      Requires: charging=true batteryNotLow=false deviceIdle=false
+      Extras: {config=/data/system/users/0/settings_config.xml, global=/data/system/users/0/settings_global.xml, secure=/data/system/users/0/settings_secure.xml, system=/data/system/users/0/settings_system.xml, ssaid=/data/system/users/0/settings_ssaid.xml}
+      Backoff: policy=1 initial=+30s0ms
+Set flex policy to 5
+    fc_percents_to_drop_flexible_constraints={100=[I@bc8c718, 200=[I@5b64571, 300=[I@e2a2f56, 400=[I@4e68bd7, 500=[I@40f3cc4} 
+    Num Required Flexible constraints: 0
+    Num Dropped Flexible constraints: 0
+    Num Required Flexible constraints: 0
+    Num Dropped Flexible constraints: 0
+    Num Required Flexible constraints: 0
+    Num Dropped Flexible constraints: 0
+    Num Required Flexible constraints: 0
+    Num Dropped Flexible constraints: 0
+    Num Required Flexible constraints: 0
+    Num Dropped Flexible constraints: 0
+    Num Required Flexible constraints: 0
+    Num Dropped Flexible constraints: 0
+    Num Required Flexible constraints: 0
+    Num Dropped Flexible constraints: 0
+    Num Required Flexible constraints: 0
+    Num Dropped Flexible constraints: 0
+    Num Required Flexible constraints: 0
+    Num Dropped Flexible constraints: 0
+    Num Required Flexible constraints: 0
+Failed to write while dumping service jobscheduler: Broken pipe
+Reset flex policy to its default state
+== taktowanie
+u:r:shell:s0
+/sys/devices/system/cpu/cpu0/cpufreq:
+total 0
+drwxr-xr-x 3 root root    0 2026-12-29 18:59 .
+drwxr-xr-x 7 root root    0 2026-12-29 18:59 ..
+-r--r--r-- 1 root root 4096 2026-12-29 18:59 affected_cpus
+-r-------- 1 root root 4096 2026-12-29 19:00 cpuinfo_cur_freq
+-r--r--r-- 1 root root 4096 2026-12-29 19:00 cpuinfo_max_freq
+-r--r--r-- 1 root root 4096 2026-12-29 19:00 cpuinfo_min_freq
+-r--r--r-- 1 root root 4096 2026-12-29 19:00 cpuinfo_transition_latency
+-r--r--r-- 1 root root 4096 2026-12-29 18:59 related_cpus
+-r--r--r-- 1 root root 4096 2026-12-29 18:59 scaling_available_frequencies
+-r--r--r-- 1 root root 4096 2026-12-29 19:00 scaling_available_governors
+-r--r--r-- 1 root root 4096 2026-12-29 18:59 scaling_cur_freq
+-r--r--r-- 1 root root 4096 2026-12-29 19:00 scaling_driver
+-rw-r--r-- 1 root root 4096 2026-12-29 19:00 scaling_governor
+-rw-r--r-- 1 root root 4096 2026-12-29 18:59 scaling_max_freq
+-rw-r--r-- 1 root root 4096 2026-12-29 19:00 scaling_min_freq
+-rw-r--r-- 1 root root 4096 2026-12-29 19:00 scaling_setspeed
+drwxr-xr-x 2 root root    0 2026-12-29 18:59 stats
+
+/sys/devices/system/cpu/cpufreq:
+total 0
+drwxr-xr-x  7 root root 0 2026-12-29 18:59 .
+drwxr-xr-x 12 root root 0 2026-12-29 18:59 ..
+drwxr-xr-x  3 root root 0 2026-12-29 18:59 policy0
+drwxr-xr-x  3 root root 0 2026-12-29 18:59 policy1
+drwxr-xr-x  3 root root 0 2026-12-29 18:59 policy2
+drwxr-xr-x  3 root root 0 2026-12-29 18:59 policy3
+drwxr-xr-x  2 root root 0 2026-12-29 18:59 schedutil
+1
+1 7643
+2 0
+total 0
+drwxr-xr-x  2 root root u:object_r:sysfs:s0  0 2026-12-29 19:00 .
+drwxr-xr-x 79 root root u:object_r:sysfs:s0  0 2026-12-29 18:59 ..
+lrwxrwxrwx  1 root root u:object_r:sysfs:s0  0 2026-12-29 19:00 cooling_device0 -> ../../devices/virtual/thermal/cooling_device0
+lrwxrwxrwx  1 root root u:object_r:sysfs:s0  0 2026-12-29 19:00 cooling_device1 -> ../../devices/virtual/thermal/cooling_device1
+/sys/class/power_supply:
+total 0
+drwxr-xr-x  2 root root 0 2026-12-29 18:59 .
+drwxr-xr-x 79 root root 0 2026-12-29 18:59 ..
+lrwxrwxrwx  1 root root 0 2026-12-29 18:59 ac -> ../../devices/platform/GFSH0001:00/power_supply/ac
+lrwxrwxrwx  1 root root 0 2026-12-29 18:59 battery -> ../../devices/platform/GFSH0001:00/power_supply/battery
+
+/sys/class/power_supply/ac:
+total 0
+drwxr-xr-x 4 root root    0 2026-12-29 18:59 .
+drwxr-xr-x 4 root root    0 2026-12-29 18:59 ..
+-r--r--r-- 1 root root 4096 2026-12-29 18:59 current_max
+lrwxrwxrwx 1 root root    0 2026-12-29 19:00 device -> ../../../GFSH0001:00
+-r--r--r-- 1 root root 4096 2026-12-29 18:59 online
+drwxr-xr-x 2 root root    0 2026-12-29 19:00 power
+lrwxrwxrwx 1 root root    0 2026-12-29 19:00 subsystem -> ../../../../../class/power_supply
+-r--r--r-- 1 root root 4096 2026-12-29 18:59 type
+-rw-r--r-- 1 root root 4096 2026-12-29 19:00 uevent
+-r--r--r-- 1 root root 4096 2026-12-29 18:59 voltage_max
+drwxr-xr-x 2 root root    0 2026-12-29 18:59 wakeup32
+
+/sys/class/power_supply/battery:
+total 0
+drwxr-xr-x 4 root root    0 2026-12-29 18:59 .
+drwxr-xr-x 4 root root    0 2026-12-29 18:59 ..
+-r--r--r-- 1 root root 4096 2026-12-29 18:59 capacity
+-r--r--r-- 1 root root 4096 2026-12-29 18:59 charge_counter
+-r--r--r-- 1 root root 4096 2026-12-29 18:59 charge_full
+-r--r--r-- 1 root root 4096 2026-12-29 18:59 current_avg
+-r--r--r-- 1 root root 4096 2026-12-29 18:59 current_now
+-r--r--r-- 1 root root 4096 2026-12-29 18:59 cycle_count
+lrwxrwxrwx 1 root root    0 2026-12-29 19:00 device -> ../../../GFSH0001:00
+-r--r--r-- 1 root root 4096 2026-12-29 18:59 health
+drwxr-xr-x 2 root root    0 2026-12-29 19:00 power
+-r--r--r-- 1 root root 4096 2026-12-29 18:59 present
+-r--r--r-- 1 root root 4096 2026-12-29 18:59 status
+lrwxrwxrwx 1 root root    0 2026-12-29 19:00 subsystem -> ../../../../../class/power_supply
+-r--r--r-- 1 root root 4096 2026-12-29 18:59 technology
+-r--r--r-- 1 root root 4096 2026-12-29 18:59 temp
+-r--r--r-- 1 root root 4096 2026-12-29 18:59 type
+== watki obcej apki
+76
+ 2936  fg  0.0 SharedPreferenc
+ 2919  fg  0.0 GrallocUploadTh
+ 2917  fg  0.0 binder:1114_D
+ 2561  fg  0.0 binder:1114_C
+ 2446  fg  0.0 lottie-2-thread
+ 2381  fg  0.0 pool-13-thread-
+ 2338  fg  0.0 binder:1114_B
+ 1936  fg  0.0 binder:1114_9
+ 1614  fg  0.0 binder:1114_A
+ 1599  fg  0.0 SurfaceSyncGrou
+ 1586  fg  0.0 binder:1114_9
+ 1579  fg  0.0 AsyncLayoutInfl
+ 1574  fg  0.0 pool-12-thread-
+
+
+
+ 2936  fg  0.0 SharedPreferenc
+ 2919  fg  0.0 GrallocUploadTh
+ 2917  fg  0.0 binder:1114_D
+ 2561  fg  0.0 binder:1114_C
+ 2446  fg  0.0 lottie-2-thread
+ 2381  fg  0.0 pool-13-thread-
+ 2338  fg  0.0 binder:1114_B
+ 1936  fg  0.0 binder:1114_9
+ 1614  fg  0.0 binder:1114_A
+ 1599  fg  0.0 SurfaceSyncGrou
+ 1586  fg  0.0 binder:1114_9
+ 1579  fg  0.0 AsyncLayoutInfl
+ 1574  fg  0.0 pool-12-thread-
+3:cpuset:/foreground
+2:cpu:/foreground
+1:blkio:/
+0::/apps/uid_10181/pid_1114
+/foreground
+ndroid.systemui (1114, #threads: 76)
+-------------------------------------------------------------------
+se.exec_start                                :         69055.897132
+1114 (ndroid.systemui) S 477 477 0 0 -1 4194624 17688 0 211 0 141 43 0 0 20 0 76 0 4786 16959545344 68096 18446744073709551615 1 1 0 0 0 0 4612 1 1073775864 0 0 0 17 1 0 0 0 0 0 0 0 0 0 0 0 0 0
+1852226693 16938186335 3402
+0== kto odswieza ekran
+SurfaceFlinger TimeStats:
+Legacy stats are as follows:
+statsStart = 1798570837
+statsEnd = 1798570843
+totalFrames = 49
+missedFrames = 31
+clientCompositionFrames = 0
+clientCompositionReusedFrames = 0
+refreshRateSwitches = 0
+compositionStrategyChanges = 0
+compositionStrategyPredicted = 0
+compositionStrategyPredictionSucceeded = 0
+compositionStrategyPredictionFailed = 0
+displayOnTime = 6018 ms
+displayConfigStats is as below:
+totalP2PTime = 6118 ms
+presentToPresent histogram is as below:
+0ms=0 1ms=0 2ms=0 3ms=1 4ms=0 5ms=0 6ms=1 7ms=0 8ms=0 9ms=0 10ms=0 11ms=1 12ms=0 13ms=0 14ms=1 15ms=0 16ms=1 17ms=1 18ms=1 19ms=4 20ms=0 21ms=1 22ms=0 23ms=0 24ms=0 25ms=1 26ms=0 27ms=1 28ms=1 29ms=0 30ms=0 31ms=0 32ms=0 33ms=0 34ms=0 36ms=0 38ms=1 40ms=1 42ms=0 44ms=0 46ms=2 48ms=1 50ms=0 54ms=0 58ms=0 62ms=1 66ms=3 70ms=2 74ms=1 78ms=0 82ms=3 86ms=0 90ms=2 94ms=1 98ms=0 102ms=0 106ms=0 110ms=0 114ms=0 118ms=0 122ms=1 126ms=0 130ms=1 134ms=0 138ms=0 142ms=1 146ms=0 150ms=1 200ms=2 250ms=2 300ms=2 350ms=0 400ms=1 450ms=0 500ms=0 550ms=1 600ms=0 650ms=0 700ms=1 750ms=0 800ms=0 850ms=0 900ms=0 950ms=1 1000ms=0
+averageFrameDuration = 38.959 ms
+frameDuration histogram is as below:
+0ms=0 1ms=0 2ms=2 3ms=2 4ms=1 5ms=2 6ms=1 7ms=0 8ms=3 9ms=0 10ms=1 11ms=3 12ms=2 13ms=0 14ms=2 15ms=1 16ms=1 17ms=1 18ms=2 19ms=0 20ms=1 21ms=0 22ms=1 23ms=0 24ms=0 25ms=0 26ms=0 27ms=1 28ms=0 29ms=0 30ms=0 31ms=0 32ms=0 33ms=1 34ms=1 36ms=0 38ms=1 40ms=1 42ms=0 44ms=1 46ms=0 48ms=0 50ms=1 54ms=1 58ms=2 62ms=1 66ms=2 70ms=1 74ms=1 78ms=2 82ms=3 86ms=0 90ms=1 94ms=0 98ms=0 102ms=0 106ms=0 110ms=0 114ms=0 118ms=1 122ms=0 126ms=0 130ms=0 134ms=0 138ms=0 142ms=0 146ms=0 150ms=0 200ms=0 250ms=1 300ms=0 350ms=0 400ms=0 450ms=0 500ms=0 550ms=0 600ms=0 650ms=0 700ms=0 750ms=0 800ms=0 850ms=0 900ms=0 950ms=0 1000ms=0
+averageRenderEngineTiming = 0.000 ms
+renderEngineTiming histogram is as below:
+0ms=0 1ms=0 2ms=0 3ms=0 4ms=0 5ms=0 6ms=0 7ms=0 8ms=0 9ms=0 10ms=0 11ms=0 12ms=0 13ms=0 14ms=0 15ms=0 16ms=0 17ms=0 18ms=0 19ms=0 20ms=0 21ms=0 22ms=0 23ms=0 24ms=0 25ms=0 26ms=0 27ms=0 28ms=0 29ms=0 30ms=0 31ms=0 32ms=0 33ms=0 34ms=0 36ms=0 38ms=0 40ms=0 42ms=0 44ms=0 46ms=0 48ms=0 50ms=0 54ms=0 58ms=0 62ms=0 66ms=0 70ms=0 74ms=0 78ms=0 82ms=0 86ms=0 90ms=0 94ms=0 98ms=0 102ms=0 106ms=0 110ms=0 114ms=0 118ms=0 122ms=0 126ms=0 130ms=0 134ms=0 138ms=0 142ms=0 146ms=0 150ms=0 200ms=0 250ms=0 300ms=0 350ms=0 400ms=0 450ms=0 500ms=0 550ms=0 600ms=0 650ms=0 700ms=0 750ms=0 800ms=0 850ms=0 900ms=0 950ms=0 1000ms=0
+
+Global aggregated jank payload (Timeline stats):
+displayRefreshRate = 60 fps
+renderRate = 60 fps
+totalTimelineFrames = 29
+jankyFrames = 27
+sfLongCpuJankyFrames = 18
+sfLongGpuJankyFrames = 0
+sfUnattributedJankyFrames = 0
+appUnattributedJankyFrames = 24
+sfSchedulingJankyFrames = 0
+sfPredictionErrorJankyFrames = 6
+appBufferStuffingJankyFrames = 14
+sfDeadlineMisses histogram is as below:
+0ms=1 1ms=0 2ms=1 3ms=0 4ms=0 5ms=0 6ms=0 7ms=1 8ms=1 9ms=1 10ms=0 11ms=0 12ms=0 13ms=0 14ms=0 15ms=1 16ms=0 17ms=0 18ms=1 19ms=0 20ms=0 21ms=0 22ms=0 23ms=0 24ms=0 25ms=0 26ms=0 27ms=0 28ms=0 29ms=0 30ms=0 31ms=0 32ms=0 33ms=0 34ms=0 36ms=0 38ms=2 40ms=1 42ms=0 44ms=1 46ms=0 48ms=0 50ms=0 54ms=0 58ms=1 62ms=0 66ms=1 70ms=1 74ms=1 78ms=0 82ms=0 86ms=0 90ms=0 94ms=1 98ms=0 102ms=0 106ms=0 110ms=0 114ms=0 118ms=0 122ms=0 126ms=0 130ms=0 134ms=0 138ms=4 142ms=0 146ms=0 150ms=0 200ms=1 250ms=0 300ms=0 350ms=0 400ms=0 450ms=0 500ms=0 550ms=0 600ms=0 650ms=0 700ms=0 750ms=0 800ms=0 850ms=0 900ms=0 950ms=0 1000ms=0
+sfPredictio== czestotliwosc
+Load: 2.88 / 0.73 / 0.24
+CPU usage from 64108ms to 46983ms ago (2026-12-29 18:59:41.003 to 2026-12-29 18:59:58.128):
+  81% 686/system_server: 57% user + 24% kernel / faults: 59906 minor 2401 major
+  80% 550/surfaceflinger: 3.4% user + 77% kernel / faults: 4084 minor 2 major
+  3.6% 615/logcat: 0.2% user + 3.3% kernel
+  2.9% 230/servicemanager: 0.1% user + 2.8% kernel / faults: 109 minor
+  1.7% 624/installd: 0.8% user + 0.9% kernel / faults: 219 minor
+  1.6% 40/kworker/3:0H-kverityd: 0% user + 1.6% kernel
+  1.6% 228/logd: 0.2% user + 1.3% kernel / faults: 305 minor
+  1.2% 622/idmap2d: 0.7% user + 0.4% kernel / faults: 3622 minor 23 major
+  1.1% 79/kworker/0:1H-kverityd: 0% user + 1.1% kernel
+  0.9% 70/kworker/1:1H-kverityd: 0% user + 0.9% kernel
+  0.9% 91/kworker/3:3H-kverityd: 0% user + 0.9% kernel
+  0.7% 11/kworker/u8:1-loop44: 0% user + 0.7% kernel
+  0.7% 27/kworker/1:0-virtio_vsock: 0% user + 0.7% kernel
+  0.7% 379/kworker/2:2H-kblockd: 0% user + 0.7% kernel
+  0.7% 512/android.hardware.graphics.composer3-service.ranchu: 0.2% user + 0.4% kernel
+  0.6% 1/init: 0% user + 0.5% kernel / faults: 199 minor
+  0.6% 630/storaged: 0% user + 0.5% kernel / faults: 25 minor
+  0.5% 508/android.hardware.sensors-service.multihal: 0.1% user + 0.4% kernel / faults: 31 minor
+  0.4% 16/rcu_preempt: 0% user + 0.4% kernel
+  0.2% 10/kworker/u8:0-loop35: 0% user + 0.2% kernel
+  0.2% 291/jbd2/dm-55-8: 0% user + 0.2% kernel
+  0.2% 546/audioserver: 0.1% user + 0.1% kernel / faults: 78 minor 4 major
+  0.2% 559/adbd: 0% user + 0.1% kernel / faults: 5169 minor
+  0.1% 38/ksoftirqd/3: 0% user + 0.1% kernel
+  0.1% 476/statsd: 0% user + 0% kernel / faults: 9 minor
+  0.1% 627/media.metrics: 0% user + 0% kernel / faults: 77 minor
+  0% 8/kworker/0:1-events: 0% user + 0% kernel
+  0% 15/ksoftirqd/0: 0% user + 0% kernel
+== trim
+HIDDEN
+
+Exception occurred while executing 'send-trim-memory':
+java.lang.IllegalArgumentException: Unable to set a background trim level on a foreground process
+	at com.android.server.am.ActivityManagerService.setProcessMemoryTrimLevel(ActivityManagerService.java:3176)
+	at com.android.server.am.ActivityManagerShellCommand.runSendTrimMemory(ActivityManagerShellCommand.java:3383)
+	at com.android.server.am.ActivityManagerShellCommand.onCommand(ActivityManagerShellCommand.java:387)
+	at com.android.modules.utils.BasicShellCommandHandler.exec(BasicShellCommandHandler.java:97)
+	at android.os.ShellCommand.exec(ShellCommand.java:38)
+	at com.android.server.am.ActivityManagerService.onShellCommand(ActivityManagerService.java:10418)
+	at android.os.Binder.shellCommand(Binder.java:1151)
+	at android.os.Binder.onTransact(Binder.java:953)
+	at android.app.IActivityManager$Stub.onTransact(IActivityManager.java:5739)
+	at com.android.server.am.ActivityManagerService.onTransact(ActivityManagerService.java:2735)
+	at android.os.Binder.execTransactInternal(Binder.java:1426)
+	at android.os.Binder.execTransact(Binder.java:1365)
+BACKGROUND
+
+Exception occurred while executing 'send-trim-memory':
+java.lang.IllegalArgumentException: Unable to set a background trim level on a foreground process
+	at com.android.server.am.ActivityManagerService.setProcessMemoryTrimLevel(ActivityManagerService.java:3176)
+	at com.android.server.am.ActivityManagerShellCommand.runSendTrimMemory(ActivityManagerShellCommand.java:3383)
+	at com.android.server.am.ActivityManagerShellCommand.onCommand(ActivityManagerShellCommand.java:387)
+	at com.android.modules.utils.BasicShellCommandHandler.exec(BasicShellCommandHandler.java:97)
+	at android.os.ShellCommand.exec(ShellCommand.java:38)
+	at com.android.server.am.ActivityManagerService.onShellCommand(ActivityManagerService.java:10418)
+	at android.os.Binder.shellCommand(Binder.java:1151)
+	at android.os.Binder.onTransact(Binder.java:953)
+	at android.app.IActivityManager$Stub.onTransact(IActivityManager.java:5739)
+	at com.android.server.am.ActivityManagerService.onTransact(ActivityManagerService.java:2735)
+== oszczedzanie
+null
+  mLowPowerStandbyActive=false
+  Battery Saver is currently: OFF
+                     Battery saver OFF                          ON
+Battery saver policy (*NOTE* they only apply when battery saver is ON):
+  Settings: battery_saver_constants
+  DeviceConfig: battery_saver
+    enable_datasaver=false
+    enable_datasaver=false
+    enable_datasaver=false
+    enable_datasaver=false
+    enable_datasaver=false
+Battery saver state machine:
+  mSettingAutomaticBatterySaver=0
+  mSettingBatterySaverEnabled=false
+  mSettingBatterySaverEnabledSticky=false
+  mSettingBatterySaverStickyAutoDisableEnabled=true
+  mSettingBatterySaverStickyAutoDisableThreshold=90
+  mSettingBatterySaverTriggerThreshold=0
+  mBatterySaverStickyBehaviourDisabled=false
+  mBatterySaverTurnedOffNotificationEnabled=true
+  mDynamicPowerSavingsEnableBatterySaver=false
+  mLastAdaptiveBatterySaverChangedExternallyElapsed=0
+Low Power Standby Controller:
+0
+  mIsPowered=true
+  mIsPowered=true
+  mSettingBatterySaverEnabled=false
+  mSettingBatterySaverEnabledSticky=false
+  mSettingBatterySaverStickyAutoDisableEnabled=true
+  mBatterySaverTurnedOffNotificationEnabled=true
+0
+1
+  mLowPowerStandbyActive=false
+Low Power Standby Controller:
+ACTIVE
+0
+== goraczka
+IsStatusOverride: true
+ThermalEventListeners:
+	callbacks: 5
+	killed: false
+Thermal status: 3
+    Restricted due to: thermal.
+    Restricted due to: thermal.
+    Restricted due to: thermal.
+    Restricted due to: thermal.
+    Restricted due to: thermal.
+    Restricted due to: thermal.
+    Restricted due to: thermal.
+    Restricted due to: thermal.
+    Restricted due to: thermal.
+Failed to write while dumping service jobscheduler: Broken pipe
+== czujnik
+active
+kod 0
