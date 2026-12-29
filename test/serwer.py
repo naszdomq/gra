@@ -17,7 +17,7 @@ class H(http.server.BaseHTTPRequestHandler):
             u = q.split('u=')[1].split('&')[0]
             self.send_response(200); self.end_headers(); self.wfile.write(F[:13]); t0 = time.time() - 2; loop = 0
             if 'obraz' not in self.headers.get('User-Agent', '') : ile[u] = ile.get(u, 0) + 1
-            koniec = 60 if u == 'radio_test' and ile[u] == 2 else 20 if u == 'konczy' and ile[u] >= 2 else 1e9
+            koniec = 60 if u == 'radio_test' and ile[u] == 2 else 20 if u == 'konczy' else 1e9
             try:
                 while True:
                     for ts, b in tags:
