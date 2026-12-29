@@ -83,7 +83,7 @@ final class Prevent {
     private static String call(Context c, int ms, String... cmd) throws Exception { return Link.call(c, ms, cmd).trim(); }
 
     private static List<Rule> all() {
-        return Arrays.asList(
+        List<Rule> l = new ArrayList<>(Arrays.asList(
                 new Rule("skany", "Koniec ukrytego skanowania", "Wyłączone Wi-Fi i Bluetooth nie szukają sieci, ale lokalizacja w budynkach może być mniej dokładna.", true),
                 new Rule("kompilacja", "Porządek po aktualizacji", "Po aktualizacji systemu przygotowuję apki przy zgaszonym ekranie, a nie wtedy, gdy ich używasz.", true),
                 new Rule("zryw", "Zatrzymywanie zrywów w tle", "Zatrzymuję apkę, która w tle mocno pracuje albo po cichu trzyma włączony dźwięk.", true),
@@ -91,7 +91,9 @@ final class Prevent {
                 new Rule("ladowanie", "Ostrzeżenie przy ładowaniu", "Dam cichy znak, gdy używanie telefonu na kablu ma go zagrzać powyżej 38°.", true),
                 new Rule("wydajnosc", "Tryb wysokiej wydajności", "W tym trybie procesor pracuje szybciej i mocniej się grzeje.", false),
                 new Rule("lte", "LTE zamiast 5G", "Modem nie szuka 5G, ale pobieranie może być wolniejsze.", false),
-                new Rule("dns", "Mniej reklam w przeglądarce", "Większość reklam się nie wczyta, ale firma AdGuard widzi, z jakimi stronami łączy się telefon.", false));
+                new Rule("dns", "Mniej reklam w przeglądarce", "Większość reklam się nie wczyta, ale firma AdGuard widzi, z jakimi stronami łączy się telefon.", false)));
+        l.addAll(Units.rules());
+        return l;
     }
 
     private static Rule rule(String id) {
@@ -121,6 +123,8 @@ final class Prevent {
     private static void state(Context c, Rule r, boolean ready) throws Exception {
         boolean watch = Engine.prefs(c).getBoolean("watch", false), refused = !r.refusal.isEmpty();
         String need = ready ? "" : "Do zmiany potrzebny jest pełny dostęp.";
+        Unit u = Units.get(r.id);
+        if (u != null) { u.state(c, r, ready); return; }
         switch (r.id) {
             case "skany": {
                 r.ours = Tweaks.active(c, "skany") && Tweaks.kept(c, "skany");
@@ -228,7 +232,9 @@ final class Prevent {
     /** Tytuły zasad, które pilnują telefonu w tle. */
     static List<String> working(Context c) {
         List<String> l = new ArrayList<>();
-        for (String id : new String[]{"mroz", "zryw", "ladowanie"}) try {
+        List<String> ids = new ArrayList<>(Arrays.asList("mroz", "zryw", "ladowanie"));
+        for (Rule r : Units.rules()) ids.add(r.id);
+        for (String id : ids) try {
             Rule r = rule(id);
             state(c, r, Link.ready);
             if (r.state == State.ON) l.add(r.title.toLowerCase(new Locale("pl")));
@@ -238,18 +244,18 @@ final class Prevent {
 
     static boolean compiling(Context c) { return !p(c).getBoolean("komp_off", false) && !build().equals(p(c).getString("komp_build", "")); }
 
-    private static String refusal(Context c, String id) {
+    static String refusal(Context c, String id) {
         String[] s = p(c).getString("odm_" + id, "").split("\n", 2);
         return s.length == 2 && s[0].equals(build()) ? s[1] : ""; // po aktualizacji systemu próbujemy od nowa
     }
 
-    private static boolean fail(Context c, String id, String msg) {
+    static boolean fail(Context c, String id, String msg) {
         p(c).edit().putString("msg_" + id, msg).commit();
         return false;
     }
 
     /** Odmowa samego telefonu, a nie chwilowy kłopot: zostaje zapisana dla tej wersji systemu. */
-    private static boolean refuse(Context c, String id, String raw) {
+    static boolean refuse(Context c, String id, String raw) {
         p(c).edit().putString("odm_" + id, build() + "\n" + (raw.isEmpty() ? "bez odpowiedzi" : cut(raw))).commit();
         return fail(c, id, "Telefon nie przyjął tej zmiany, więc wszystko zostało po staremu.");
     }
@@ -263,6 +269,12 @@ final class Prevent {
         p(c).edit().remove("nie_" + id).commit();
         try {
             boolean ok;
+            Unit u = Units.get(id);
+            if (u != null) {
+                ok = u.apply(c) && guard(c);
+                if (ok) p(c).edit().remove("odm_" + id).remove("msg_" + id).commit();
+                return ok;
+            }
             switch (id) {
                 case "skany": ok = scanOn(c); break;
                 case "kompilacja": p(c).edit().remove("komp_off").commit(); ok = true; break;
@@ -290,6 +302,13 @@ final class Prevent {
         busy = true;
         p(c).edit().putBoolean("nie_" + id, true).commit(); // ponowne leczenie nie włączy tego wbrew użytkownikowi
         try {
+            Unit u = Units.get(id);
+            if (u != null) try {
+                return u.undo(c) || fail(c, id, p(c).getString("msg_" + id, "Nie udało się cofnąć. Sprawdź, czy pełny dostęp działa."));
+            } catch (Exception e) {
+                android.util.Log.w("Chlodnik", "cofanie " + id, e);
+                return fail(c, id, "Nie udało się cofnąć. Sprawdź, czy pełny dostęp działa.");
+            }
             switch (id) {
                 case "skany":
                     Engine.prefs(c).edit().putBoolean("keep_skany", false).commit();
@@ -327,6 +346,7 @@ final class Prevent {
         List<String> bad = new ArrayList<>();
         // Przełączniki "zryw" i "ladowanie" nie zmieniają telefonu, więc zostają.
         for (String id : new String[]{"skany", "lte", "dns", "mroz"}) if (!undo(c, id)) bad.add(rule(id).title);
+        bad.addAll(Units.restore(c));
         // Cofnięcie wszystkiego to nie odmowa pojedynczej zasady, więc nowe leczenie zaczyna od zera.
         p(c).edit().putBoolean("komp_off", true).remove("nie_skany").remove("nie_kompilacja").remove("nie_mroz").commit();
         failed = bad;
@@ -603,6 +623,9 @@ final class Prevent {
     private static Charge charge;
     private static long offSince;
 
+    /** Tylko do testów: następny przebieg strażnika nie czeka minuty. */
+    static void now() { watched = 0; }
+
     /** Wątek Link.WORK. */
     static void watch(Context c) {
         try { look(c); } catch (RuntimeException e) { android.util.Log.w("Chlodnik", "strażnik: " + e); }
@@ -622,6 +645,7 @@ final class Prevent {
         if (screen) offSince = 0;
         else if (offSince == 0) offSince = now;
         else if (now - offSince > 120_000) Link.POOL.execute(() -> compile(c));
+        Units.look(c, screen, now);
         Patch.renew(c);
         Patch.later(c, e);
     }
@@ -699,7 +723,7 @@ final class Prevent {
     }
 
     /** Dlaczego nie wolno zatrzymać tej apki, null = wolno. */
-    private static String spare(Context c, String pkg, Set<String> need) {
+    static String spare(Context c, String pkg, Set<String> need) {
         ApplicationInfo i = null;
         try { i = c.getPackageManager().getApplicationInfo(pkg, 0); } catch (PackageManager.NameNotFoundException ignored) { }
         return i == null || (i.flags & ApplicationInfo.FLAG_SYSTEM) != 0 && !Tweaks.feed(pkg) || Engine.protectedApp(c, pkg) ? "część systemu, tylko zapisuję"

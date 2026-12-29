@@ -39,8 +39,8 @@ jobs:
         name: Budowa
         run: |
           set -o pipefail
-          gradle --no-daemon --parallel --build-cache :app:assembleRelease :hog:assembleDebug :hog:assembleGra 2>&1 | tee proba/out/budowa.txt
-          cp app/build/outputs/apk/release/app-release.apk proba/out/Chlodnik.apk
+          gradle --no-daemon --parallel --build-cache :app:assembleDebug :hog:assembleDebug 2>&1 | tee proba/out/budowa.txt
+          ls -la app/build/outputs/apk/debug
       - if: '!steps.f.outputs.emu'
         run: bash proba/run.sh > proba/out/log.txt 2>&1
       - if: steps.f.outputs.emu
