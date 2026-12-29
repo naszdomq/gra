@@ -1,0 +1,251 @@
+== system
+Linux localhost 6.12.81-android16-6-g4f69fc7b210c-ab16167562 #1 SMP PREEMPT Tue Aug 25 07:36:40 UTC 2026 x86_64 Toybox
+userdebug
+17
+uid=2000(shell) gid=2000(shell) groups=2000(shell),1004(input),1007(log),1011(adb),1015(sdcard_rw),1028(sdcard_r),1078(ext_data_rw),1079(ext_obb_rw),3001(net_bt_admin),3002(net_bt),3003(inet),3006(net_bw_stats),3009(readproc),3011(uhid),3012(readtracefs) context=u:r:shell:s0
+4
+100
+300
+32768
+# CONFIG_HZ_PERIODIC is not set
+CONFIG_TICK_CPU_ACCOUNTING=y
+# CONFIG_VIRT_CPU_ACCOUNTING_GEN is not set
+CONFIG_TASK_DELAY_ACCT=y
+CONFIG_CGROUP_CPUACCT=y
+# CONFIG_HZ_100 is not set
+CONFIG_HZ_250=y
+# CONFIG_HZ_300 is not set
+# CONFIG_HZ_1000 is not set
+CONFIG_HZ=250
+CONFIG_ACPI_CPU_FREQ_PSS=y
+CONFIG_CPU_FREQ=y
+CONFIG_CPU_FREQ_GOV_ATTR_SET=y
+CONFIG_CPU_FREQ_GOV_COMMON=y
+CONFIG_CPU_FREQ_STAT=y
+CONFIG_CPU_FREQ_TIMES=y
+# CONFIG_CPU_FREQ_DEFAULT_GOV_PERFORMANCE is not set
+# CONFIG_CPU_FREQ_DEFAULT_GOV_POWERSAVE is not set
+# CONFIG_CPU_FREQ_DEFAULT_GOV_USERSPACE is not set
+CONFIG_CPU_FREQ_DEFAULT_GOV_SCHEDUTIL=y
+CONFIG_CPU_FREQ_GOV_PERFORMANCE=y
+CONFIG_CPU_FREQ_GOV_POWERSAVE=y
+# CONFIG_CPU_FREQ_GOV_USERSPACE is not set
+# CONFIG_CPU_FREQ_GOV_ONDEMAND is not set
+CONFIG_CPU_FREQ_GOV_CONSERVATIVE=y
+CONFIG_CPU_FREQ_GOV_SCHEDUTIL=y
+CONFIG_HAVE_VIRT_CPU_ACCOUNTING_GEN=y
+CONFIG_UID_SYS_STATS=y
+CONFIG_CPU_FREQ_THERMAL=y
+CONFIG_SCHED_INFO=y
+CONFIG_SCHEDSTATS=y
+== taktowanie
+policy0/related_cpus:0
+policy1/related_cpus:1
+policy2/related_cpus:2
+policy3/related_cpus:3
+policy0/cpuinfo_max_freq:2
+policy1/cpuinfo_max_freq:2
+policy2/cpuinfo_max_freq:2
+policy3/cpuinfo_max_freq:2
+policy0/cpuinfo_min_freq:1
+policy1/cpuinfo_min_freq:1
+policy2/cpuinfo_min_freq:1
+policy3/cpuinfo_min_freq:1
+policy0/scaling_cur_freq:1
+policy1/scaling_cur_freq:1
+policy2/scaling_cur_freq:1
+policy3/scaling_cur_freq:1
+policy0/scaling_max_freq:2
+policy1/scaling_max_freq:2
+policy2/scaling_max_freq:2
+policy3/scaling_max_freq:2
+policy0/scaling_driver:dummy
+policy1/scaling_driver:dummy
+policy2/scaling_driver:dummy
+policy3/scaling_driver:dummy
+policy0/stats/time_in_state:1 4679
+policy0/stats/time_in_state:2 0
+policy1/stats/time_in_state:1 4679
+policy1/stats/time_in_state:2 0
+policy2/stats/time_in_state:1 4679
+policy2/stats/time_in_state:2 0
+policy3/stats/time_in_state:1 4679
+policy3/stats/time_in_state:2 0
+0-3
+cache
+cpufreq
+driver
+firmware_node
+hotplug
+power
+subsystem
+topology
+uevent
+cat: /sys/devices/system/cpu/cpu*/cpu_capacity: No such file or directory
+== pliki watku obcej apki
+ls: /proc/1148/task/1148/cwd: Permission denied
+ls: /proc/1148/task/1148/root: Permission denied
+ls: /proc/1148/task/1148/exe: Permission denied
+total 0
+dr-xr-xr-x  7 u0_a189 u0_a189   0 2026-12-29 19:43 .
+dr-xr-xr-x 84 u0_a189 u0_a189   0 2026-12-29 19:43 ..
+-r--r--r--  1 u0_a189 u0_a189   0 2026-12-29 19:44 arch_status
+dr-xr-xr-x  2 u0_a189 u0_a189   0 2026-12-29 19:43 attr
+-r--------  1 u0_a189 u0_a189   0 2026-12-29 19:44 auxv
+-r--r--r--  1 u0_a189 u0_a189   0 2026-12-29 19:44 cgroup
+--w-------  1 u0_a189 u0_a189   0 2026-12-29 19:44 clear_refs
+-r--r--r--  1 u0_a189 u0_a189   0 2026-12-29 19:44 cmdline
+-rw-r--r--  1 u0_a189 u0_a189   0 2026-12-29 19:44 comm
+-r--r--r--  1 u0_a189 u0_a189   0 2026-12-29 19:44 cpuset
+-r--------  1 u0_a189 u0_a189   0 2026-12-29 19:44 environ
+dr-x------  2 u0_a189 u0_a189 474 2026-12-29 19:44 fd
+dr-xr-xr-x  2 u0_a189 u0_a189   0 2026-12-29 19:44 fdinfo
+-r--------  1 u0_a189 u0_a189   0 2026-12-29 19:44 io
+-r--r--r--  1 u0_a189 u0_a189   0 2026-12-29 19:44 limits
+-rw-r--r--  1 u0_a189 u0_a189   0 2026-12-29 19:44 loginuid
+-r--r--r--  1 u0_a189 u0_a189   0 2026-12-29 19:44 maps
+-rw-------  1 u0_a189 u0_a189   0 2026-12-29 19:44 mem
+-r--r--r--  1 u0_a189 u0_a189   0 2026-12-29 19:44 mountinfo
+-r--r--r--  1 u0_a189 u0_a189   0 2026-12-29 19:44 mounts
+dr-xr-xr-x 65 u0_a189 u0_a189   0 2026-12-29 19:44 net
+dr-x--x--x  2 u0_a189 u0_a189   0 2026-12-29 19:44 ns
+-rw-r--r--  1 u0_a189 u0_a189   0 2026-12-29 19:44 oom_adj
+-r--r--r--  1 u0_a189 u0_a189   0 2026-12-29 19:44 oom_score
+-rw-r--r--  1 u0_a189 u0_a189   0 2026-12-29 19:44 oom_score_adj
+-r--------  1 u0_a189 u0_a189   0 2026-12-29 19:44 pagemap
+-r--------  1 u0_a189 u0_a189   0 2026-12-29 19:44 personality
+-rw-r--r--  1 u0_a189 u0_a189   0 2026-12-29 19:44 sched
+-r--r--r--  1 u0_a189 u0_a189   0 2026-12-29 19:44 schedstat
+-r--r--r--  1 u0_a189 u0_a189   0 2026-12-29 19:44 sessionid
+-r--r--r--  1 u0_a189 u0_a189   0 2026-12-29 19:44 smaps
+-r--r--r--  1 u0_a189 u0_a189   0 2026-12-29 19:44 smaps_rollup
+-r--------  1 u0_a189 u0_a189   0 2026-12-29 19:44 stack
+-r--r--r--  1 u0_a189 u0_a189   0 2026-12-29 19:44 stat
+-r--r--r--  1 u0_a189 u0_a189   0 2026-12-29 19:44 statm
+-r--r--r--  1 u0_a189 u0_a189   0 2026-12-29 19:44 status
+-r--------  1 u0_a189 u0_a189   0 2026-12-29 19:44 syscall
+-r--r--r--  1 u0_a189 u0_a189   0 2026-12-29 19:44 time_in_state
+-r--r--r--  1 u0_a189 u0_a189   0 2026-12-29 19:44 wchan
+--- stat
+1148 (ndroid.systemui) R 456 456 0 0 -1 4194624 19345 0 254 0 109 33 0 0 20 0 82 0 2617 16770985984 70969 18446744073709551615 1 1 0 0 0 0 4612 1 1073775864 0 0 0 17 1 0 0 0 0 0 0 0 0 0 0 0 0 0
+--- schedstat
+1431542002 10774392929 3479
+--- status
+Name:	ndroid.systemui
+Umask:	0077
+State:	S (sleeping)
+Tgid:	1148
+Ngid:	0
+Pid:	1148
+PPid:	456
+TracerPid:	0
+Uid:	10189	10189	10189	10189
+Gid:	10189	10189	10189	10189
+FDSize:	512
+Groups:	1065 1077 3001 3002 3003 3006 9997 20189 50189 
+Kthread:	0
+VmPeak:	18118444 kB
+VmSize:	16377916 kB
+VmLck:	       0 kB
+VmPin:	       0 kB
+VmHWM:	  296696 kB
+VmRSS:	  284376 kB
+RssAnon:	  112960 kB
+RssFile:	  168596 kB
+RssShmem:	    2820 kB
+VmData:	 2964512 kB
+VmStk:	    8192 kB
+VmExe:	       8 kB
+VmLib:	  175644 kB
+VmPTE:	    1600 kB
+VmSwap:	       0 kB
+CoreDumping:	0
+THP_enabled:	1
+untag_mask:	0xffffffffffffffff
+Threads:	82
+SigQ:	0/15621
+SigPnd:	0000000000000000
+ShdPnd:	0000000000000000
+SigBlk:	0000000080001204
+SigIgn:	0000000000000001
+SigCgt:	0000006e400084f8
+CapInh:	0000000000000000
+CapPrm:	0000000000000000
+CapEff:	0000000000000000
+CapBnd:	0000000000000000
+CapAmb:	0000000000000000
+NoNewPrivs:	0
+Seccomp:	2
+Seccomp_filters:	1
+Speculation_Store_Bypass:	vulnerable
+SpeculationIndirectBranch:	always enabled
+Cpus_allowed:	f
+Cpus_allowed_list:	0-3
+Mems_allowed:	1
+Mems_allowed_list:	0
+voluntary_ctxt_switches:	942
+nonvoluntary_ctxt_switches:	2537
+--- comm
+ndroid.systemui
+--- time_in_state
+cpu0
+1 36
+2 0
+cpu1
+1 37
+2 0
+cpu2
+1 28
+2 0
+cpu3
+1 20
+2 0
+--- wchan
+0--- syscall
+head: /proc/1148/task/1148/syscall: Permission denied
+--- stack
+head: /proc/1148/task/1148/stack: Permission denied
+--- children
+head: /proc/1148/task/1148/children: No such file or directory
+--- cgroup
+3:cpuset:/foreground
+2:cpu:/foreground
+1:blkio:/
+0::/apps/uid_10189/pid_1148
+--- cpuset
+/foreground
+--- timerslack_ns
+head: --- latency
+/proc/1148/task/1148/timerslack_ns: No such file or directory
+head: /proc/1148/task/1148/latency: No such file or directory
+--- proc oom_score_adj
+-800
+--- proc cpuset
+/foreground
+--- proc cgroup
+3:cpuset:/foreground
+2:cpu:/foreground
+1:blkio:/
+0::/apps/uid_10189/pid_1148
+--- proc timerslack_ns
+cat: /proc/1148/timerslack_ns: Operation not permitted
+== pliki system_server
+667 (system_server) S 456 456 0 0 -1 4194624 48423 0 363 0 575 193 0 0 18 -2 280 0 993 19358625792 152463 18446744073709551615 1 1 0 0 0 0 4612 1 1073775864 0 0 0 17 2 0 0 0 0 0 0 0 0 0 0 0 0 0
+7683467104 6719153306 8636
+/foreground
+279
+517 (surfaceflinger) S 1 517 0 0 -1 4194560 2013 0 109 0 9 8 0 0 -3 -8 21 0 725 11264724992 10269 18446744073709551615 1 1 0 0 0 0 0 4096 1073775864 0 0 0 17 2 2 1 0 0 0 0 0 0 0 0 0 0 0
+audioserver 512
+512 (audioserver) S 1 512 0 0 -1 4194560 3847 0 161 0 2 5 0 0 20 0 14 0 722 11416858624 7262 18446744073709551615 1 1 0 0 0 0 0 4096 1073775864 0 0 0 17 2 0 0 0 0 0 0 0 0 0 0 0 0 0
+media.swcodec 608
+608 (mediaswcodec) S 1 608 0 0 -1 4194560 3457 0 109 0 2 4 0 0 20 0 21 0 781 12038422528 10690 18446744073709551615 1 1 0 0 0 0 0 4096 1073775864 0 0 0 17 2 0 0 0 0 0 0 0 0 0 0 0 0 0
+mediaserver 602
+602 (mediaserver) S 1 602 0 0 -1 4194560 3258 0 85 0 3 4 0 0 20 0 10 0 778 11728637952 8286 18446744073709551615 1 1 0 0 0 0 0 4096 1073775864 0 0 0 17 2 0 0 0 0 0 0 0 0 0 0 0 0 0
+media.codec
+head: /proc//task//stat: No such file or directory
+cameraserver 594
+594 (cameraserver) S 1 594 0 0 -1 4194560 3167 0 54 0 3 3 0 0 20 0 7 0 774 11458076672 7192 18446744073709551615 1 1 0 0 0 0 0 4096 1073775864 0 0 0 17 1 0 0 0 0 0 0 0 0 0 0 0 0 0
+2 (kthreadd) S 0 0 0 0 -1 2129984 0 0 0 0 0 0 0 0 20 0 1 0 10 0 0 18446744073709551615 0 0 0 0 0 0 0 2147483647 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0
+3731164 19387879 189
+2329 proba/out/watki0.txt
+kod 124

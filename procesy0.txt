@@ -1,0 +1,299 @@
+  UID   PID  PPID NAME                        ARGS                       
+    0     1     0 init                        init second_stage
+    0     2     0 [kthreadd]                  [kthreadd]
+    0     3     2 [pool_workqueue_release]    [pool_workqueue_release]
+    0     4     2 [kworker/R-kvfree_rcu_reclaim] [kworker/R-kvfree_rcu_reclaim]
+    0     5     2 [kworker/R-rcu_gp]          [kworker/R-rcu_gp]
+    0     6     2 [kworker/R-sync_wq]         [kworker/R-sync_wq]
+    0     7     2 [kworker/R-slub_flushwq]    [kworker/R-slub_flushwq]
+    0     8     2 [kworker/R-netns]           [kworker/R-netns]
+    0     9     2 [kworker/0:0-events]        [kworker/0:0-events]
+    0    10     2 [kworker/0:1-events]        [kworker/0:1-events]
+    0    11     2 [kworker/0:0H-events_highpri] [kworker/0:0H-events_highpri]
+    0    12     2 [kworker/u16:0-ext4-rsv-conversion] [kworker/u16:0-ext4-rsv-conversion]
+    0    13     2 [kworker/u16:1-kvfree_rcu_reclaim] [kworker/u16:1-kvfree_rcu_reclaim]
+    0    14     2 [kworker/R-mm_percpu_wq]    [kworker/R-mm_percpu_wq]
+    0    15     2 [rcu_tasks_kthread]         [rcu_tasks_kthread]
+    0    16     2 [rcu_tasks_trace_kthread]   [rcu_tasks_trace_kthread]
+    0    17     2 [ksoftirqd/0]               [ksoftirqd/0]
+    0    18     2 [rcu_preempt]               [rcu_preempt]
+    0    19     2 [rcuog/0]                   [rcuog/0]
+    0    20     2 [rcuop/0]                   [rcuop/0]
+    0    21     2 [rcub/0]                    [rcub/0]
+    0    22     2 [rcu_exp_par_gp_kthread_worker/0] [rcu_exp_par_gp_kthread_worker/0]
+    0    23     2 [rcu_exp_gp_kthread_worker] [rcu_exp_gp_kthread_worker]
+    0    24     2 [migration/0]               [migration/0]
+    0    25     2 [idle_inject/0]             [idle_inject/0]
+    0    26     2 [cpuhp/0]                   [cpuhp/0]
+    0    27     2 [cpuhp/1]                   [cpuhp/1]
+    0    28     2 [idle_inject/1]             [idle_inject/1]
+    0    29     2 [migration/1]               [migration/1]
+    0    30     2 [ksoftirqd/1]               [ksoftirqd/1]
+    0    31     2 [kworker/1:0-virtio_vsock]  [kworker/1:0-virtio_vsock]
+    0    32     2 [kworker/1:0H-events_highpri] [kworker/1:0H-events_highpri]
+    0    33     2 [rcuop/1]                   [rcuop/1]
+    0    34     2 [cpuhp/2]                   [cpuhp/2]
+    0    35     2 [idle_inject/2]             [idle_inject/2]
+    0    36     2 [migration/2]               [migration/2]
+    0    37     2 [ksoftirqd/2]               [ksoftirqd/2]
+    0    38     2 [kworker/2:0-events]        [kworker/2:0-events]
+    0    39     2 [kworker/2:0H-events_highpri] [kworker/2:0H-events_highpri]
+    0    40     2 [rcuog/2]                   [rcuog/2]
+    0    41     2 [rcuop/2]                   [rcuop/2]
+    0    42     2 [cpuhp/3]                   [cpuhp/3]
+    0    43     2 [idle_inject/3]             [idle_inject/3]
+    0    44     2 [migration/3]               [migration/3]
+    0    45     2 [ksoftirqd/3]               [ksoftirqd/3]
+    0    46     2 [kworker/3:0-events]        [kworker/3:0-events]
+    0    47     2 [kworker/3:0H-kblockd]      [kworker/3:0H-kblockd]
+    0    48     2 [rcuop/3]                   [rcuop/3]
+    0    49     2 [kworker/R-inet_frag_wq]    [kworker/R-inet_frag_wq]
+    0    50     2 [kauditd]                   [kauditd]
+    0    51     2 [khungtaskd]                [khungtaskd]
+    0    52     2 [oom_reaper]                [oom_reaper]
+    0    53     2 [kworker/R-writeback]       [kworker/R-writeback]
+    0    54     2 [kcompactd0]                [kcompactd0]
+    0    55     2 [khugepaged]                [khugepaged]
+    0    56     2 [kworker/R-cryptd]          [kworker/R-cryptd]
+    0    57     2 [kworker/R-kblockd]         [kworker/R-kblockd]
+    0    58     2 [irq/9-acpi]                [irq/9-acpi]
+    0    59     2 [kworker/1:1-virtio_vsock]  [kworker/1:1-virtio_vsock]
+    0    60     2 [kworker/R-edac-poller]     [kworker/R-edac-poller]
+    0    61     2 [kworker/R-devfreq_wq]      [kworker/R-devfreq_wq]
+    0    62     2 [watchdogd]                 [watchdogd]
+    0    63     2 [kworker/3:1-events]        [kworker/3:1-events]
+    0    64     2 [kworker/R-quota_events_unbound] [kworker/R-quota_events_unbound]
+    0    65     2 [kworker/1:1H-kblockd]      [kworker/1:1H-kblockd]
+    0    67     2 [kworker/2:1-sock_diag_events] [kworker/2:1-sock_diag_events]
+    0    68     2 [kswapd0]                   [kswapd0]
+    0    69     2 [kworker/u17:0-fscrypt_read_queue] [kworker/u17:0-fscrypt_read_queue]
+    0    70     2 [kworker/R-nvme-wq]         [kworker/R-nvme-wq]
+    0    71     2 [kworker/R-nvme-reset-wq]   [kworker/R-nvme-reset-wq]
+    0    72     2 [kworker/R-nvme-delete-wq]  [kworker/R-nvme-delete-wq]
+    0    73     2 [kworker/R-uas]             [kworker/R-uas]
+    0    74     2 [kworker/R-dm_bufio_cache]  [kworker/R-dm_bufio_cache]
+    0    75     2 [kworker/0:1H-kblockd]      [kworker/0:1H-kblockd]
+    0    76     2 [kworker/R-mld]             [kworker/R-mld]
+    0    77     2 [kworker/R-ipv6_addrconf]   [kworker/R-ipv6_addrconf]
+    0    79     2 [khvcd]                     [khvcd]
+    0    80     2 [hwrng]                     [hwrng]
+    0    81     2 [jbd2/vdd1-8]               [jbd2/vdd1-8]
+    0    82     2 [kworker/R-ext4-rsv-conversion] [kworker/R-ext4-rsv-conversion]
+    0    84     2 [kworker/R-kdmflush/254:0]  [kworker/R-kdmflush/254:0]
+    0    85     2 [kworker/R-kdmflush/254:1]  [kworker/R-kdmflush/254:1]
+    0    86     2 [kworker/R-kdmflush/254:2]  [kworker/R-kdmflush/254:2]
+    0    87     2 [kworker/R-kdmflush/254:3]  [kworker/R-kdmflush/254:3]
+    0    88     2 [kworker/R-kdmflush/254:4]  [kworker/R-kdmflush/254:4]
+    0    89     2 [kworker/3:1H-kverityd]     [kworker/3:1H-kverityd]
+    0    90     2 [kworker/R-kdmflush/254:5]  [kworker/R-kdmflush/254:5]
+    0    91     2 [kworker/R-kverityd]        [kworker/R-kverityd]
+    0    92     2 [kworker/R-ext4-rsv-conversion] [kworker/R-ext4-rsv-conversion]
+    0    93     2 [kworker/R-ext4-rsv-conversion] [kworker/R-ext4-rsv-conversion]
+    0    94     2 [kworker/R-ext4-rsv-conversion] [kworker/R-ext4-rsv-conversion]
+    0    95     2 [erofs_worker/0]            [erofs_worker/0]
+    0    96     2 [erofs_worker/1]            [erofs_worker/1]
+    0    97     2 [erofs_worker/2]            [erofs_worker/2]
+    0    98     2 [erofs_worker/3]            [erofs_worker/3]
+    0    99     2 [kworker/R-ext4-rsv-conversion] [kworker/R-ext4-rsv-conversion]
+    0   102     1 init                        init subcontext u:r:vendor_init:s0 16
+    0   103     1 ueventd                     ueventd
+    0   104     2 [kworker/2:1H-kblockd]      [kworker/2:1H-kblockd]
+    0   217     2 [kworker/R-dio/dm-5]        [kworker/R-dio/dm-5]
+    0   218     2 [kworker/u16:2-events_unbound] [kworker/u16:2-events_unbound]
+    0   219     2 [kworker/R-dio/dm-4]        [kworker/R-dio/dm-4]
+    0   221     2 [kworker/u16:3-ext4-rsv-conversion] [kworker/u16:3-ext4-rsv-conversion]
+    0   222     2 [kworker/R-dio/dm-2]        [kworker/R-dio/dm-2]
+    0   223     2 [kworker/R-ext4-rsv-conversion] [kworker/R-ext4-rsv-conversion]
+    0   224     2 [kworker/R-ext4-rsv-conversion] [kworker/R-ext4-rsv-conversion]
+    0   225     2 [kworker/R-ext4-rsv-conversion] [kworker/R-ext4-rsv-conversion]
+    0   226     2 [kworker/R-ext4-rsv-conversion] [kworker/R-ext4-rsv-conversion]
+    0   227     2 [kworker/R-ext4-rsv-conversion] [kworker/R-ext4-rsv-conversion]
+    0   228     2 [kworker/R-ext4-rsv-conversion] [kworker/R-ext4-rsv-conversion]
+    0   229     2 [kworker/R-ext4-rsv-conversion] [kworker/R-ext4-rsv-conversion]
+    0   230     2 [kworker/R-ext4-rsv-conversion] [kworker/R-ext4-rsv-conversion]
+    0   231     2 [kworker/R-ext4-rsv-conversion] [kworker/R-ext4-rsv-conversion]
+    0   232     2 [kworker/R-ext4-rsv-conversion] [kworker/R-ext4-rsv-conversion]
+    0   233     2 [kworker/R-ext4-rsv-conversion] [kworker/R-ext4-rsv-conversion]
+    0   234     2 [kworker/R-ext4-rsv-conversion] [kworker/R-ext4-rsv-conversion]
+    0   235     2 [kworker/R-ext4-rsv-conversion] [kworker/R-ext4-rsv-conversion]
+    0   236     2 [kworker/R-ext4-rsv-conversion] [kworker/R-ext4-rsv-conversion]
+    0   237     2 [kworker/R-ext4-rsv-conversion] [kworker/R-ext4-rsv-conversion]
+    0   238     2 [kworker/R-ext4-rsv-conversion] [kworker/R-ext4-rsv-conversion]
+    0   239     2 [kworker/R-ext4-rsv-conversion] [kworker/R-ext4-rsv-conversion]
+    0   240     2 [kworker/R-ext4-rsv-conversion] [kworker/R-ext4-rsv-conversion]
+    0   241     2 [kworker/R-ext4-rsv-conversion] [kworker/R-ext4-rsv-conversion]
+    0   242     2 [kworker/R-ext4-rsv-conversion] [kworker/R-ext4-rsv-conversion]
+    0   243     2 [kworker/R-ext4-rsv-conversion] [kworker/R-ext4-rsv-conversion]
+    0   244     2 [kworker/R-ext4-rsv-conversion] [kworker/R-ext4-rsv-conversion]
+    0   245     2 [kworker/R-ext4-rsv-conversion] [kworker/R-ext4-rsv-conversion]
+    0   246     2 [kworker/R-ext4-rsv-conversion] [kworker/R-ext4-rsv-conversion]
+    0   247     2 [kworker/R-ext4-rsv-conversion] [kworker/R-ext4-rsv-conversion]
+    0   248     2 [kworker/R-ext4-rsv-conversion] [kworker/R-ext4-rsv-conversion]
+    0   249     2 [kworker/R-ext4-rsv-conversion] [kworker/R-ext4-rsv-conversion]
+    0   250     2 [kworker/R-ext4-rsv-conversion] [kworker/R-ext4-rsv-conversion]
+    0   251     2 [kworker/R-ext4-rsv-conversion] [kworker/R-ext4-rsv-conversion]
+    0   252     2 [kworker/R-ext4-rsv-conversion] [kworker/R-ext4-rsv-conversion]
+    0   253     2 [kworker/R-ext4-rsv-conversion] [kworker/R-ext4-rsv-conversion]
+    0   254     2 [kworker/R-ext4-rsv-conversion] [kworker/R-ext4-rsv-conversion]
+    0   255     2 [kworker/R-ext4-rsv-conversion] [kworker/R-ext4-rsv-conversion]
+    0   256     2 [kworker/R-ext4-rsv-conversion] [kworker/R-ext4-rsv-conversion]
+    0   257     2 [kworker/R-ext4-rsv-conversion] [kworker/R-ext4-rsv-conversion]
+    0   258     2 [kworker/R-ext4-rsv-conversion] [kworker/R-ext4-rsv-conversion]
+    0   259     2 [kworker/R-ext4-rsv-conversion] [kworker/R-ext4-rsv-conversion]
+    0   260     2 [kworker/R-ext4-rsv-conversion] [kworker/R-ext4-rsv-conversion]
+    0   261     2 [kworker/R-ext4-rsv-conversion] [kworker/R-ext4-rsv-conversion]
+    0   262     2 [kworker/R-ext4-rsv-conversion] [kworker/R-ext4-rsv-conversion]
+    0   263     2 [kworker/R-ext4-rsv-conversion] [kworker/R-ext4-rsv-conversion]
+    0   264     2 [kworker/R-ext4-rsv-conversion] [kworker/R-ext4-rsv-conversion]
+    0   265     2 [kworker/R-ext4-rsv-conversion] [kworker/R-ext4-rsv-conversion]
+    0   266     2 [kworker/R-ext4-rsv-conversion] [kworker/R-ext4-rsv-conversion]
+    0   267     2 [kworker/R-ext4-rsv-conversion] [kworker/R-ext4-rsv-conversion]
+    0   268     2 [kworker/R-ext4-rsv-conversion] [kworker/R-ext4-rsv-conversion]
+    0   269     2 [kworker/R-ext4-rsv-conversion] [kworker/R-ext4-rsv-conversion]
+    0   270     2 [kworker/R-ext4-rsv-conversion] [kworker/R-ext4-rsv-conversion]
+    0   271     2 [kworker/R-ext4-rsv-conversion] [kworker/R-ext4-rsv-conversion]
+    0   272     2 [kworker/R-ext4-rsv-conversion] [kworker/R-ext4-rsv-conversion]
+    0   273     2 [kworker/R-ext4-rsv-conversion] [kworker/R-ext4-rsv-conversion]
+    0   279     2 [kworker/R-cfg80211]        [kworker/R-cfg80211]
+    0   280     2 [kworker/1:2-virtio_vsock]  [kworker/1:2-virtio_vsock]
+    0   281     2 [sugov:0]                   [sugov:0]
+    0   282     2 [sugov:1]                   [sugov:1]
+    0   283     2 [sugov:2]                   [sugov:2]
+    0   284     2 [sugov:3]                   [sugov:3]
+    0   285     2 [irq/18-goldfish_pipe_dprctd] [irq/18-goldfish_pipe_dprctd]
+ 1092   287     1 prng_seeder                 prng_seeder
+ 1036   289     1 logd                        logd
+ 1069   290     1 lmkd                        lmkd
+ 1000   291     1 servicemanager              servicemanager
+ 1000   292     1 hwservicemanager            hwservicemanager
+    0   293     2 [psimon]                    [psimon]
+ 2000   299     1 sh                          sh
+    0   303     1 qemu-props                  qemu-props
+    0   307     1 vold                        vold --blkid_context=u:r:blkid:s0 --blkid_untrusted_context=u:r:blkid_untrusted:s0 --fsck_context=u:r:fsck:s0 --fsck_untrusted_context=u:r:fsck_untrusted:s0
+    0   309     2 [kworker/R-kdmflush/254:6]  [kworker/R-kdmflush/254:6]
+ 1000   315     1 android.system.suspend-service android.system.suspend-service
+ 1017   316     1 keystore2                   keystore2 /data/misc/keystore
+ 9999   320     1 android.hardware.security.keymint-service android.hardware.security.keymint-service
+ 1000   321     1 android.hardware.gatekeeper-service.nonsecure android.hardware.gatekeeper-service.nonsecure
+    0   344     2 [kworker/R-blk_crypto_wq]   [kworker/R-blk_crypto_wq]
+    0   346     2 [kworker/u17:1-blk_crypto_wq] [kworker/u17:1-blk_crypto_wq]
+    0   351     2 [jbd2/dm-6-8]               [jbd2/dm-6-8]
+    0   352     2 [kworker/R-ext4-rsv-conversion] [kworker/R-ext4-rsv-conversion]
+    0   354     2 [kworker/u17:2-fscrypt_read_queue] [kworker/u17:2-fscrypt_read_queue]
+ 1058   358     1 tombstoned                  tombstoned
+    0   451     1 netd                        netd
+ 1066   452     1 statsd                      statsd
+    0   453   451 iptables-restore            iptables-restore --noflush -w -v
+    0   454   451 ip6tables-restore           ip6tables-restore --noflush -w -v
+    0   456     1 zygote64                    zygote64
+ 1000   463     1 android.hidl.allocator@1.0-service android.hidl.allocator@1.0-service
+ 1041   464     1 android.hardware.audio.service android.hardware.audio.service
+ 1000   465     1 android.hardware.camera.provider@2.7-service-google android.hardware.camera.provider@2.7-service-google
+ 1000   468     1 android.hardware.health-service.example android.hardware.health-service.example
+ 1013   469     1 android.hardware.media.c2-service-goldfish android.hardware.media.c2-service-goldfish
+ 1001   475     1 android.hardware.radio-service.ranchu android.hardware.radio-service.ranchu
+ 1000   476     1 android.hardware.sensors-service.multihal android.hardware.sensors-service.multihal
+ 1000   479     1 android.hardware.usb-service.example android.hardware.usb-service.example
+ 1010   480     1 android.hardware.wifi-service android.hardware.wifi-service
+ 1002   481     1 android.hardware.bluetooth-service.default android.hardware.bluetooth-service.default
+ 1000   482     1 android.hardware.graphics.composer3-service.ranchu android.hardware.graphics.composer3-service.ranchu
+ 9999   483     1 android.hardware.identity-service.example android.hardware.identity-service.example
+ 9999   486     1 android.hardware.lights-service.example android.hardware.lights-service.example
+ 1064   496     1 android.hardware.authsecret-service.example android.hardware.authsecret-service.example
+ 1013   497     1 android.hardware.cas-service.example android.hardware.cas-service.example
+ 1080   501     1 android.hardware.contexthub-service.example android.hardware.contexthub-service.example
+ 9999   502     1 android.hardware.power-service.example android.hardware.power-service.example
+ 1000   503     1 android.hardware.power.stats-service.example android.hardware.power.stats-service.example
+ 1000   504     1 android.hardware.rebootescrow-service.default android.hardware.rebootescrow-service.default
+ 9999   505     1 android.hardware.thermal-service.example android.hardware.thermal-service.example
+ 1084   508     1 android.hardware.threadnetwork-service android.hardware.threadnetwork-service spinel+hdlc+forkpty:///apex/com.android.hardware.threadnetwork/bin/ot-rcp?forkpty-arg=1
+ 9999   509     1 android.hardware.vibrator-service.example android.hardware.vibrator-service.example
+ 1013   510     1 android.hardware.drm-service.widevine-rikers android.hardware.drm-service.widevine-rikers
+ 1041   512     1 audioserver                 audioserver
+ 1076   513     1 credstore                   credstore /data/misc/credstore
+    0   514     2 [kworker/3:2H-kverityd]     [kworker/3:2H-kverityd]
+ 1072   515     1 gpuservice                  gpuservice
+ 1000   517     1 surfaceflinger              surfaceflinger
+ 2000   525     1 adbd                        adbd --root_seclabel=u:r:su:s0 --tim_seclabel=u:r:adbd_tradeinmode:s0
+ 1000   526     1 android.hardware.graphics.allocator-service.ranchu android.hardware.graphics.allocator-service.ranchu
+ 1000   527     1 android.hardware.camera.provider.ranchu android.hardware.camera.provider.ranchu
+ 1083   529     1 android.hardware.uwb-service android.hardware.uwb-service /dev/hvc2
+ 1019   558     1 drmserver                   drmserver
+ 9999   565     1 traced_probes               traced_probes
+ 9999   576     1 traced                      traced
+ 1036   583     1 logcat                      logcat -f /dev/hvc1 *:V
+ 1002   584     1 bt_vhci_forwarder           bt_vhci_forwarder -virtio_console_dev=/dev/bluetooth0
+ 1047   594     1 cameraserver                cameraserver
+ 1000   595     1 idmap2d                     idmap2d
+ 1067   597     1 incidentd                   incidentd
+    0   598     1 installd                    installd
+ 1040   599     1 media.extractor             media.extractor aextractor
+ 1013   600     1 media.metrics               media.metrics diametrics
+ 1013   602     1 mediaserver                 mediaserver
+    0   606     1 storaged                    storaged
+    0   607     2 [kworker/R-usbip_event]     [kworker/R-usbip_event]
+ 1046   608     1 media.swcodec               media.swcodec oid.media.swcodec/bin/mediaswcodec
+ 1000   610     1 gatekeeperd                 gatekeeperd /data/misc/gatekeeper
+    0   620     2 [kworker/0:2-events]        [kworker/0:2-events]
+    0   629     2 [kworker/R-update_hdmi_ctrls_wq] [kworker/R-update_hdmi_ctrls_wq]
+    0   630     2 [kworker/R-update_svid_ctrls_wq] [kworker/R-update_svid_ctrls_wq]
+ 1000   667   456 system_server               system_server
+    0   749     2 [kworker/2:2-mm_percpu_wq]  [kworker/2:2-mm_percpu_wq]
+    0   766     2 [kworker/u17:3-fscrypt_read_queue] [kworker/u17:3-fscrypt_read_queue]
+    0   808     2 [vivid-000-tch-cap]         [vivid-000-tch-cap]
+ 1000  1099     1 android.hardware.biometrics.fingerprint-service.ranchu android.hardware.biometrics.fingerprint-service.ranchu
+ 1084  1125     1 ot-daemon                   ot-daemon -I thread-wpan --auto-attach=0 threadnetwork_hal://binder?none
+ 1084  1131   508 ot-rcp                      ot-rcp 1
+10189  1148   456 com.android.systemui        com.android.systemui
+10226  1151   456 com.google.android.permissioncontroller com.google.android.permissioncontroller
+ 1021  1210     1 android.hardware.gnss-service.ranchu android.hardware.gnss-service.ranchu
+ 1053  1218   456 webview_zygote              webview_zygote
+ 1073  1260   456 com.android.networkstack.process com.android.networkstack.process
+ 1002  1294   456 com.google.android.bluetooth com.google.android.bluetooth
+ 1068  1316   456 com.android.se              com.android.se
+ 1001  1317   456 com.android.phone           com.android.phone
+10191  1318   456 com.google.android.googlesdksetup com.google.android.googlesdksetup
+    0  1379     1 wpa_supplicant              wpa_supplicant -Dnl80211 -iwlan0 -c/vendor/etc/wifi/wpa_supplicant.conf -g@android:wpa_wlan0
+10198  1409   456 com.google.android.apps.nexuslauncher com.google.android.apps.nexuslauncher
+ 1000  1424   456 com.android.settings        com.android.settings
+10227  1480   456 com.google.android.gms.persistent com.google.android.gms.persistent
+10227  1610   456 com.google.android.gms      com.google.android.gms
+10233  1647   456 com.google.android.cellbroadcastreceiver com.google.android.cellbroadcastreceiver
+10108  1700   456 com.android.cellbroadcastreceiver com.android.cellbroadcastreceiver
+10190  1729   456 com.android.carrierconfig   com.android.carrierconfig
+10111  1748   456 android.process.acore       android.process.acore
+10144  1794   456 com.android.carrierdefaultapp com.android.carrierdefaultapp
+ 1020  1820     1 mdnsd                       mdnsd
+10205  1836   456 com.google.android.ext.services com.google.android.ext.services
+10217  1850   456 com.android.devicelockcontroller com.android.devicelockcontroller
+10179  1857   456 com.google.android.inputmethod.latin com.google.android.inputmethod.latin
+ 9999  1893     1 pmgd                        pmgd
+10162  1898   456 com.google.android.googlequicksearchbox:interactor com.google.android.googlequicksearchbox:interactor
+10212  1901   456 com.google.android.providers.media.module com.google.android.providers.media.module
+10161  1902   456 com.google.android.as       com.google.android.as
+10130  1936   456 com.android.printspooler    com.android.printspooler
+ 1000  1979   456 com.android.emulator.multidisplay com.android.emulator.multidisplay
+10160  1993   456 com.google.android.apps.wellbeing com.google.android.apps.wellbeing
+ 1000  2062   456 com.android.keychain        com.android.keychain
+10150  2238   456 com.google.android.partnersetup com.google.android.partnersetup
+10163  2287   456 com.google.android.as.oss   com.google.android.as.oss
+10162  2313   456 com.google.android.googlequicksearchbox:search com.google.android.googlequicksearchbox:search
+ 1000  2331   456 com.android.localtransport  com.android.localtransport
+10112  2360   456 android.process.media       android.process.media
+    0  2432     2 [kworker/1:3-virtio_vsock]  [kworker/1:3-virtio_vsock]
+10149  2455   456 com.google.android.apps.restore com.google.android.apps.restore
+10162  2457   456 com.google.android.googlequicksearchbox:googleapp com.google.android.googlequicksearchbox:googleapp
+    0  2503     2 [kworker/1:4]               [kworker/1:4]
+10181  2718   456 com.google.android.tts      com.google.android.tts
+10104  2731   456 com.android.managedprovisioning com.android.managedprovisioning
+10211  2751   456 com.google.android.photopicker com.google.android.photopicker
+10227  2820   456 com.google.android.gms.ui   com.google.android.gms.ui
+10201  2892   456 com.google.android.apps.wallpaper com.google.android.apps.wallpaper
+10227  2894   456 com.google.android.gms.unstable com.google.android.gms.unstable
+10113  2896   456 com.android.externalstorage com.android.externalstorage
+10110  2952   456 com.android.providers.calendar com.android.providers.calendar
+10207  3026   456 com.google.android.rkpdapp  com.google.android.rkpdapp
+10182  3050   456 com.google.android.apps.photos com.google.android.apps.photos
+10124  3077   456 com.google.android.documentsui com.google.android.documentsui
+10184  3178   456 com.android.chrome          com.android.chrome
+ 2000  3363   525 ps                          ps -A -o UID,PID,PPID,NAME,ARGS
