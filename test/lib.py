@@ -1,9 +1,20 @@
-"""Wspólne narzędzia testów na emulatorze."""
-import os, re, subprocess, time
+"""Wspólne narzędzia testów na emulatorze.
+
+Którą apkę sprawdzamy, mówi zmienna APK (ścieżka). Bez niej: tam, gdzie jest root (Android „userdebug"), wersja dla użytkownika,
+a na Androidzie „user", jak w prawdziwym telefonie, wersja debug, bo tylko do jej plików da się tam zajrzeć (run-as).
+"""
+import builtins, os, re, subprocess, time
 P = 'pl.maciek.chlodnik'
 H = 'pl.test.hog'
 G = 'pl.test.hog.gra'
+RELEASE = 'app/build/outputs/apk/release/app-release.apk'
+DEBUG = 'app/build/outputs/apk/debug/app-debug.apk'
+APK = os.environ.get('APK', '')
 prefix = ''
+T0 = time.time()
+
+
+def print(*a, **k): builtins.print(f'[{time.time() - T0:5.0f}]', *a, **k)
 
 
 def sh(*a, check=False):
@@ -12,13 +23,46 @@ def sh(*a, check=False):
     return r.stdout + r.stderr
 
 
+def q(s): return "'" + s.replace("'", "'\\''") + "'"
+
+
+_root = None
+
+
+def root():
+    """Czy telefon testowy daje prawa administratora. Prawdziwy telefon (Android „user") ich nie daje."""
+    global _root
+    if _root is None: _root = 'uid=0' in sh('shell', 'su', '0', 'id')
+    return _root
+
+
+def inside():
+    """Czy da się zajrzeć do plików apki. Na Androidzie „user" tylko do wersji debug."""
+    return root() or APK == DEBUG
+
+
+def own(cmd, text=None):
+    """Polecenie w katalogu danych apki; text trafia na jego wejście."""
+    a = f"su 0 sh -c {q(f'cd /data/data/{P} && {cmd}')}" if root() else f'run-as {P} sh -c {q(cmd)}'
+    r = subprocess.run(['adb', 'shell', a], input=text, capture_output=True, text=True, timeout=120)
+    return r.stdout + r.stderr
+
+
+def put(path, text):
+    """Podmienia plik apki. Plik od roota dostaje właściciela katalogu, inaczej apka by go nie odczytała."""
+    d = path.rsplit('/', 1)[0]
+    own(f'mkdir -p {d}; cat > {path}' + (f'; chown $(stat -c %u:%g {d}) {path}; chmod 660 {path}; chcon $(stat -c %C {d}) {path}' if root() else ''), text)  # sam restorecon pomija dane apek
+
+
 def shot(n):
     with open(f'wynik/{prefix}{n}.png', 'wb') as f:
         f.write(subprocess.run(['adb', 'exec-out', 'screencap', '-p'], capture_output=True).stdout)
 
 
 def fail(why):
-    shot('blad'); raise SystemExit(why)
+    shot('blad')
+    with open(f'wynik/{prefix}blad.txt', 'w') as f: f.write(why + '\n' + '\n'.join(texts()) + '\n' + resumed() + ui())
+    raise SystemExit(why)
 
 
 def ui():
@@ -89,19 +133,19 @@ def top():
 
 def report():
     """Jeden przycisk: raport, schowek i okno udostępniania. Zwraca treść z pliku apki."""
-    sh('shell', 'su', '0', 'rm', '-f', f'/data/data/{P}/files/raport.txt')
+    own('rm -f files/raport.txt')
     home(); tap('^Wyślij raport$', tries=12, scroll=True)
     wait(lambda: re.search(r'(?i)chooser|resolver', resumed()), 60, 'okno udostępniania'); shot('raport-okno')
     back(); wait(lambda: P in resumed(), 15, 'powrót do apki')
     find('^Raport skopiowany', tries=12, scroll=True); find('^Udostępnij jeszcze raz$', scroll=True); shot('raport-gotowy')
-    r = sh('shell', 'su', '0', 'cat', f'/data/data/{P}/files/raport.txt')
+    r = own('cat files/raport.txt')
     print(r, flush=True)
     assert r.startswith('RAPORT CHŁODNIKA'), r[:300]
     for part in ['== OCENA ==', '== DANE ==']: assert part in r, ('w raporcie brakuje', part)
     return r
 
 
-def prefs(name='chlodnik'): return sh('shell', 'su', '0', 'cat', f'/data/data/{P}/shared_prefs/{name}.xml')
+def prefs(name='chlodnik'): return own(f'cat shared_prefs/{name}.xml')
 def low(): return sh('shell', 'settings', 'get', 'global', 'low_power').strip()
 def bri(): return int(sh('shell', 'settings', 'get', 'system', 'screen_brightness').strip())
 def temp(t): sh('shell', 'dumpsys', 'battery', 'set', 'temp', str(t))
@@ -123,7 +167,7 @@ def cpu_idle():
 
 
 def begin(pre):
-    global prefix
+    global prefix, APK
     prefix = pre
     os.makedirs('wynik', exist_ok=True)
     sh('wait-for-device')
@@ -135,7 +179,9 @@ def begin(pre):
     quiet, end = 0, time.time() + 60
     while quiet < 2 and time.time() < end: quiet = quiet + 1 if cpu_idle() else 0
     sh('logcat', '-c'); sh('logcat', '-b', 'crash', '-c')
-    for a in ['app/build/outputs/apk/release/app-release.apk', 'hog/build/outputs/apk/debug/hog-debug.apk', 'hog/build/outputs/apk/gra/hog-gra.apk']:
+    if not APK: APK = next((a for a in ([RELEASE, DEBUG] if root() else [DEBUG, RELEASE]) if os.path.exists(a)), RELEASE)
+    print('Android', sh('shell', 'getprop ro.build.version.release; getprop ro.build.type; getprop ro.build.id').split(), 'root' if root() else 'bez roota', APK, flush=True)
+    for a in [APK, 'hog/build/outputs/apk/debug/hog-debug.apk', 'hog/build/outputs/apk/gra/hog-gra.apk']:
         print(sh('install', '-r', a, check=True), flush=True)
     sh('shell', 'pm', 'grant', P, 'android.permission.POST_NOTIFICATIONS')
     sh('shell', 'dumpsys', 'deviceidle', 'whitelist', '+' + P)
@@ -178,7 +224,9 @@ def pair():
 def service(name): return bool(re.search(r'ServiceRecord\{[^}]*%s/\.%s\b' % (re.escape(P), name), sh('shell', 'dumpsys', 'activity', 'services', P)))
 
 
-def autopilot(): return 'name="autopilot" value="true"' in prefs()
+def autopilot():
+    """Pilnowanie włączone. Bez wglądu w pliki apki poznajemy je po działającej usłudze."""
+    return 'name="autopilot" value="true"' in prefs() if inside() else service('WatchService')
 
 
 def heal():
@@ -204,14 +252,17 @@ def hog():
     sh('shell', 'input', 'keyevent', 'KEYCODE_HOME'); time.sleep(2)
 
 
+def end_game():
+    """To samo co przycisk „Zakończ pilnowanie" w powiadomieniu gry."""
+    if root(): sh('shell', 'su', '0', 'am', 'startservice', '-n', P + '/.RecordService', '--ez', 'stop', 'true')
+    else: print(sh('shell', 'am', 'broadcast', '-n', P + '/.TestReceiver', '--es', 'co', 'koniec_gry').splitlines()[-1], flush=True)
+
+
 def add_prefs(name, lines):
-    """Dopisuje ustawienia zatrzymanej apki. Plik dostaje właściciela katalogu, inaczej apka by go nie odczytała."""
+    """Dopisuje ustawienia zatrzymanej apki."""
     sh('shell', 'am', 'force-stop', P); time.sleep(1)
-    d = f'/data/data/{P}/shared_prefs'
     x = prefs(name)
     if '</map>' not in x: x = "<?xml version='1.0' encoding='utf-8' standalone='yes' ?>\n<map>\n</map>\n"
     for l in lines: x = re.sub(r'\s*<\w+ name="%s"[^>]*/>' % re.escape(re.search(r'name="([^"]+)"', l).group(1)), '', x)
-    with open('/tmp/prefs.xml', 'w') as f: f.write(x.replace('</map>', '\n'.join(lines) + '\n</map>'))
-    sh('push', '/tmp/prefs.xml', '/data/local/tmp/prefs.xml', check=True)
-    sh('shell', f"su 0 sh -c 'cat /data/local/tmp/prefs.xml > {d}/{name}.xml; chown $(stat -c %u:%g {d}) {d}/{name}.xml; chmod 660 {d}/{name}.xml; chcon $(stat -c %C {d}) {d}/{name}.xml'")  # sam restorecon pomija dane apek
+    put(f'shared_prefs/{name}.xml', x.replace('</map>', '\n'.join(lines) + '\n</map>'))
     assert all(l in prefs(name) for l in lines), prefs(name)
