@@ -36,19 +36,17 @@ back(); find('^Ulecz telefon$')
 no_crash()
 
 # --- zapis w tle: przełącznik, wykres i winowajcy z podstawionej doby ---
-Z = f'/data/data/{P}/files/zapis.csv'
+Z = 'files/zapis.csv'
 heat(); top(); find('^Winowajcy$'); find('^Nie wiem, bo nie pilnuję')
 options(); tap('^Pilnuj telefonu w tle'); assert 'name="watch" value="true"' in prefs(), prefs()
-wait(lambda: sh('shell', f'su 0 ls {Z}').strip() == Z, 30, 'pierwszy wpis'); wait(lambda: service('WatchService'), 20, 'strażnik')
+wait(lambda: own(f'ls {Z}').strip() == Z, 30, 'pierwszy wpis'); wait(lambda: service('WatchService'), 20, 'strażnik')
 now, rows = int(sh('shell', 'date', '+%s').strip()), []
 for m in range(24 * 60, 5, -5):
     if 700 < m < 800: continue  # przerwa w zapisie
     k = 40 - ((m - 60) % 270)  # co 4,5 godziny 40 minut nagrzewania
     hot = 0 <= k <= 40
     rows.append(f'{now - m * 60};{(31 + k * 0.25) if hot else 31:.2f};2.50;0.00;{"1" if hot else "0"}000;3;40;{G if hot else ""};')
-open('/tmp/zapis.csv', 'w').write('\n'.join(rows) + '\n')
-sh('push', '/tmp/zapis.csv', '/data/local/tmp/zapis.csv', check=True)
-sh('shell', f"su 0 sh -c 'cat /data/local/tmp/zapis.csv > {Z}'")
+put(Z, '\n'.join(rows) + '\n')
 heat(); top(); find('^Temperatura z 24 godzin$'); find('^Używanie: Grzałka testowa$', scroll=True); shot('6-wykres')
 
 # --- gra uruchomiona zwykłą ikoną: tryb gry rusza sam i niczego nie ściemnia ---
@@ -59,7 +57,7 @@ wait(lambda: service('RecordService'), 110, 'samoczynny tryb gry'); temp(415); t
 assert bri() == 200 and low() == '0', (bri(), low())
 sh('shell', 'cmd', 'statusbar', 'expand-notifications'); time.sleep(1.5); shot('7-gra')
 sh('shell', 'cmd', 'statusbar', 'collapse'); time.sleep(1)
-sh('shell', 'su', '0', 'am', 'startservice', '-n', P + '/.RecordService', '--ez', 'stop', 'true')
+end_game()
 wait(lambda: 'name="session"' in prefs(), 30, 'wynik po grze'); wait(lambda: not service('RecordService'), 30, 'koniec trybu gry')
 sh('shell', 'am', 'force-stop', G); temp(250)
 options(); tap('^Pilnuj telefonu w tle'); assert 'name="watch" value="false"' in prefs(), prefs()

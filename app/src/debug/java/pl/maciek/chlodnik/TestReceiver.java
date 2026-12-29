@@ -84,6 +84,7 @@ public class TestReceiver extends BroadcastReceiver {
                 return "" + p.getAll().get(k);
             }
             case "modul": return Link.call(c, 40_000, i.getStringExtra("polecenie").split("\\|", -1));
+            case "koniec_gry": c.startService(new Intent(c, RecordService.class).putExtra("stop", true)); return "ok";
             case "raport": // trwa do minuty, wynik czeka w pliku files/raport.txt
                 Reporter.make(c, r -> { });
                 return "ok";
