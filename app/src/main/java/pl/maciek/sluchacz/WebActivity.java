@@ -30,11 +30,11 @@ import java.util.Locale;
  * Trzy tryby: przeglądanie live'ów, logowanie i oglądanie jednego live'a z ograniczeniem.
  */
 public final class WebActivity extends Activity {
-    static final String LOGIN = "login", WATCH = "watch";
+    static final String LOGIN = "login", WATCH = "watch", AUTO = "auto";
     private WebView web;
     private Button listen;
     private String watch;
-    private boolean login, handed, stopping;
+    private boolean login, handed, stopping, auto;
     private volatile boolean here = true;
 
     /** Ciasteczka TikToka albo null, gdy nikt nie jest zalogowany. */
@@ -65,12 +65,14 @@ public final class WebActivity extends Activity {
         Store.init(this);
         watch = getIntent().getStringExtra(WATCH);
         login = getIntent().getBooleanExtra(LOGIN, false);
+        auto = getIntent().getBooleanExtra(AUTO, false);
         LinearLayout root = Ui.column(this); root.setBackgroundColor(Ui.BG);
         LinearLayout top = Ui.line(this);
         ImageButton close = Ui.icon(this, R.drawable.i_close, "Zamknij", Ui.TEXT, 0); close.setOnClickListener(v -> finish());
         top.addView(close, Ui.box(this, 56, 56, 0));
         LinearLayout names = Ui.column(this);
         names.addView(Ui.head(this, login ? "Zaloguj się do TikToka" : watch != null ? "Live @" + watch : "Wybierz live'a", 17));
+        if (auto) names.addView(Ui.text(this, "Łączę przez stronę i włączę słuchanie...", 13, Ui.LIVE));
         TextView host = Ui.text(this, "www.tiktok.com", 13, Ui.DIM); names.addView(host);
         top.addView(names, Ui.wide(this, 4));
         root.addView(top);
@@ -115,10 +117,17 @@ public final class WebActivity extends Activity {
                 // Własna sesja użytkownika otworzyła live'a: ten sam adres pozwala słuchać go przy zgaszonym ekranie.
                 if (watch != null && here && r.getUrl().getPath() != null && r.getUrl().getPath().endsWith(".flv") && Resolver.seen(watch, r.getUrl().toString()))
                     runOnUiThread(() -> {
+                        if (stopping) return;
+                        stopping = true;
+                        if (auto) { // nic nie klikasz: od razu włącz słuchanie i zamknij stronę (mniej grzania)
+                            startService(new Intent(this, PlayerService.class).setAction(PlayerService.PLAY).putExtra("target", watch));
+                            finish();
+                            return;
+                        }
                         if (listen == null) return;
                         listen.setVisibility(View.VISIBLE);
                         // obraz na stronie grzeje telefon, więc po 3 minutach ją zamykamy; przycisk zostaje
-                        if (!stopping) { stopping = true; listen.postDelayed(() -> { if (web != null) web.loadUrl("about:blank"); }, 180_000); }
+                        listen.postDelayed(() -> { if (web != null) web.loadUrl("about:blank"); }, 180_000);
                     });
                 return null;
             }

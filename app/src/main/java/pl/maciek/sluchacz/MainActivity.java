@@ -431,7 +431,7 @@ public final class MainActivity extends Activity {
                     boolean blocked = bad != null && (bad.contains("403") || bad.contains("429"));
                     if (quick != null && blocked && Store.on(this, "autostrona")) {
                         preview.hide();
-                        startActivity(new Intent(this, WebActivity.class).putExtra(WebActivity.WATCH, quick));
+                        startActivity(new Intent(this, WebActivity.class).putExtra(WebActivity.WATCH, quick).putExtra(WebActivity.AUTO, true));
                         return;
                     }
                     if (preview.shown()) preview.fail(bad); else say(bad);
