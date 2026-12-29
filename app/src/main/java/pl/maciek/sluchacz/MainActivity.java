@@ -226,7 +226,7 @@ public final class MainActivity extends Activity {
             Info got = i; String bad = err;
             main.post(() -> {
                 if (n != asked || isDestroyed()) return;
-                if (got == null) { say(bad, true); return; }
+                if (got == null) { say(bad, true); input.setText(t); return; } // zostaje do ponowienia
                 say("", false); input.setText("");
                 KNOWN.put(got.user, got); showLists();
                 preview.show(got);

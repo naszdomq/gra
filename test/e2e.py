@@ -36,6 +36,11 @@ def cpu(pkg):
 P='pl.maciek.sluchacz.proba'
 srv=subprocess.Popen([sys.executable,'-u','test/serwer.py'],stdout=open(W+'/serwer.txt','w'),stderr=subprocess.STDOUT)
 sh('settings put global hide_error_dialogs 1'); sh('am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS'); time.sleep(20); sh('settings put global window_animation_scale 0'); sh('settings put system screen_off_timeout 600000'); sh('wm dismiss-keyguard')
+net=lambda:'1 received' in sh('ping -c1 -W2 10.0.2.2')
+for _ in range(6):
+    if wait(net,20): break
+    sh('svc wifi disable'); time.sleep(3); sh('svc wifi enable')
+print('sieć emulatora:',net())
 subprocess.run(['adb','install','-r','proba.apk'],check=True); subprocess.run(['adb','install','-r','release.apk'],check=True)
 subprocess.run(['adb','logcat','-c'])
 GO=f'am start -n {P}/pl.maciek.sluchacz.MainActivity'
