@@ -1,0 +1,22 @@
+12-29 19:59:38.653   656   656 W PackageSettings: Missing permission state for package pl.maciek.chlodnik on user 0
+12-29 19:59:41.280   945   945 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-29 19:59:41.389   656   656 V StorageManagerService: Package pl.maciek.chlodnik does not have legacy storage
+12-29 20:01:19.462   513   513 I adbd    : adbd service requested 'shell,v2,raw:cat /data/local/tmp/chlodnik_cofnij; ps -A -o PID,PPID,USER,ARGS | grep -E "chlodnik|read x"'
+12-29 20:01:19.532   513   513 I adbd    : adbd service requested 'shell,v2,raw:ps -A -o PID,ARGS | grep -E "chlodnik_modul|chlodnik_cofnij" | grep -v grep'
+12-29 20:01:19.548   513   513 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'pamiec' --es plik 'chwilowe''
+12-29 20:01:19.559   656   893 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
+12-29 20:01:19.559   656   893 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
+12-29 20:01:19.565   656   688 I ActivityManager: Start proc 7086:pl.maciek.chlodnik/u0a236 for broadcast {pl.maciek.chlodnik/pl.maciek.chlodnik.TestReceiver}
+12-29 20:01:19.575  7086  7086 I Zygote  : Process 7086 created for pl.maciek.chlodnik
+12-29 20:01:19.575  7086  7086 I maciek.chlodnik: Late-enabling -Xcheck:jni
+12-29 20:01:19.584  7086  7086 I maciek.chlodnik: Using generational CollectorTypeCMC GC.
+12-29 20:01:19.585  7086  7086 W maciek.chlodnik: Unexpected CPU variant for x86: x86_64.
+12-29 20:01:19.585  7086  7086 W maciek.chlodnik: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, alderlake, pantherlake, default
+12-29 20:01:19.642  7086  7086 D nativeloader: Configuring clns-9 for other apk /data/app/~~ned4UJpU6gSMjUAn3mqn9g==/pl.maciek.chlodnik-Qow8K0qCp3JkChTPa6rJOw==/base.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~ned4UJpU6gSMjUAn3mqn9g==/pl.maciek.chlodnik-Qow8K0qCp3JkChTPa6rJOw==/lib/x86_64:/data/app/~~ned4UJpU6gSMjUAn3mqn9g==/pl.maciek.chlodnik-Qow8K0qCp3JkChTPa6rJOw==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/pl.maciek.chlodnik
+12-29 20:01:19.649  7086  7086 V GraphicsEnvironment: pl.maciek.chlodnik is not listed in per-application setting
+12-29 20:01:19.652   656  2029 I AppsFilter: interaction: PackageSetting{2021c00 com.android.microdroid.empty_payload/10227} -> PackageSetting{d4be56a pl.maciek.chlodnik/10236} BLOCKED
+12-29 20:01:19.652   656  2029 I AppsFilter: interaction: PackageSetting{391927e pl.test.hog/10235} -> PackageSetting{d4be56a pl.maciek.chlodnik/10236} BLOCKED
+12-29 20:01:19.653   656   852 I AppWidgetServiceImpl: Updating package stopped masked state for uid 10236 package pl.maciek.chlodnik isStopped false
+12-29 20:01:19.666   513   513 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'pamiec' --es plik 'chwilowe''
+12-29 20:01:19.679   656   893 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
+12-29 20:01:19.679   656   893 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
