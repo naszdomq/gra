@@ -230,6 +230,12 @@ public final class MainActivity extends Activity {
         q.addView(Ui.head(this, "Skróty", 17));
         q.addView(text("Przytrzymaj osobę na liście, żeby dodać jej ikonę na ekran główny.\nW szybkich ustawieniach telefonu (u góry, ołówek) możesz dodać kafelek „Słuchaj live”.", 15, Ui.DIM), Ui.gap(this, 4));
         l.addView(q, Ui.gap(this, 16));
+        LinearLayout a = Ui.card(this);
+        a.addView(Ui.head(this, "Konto TikTok", 17));
+        accountText = text("", 15, Ui.DIM); a.addView(accountText, Ui.gap(this, 4));
+        login = Ui.soft(this, "Zaloguj się"); login.setOnClickListener(v -> login()); a.addView(login, Ui.gap(this, 12));
+        logout = Ui.soft(this, "Wyloguj"); logout.setOnClickListener(v -> WebActivity.logout(this, this::account)); a.addView(logout, Ui.gap(this, 12));
+        l.addView(a, Ui.gap(this, 16));
         LinearLayout kopia = Ui.card(this);
         kopia.addView(Ui.head(this, "Kopia ulubionych", 17));
         kopia.addView(text("Zapisz listę ulubionych do pliku albo wczytaj ją, np. na nowym telefonie. Sam plik tekstowy, same nicki.", 15, Ui.DIM), Ui.gap(this, 4));
@@ -237,12 +243,6 @@ public final class MainActivity extends Activity {
         Button imp = Ui.soft(this, "Wczytaj ulubionych z pliku");
         imp.setOnClickListener(v -> pick(new Intent(Intent.ACTION_GET_CONTENT).setType("*/*").addCategory(Intent.CATEGORY_OPENABLE), 7)); kopia.addView(imp, Ui.gap(this, 8));
         l.addView(kopia, Ui.gap(this, 16));
-        LinearLayout a = Ui.card(this);
-        a.addView(Ui.head(this, "Konto TikTok", 17));
-        accountText = text("", 15, Ui.DIM); a.addView(accountText, Ui.gap(this, 4));
-        login = Ui.soft(this, "Zaloguj się"); login.setOnClickListener(v -> login()); a.addView(login, Ui.gap(this, 12));
-        logout = Ui.soft(this, "Wyloguj"); logout.setOnClickListener(v -> WebActivity.logout(this, this::account)); a.addView(logout, Ui.gap(this, 12));
-        l.addView(a, Ui.gap(this, 16));
         LinearLayout h = Ui.card(this);
         h.addView(Ui.head(this, "Coś nie działa?", 17));
         h.addView(text("Raport pokazuje, co się stało. Nie ma w nim hasła ani danych logowania.", 15, Ui.DIM), Ui.gap(this, 4));
