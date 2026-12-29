@@ -17,8 +17,8 @@ Daemon will be stopped at the end of the build
 > Task :app:stripReleaseDebugSymbols NO-SOURCE
 > Task :app:extractReleaseNativeSymbolTables NO-SOURCE
 > Task :app:mergeReleaseNativeDebugMetadata NO-SOURCE
-> Task :app:javaPreCompileRelease
 > Task :app:checkReleaseDuplicateClasses
+> Task :app:javaPreCompileRelease
 > Task :app:generateReleaseResValues
 > Task :app:checkReleaseAarMetadata
 > Task :app:mapReleaseSourceSetPaths
@@ -53,6 +53,7 @@ Note: Recompile with -Xlint:deprecation for details.
 > Task :app:mergeReleaseGlobalSynthetics
 > Task :app:collectReleaseDependencies
 > Task :app:sdkReleaseDependencyData
+> Task :app:optimizeReleaseResources
 > Task :app:validateSigningRelease
 > Task :app:writeReleaseAppMetadata
 > Task :app:writeReleaseSigningConfigVersions
@@ -63,19 +64,18 @@ Note: Recompile with -Xlint:deprecation for details.
 > Task :app:extractProbaNativeSymbolTables NO-SOURCE
 > Task :app:mergeProbaNativeDebugMetadata NO-SOURCE
 > Task :app:checkProbaDuplicateClasses
-> Task :app:optimizeReleaseResources
 > Task :app:javaPreCompileProba
-> Task :app:checkProbaAarMetadata
 > Task :app:generateProbaResValues
+> Task :app:checkProbaAarMetadata
 > Task :app:mapProbaSourceSetPaths
 > Task :app:generateProbaResources
 > Task :app:mergeDexRelease
 > Task :app:compileReleaseArtProfile
+> Task :app:mergeProbaResources
 > Task :app:packageProbaResources
 > Task :app:createProbaCompatibleScreenManifests
 > Task :app:parseProbaLocalResources
 > Task :app:extractDeepLinksProba
-> Task :app:mergeProbaResources
 > Task :app:processProbaMainManifest
 > Task :app:processProbaManifest
 > Task :app:desugarProbaFileDependencies
@@ -89,14 +89,14 @@ Note: Recompile with -Xlint:deprecation for details.
 Note: Some input files use or override a deprecated API.
 Note: Recompile with -Xlint:deprecation for details.
 
-> Task :app:mergeExtDexProba
-> Task :app:dexBuilderProba
-> Task :app:mergeProbaGlobalSynthetics
-> Task :app:compileProbaShaders NO-SOURCE
-> Task :app:generateProbaAssets UP-TO-DATE
 > Task :app:packageRelease
 > Task :app:createReleaseApkListingFileRedirect
 > Task :app:assembleRelease
+> Task :app:mergeExtDexProba
+> Task :app:dexBuilderProba
+> Task :app:compileProbaShaders NO-SOURCE
+> Task :app:generateProbaAssets UP-TO-DATE
+> Task :app:mergeProbaGlobalSynthetics
 > Task :app:mergeProbaAssets
 > Task :app:compressProbaAssets
 > Task :app:extractProbaVersionControlInfo
@@ -113,7 +113,7 @@ Note: Recompile with -Xlint:deprecation for details.
 > Task :app:packageProba
 > Task :app:createProbaApkListingFileRedirect
 > Task :app:assembleProba
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798557182981.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798567652319.json
 
-BUILD SUCCESSFUL in 1m 6s
+BUILD SUCCESSFUL in 57s
 76 actionable tasks: 76 executed
