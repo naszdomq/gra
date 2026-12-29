@@ -1,0 +1,1551 @@
+##### dumpsys connectivity trafficcontroller (0.02 s, 14769 znaków)
+TrafficController
+
+
+BPF map content:
+  current ownerMatch configuration: 4096 BACKGROUND_MATCH
+  current statsMap configuration: 0 SELECT_MAP_A
+  
+  sCookieTagMap:
+    cookie=12397 tag=0x9234ceef uid=10201
+    cookie=358 tag=0x408 uid=10209
+    cookie=4581 tag=0x408 uid=10209
+    cookie=8424 tag=0x8001 uid=10158
+    cookie=442 tag=0x4000401 uid=10209
+    cookie=247 tag=0x4001803 uid=10209
+    cookie=12535 tag=0x107 uid=10209
+    cookie=12477 tag=0x408 uid=10209
+    cookie=229 tag=0x1 uid=10229
+    cookie=12431 tag=0x9234ceef uid=10201
+    cookie=8469 tag=0x407 uid=10209
+    cookie=8526 tag=0x4004800 uid=10209
+    cookie=4452 tag=0x407 uid=10209
+    cookie=4521 tag=0x107 uid=10209
+    cookie=8282 tag=0xfffffe01 uid=1073
+  sUidOwnerMap:
+    10209 HAPPY_BOX_MATCH BACKGROUND_MATCH
+    20112 HAPPY_BOX_MATCH BACKGROUND_MATCH
+    20223 HAPPY_BOX_MATCH BACKGROUND_MATCH
+    10112 HAPPY_BOX_MATCH BACKGROUND_MATCH
+    10148 BACKGROUND_MATCH
+    10110 BACKGROUND_MATCH
+    10145 BACKGROUND_MATCH
+    10219 HAPPY_BOX_MATCH BACKGROUND_MATCH
+    10210 BACKGROUND_MATCH
+    20185 BACKGROUND_MATCH
+    10163 BACKGROUND_MATCH
+    20110 BACKGROUND_MATCH
+    20229 HAPPY_BOX_MATCH BACKGROUND_MATCH
+    20163 BACKGROUND_MATCH
+    10189 HAPPY_BOX_MATCH BACKGROUND_MATCH
+    10185 BACKGROUND_MATCH
+    20189 HAPPY_BOX_MATCH BACKGROUND_MATCH
+    10159 BACKGROUND_MATCH
+    20209 HAPPY_BOX_MATCH BACKGROUND_MATCH
+    20159 BACKGROUND_MATCH
+    20145 BACKGROUND_MATCH
+    20115 BACKGROUND_MATCH
+    10229 HAPPY_BOX_MATCH BACKGROUND_MATCH
+    20148 BACKGROUND_MATCH
+    20210 BACKGROUND_MATCH
+    10179 BACKGROUND_MATCH
+    10162 HAPPY_BOX_MATCH BACKGROUND_MATCH
+    20162 HAPPY_BOX_MATCH BACKGROUND_MATCH
+    10115 BACKGROUND_MATCH
+    10223 HAPPY_BOX_MATCH BACKGROUND_MATCH
+    20219 HAPPY_BOX_MATCH BACKGROUND_MATCH
+    20179 BACKGROUND_MATCH
+  sUidPermissionMap:
+  sIngressDiscardMap:
+  sLocalNetAccessMap (default is true meaning global):
+     LocalNetAccessKey{lpmBitlen=192 ifIndex=15 remoteAddress=10.0.2.3 protocol=6 remotePort=53}: true
+     LocalNetAccessKey{lpmBitlen=192 ifIndex=15 remoteAddress=10.0.2.3 protocol=6 remotePort=853}: true
+     LocalNetAccessKey{lpmBitlen=192 ifIndex=15 remoteAddress=10.0.2.3 protocol=17 remotePort=53}: true
+     LocalNetAccessKey{lpmBitlen=152 ifIndex=15 remoteAddress=10.0.2.0/120}: false
+     LocalNetAccessKey{lpmBitlen=132 ifIndex=15 remoteAddress=224.0.0.0/100}: false
+     LocalNetAccessKey{lpmBitlen=160 ifIndex=15 remoteAddress=255.255.255.255}: false
+     LocalNetAccessKey{lpmBitlen=96 ifIndex=15 remoteAddress=fe80::/64}: false
+     LocalNetAccessKey{lpmBitlen=96 ifIndex=15 remoteAddress=fec0::/64}: false
+     LocalNetAccessKey{lpmBitlen=40 ifIndex=15 remoteAddress=ff00::/8}: false
+     LocalNetAccessKey{lpmBitlen=192 ifIndex=16 remoteAddress=10.0.2.3 protocol=6 remotePort=53}: true
+     LocalNetAccessKey{lpmBitlen=192 ifIndex=16 remoteAddress=10.0.2.3 protocol=6 remotePort=853}: true
+     LocalNetAccessKey{lpmBitlen=192 ifIndex=16 remoteAddress=10.0.2.3 protocol=17 remotePort=53}: true
+     LocalNetAccessKey{lpmBitlen=152 ifIndex=16 remoteAddress=10.0.2.0/120}: false
+     LocalNetAccessKey{lpmBitlen=132 ifIndex=16 remoteAddress=224.0.0.0/100}: false
+     LocalNetAccessKey{lpmBitlen=160 ifIndex=16 remoteAddress=255.255.255.255}: false
+     LocalNetAccessKey{lpmBitlen=40 ifIndex=16 remoteAddress=ff00::/8}: false
+  sLocalNetBlockedUidMap:
+  sLocalNetUidHostAllowlistMap:
+  sLoopbackAccessMetricsEnabledBpfBoolean: true
+  sDataSaverEnabledMap: false
+  sUidMigrationEnabledBpfBoolean: true
+  sPermissionPropagationEnabledMap: true
+  sLoopbackChecksEnabledBpfBoolean: true
+  sLocalNetNoteOpsEnabledBpfBoolean: true
+  sL4sEnabledMap: false
+  sUidPermissionChunkMap:
+    10104 PERMISSION_INTERNET PERMISSION_INTERACT_ACROSS_USERS_FULL PERMISSION_INTERACT_ACROSS_USERS_OR_PROFILES
+    10110 PERMISSION_INTERNET PERMISSION_INTERACT_ACROSS_USERS_OR_PROFILES
+    10111 PERMISSION_INTERACT_ACROSS_USERS_OR_PROFILES
+    10112 PERMISSION_UPDATE_DEVICE_STATS PERMISSION_INTERNET PERMISSION_INTERACT_ACROSS_USERS_OR_PROFILES
+    10114 PERMISSION_INTERACT_ACROSS_USERS_FULL PERMISSION_INTERACT_ACROSS_USERS_OR_PROFILES
+    10115 PERMISSION_INTERNET PERMISSION_FORCE_USE_LOOPBACK_INTERFACE PERMISSION_INTERACT_ACROSS_USERS_FULL PERMISSION_INTERACT_ACROSS_USERS_OR_PROFILES
+    10116 PERMISSION_INTERACT_ACROSS_USERS_FULL PERMISSION_INTERACT_ACROSS_USERS_OR_PROFILES
+    10120 PERMISSION_INTERACT_ACROSS_USERS_FULL PERMISSION_INTERACT_ACROSS_USERS_OR_PROFILES
+    10123 PERMISSION_INTERACT_ACROSS_USERS_OR_PROFILES
+    10124 PERMISSION_INTERACT_ACROSS_USERS_OR_PROFILES
+    10125 PERMISSION_ACCESS_LOCAL_NETWORK PERMISSION_INTERNET
+    10126 PERMISSION_ACCESS_LOCAL_NETWORK PERMISSION_INTERNET
+    10136 PERMISSION_ACCESS_LOCAL_NETWORK PERMISSION_INTERNET
+    10138 PERMISSION_INTERACT_ACROSS_USERS_OR_PROFILES
+    10144 PERMISSION_INTERNET PERMISSION_INTERACT_ACROSS_USERS_OR_PROFILES
+    10145 PERMISSION_ACCESS_LOCAL_NETWORK PERMISSION_INTERNET
+    10147 PERMISSION_ACCESS_LOCAL_NETWORK PERMISSION_INTERNET
+    10149 PERMISSION_ACCESS_LOCAL_NETWORK PERMISSION_INTERNET
+    10150 PERMISSION_ACCESS_LOCAL_NETWORK PERMISSION_INTERNET
+    10152 PERMISSION_ACCESS_LOCAL_NETWORK PERMISSION_INTERNET
+    10153 PERMISSION_ACCESS_LOCAL_NETWORK PERMISSION_INTERNET
+    10154 PERMISSION_ACCESS_LOCAL_NETWORK PERMISSION_INTERNET PERMISSION_INTERACT_ACROSS_USERS_OR_PROFILES
+    10155 PERMISSION_ACCESS_LOCAL_NETWORK PERMISSION_INTERNET PERMISSION_INTERACT_ACROSS_USERS_FULL PERMISSION_INTERACT_ACROSS_USERS_OR_PROFILES
+    10156 PERMISSION_ACCESS_LOCAL_NETWORK PERMISSION_INTERNET
+    10157 PERMISSION_ACCESS_LOCAL_NETWORK PERMISSION_INTERNET PERMISSION_INTERACT_ACROSS_USERS_OR_PROFILES
+    10159 PERMISSION_ACCESS_LOCAL_NETWORK PERMISSION_INTERNET PERMISSION_INTERACT_ACROSS_USERS_OR_PROFILES
+    10160 PERMISSION_ACCESS_LOCAL_NETWORK PERMISSION_INTERNET
+    10161 PERMISSION_UPDATE_DEVICE_STATS
+    10162 PERMISSION_ACCESS_LOCAL_NETWORK PERMISSION_INTERNET
+    10163 PERMISSION_ACCESS_LOCAL_NETWORK PERMISSION_INTERNET
+    10164 PERMISSION_ACCESS_LOCAL_NETWORK PERMISSION_INTERNET
+    10168 PERMISSION_ACCESS_LOCAL_NETWORK PERMISSION_INTERNET
+    10169 PERMISSION_ACCESS_LOCAL_NETWORK PERMISSION_INTERNET
+    10170 PERMISSION_ACCESS_LOCAL_NETWORK PERMISSION_INTERNET
+    10171 PERMISSION_ACCESS_LOCAL_NETWORK PERMISSION_INTERNET
+    10172 PERMISSION_ACCESS_LOCAL_NETWORK PERMISSION_INTERNET
+    10174 PERMISSION_ACCESS_LOCAL_NETWORK PERMISSION_INTERNET
+    10178 PERMISSION_ACCESS_LOCAL_NETWORK PERMISSION_INTERNET
+    10179 PERMISSION_ACCESS_LOCAL_NETWORK PERMISSION_INTERNET
+    10181 PERMISSION_ACCESS_LOCAL_NETWORK PERMISSION_INTERNET
+    10182 PERMISSION_ACCESS_LOCAL_NETWORK PERMISSION_INTERNET
+    10184 PERMISSION_ACCESS_LOCAL_NETWORK PERMISSION_INTERNET
+    10189 PERMISSION_INTERNET PERMISSION_INTERACT_ACROSS_USERS_FULL PERMISSION_INTERACT_ACROSS_USERS_OR_PROFILES
+    10191 PERMISSION_INTERACT_ACROSS_USERS_FULL PERMISSION_INTERACT_ACROSS_USERS_OR_PROFILES
+    10193 PERMISSION_INTERACT_ACROSS_USERS_OR_PROFILES
+    10195 PERMISSION_ACCESS_LOCAL_NETWORK PERMISSION_INTERNET
+    10197 PERMISSION_UPDATE_DEVICE_STATS PERMISSION_INTERNET PERMISSION_INTERACT_ACROSS_USERS_OR_PROFILES
+    10200 PERMISSION_ACCESS_LOCAL_NETWORK PERMISSION_INTERNET
+    10209 PERMISSION_ACCESS_LOCAL_NETWORK PERMISSION_UPDATE_DEVICE_STATS PERMISSION_INTERNET PERMISSION_INTERACT_ACROSS_USERS_OR_PROFILES
+    10213 PERMISSION_INTERACT_ACROSS_USERS_OR_PROFILES
+    10214 PERMISSION_INTERNET PERMISSION_USE_LOOPBACK_INTERFACE
+    10219 PERMISSION_INTERNET PERMISSION_INTERACT_ACROSS_USERS_FULL PERMISSION_INTERACT_ACROSS_USERS_OR_PROFILES
+    10223 PERMISSION_INTERNET PERMISSION_INTERACT_ACROSS_USERS_OR_PROFILES
+    10224 PERMISSION_INTERACT_ACROSS_USERS_OR_PROFILES
+    10225 PERMISSION_UPDATE_DEVICE_STATS PERMISSION_INTERACT_ACROSS_USERS_OR_PROFILES
+    10228 PERMISSION_INTERACT_ACROSS_USERS_FULL PERMISSION_INTERACT_ACROSS_USERS_OR_PROFILES
+    10229 PERMISSION_INTERNET PERMISSION_INTERACT_ACROSS_USERS_FULL PERMISSION_INTERACT_ACROSS_USERS_OR_PROFILES
+    10233 PERMISSION_INTERACT_ACROSS_USERS_OR_PROFILES
+    10234 PERMISSION_ACCESS_LOCAL_NETWORK PERMISSION_INTERNET
+    0 PERMISSION_ACCESS_LOCAL_NETWORK PERMISSION_UPDATE_DEVICE_STATS PERMISSION_INTERNET PERMISSION_USE_LOOPBACK_INTERFACE PERMISSION_FORCE_USE_LOOPBACK_INTERFACE PERMISSION_INTERACT_ACROSS_USERS_FULL PERMISSION_INTERACT_ACROSS_USERS_OR_PROFILES
+    1000 PERMISSION_ACCESS_LOCAL_NETWORK PERMISSION_UPDATE_DEVICE_STATS PERMISSION_INTERNET PERMISSION_USE_LOOPBACK_INTERFACE PERMISSION_FORCE_USE_LOOPBACK_INTERFACE PERMISSION_INTERACT_ACROSS_USERS_FULL PERMISSION_INTERACT_ACROSS_USERS_OR_PROFILES
+    1001 PERMISSION_UPDATE_DEVICE_STATS PERMISSION_INTERNET PERMISSION_INTERACT_ACROSS_USERS_FULL PERMISSION_INTERACT_ACROSS_USERS_OR_PROFILES
+    1002 PERMISSION_UPDATE_DEVICE_STATS PERMISSION_INTERNET PERMISSION_INTERACT_ACROSS_USERS_OR_PROFILES
+    1010 PERMISSION_ACCESS_LOCAL_NETWORK PERMISSION_INTERNET
+    1013 PERMISSION_UPDATE_DEVICE_STATS PERMISSION_INTERNET PERMISSION_INTERACT_ACROSS_USERS_OR_PROFILES
+    1027 PERMISSION_UPDATE_DEVICE_STATS PERMISSION_INTERNET PERMISSION_INTERACT_ACROSS_USERS_FULL PERMISSION_INTERACT_ACROSS_USERS_OR_PROFILES
+    1029 PERMISSION_ACCESS_LOCAL_NETWORK PERMISSION_INTERNET
+    1041 PERMISSION_UPDATE_DEVICE_STATS PERMISSION_INTERACT_ACROSS_USERS_FULL PERMISSION_INTERACT_ACROSS_USERS_OR_PROFILES
+    1047 PERMISSION_UPDATE_DEVICE_STATS PERMISSION_INTERACT_ACROSS_USERS_FULL PERMISSION_INTERACT_ACROSS_USERS_OR_PROFILES
+    1051 PERMISSION_ACCESS_LOCAL_NETWORK PERMISSION_INTERNET
+    1052 PERMISSION_ACCESS_LOCAL_NETWORK PERMISSION_INTERNET
+    1067 PERMISSION_INTERACT_ACROSS_USERS_OR_PROFILES
+    1068 PERMISSION_INTERACT_ACROSS_USERS_FULL PERMISSION_INTERACT_ACROSS_USERS_OR_PROFILES
+    1073 PERMISSION_ACCESS_LOCAL_NETWORK PERMISSION_UPDATE_DEVICE_STATS PERMISSION_INTERNET PERMISSION_INTERACT_ACROSS_USERS_OR_PROFILES
+    1084 PERMISSION_ACCESS_LOCAL_NETWORK PERMISSION_INTERNET
+    1093 PERMISSION_INTERACT_ACROSS_USERS_FULL PERMISSION_INTERACT_ACROSS_USERS_OR_PROFILES
+    2000 PERMISSION_ACCESS_LOCAL_NETWORK PERMISSION_UPDATE_DEVICE_STATS PERMISSION_INTERNET PERMISSION_INTERACT_ACROSS_USERS_FULL PERMISSION_INTERACT_ACROSS_USERS_OR_PROFILES
+    20104 PERMISSION_INTERNET PERMISSION_INTERACT_ACROSS_USERS_FULL PERMISSION_INTERACT_ACROSS_USERS_OR_PROFILES
+    20110 PERMISSION_INTERNET PERMISSION_INTERACT_ACROSS_USERS_OR_PROFILES
+    20111 PERMISSION_INTERACT_ACROSS_USERS_OR_PROFILES
+    20112 PERMISSION_UPDATE_DEVICE_STATS PERMISSION_INTERNET PERMISSION_INTERACT_ACROSS_USERS_OR_PROFILES
+    20114 PERMISSION_INTERACT_ACROSS_USERS_FULL PERMISSION_INTERACT_ACROSS_USERS_OR_PROFILES
+    20115 PERMISSION_INTERNET PERMISSION_FORCE_USE_LOOPBACK_INTERFACE PERMISSION_INTERACT_ACROSS_USERS_FULL PERMISSION_INTERACT_ACROSS_USERS_OR_PROFILES
+    20116 PERMISSION_INTERACT_ACROSS_USERS_FULL PERMISSION_INTERACT_ACROSS_USERS_OR_PROFILES
+    20120 PERMISSION_INTERACT_ACROSS_USERS_FULL PERMISSION_INTERACT_ACROSS_USERS_OR_PROFILES
+    20123 PERMISSION_INTERACT_ACROSS_USERS_OR_PROFILES
+    20124 PERMISSION_INTERACT_ACROSS_USERS_OR_PROFILES
+    20125 PERMISSION_ACCESS_LOCAL_NETWORK PERMISSION_INTERNET
+    20126 PERMISSION_ACCESS_LOCAL_NETWORK PERMISSION_INTERNET
+    20136 PERMISSION_ACCESS_LOCAL_NETWORK PERMISSION_INTERNET
+    20138 PERMISSION_INTERACT_ACROSS_USERS_OR_PROFILES
+    20144 PERMISSION_INTERNET PERMISSION_INTERACT_ACROSS_USERS_OR_PROFILES
+    20145 PERMISSION_ACCESS_LOCAL_NETWORK PERMISSION_INTERNET
+    20147 PERMISSION_ACCESS_LOCAL_NETWORK PERMISSION_INTERNET
+    20149 PERMISSION_ACCESS_LOCAL_NETWORK PERMISSION_INTERNET
+    20150 PERMISSION_ACCESS_LOCAL_NETWORK PERMISSION_INTERNET
+    20152 PERMISSION_ACCESS_LOCAL_NETWORK PERMISSION_INTERNET
+    20153 PERMISSION_ACCESS_LOCAL_NETWORK PERMISSION_INTERNET
+    20154 PERMISSION_ACCESS_LOCAL_NETWORK PERMISSION_INTERNET PERMISSION_INTERACT_ACROSS_USERS_OR_PROFILES
+    20155 PERMISSION_ACCESS_LOCAL_NETWORK PERMISSION_INTERNET PERMISSION_INTERACT_ACROSS_USERS_FULL PERMISSION_INTERACT_ACROSS_USERS_OR_PROFILES
+    20156 PERMISSION_ACCESS_LOCAL_NETWORK PERMISSION_INTERNET
+    20157 PERMISSION_ACCESS_LOCAL_NETWORK PERMISSION_INTERNET PERMISSION_INTERACT_ACROSS_USERS_OR_PROFILES
+    20159 PERMISSION_ACCESS_LOCAL_NETWORK PERMISSION_INTERNET PERMISSION_INTERACT_ACROSS_USERS_OR_PROFILES
+    20160 PERMISSION_ACCESS_LOCAL_NETWORK PERMISSION_INTERNET
+    20161 PERMISSION_UPDATE_DEVICE_STATS
+    20162 PERMISSION_ACCESS_LOCAL_NETWORK PERMISSION_INTERNET
+    20163 PERMISSION_ACCESS_LOCAL_NETWORK PERMISSION_INTERNET
+    20164 PERMISSION_ACCESS_LOCAL_NETWORK PERMISSION_INTERNET
+    20168 PERMISSION_ACCESS_LOCAL_NETWORK PERMISSION_INTERNET
+    20169 PERMISSION_ACCESS_LOCAL_NETWORK PERMISSION_INTERNET
+    20170 PERMISSION_ACCESS_LOCAL_NETWORK PERMISSION_INTERNET
+    20171 PERMISSION_ACCESS_LOCAL_NETWORK PERMISSION_INTERNET
+    20172 PERMISSION_ACCESS_LOCAL_NETWORK PERMISSION_INTERNET
+    20174 PERMISSION_ACCESS_LOCAL_NETWORK PERMISSION_INTERNET
+    20178 PERMISSION_ACCESS_LOCAL_NETWORK PERMISSION_INTERNET
+    20179 PERMISSION_ACCESS_LOCAL_NETWORK PERMISSION_INTERNET
+    20181 PERMISSION_ACCESS_LOCAL_NETWORK PERMISSION_INTERNET
+    20182 PERMISSION_ACCESS_LOCAL_NETWORK PERMISSION_INTERNET
+    20184 PERMISSION_ACCESS_LOCAL_NETWORK PERMISSION_INTERNET
+    20189 PERMISSION_INTERNET PERMISSION_INTERACT_ACROSS_USERS_FULL PERMISSION_INTERACT_ACROSS_USERS_OR_PROFILES
+    20191 PERMISSION_INTERACT_ACROSS_USERS_FULL PERMISSION_INTERACT_ACROSS_USERS_OR_PROFILES
+    20193 PERMISSION_INTERACT_ACROSS_USERS_OR_PROFILES
+    20195 PERMISSION_ACCESS_LOCAL_NETWORK PERMISSION_INTERNET
+    20197 PERMISSION_UPDATE_DEVICE_STATS PERMISSION_INTERNET PERMISSION_INTERACT_ACROSS_USERS_OR_PROFILES
+    20200 PERMISSION_ACCESS_LOCAL_NETWORK PERMISSION_INTERNET
+    20209 PERMISSION_ACCESS_LOCAL_NETWORK PERMISSION_UPDATE_DEVICE_STATS PERMISSION_INTERNET PERMISSION_INTERACT_ACROSS_USERS_OR_PROFILES
+    20213 PERMISSION_INTERACT_ACROSS_USERS_OR_PROFILES
+    20214 PERMISSION_INTERNET PERMISSION_USE_LOOPBACK_INTERFACE
+    20219 PERMISSION_INTERNET PERMISSION_INTERACT_ACROSS_USERS_FULL PERMISSION_INTERACT_ACROSS_USERS_OR_PROFILES
+    20223 PERMISSION_INTERNET PERMISSION_INTERACT_ACROSS_USERS_OR_PROFILES
+    20224 PERMISSION_INTERACT_ACROSS_USERS_OR_PROFILES
+    20225 PERMISSION_UPDATE_DEVICE_STATS PERMISSION_INTERACT_ACROSS_USERS_OR_PROFILES
+    20228 PERMISSION_INTERACT_ACROSS_USERS_FULL PERMISSION_INTERACT_ACROSS_USERS_OR_PROFILES
+    20229 PERMISSION_INTERNET PERMISSION_INTERACT_ACROSS_USERS_FULL PERMISSION_INTERACT_ACROSS_USERS_OR_PROFILES
+    20233 PERMISSION_INTERACT_ACROSS_USERS_OR_PROFILES
+    20234 PERMISSION_ACCESS_LOCAL_NETWORK PERMISSION_INTERNET
+##### dumpsys netstats (0.02 s, 9561 znaków)
+Directory:
+  /data/misc/apexdata/com.android.tethering/netstats
+Configs:
+  netstats_combine_subtype_enabled=false 
+  netstats_store_files_in_apexdata=true 
+  netstats_import_legacy_target_attempts=1 
+  platform legacy stats import attempts count=1 
+  platform legacy stats import successes count=1 
+  platform legacy stats import fallbacks count=0 
+  enable_network_stats_event_logger: true
+  store_transport_types: true
+  netstats_fastdatainput_target_attempts=0 
+  FastDataInput successes=0 
+  FastDataInput fallbacks=0 
+  trafficstats.client.cache.config=TrafficStatsRateLimitCacheConfig{isCacheEnabled: true, expiryDurationMs: 1000, maxEntries: 400} 
+Active interfaces:
+  iface=eth0 ident=[{type=0, ratType=20, subscriberId=310260..., metered=true, defaultNetwork=false, oemManaged=OEM_NONE, subId=1, transports={0}}] 
+  iface=wlan0 ident=[{type=1, ratType=COMBINED, wifiNetworkKey="AndroidWifi"open, metered=false, defaultNetwork=true, oemManaged=OEM_NONE, subId=-1, transports={1}}] 
+Active UID interfaces:
+  iface=eth0 ident=[{type=0, ratType=20, subscriberId=310260..., metered=true, defaultNetwork=false, oemManaged=OEM_NONE, subId=1, transports={0}}] 
+  iface=wlan0 ident=[{type=1, ratType=COMBINED, wifiNetworkKey="AndroidWifi"open, metered=false, defaultNetwork=true, oemManaged=OEM_NONE, subId=-1, transports={1}}] 
+All wifi interfaces:
+  wlan0 
+All mobile interfaces:
+  eth0 
+Top openSession callers:
+  {uid=1000,package=android}=137
+
+Poll counts per reason:
+  DUMPSYS: 0
+  FORCE_UPDATE: 1
+  GLOBAL_ALERT: 22
+  NETWORK_STATUS_CHANGED: 6
+  OPEN_SESSION: 0
+  PERIODIC: 1
+  RAT_CHANGED: 1
+  REG_CALLBACK: 8
+  REMOVE_UIDS: 0
+  UPSTREAM_CHANGED: 1
+
+Recent poll events:
+  2026-12-29T19:54:20.942661 - Poll(flags=1, PollEvent{reason=GLOBAL_ALERT})
+  2026-12-29T19:54:13.607196 - Poll(flags=3, PollEvent{reason=REG_CALLBACK})
+  2026-12-29T19:54:13.592618 - Poll(flags=1, PollEvent{reason=GLOBAL_ALERT})
+  2026-12-29T19:50:18.058115 - Poll(flags=1, PollEvent{reason=GLOBAL_ALERT})
+  2026-12-29T19:50:16.798037 - Poll(flags=1, PollEvent{reason=GLOBAL_ALERT})
+  2026-12-29T19:50:15.553631 - Poll(flags=1, PollEvent{reason=GLOBAL_ALERT})
+  2026-12-29T19:50:14.316715 - Poll(flags=1, PollEvent{reason=GLOBAL_ALERT})
+  2026-12-29T19:50:12.998215 - Poll(flags=1, PollEvent{reason=GLOBAL_ALERT})
+  2026-12-29T19:50:11.718650 - Poll(flags=1, PollEvent{reason=GLOBAL_ALERT})
+  2026-12-29T19:50:10.461723 - Poll(flags=1, PollEvent{reason=GLOBAL_ALERT})
+  2026-12-29T19:50:09.187430 - Poll(flags=1, PollEvent{reason=GLOBAL_ALERT})
+  2026-12-29T19:50:07.892972 - Poll(flags=1, PollEvent{reason=GLOBAL_ALERT})
+  2026-12-29T19:50:06.593622 - Poll(flags=1, PollEvent{reason=GLOBAL_ALERT})
+  2026-12-29T19:50:05.038147 - Poll(flags=1, PollEvent{reason=GLOBAL_ALERT})
+  2026-12-29T19:50:03.579832 - Poll(flags=1, PollEvent{reason=GLOBAL_ALERT})
+  2026-12-29T19:50:02.219149 - Poll(flags=1, PollEvent{reason=GLOBAL_ALERT})
+  2026-12-29T19:50:00.714377 - Poll(flags=1, PollEvent{reason=GLOBAL_ALERT})
+  2026-12-29T19:49:52.080187 - Poll(flags=1, PollEvent{reason=GLOBAL_ALERT})
+  2026-12-29T19:49:50.847223 - Poll(flags=3, PollEvent{reason=REG_CALLBACK})
+  2026-12-29T19:49:50.745628 - Poll(flags=1, PollEvent{reason=GLOBAL_ALERT})
+  2026-12-29T19:49:49.289049 - Poll(flags=1, PollEvent{reason=GLOBAL_ALERT})
+  2026-12-29T19:49:47.906149 - Poll(flags=1, PollEvent{reason=GLOBAL_ALERT})
+  2026-12-29T19:49:46.411189 - Poll(flags=1, PollEvent{reason=GLOBAL_ALERT})
+  2026-12-29T19:49:44.868593 - Poll(flags=3, PollEvent{reason=REG_CALLBACK})
+  2026-12-29T19:49:44.751963 - Poll(flags=1, PollEvent{reason=GLOBAL_ALERT})
+  2026-12-29T19:49:27.595855 - Poll(flags=3, PollEvent{reason=REG_CALLBACK})
+  2026-12-29T19:49:27.235629 - Poll(flags=1, PollEvent{reason=RAT_CHANGED})
+  2026-12-29T19:49:23.310131 - Poll(flags=3, PollEvent{reason=REG_CALLBACK})
+  2026-12-29T19:49:22.775936 - Poll(flags=3, PollEvent{reason=PERIODIC})
+  2026-12-29T19:49:19.444333 - Poll(flags=1, PollEvent{reason=NETWORK_STATUS_CHANGED})
+  2026-12-29T19:49:16.859760 - Poll(flags=1, PollEvent{reason=NETWORK_STATUS_CHANGED})
+  2026-12-29T19:49:16.437559 - Poll(flags=3, PollEvent{reason=REG_CALLBACK})
+  2026-12-29T19:49:16.135127 - Poll(flags=1, PollEvent{reason=NETWORK_STATUS_CHANGED})
+  2026-12-29T19:49:15.956853 - Poll(flags=1, PollEvent{reason=NETWORK_STATUS_CHANGED})
+  2026-12-29T19:49:15.420713 - Poll(flags=1, PollEvent{reason=NETWORK_STATUS_CHANGED})
+  2026-12-29T19:49:14.464487 - Poll(flags=1, PollEvent{reason=NETWORK_STATUS_CHANGED})
+  2026-12-29T19:49:01.236054 - Poll(flags=1, PollEvent{reason=UPSTREAM_CHANGED})
+  2026-12-29T19:49:00.487069 - Poll(flags=3, PollEvent{reason=FORCE_UPDATE})
+  2026-12-29T19:49:00.317693 - Poll(flags=3, PollEvent{reason=REG_CALLBACK})
+  2026-12-29T19:49:00.301788 - Poll(flags=3, PollEvent{reason=REG_CALLBACK})
+
+Stats Providers:
+  OffloadController Xt:
+    NetworkStats: elapsedRealtime=0
+  BpfCoordinator Xt:
+    NetworkStats: elapsedRealtime=0
+  ImsPhoneCallTracker Xt:
+    NetworkStats: elapsedRealtime=0
+
+Stats Observers:
+  RequestInfo from pid/uid:673/1000(android) for DataUsageRequest [ requestId=1, networkTemplate=NetworkTemplate: matchRule=MOBILE, matchSubscriberIds=[], matchWifiNetworkKeys=[], thresholdInBytes=0 ] accessLevel:3
+  RequestInfo from pid/uid:673/1000(android) for DataUsageRequest [ requestId=2, networkTemplate=NetworkTemplate: matchRule=WIFI, matchSubscriberIds=[], matchWifiNetworkKeys=[], thresholdInBytes=0 ] accessLevel:3
+  RequestInfo from pid/uid:673/1000(android) for DataUsageRequest [ requestId=8, networkTemplate=NetworkTemplate: matchRule=MOBILE, matchSubscriberIds=[310260...], matchWifiNetworkKeys=[], metered=YES, defaultNetwork=NO, thresholdInBytes=3456071 ] accessLevel:3
+
+Dev stats:
+  Pending bytes: 
+  History since boot:
+Xt stats:
+  Pending bytes: 0
+  History since boot:
+  ident=[{type=0, ratType=13, subscriberId=310260..., metered=true, defaultNetwork=false, oemManaged=OEM_NONE, subId=1, transports={0}}] uid=-1 set=ALL tag=0x0
+    NetworkStatsHistory: bucketDuration=3600
+      st=1798570800 rb=2374 rp=13 tb=1962 tp=12 op=0
+  ident=[{type=0, ratType=13, subscriberId=310260..., metered=true, defaultNetwork=true, oemManaged=OEM_NONE, subId=1, transports={0}}] uid=-1 set=ALL tag=0x0
+    NetworkStatsHistory: bucketDuration=3600
+      st=1798570800 rb=35393 rp=81 tb=12684 tp=79 op=0
+  ident=[{type=0, ratType=20, subscriberId=310260..., metered=true, defaultNetwork=false, oemManaged=OEM_NONE, subId=1, transports={0}}] uid=-1 set=ALL tag=0x0
+    NetworkStatsHistory: bucketDuration=3600
+      st=1798570800 rb=1660 rp=5 tb=1604 tp=5 op=0
+  ident=[{type=1, ratType=COMBINED, wifiNetworkKey="AndroidWifi"open, metered=false, defaultNetwork=false, oemManaged=OEM_NONE, subId=-1, transports={1}}] uid=-1 set=ALL tag=0x0
+    NetworkStatsHistory: bucketDuration=3600
+      st=1798570800 rb=5139 rp=33 tb=5456 tp=45 op=0
+  ident=[{type=1, ratType=COMBINED, wifiNetworkKey="AndroidWifi"open, metered=false, defaultNetwork=true, oemManaged=OEM_NONE, subId=-1, transports={1}}] uid=-1 set=ALL tag=0x0
+    NetworkStatsHistory: bucketDuration=3600
+      st=1798570800 rb=183262016 rp=127917 tb=5779518 tp=30043 op=0
+
+InterfaceMapHelper:
+  BPF map status:
+    IfaceIndexNameMap: OK
+  BPF map content:
+    IfaceIndexNameMap:
+      ifaceIndex=15 ifaceName=wlan0
+      ifaceIndex=1 ifaceName=lo
+      ifaceIndex=16 ifaceName=eth0
+      ifaceIndex=2 ifaceName=dummy0
+
+BPF map status:
+  mCookieTagMap: OK
+  mUidCounterSetMap: OK
+  mAppUidStatsMap: OK
+  mStatsMapA: OK
+  mStatsMapB: OK
+  mIfaceStatsMap: OK
+
+BPF map content:
+  mCookieTagMap:
+    cookie=12397 tag=0x9234ceef uid=10201
+    cookie=358 tag=0x408 uid=10209
+    cookie=4581 tag=0x408 uid=10209
+    cookie=8424 tag=0x8001 uid=10158
+    cookie=442 tag=0x4000401 uid=10209
+    cookie=247 tag=0x4001803 uid=10209
+    cookie=12535 tag=0x107 uid=10209
+    cookie=12477 tag=0x408 uid=10209
+    cookie=229 tag=0x1 uid=10229
+    cookie=12431 tag=0x9234ceef uid=10201
+    cookie=8469 tag=0x407 uid=10209
+    cookie=8526 tag=0x4004800 uid=10209
+    cookie=4452 tag=0x407 uid=10209
+    cookie=4521 tag=0x107 uid=10209
+    cookie=8282 tag=0xfffffe01 uid=1073
+  mUidCounterSetMap:
+    uid=1073 set=1
+    uid=10209 set=1
+    uid=10198 set=1
+    uid=10161 set=1
+    uid=10225 set=1
+    uid=1001 set=1
+    uid=10162 set=1
+    uid=1068 set=1
+    uid=10219 set=1
+    uid=1002 set=1
+    uid=10189 set=1
+  mAppUidStatsMap:
+    uid rxBytes rxPackets txBytes txPackets
+    10163 141153526 95481 807934 19728
+    0 866 16 6696 111
+    10179 37619635 25554 234497 5317
+    10234 117804 2945 4344424 2947
+    10162 1122800 870 45659 370
+    1020 55946 169 5882 37
+    10147 1090783 828 38554 282
+    10158 18306 29 5225 30
+    10209 1748057 1799 374276 1015
+    1073 9881 40 3962 37
+    10229 22027 27 5098 24
+    10201 261152 245 16203 146
+    10182 8991 19 9596 16
+    1051 120 3 792 13
+    10112 1200 30 600 15
+    1000 132598 268 21309 117
+  mStatsMapA:
+    ifaceIndex ifaceName tag_hex uid_int cnt_set rxBytes rxPackets txBytes txPackets
+  mStatsMapB:
+    ifaceIndex ifaceName tag_hex uid_int cnt_set rxBytes rxPackets txBytes txPackets
+  mIfaceStatsMap:
+    ifaceIndex ifaceName rxBytes rxPackets txBytes txPackets
+    16 eth0 41315 114 20154 130
+    2 dummy0 4569 31 9530 69
+    15 wlan0 183271927 128049 5922094 30199
+    1 lo 2325 41 2325 41
+
+SkDestroyListener logs:
+
+NetworkStatsFactory logs:
+  Top distinct tag counts in UidTagSets:
+    10209=19
+    1000=3
+    1073=3
+    10147=2
+    10158=2
+    10201=2
+    10229=2
+    1051=1
+    10162=1
+    10163=1
+    10179=1
+    10182=1
+##### dumpsys netstats --uid (0.02 s, 20521 znaków)
+Directory:
+  /data/misc/apexdata/com.android.tethering/netstats
+Configs:
+  netstats_combine_subtype_enabled=false 
+  netstats_store_files_in_apexdata=true 
+  netstats_import_legacy_target_attempts=1 
+  platform legacy stats import attempts count=1 
+  platform legacy stats import successes count=1 
+  platform legacy stats import fallbacks count=0 
+  enable_network_stats_event_logger: true
+  store_transport_types: true
+  netstats_fastdatainput_target_attempts=0 
+  FastDataInput successes=0 
+  FastDataInput fallbacks=0 
+  trafficstats.client.cache.config=TrafficStatsRateLimitCacheConfig{isCacheEnabled: true, expiryDurationMs: 1000, maxEntries: 400} 
+Active interfaces:
+  iface=eth0 ident=[{type=0, ratType=20, subscriberId=310260..., metered=true, defaultNetwork=false, oemManaged=OEM_NONE, subId=1, transports={0}}] 
+  iface=wlan0 ident=[{type=1, ratType=COMBINED, wifiNetworkKey="AndroidWifi"open, metered=false, defaultNetwork=true, oemManaged=OEM_NONE, subId=-1, transports={1}}] 
+Active UID interfaces:
+  iface=eth0 ident=[{type=0, ratType=20, subscriberId=310260..., metered=true, defaultNetwork=false, oemManaged=OEM_NONE, subId=1, transports={0}}] 
+  iface=wlan0 ident=[{type=1, ratType=COMBINED, wifiNetworkKey="AndroidWifi"open, metered=false, defaultNetwork=true, oemManaged=OEM_NONE, subId=-1, transports={1}}] 
+All wifi interfaces:
+  wlan0 
+All mobile interfaces:
+  eth0 
+Top openSession callers:
+  {uid=1000,package=android}=137
+
+Poll counts per reason:
+  DUMPSYS: 0
+  FORCE_UPDATE: 1
+  GLOBAL_ALERT: 22
+  NETWORK_STATUS_CHANGED: 6
+  OPEN_SESSION: 0
+  PERIODIC: 1
+  RAT_CHANGED: 1
+  REG_CALLBACK: 8
+  REMOVE_UIDS: 0
+  UPSTREAM_CHANGED: 1
+
+Recent poll events:
+  2026-12-29T19:54:20.942661 - Poll(flags=1, PollEvent{reason=GLOBAL_ALERT})
+  2026-12-29T19:54:13.607196 - Poll(flags=3, PollEvent{reason=REG_CALLBACK})
+  2026-12-29T19:54:13.592618 - Poll(flags=1, PollEvent{reason=GLOBAL_ALERT})
+  2026-12-29T19:50:18.058115 - Poll(flags=1, PollEvent{reason=GLOBAL_ALERT})
+  2026-12-29T19:50:16.798037 - Poll(flags=1, PollEvent{reason=GLOBAL_ALERT})
+  2026-12-29T19:50:15.553631 - Poll(flags=1, PollEvent{reason=GLOBAL_ALERT})
+  2026-12-29T19:50:14.316715 - Poll(flags=1, PollEvent{reason=GLOBAL_ALERT})
+  2026-12-29T19:50:12.998215 - Poll(flags=1, PollEvent{reason=GLOBAL_ALERT})
+  2026-12-29T19:50:11.718650 - Poll(flags=1, PollEvent{reason=GLOBAL_ALERT})
+  2026-12-29T19:50:10.461723 - Poll(flags=1, PollEvent{reason=GLOBAL_ALERT})
+  2026-12-29T19:50:09.187430 - Poll(flags=1, PollEvent{reason=GLOBAL_ALERT})
+  2026-12-29T19:50:07.892972 - Poll(flags=1, PollEvent{reason=GLOBAL_ALERT})
+  2026-12-29T19:50:06.593622 - Poll(flags=1, PollEvent{reason=GLOBAL_ALERT})
+  2026-12-29T19:50:05.038147 - Poll(flags=1, PollEvent{reason=GLOBAL_ALERT})
+  2026-12-29T19:50:03.579832 - Poll(flags=1, PollEvent{reason=GLOBAL_ALERT})
+  2026-12-29T19:50:02.219149 - Poll(flags=1, PollEvent{reason=GLOBAL_ALERT})
+  2026-12-29T19:50:00.714377 - Poll(flags=1, PollEvent{reason=GLOBAL_ALERT})
+  2026-12-29T19:49:52.080187 - Poll(flags=1, PollEvent{reason=GLOBAL_ALERT})
+  2026-12-29T19:49:50.847223 - Poll(flags=3, PollEvent{reason=REG_CALLBACK})
+  2026-12-29T19:49:50.745628 - Poll(flags=1, PollEvent{reason=GLOBAL_ALERT})
+  2026-12-29T19:49:49.289049 - Poll(flags=1, PollEvent{reason=GLOBAL_ALERT})
+  2026-12-29T19:49:47.906149 - Poll(flags=1, PollEvent{reason=GLOBAL_ALERT})
+  2026-12-29T19:49:46.411189 - Poll(flags=1, PollEvent{reason=GLOBAL_ALERT})
+  2026-12-29T19:49:44.868593 - Poll(flags=3, PollEvent{reason=REG_CALLBACK})
+  2026-12-29T19:49:44.751963 - Poll(flags=1, PollEvent{reason=GLOBAL_ALERT})
+  2026-12-29T19:49:27.595855 - Poll(flags=3, PollEvent{reason=REG_CALLBACK})
+  2026-12-29T19:49:27.235629 - Poll(flags=1, PollEvent{reason=RAT_CHANGED})
+  2026-12-29T19:49:23.310131 - Poll(flags=3, PollEvent{reason=REG_CALLBACK})
+  2026-12-29T19:49:22.775936 - Poll(flags=3, PollEvent{reason=PERIODIC})
+  2026-12-29T19:49:19.444333 - Poll(flags=1, PollEvent{reason=NETWORK_STATUS_CHANGED})
+  2026-12-29T19:49:16.859760 - Poll(flags=1, PollEvent{reason=NETWORK_STATUS_CHANGED})
+  2026-12-29T19:49:16.437559 - Poll(flags=3, PollEvent{reason=REG_CALLBACK})
+  2026-12-29T19:49:16.135127 - Poll(flags=1, PollEvent{reason=NETWORK_STATUS_CHANGED})
+  2026-12-29T19:49:15.956853 - Poll(flags=1, PollEvent{reason=NETWORK_STATUS_CHANGED})
+  2026-12-29T19:49:15.420713 - Poll(flags=1, PollEvent{reason=NETWORK_STATUS_CHANGED})
+  2026-12-29T19:49:14.464487 - Poll(flags=1, PollEvent{reason=NETWORK_STATUS_CHANGED})
+  2026-12-29T19:49:01.236054 - Poll(flags=1, PollEvent{reason=UPSTREAM_CHANGED})
+  2026-12-29T19:49:00.487069 - Poll(flags=3, PollEvent{reason=FORCE_UPDATE})
+  2026-12-29T19:49:00.317693 - Poll(flags=3, PollEvent{reason=REG_CALLBACK})
+  2026-12-29T19:49:00.301788 - Poll(flags=3, PollEvent{reason=REG_CALLBACK})
+
+Stats Providers:
+  OffloadController Xt:
+    NetworkStats: elapsedRealtime=0
+  OffloadController Uid:
+    NetworkStats: elapsedRealtime=0
+  BpfCoordinator Xt:
+    NetworkStats: elapsedRealtime=0
+  BpfCoordinator Uid:
+    NetworkStats: elapsedRealtime=0
+  ImsPhoneCallTracker Xt:
+    NetworkStats: elapsedRealtime=0
+  ImsPhoneCallTracker Uid:
+    NetworkStats: elapsedRealtime=0
+
+Stats Observers:
+  RequestInfo from pid/uid:673/1000(android) for DataUsageRequest [ requestId=1, networkTemplate=NetworkTemplate: matchRule=MOBILE, matchSubscriberIds=[], matchWifiNetworkKeys=[], thresholdInBytes=0 ] accessLevel:3
+  RequestInfo from pid/uid:673/1000(android) for DataUsageRequest [ requestId=2, networkTemplate=NetworkTemplate: matchRule=WIFI, matchSubscriberIds=[], matchWifiNetworkKeys=[], thresholdInBytes=0 ] accessLevel:3
+  RequestInfo from pid/uid:673/1000(android) for DataUsageRequest [ requestId=8, networkTemplate=NetworkTemplate: matchRule=MOBILE, matchSubscriberIds=[310260...], matchWifiNetworkKeys=[], metered=YES, defaultNetwork=NO, thresholdInBytes=3456071 ] accessLevel:3
+
+Dev stats:
+  Pending bytes: 
+  History since boot:
+Xt stats:
+  Pending bytes: 0
+  History since boot:
+  ident=[{type=0, ratType=13, subscriberId=310260..., metered=true, defaultNetwork=false, oemManaged=OEM_NONE, subId=1, transports={0}}] uid=-1 set=ALL tag=0x0
+    NetworkStatsHistory: bucketDuration=3600
+      st=1798570800 rb=2374 rp=13 tb=1962 tp=12 op=0
+  ident=[{type=0, ratType=13, subscriberId=310260..., metered=true, defaultNetwork=true, oemManaged=OEM_NONE, subId=1, transports={0}}] uid=-1 set=ALL tag=0x0
+    NetworkStatsHistory: bucketDuration=3600
+      st=1798570800 rb=35393 rp=81 tb=12684 tp=79 op=0
+  ident=[{type=0, ratType=20, subscriberId=310260..., metered=true, defaultNetwork=false, oemManaged=OEM_NONE, subId=1, transports={0}}] uid=-1 set=ALL tag=0x0
+    NetworkStatsHistory: bucketDuration=3600
+      st=1798570800 rb=1660 rp=5 tb=1604 tp=5 op=0
+  ident=[{type=1, ratType=COMBINED, wifiNetworkKey="AndroidWifi"open, metered=false, defaultNetwork=false, oemManaged=OEM_NONE, subId=-1, transports={1}}] uid=-1 set=ALL tag=0x0
+    NetworkStatsHistory: bucketDuration=3600
+      st=1798570800 rb=5139 rp=33 tb=5456 tp=45 op=0
+  ident=[{type=1, ratType=COMBINED, wifiNetworkKey="AndroidWifi"open, metered=false, defaultNetwork=true, oemManaged=OEM_NONE, subId=-1, transports={1}}] uid=-1 set=ALL tag=0x0
+    NetworkStatsHistory: bucketDuration=3600
+      st=1798570800 rb=183262016 rp=127917 tb=5779518 tp=30043 op=0
+UID stats:
+  Pending bytes: 2544780
+  History since boot:
+  ident=[{type=0, ratType=13, subscriberId=310260..., metered=true, defaultNetwork=false, oemManaged=OEM_NONE, subId=1, transports={0}}] uid=0 set=DEFAULT tag=0x0
+    NetworkStatsHistory: bucketDuration=7200
+      st=1798567200 rb=0 rp=0 tb=144 tp=2 op=0
+  ident=[{type=0, ratType=13, subscriberId=310260..., metered=true, defaultNetwork=false, oemManaged=OEM_NONE, subId=1, transports={0}}] uid=1000 set=DEFAULT tag=0x0
+    NetworkStatsHistory: bucketDuration=7200
+      st=1798567200 rb=144 rp=2 tb=0 tp=0 op=0
+  ident=[{type=0, ratType=13, subscriberId=310260..., metered=true, defaultNetwork=false, oemManaged=OEM_NONE, subId=1, transports={0}}] uid=1020 set=DEFAULT tag=0x0
+    NetworkStatsHistory: bucketDuration=7200
+      st=1798567200 rb=3128 rp=8 tb=0 tp=0 op=0
+  ident=[{type=0, ratType=13, subscriberId=310260..., metered=true, defaultNetwork=false, oemManaged=OEM_NONE, subId=1, transports={0}}] uid=1051 set=DEFAULT tag=0x0
+    NetworkStatsHistory: bucketDuration=7200
+      st=1798567200 rb=40 rp=1 tb=64 tp=1 op=0
+  ident=[{type=0, ratType=13, subscriberId=310260..., metered=true, defaultNetwork=false, oemManaged=OEM_NONE, subId=1, transports={0}}] uid=10179 set=DEFAULT tag=0x0
+    NetworkStatsHistory: bucketDuration=7200
+      st=1798567200 rb=40 rp=1 tb=40 tp=1 op=0
+  ident=[{type=0, ratType=13, subscriberId=310260..., metered=true, defaultNetwork=true, oemManaged=OEM_NONE, subId=1, transports={0}}] uid=0 set=DEFAULT tag=0x0
+    NetworkStatsHistory: bucketDuration=7200
+      st=1798567200 rb=0 rp=0 tb=224 tp=3 op=0
+  ident=[{type=0, ratType=13, subscriberId=310260..., metered=true, defaultNetwork=true, oemManaged=OEM_NONE, subId=1, transports={0}}] uid=1000 set=DEFAULT tag=0x0
+    NetworkStatsHistory: bucketDuration=7200
+      st=1798567200 rb=1624 rp=14 tb=200 tp=3 op=0
+  ident=[{type=0, ratType=13, subscriberId=310260..., metered=true, defaultNetwork=true, oemManaged=OEM_NONE, subId=1, transports={0}}] uid=1020 set=DEFAULT tag=0x0
+    NetworkStatsHistory: bucketDuration=7200
+      st=1798567200 rb=1129 rp=7 tb=0 tp=0 op=0
+  ident=[{type=0, ratType=13, subscriberId=310260..., metered=true, defaultNetwork=true, oemManaged=OEM_NONE, subId=1, transports={0}}] uid=1051 set=DEFAULT tag=0x0
+    NetworkStatsHistory: bucketDuration=7200
+      st=1798567200 rb=40 rp=1 tb=64 tp=1 op=0
+  ident=[{type=0, ratType=13, subscriberId=310260..., metered=true, defaultNetwork=true, oemManaged=OEM_NONE, subId=1, transports={0}}] uid=1073 set=FOREGROUND tag=0x0
+    NetworkStatsHistory: bucketDuration=7200
+      st=1798567200 rb=6342 rp=20 tb=1976 tp=19 op=0
+  ident=[{type=0, ratType=13, subscriberId=310260..., metered=true, defaultNetwork=true, oemManaged=OEM_NONE, subId=1, transports={0}}] uid=10179 set=DEFAULT tag=0x0
+    NetworkStatsHistory: bucketDuration=7200
+      st=1798567200 rb=27233 rp=46 tb=9438 tp=49 op=0
+  ident=[{type=0, ratType=20, subscriberId=310260..., metered=true, defaultNetwork=false, oemManaged=OEM_NONE, subId=1, transports={0}}] uid=1000 set=DEFAULT tag=0x0
+    NetworkStatsHistory: bucketDuration=7200
+      st=1798567200 rb=96 rp=1 tb=0 tp=0 op=0
+  ident=[{type=0, ratType=20, subscriberId=310260..., metered=true, defaultNetwork=false, oemManaged=OEM_NONE, subId=1, transports={0}}] uid=1020 set=DEFAULT tag=0x0
+    NetworkStatsHistory: bucketDuration=7200
+      st=1798567200 rb=3128 rp=8 tb=0 tp=0 op=0
+  ident=[{type=0, ratType=20, subscriberId=310260..., metered=true, defaultNetwork=false, oemManaged=OEM_NONE, subId=1, transports={0}}] uid=10179 set=DEFAULT tag=0x0
+    NetworkStatsHistory: bucketDuration=7200
+      st=1798567200 rb=0 rp=0 tb=40 tp=1 op=0
+  ident=[{type=1, ratType=COMBINED, wifiNetworkKey="AndroidWifi"open, metered=false, defaultNetwork=false, oemManaged=OEM_NONE, subId=-1, transports={1}}] uid=0 set=DEFAULT tag=0x0
+    NetworkStatsHistory: bucketDuration=7200
+      st=1798567200 rb=0 rp=0 tb=676 tp=8 op=0
+  ident=[{type=1, ratType=COMBINED, wifiNetworkKey="AndroidWifi"open, metered=false, defaultNetwork=false, oemManaged=OEM_NONE, subId=-1, transports={1}}] uid=1000 set=DEFAULT tag=0x0
+    NetworkStatsHistory: bucketDuration=7200
+      st=1798567200 rb=1079 rp=10 tb=274 tp=2 op=0
+  ident=[{type=1, ratType=COMBINED, wifiNetworkKey="AndroidWifi"open, metered=false, defaultNetwork=false, oemManaged=OEM_NONE, subId=-1, transports={1}}] uid=1020 set=DEFAULT tag=0x0
+    NetworkStatsHistory: bucketDuration=7200
+      st=1798567200 rb=1757 rp=11 tb=0 tp=0 op=0
+  ident=[{type=1, ratType=COMBINED, wifiNetworkKey="AndroidWifi"open, metered=false, defaultNetwork=false, oemManaged=OEM_NONE, subId=-1, transports={1}}] uid=1051 set=DEFAULT tag=0x0
+    NetworkStatsHistory: bucketDuration=7200
+      st=1798567200 rb=0 rp=0 tb=64 tp=1 op=0
+  ident=[{type=1, ratType=COMBINED, wifiNetworkKey="AndroidWifi"open, metered=false, defaultNetwork=false, oemManaged=OEM_NONE, subId=-1, transports={1}}] uid=1073 set=FOREGROUND tag=0x0
+    NetworkStatsHistory: bucketDuration=7200
+      st=1798567200 rb=3539 rp=20 tb=1986 tp=18 op=0
+  ident=[{type=1, ratType=COMBINED, wifiNetworkKey="AndroidWifi"open, metered=false, defaultNetwork=true, oemManaged=OEM_NONE, subId=-1, transports={1}}] uid=0 set=DEFAULT tag=0x0
+    NetworkStatsHistory: bucketDuration=7200
+      st=1798567200 rb=0 rp=0 tb=2154 tp=39 op=0
+  ident=[{type=1, ratType=COMBINED, wifiNetworkKey="AndroidWifi"open, metered=false, defaultNetwork=true, oemManaged=OEM_NONE, subId=-1, transports={1}}] uid=1000 set=DEFAULT tag=0x0
+    NetworkStatsHistory: bucketDuration=7200
+      st=1798567200 rb=128207 rp=223 tb=20835 tp=112 op=0
+  ident=[{type=1, ratType=COMBINED, wifiNetworkKey="AndroidWifi"open, metered=false, defaultNetwork=true, oemManaged=OEM_NONE, subId=-1, transports={1}}] uid=1020 set=DEFAULT tag=0x0
+    NetworkStatsHistory: bucketDuration=7200
+      st=1798567200 rb=35158 rp=66 tb=0 tp=0 op=0
+  ident=[{type=1, ratType=COMBINED, wifiNetworkKey="AndroidWifi"open, metered=false, defaultNetwork=true, oemManaged=OEM_NONE, subId=-1, transports={1}}] uid=1051 set=DEFAULT tag=0x0
+    NetworkStatsHistory: bucketDuration=7200
+      st=1798567200 rb=40 rp=1 tb=600 tp=10 op=0
+  ident=[{type=1, ratType=COMBINED, wifiNetworkKey="AndroidWifi"open, metered=false, defaultNetwork=true, oemManaged=OEM_NONE, subId=-1, transports={1}}] uid=10112 set=DEFAULT tag=0x0
+    NetworkStatsHistory: bucketDuration=7200
+      st=1798567200 rb=640 rp=16 tb=320 tp=8 op=8
+  ident=[{type=1, ratType=COMBINED, wifiNetworkKey="AndroidWifi"open, metered=false, defaultNetwork=true, oemManaged=OEM_NONE, subId=-1, transports={1}}] uid=10112 set=FOREGROUND tag=0x0
+    NetworkStatsHistory: bucketDuration=7200
+      st=1798567200 rb=560 rp=14 tb=280 tp=7 op=5
+  ident=[{type=1, ratType=COMBINED, wifiNetworkKey="AndroidWifi"open, metered=false, defaultNetwork=true, oemManaged=OEM_NONE, subId=-1, transports={1}}] uid=10147 set=DEFAULT tag=0x0
+    NetworkStatsHistory: bucketDuration=7200
+      st=1798567200 rb=1060854 rp=803 tb=36625 tp=256 op=0
+  ident=[{type=1, ratType=COMBINED, wifiNetworkKey="AndroidWifi"open, metered=false, defaultNetwork=true, oemManaged=OEM_NONE, subId=-1, transports={1}}] uid=10147 set=FOREGROUND tag=0x0
+    NetworkStatsHistory: bucketDuration=7200
+      st=1798567200 rb=29929 rp=25 tb=1929 tp=26 op=0
+  ident=[{type=1, ratType=COMBINED, wifiNetworkKey="AndroidWifi"open, metered=false, defaultNetwork=true, oemManaged=OEM_NONE, subId=-1, transports={1}}] uid=10158 set=DEFAULT tag=0x0
+    NetworkStatsHistory: bucketDuration=7200
+      st=1798567200 rb=18306 rp=29 tb=5225 tp=30 op=0
+  ident=[{type=1, ratType=COMBINED, wifiNetworkKey="AndroidWifi"open, metered=false, defaultNetwork=true, oemManaged=OEM_NONE, subId=-1, transports={1}}] uid=10162 set=FOREGROUND tag=0x0
+    NetworkStatsHistory: bucketDuration=7200
+      st=1798567200 rb=1122800 rp=870 tb=45659 tp=370 op=0
+  ident=[{type=1, ratType=COMBINED, wifiNetworkKey="AndroidWifi"open, metered=false, defaultNetwork=true, oemManaged=OEM_NONE, subId=-1, transports={1}}] uid=10163 set=DEFAULT tag=0x0
+    NetworkStatsHistory: bucketDuration=7200
+      st=1798567200 rb=0 rp=0 tb=80 tp=2 op=0
+  ident=[{type=1, ratType=COMBINED, wifiNetworkKey="AndroidWifi"open, metered=false, defaultNetwork=true, oemManaged=OEM_NONE, subId=-1, transports={1}}] uid=10163 set=FOREGROUND tag=0x0
+    NetworkStatsHistory: bucketDuration=7200
+      st=1798567200 rb=141153526 rp=95481 tb=807854 tp=19726 op=0
+  ident=[{type=1, ratType=COMBINED, wifiNetworkKey="AndroidWifi"open, metered=false, defaultNetwork=true, oemManaged=OEM_NONE, subId=-1, transports={1}}] uid=10179 set=DEFAULT tag=0x0
+    NetworkStatsHistory: bucketDuration=7200
+      st=1798567200 rb=37592362 rp=25507 tb=224979 tp=5266 op=0
+  ident=[{type=1, ratType=COMBINED, wifiNetworkKey="AndroidWifi"open, metered=false, defaultNetwork=true, oemManaged=OEM_NONE, subId=-1, transports={1}}] uid=10182 set=DEFAULT tag=0x0
+    NetworkStatsHistory: bucketDuration=7200
+      st=1798567200 rb=8991 rp=19 tb=9596 tp=16 op=0
+  ident=[{type=1, ratType=COMBINED, wifiNetworkKey="AndroidWifi"open, metered=false, defaultNetwork=true, oemManaged=OEM_NONE, subId=-1, transports={1}}] uid=10201 set=DEFAULT tag=0x0
+    NetworkStatsHistory: bucketDuration=7200
+      st=1798567200 rb=59353 rp=56 tb=2834 tp=16 op=0
+  ident=[{type=1, ratType=COMBINED, wifiNetworkKey="AndroidWifi"open, metered=false, defaultNetwork=true, oemManaged=OEM_NONE, subId=-1, transports={1}}] uid=10201 set=FOREGROUND tag=0x0
+    NetworkStatsHistory: bucketDuration=7200
+      st=1798567200 rb=201799 rp=189 tb=13369 tp=130 op=0
+  ident=[{type=1, ratType=COMBINED, wifiNetworkKey="AndroidWifi"open, metered=false, defaultNetwork=true, oemManaged=OEM_NONE, subId=-1, transports={1}}] uid=10209 set=FOREGROUND tag=0x0
+    NetworkStatsHistory: bucketDuration=7200
+      st=1798567200 rb=1747497 rp=1785 tb=373436 tp=1001 op=0
+  ident=[{type=1, ratType=COMBINED, wifiNetworkKey="AndroidWifi"open, metered=false, defaultNetwork=true, oemManaged=OEM_NONE, subId=-1, transports={1}}] uid=10229 set=DEFAULT tag=0x0
+    NetworkStatsHistory: bucketDuration=7200
+      st=1798567200 rb=22027 rp=27 tb=5098 tp=24 op=0
+  ident=[{type=1, ratType=COMBINED, wifiNetworkKey="AndroidWifi"open, metered=false, defaultNetwork=true, oemManaged=OEM_NONE, subId=-1, transports={1}}] uid=10234 set=DEFAULT tag=0x0
+    NetworkStatsHistory: bucketDuration=7200
+      st=1798567200 rb=41400 rp=1035 tb=1527300 tp=1035 op=0
+  ident=[{type=1, ratType=COMBINED, wifiNetworkKey="AndroidWifi"open, metered=false, defaultNetwork=true, oemManaged=OEM_NONE, subId=-1, transports={1}}] uid=10234 set=FOREGROUND tag=0x0
+    NetworkStatsHistory: bucketDuration=7200
+      st=1798567200 rb=71804 rp=1795 tb=2647384 tp=1796 op=0
+
+InterfaceMapHelper:
+  BPF map status:
+    IfaceIndexNameMap: OK
+  BPF map content:
+    IfaceIndexNameMap:
+      ifaceIndex=15 ifaceName=wlan0
+      ifaceIndex=1 ifaceName=lo
+      ifaceIndex=16 ifaceName=eth0
+      ifaceIndex=2 ifaceName=dummy0
+
+BPF map status:
+  mCookieTagMap: OK
+  mUidCounterSetMap: OK
+  mAppUidStatsMap: OK
+  mStatsMapA: OK
+  mStatsMapB: OK
+  mIfaceStatsMap: OK
+
+BPF map content:
+  mCookieTagMap:
+    cookie=12397 tag=0x9234ceef uid=10201
+    cookie=358 tag=0x408 uid=10209
+    cookie=4581 tag=0x408 uid=10209
+    cookie=8424 tag=0x8001 uid=10158
+    cookie=442 tag=0x4000401 uid=10209
+    cookie=247 tag=0x4001803 uid=10209
+    cookie=12535 tag=0x107 uid=10209
+    cookie=12477 tag=0x408 uid=10209
+    cookie=229 tag=0x1 uid=10229
+    cookie=12431 tag=0x9234ceef uid=10201
+    cookie=8469 tag=0x407 uid=10209
+    cookie=8526 tag=0x4004800 uid=10209
+    cookie=4452 tag=0x407 uid=10209
+    cookie=4521 tag=0x107 uid=10209
+    cookie=8282 tag=0xfffffe01 uid=1073
+  mUidCounterSetMap:
+    uid=1073 set=1
+    uid=10209 set=1
+    uid=10198 set=1
+    uid=10161 set=1
+    uid=10225 set=1
+    uid=1001 set=1
+    uid=10162 set=1
+    uid=1068 set=1
+    uid=10219 set=1
+    uid=1002 set=1
+    uid=10189 set=1
+  mAppUidStatsMap:
+    uid rxBytes rxPackets txBytes txPackets
+    10163 141153526 95481 807934 19728
+    0 866 16 6696 111
+    10179 37619635 25554 234497 5317
+    10234 117804 2945 4344424 2947
+    10162 1122800 870 45659 370
+    1020 55946 169 5882 37
+    10147 1090783 828 38554 282
+    10158 18306 29 5225 30
+    10209 1748057 1799 374276 1015
+    1073 9881 40 3962 37
+    10229 22027 27 5098 24
+    10201 261152 245 16203 146
+    10182 8991 19 9596 16
+    1051 120 3 792 13
+    10112 1200 30 600 15
+    1000 132598 268 21309 117
+  mStatsMapA:
+    ifaceIndex ifaceName tag_hex uid_int cnt_set rxBytes rxPackets txBytes txPackets
+  mStatsMapB:
+    ifaceIndex ifaceName tag_hex uid_int cnt_set rxBytes rxPackets txBytes txPackets
+  mIfaceStatsMap:
+    ifaceIndex ifaceName rxBytes rxPackets txBytes txPackets
+    16 eth0 41315 114 20154 130
+    2 dummy0 4569 31 9530 69
+    15 wlan0 183271927 128049 5922094 30199
+    1 lo 2325 41 2325 41
+
+SkDestroyListener logs:
+
+NetworkStatsFactory logs:
+  Top distinct tag counts in UidTagSets:
+    10209=19
+    1000=3
+    1073=3
+    10147=2
+    10158=2
+    10201=2
+    10229=2
+    1051=1
+    10162=1
+    10163=1
+    10179=1
+    10182=1
+##### cmd netstats help (0.01 s, 32 znaków)
+No shell command implementation.
+##### cmd connectivity help (0.01 s, 1209 znaków)
+Connectivity service commands:
+  help
+    Print this help text.
+  airplane-mode [enable|disable]
+    Turn airplane mode on or off.
+  airplane-mode
+    Get airplane mode.
+  set-chain3-enabled [true|false]
+    Enable or disable FIREWALL_CHAIN_OEM_DENY_3 for debugging.
+  get-chain3-enabled
+    Returns whether FIREWALL_CHAIN_OEM_DENY_3 is enabled.
+  set-package-networking-enabled [true|false] [package name]
+    Set the deny bit in FIREWALL_CHAIN_OEM_DENY_3 to package. This has
+    no effect if the chain is disabled.
+  get-package-networking-enabled [package name]
+    Get the deny bit in FIREWALL_CHAIN_OEM_DENY_3 for package.
+  set-background-networking-enabled-for-uid [uid] [true|false]
+    Set the allow bit in FIREWALL_CHAIN_BACKGROUND for the given uid.
+  get-background-networking-enabled-for-uid [uid]
+    Get the allow bit in FIREWALL_CHAIN_BACKGROUND for the given uid.
+  log-list-update
+    Triggers an update of the CT log list.
+  set-debug-fallback-network-for-uid [uid] [transport]
+    Sets [uid] to use [transport] as its default network when there is no system default network.
+  clear-per-debug-fallback-network-for-uid [uid]
+    Clears a previous set-debug-fallback-network-for-uid command
+##### dumpsys netstats detail (0.02 s, 34030 znaków)
+Directory:
+  /data/misc/apexdata/com.android.tethering/netstats
+Configs:
+  netstats_combine_subtype_enabled=false 
+  netstats_store_files_in_apexdata=true 
+  netstats_import_legacy_target_attempts=1 
+  platform legacy stats import attempts count=1 
+  platform legacy stats import successes count=1 
+  platform legacy stats import fallbacks count=0 
+  enable_network_stats_event_logger: true
+  store_transport_types: true
+  netstats_fastdatainput_target_attempts=0 
+  FastDataInput successes=0 
+  FastDataInput fallbacks=0 
+  trafficstats.client.cache.config=TrafficStatsRateLimitCacheConfig{isCacheEnabled: true, expiryDurationMs: 1000, maxEntries: 400} 
+Active interfaces:
+  iface=eth0 ident=[{type=0, ratType=20, subscriberId=310260..., metered=true, defaultNetwork=false, oemManaged=OEM_NONE, subId=1, transports={0}}] 
+  iface=wlan0 ident=[{type=1, ratType=COMBINED, wifiNetworkKey="AndroidWifi"open, metered=false, defaultNetwork=true, oemManaged=OEM_NONE, subId=-1, transports={1}}] 
+Active UID interfaces:
+  iface=eth0 ident=[{type=0, ratType=20, subscriberId=310260..., metered=true, defaultNetwork=false, oemManaged=OEM_NONE, subId=1, transports={0}}] 
+  iface=wlan0 ident=[{type=1, ratType=COMBINED, wifiNetworkKey="AndroidWifi"open, metered=false, defaultNetwork=true, oemManaged=OEM_NONE, subId=-1, transports={1}}] 
+All wifi interfaces:
+  wlan0 
+All mobile interfaces:
+  eth0 
+Top openSession callers:
+  {uid=1000,package=android}=137
+
+Poll counts per reason:
+  DUMPSYS: 0
+  FORCE_UPDATE: 1
+  GLOBAL_ALERT: 22
+  NETWORK_STATUS_CHANGED: 6
+  OPEN_SESSION: 0
+  PERIODIC: 1
+  RAT_CHANGED: 1
+  REG_CALLBACK: 8
+  REMOVE_UIDS: 0
+  UPSTREAM_CHANGED: 1
+
+Recent poll events:
+  2026-12-29T19:54:20.942661 - Poll(flags=1, PollEvent{reason=GLOBAL_ALERT})
+  2026-12-29T19:54:13.607196 - Poll(flags=3, PollEvent{reason=REG_CALLBACK})
+  2026-12-29T19:54:13.592618 - Poll(flags=1, PollEvent{reason=GLOBAL_ALERT})
+  2026-12-29T19:50:18.058115 - Poll(flags=1, PollEvent{reason=GLOBAL_ALERT})
+  2026-12-29T19:50:16.798037 - Poll(flags=1, PollEvent{reason=GLOBAL_ALERT})
+  2026-12-29T19:50:15.553631 - Poll(flags=1, PollEvent{reason=GLOBAL_ALERT})
+  2026-12-29T19:50:14.316715 - Poll(flags=1, PollEvent{reason=GLOBAL_ALERT})
+  2026-12-29T19:50:12.998215 - Poll(flags=1, PollEvent{reason=GLOBAL_ALERT})
+  2026-12-29T19:50:11.718650 - Poll(flags=1, PollEvent{reason=GLOBAL_ALERT})
+  2026-12-29T19:50:10.461723 - Poll(flags=1, PollEvent{reason=GLOBAL_ALERT})
+  2026-12-29T19:50:09.187430 - Poll(flags=1, PollEvent{reason=GLOBAL_ALERT})
+  2026-12-29T19:50:07.892972 - Poll(flags=1, PollEvent{reason=GLOBAL_ALERT})
+  2026-12-29T19:50:06.593622 - Poll(flags=1, PollEvent{reason=GLOBAL_ALERT})
+  2026-12-29T19:50:05.038147 - Poll(flags=1, PollEvent{reason=GLOBAL_ALERT})
+  2026-12-29T19:50:03.579832 - Poll(flags=1, PollEvent{reason=GLOBAL_ALERT})
+  2026-12-29T19:50:02.219149 - Poll(flags=1, PollEvent{reason=GLOBAL_ALERT})
+  2026-12-29T19:50:00.714377 - Poll(flags=1, PollEvent{reason=GLOBAL_ALERT})
+  2026-12-29T19:49:52.080187 - Poll(flags=1, PollEvent{reason=GLOBAL_ALERT})
+  2026-12-29T19:49:50.847223 - Poll(flags=3, PollEvent{reason=REG_CALLBACK})
+  2026-12-29T19:49:50.745628 - Poll(flags=1, PollEvent{reason=GLOBAL_ALERT})
+  2026-12-29T19:49:49.289049 - Poll(flags=1, PollEvent{reason=GLOBAL_ALERT})
+  2026-12-29T19:49:47.906149 - Poll(flags=1, PollEvent{reason=GLOBAL_ALERT})
+  2026-12-29T19:49:46.411189 - Poll(flags=1, PollEvent{reason=GLOBAL_ALERT})
+  2026-12-29T19:49:44.868593 - Poll(flags=3, PollEvent{reason=REG_CALLBACK})
+  2026-12-29T19:49:44.751963 - Poll(flags=1, PollEvent{reason=GLOBAL_ALERT})
+  2026-12-29T19:49:27.595855 - Poll(flags=3, PollEvent{reason=REG_CALLBACK})
+  2026-12-29T19:49:27.235629 - Poll(flags=1, PollEvent{reason=RAT_CHANGED})
+  2026-12-29T19:49:23.310131 - Poll(flags=3, PollEvent{reason=REG_CALLBACK})
+  2026-12-29T19:49:22.775936 - Poll(flags=3, PollEvent{reason=PERIODIC})
+  2026-12-29T19:49:19.444333 - Poll(flags=1, PollEvent{reason=NETWORK_STATUS_CHANGED})
+  2026-12-29T19:49:16.859760 - Poll(flags=1, PollEvent{reason=NETWORK_STATUS_CHANGED})
+  2026-12-29T19:49:16.437559 - Poll(flags=3, PollEvent{reason=REG_CALLBACK})
+  2026-12-29T19:49:16.135127 - Poll(flags=1, PollEvent{reason=NETWORK_STATUS_CHANGED})
+  2026-12-29T19:49:15.956853 - Poll(flags=1, PollEvent{reason=NETWORK_STATUS_CHANGED})
+  2026-12-29T19:49:15.420713 - Poll(flags=1, PollEvent{reason=NETWORK_STATUS_CHANGED})
+  2026-12-29T19:49:14.464487 - Poll(flags=1, PollEvent{reason=NETWORK_STATUS_CHANGED})
+  2026-12-29T19:49:01.236054 - Poll(flags=1, PollEvent{reason=UPSTREAM_CHANGED})
+  2026-12-29T19:49:00.487069 - Poll(flags=3, PollEvent{reason=FORCE_UPDATE})
+  2026-12-29T19:49:00.317693 - Poll(flags=3, PollEvent{reason=REG_CALLBACK})
+  2026-12-29T19:49:00.301788 - Poll(flags=3, PollEvent{reason=REG_CALLBACK})
+
+Stats Providers:
+  OffloadController Xt:
+    NetworkStats: elapsedRealtime=0
+  OffloadController Uid:
+    NetworkStats: elapsedRealtime=0
+  BpfCoordinator Xt:
+    NetworkStats: elapsedRealtime=0
+  BpfCoordinator Uid:
+    NetworkStats: elapsedRealtime=0
+  ImsPhoneCallTracker Xt:
+    NetworkStats: elapsedRealtime=0
+  ImsPhoneCallTracker Uid:
+    NetworkStats: elapsedRealtime=0
+
+Stats Observers:
+  RequestInfo from pid/uid:673/1000(android) for DataUsageRequest [ requestId=1, networkTemplate=NetworkTemplate: matchRule=MOBILE, matchSubscriberIds=[], matchWifiNetworkKeys=[], thresholdInBytes=0 ] accessLevel:3
+  RequestInfo from pid/uid:673/1000(android) for DataUsageRequest [ requestId=2, networkTemplate=NetworkTemplate: matchRule=WIFI, matchSubscriberIds=[], matchWifiNetworkKeys=[], thresholdInBytes=0 ] accessLevel:3
+  RequestInfo from pid/uid:673/1000(android) for DataUsageRequest [ requestId=8, networkTemplate=NetworkTemplate: matchRule=MOBILE, matchSubscriberIds=[310260...], matchWifiNetworkKeys=[], metered=YES, defaultNetwork=NO, thresholdInBytes=3456071 ] accessLevel:3
+
+Dev stats:
+  Pending bytes: 
+  History since boot:
+Xt stats:
+  Pending bytes: 0
+  History since boot:
+  ident=[{type=0, ratType=13, subscriberId=310260..., metered=true, defaultNetwork=false, oemManaged=OEM_NONE, subId=1, transports={0}}] uid=-1 set=ALL tag=0x0
+    NetworkStatsHistory: bucketDuration=3600
+      st=1798570800 rb=2374 rp=13 tb=1962 tp=12 op=0
+  ident=[{type=0, ratType=13, subscriberId=310260..., metered=true, defaultNetwork=true, oemManaged=OEM_NONE, subId=1, transports={0}}] uid=-1 set=ALL tag=0x0
+    NetworkStatsHistory: bucketDuration=3600
+      st=1798570800 rb=35393 rp=81 tb=12684 tp=79 op=0
+  ident=[{type=0, ratType=20, subscriberId=310260..., metered=true, defaultNetwork=false, oemManaged=OEM_NONE, subId=1, transports={0}}] uid=-1 set=ALL tag=0x0
+    NetworkStatsHistory: bucketDuration=3600
+      st=1798570800 rb=1660 rp=5 tb=1604 tp=5 op=0
+  ident=[{type=1, ratType=COMBINED, wifiNetworkKey="AndroidWifi"open, metered=false, defaultNetwork=false, oemManaged=OEM_NONE, subId=-1, transports={1}}] uid=-1 set=ALL tag=0x0
+    NetworkStatsHistory: bucketDuration=3600
+      st=1798570800 rb=5139 rp=33 tb=5456 tp=45 op=0
+  ident=[{type=1, ratType=COMBINED, wifiNetworkKey="AndroidWifi"open, metered=false, defaultNetwork=true, oemManaged=OEM_NONE, subId=-1, transports={1}}] uid=-1 set=ALL tag=0x0
+    NetworkStatsHistory: bucketDuration=3600
+      st=1798570800 rb=183262016 rp=127917 tb=5779518 tp=30043 op=0
+UID stats:
+  Pending bytes: 2544780
+  History since boot:
+  ident=[{type=0, ratType=13, subscriberId=310260..., metered=true, defaultNetwork=false, oemManaged=OEM_NONE, subId=1, transports={0}}] uid=0 set=DEFAULT tag=0x0
+    NetworkStatsHistory: bucketDuration=7200
+      st=1798567200 rb=0 rp=0 tb=144 tp=2 op=0
+  ident=[{type=0, ratType=13, subscriberId=310260..., metered=true, defaultNetwork=false, oemManaged=OEM_NONE, subId=1, transports={0}}] uid=1000 set=DEFAULT tag=0x0
+    NetworkStatsHistory: bucketDuration=7200
+      st=1798567200 rb=144 rp=2 tb=0 tp=0 op=0
+  ident=[{type=0, ratType=13, subscriberId=310260..., metered=true, defaultNetwork=false, oemManaged=OEM_NONE, subId=1, transports={0}}] uid=1020 set=DEFAULT tag=0x0
+    NetworkStatsHistory: bucketDuration=7200
+      st=1798567200 rb=3128 rp=8 tb=0 tp=0 op=0
+  ident=[{type=0, ratType=13, subscriberId=310260..., metered=true, defaultNetwork=false, oemManaged=OEM_NONE, subId=1, transports={0}}] uid=1051 set=DEFAULT tag=0x0
+    NetworkStatsHistory: bucketDuration=7200
+      st=1798567200 rb=40 rp=1 tb=64 tp=1 op=0
+  ident=[{type=0, ratType=13, subscriberId=310260..., metered=true, defaultNetwork=false, oemManaged=OEM_NONE, subId=1, transports={0}}] uid=10179 set=DEFAULT tag=0x0
+    NetworkStatsHistory: bucketDuration=7200
+      st=1798567200 rb=40 rp=1 tb=40 tp=1 op=0
+  ident=[{type=0, ratType=13, subscriberId=310260..., metered=true, defaultNetwork=true, oemManaged=OEM_NONE, subId=1, transports={0}}] uid=0 set=DEFAULT tag=0x0
+    NetworkStatsHistory: bucketDuration=7200
+      st=1798567200 rb=0 rp=0 tb=224 tp=3 op=0
+  ident=[{type=0, ratType=13, subscriberId=310260..., metered=true, defaultNetwork=true, oemManaged=OEM_NONE, subId=1, transports={0}}] uid=1000 set=DEFAULT tag=0x0
+    NetworkStatsHistory: bucketDuration=7200
+      st=1798567200 rb=1624 rp=14 tb=200 tp=3 op=0
+  ident=[{type=0, ratType=13, subscriberId=310260..., metered=true, defaultNetwork=true, oemManaged=OEM_NONE, subId=1, transports={0}}] uid=1020 set=DEFAULT tag=0x0
+    NetworkStatsHistory: bucketDuration=7200
+      st=1798567200 rb=1129 rp=7 tb=0 tp=0 op=0
+  ident=[{type=0, ratType=13, subscriberId=310260..., metered=true, defaultNetwork=true, oemManaged=OEM_NONE, subId=1, transports={0}}] uid=1051 set=DEFAULT tag=0x0
+    NetworkStatsHistory: bucketDuration=7200
+      st=1798567200 rb=40 rp=1 tb=64 tp=1 op=0
+  ident=[{type=0, ratType=13, subscriberId=310260..., metered=true, defaultNetwork=true, oemManaged=OEM_NONE, subId=1, transports={0}}] uid=1073 set=FOREGROUND tag=0x0
+    NetworkStatsHistory: bucketDuration=7200
+      st=1798567200 rb=6342 rp=20 tb=1976 tp=19 op=0
+  ident=[{type=0, ratType=13, subscriberId=310260..., metered=true, defaultNetwork=true, oemManaged=OEM_NONE, subId=1, transports={0}}] uid=10179 set=DEFAULT tag=0x0
+    NetworkStatsHistory: bucketDuration=7200
+      st=1798567200 rb=27233 rp=46 tb=9438 tp=49 op=0
+  ident=[{type=0, ratType=20, subscriberId=310260..., metered=true, defaultNetwork=false, oemManaged=OEM_NONE, subId=1, transports={0}}] uid=1000 set=DEFAULT tag=0x0
+    NetworkStatsHistory: bucketDuration=7200
+      st=1798567200 rb=96 rp=1 tb=0 tp=0 op=0
+  ident=[{type=0, ratType=20, subscriberId=310260..., metered=true, defaultNetwork=false, oemManaged=OEM_NONE, subId=1, transports={0}}] uid=1020 set=DEFAULT tag=0x0
+    NetworkStatsHistory: bucketDuration=7200
+      st=1798567200 rb=3128 rp=8 tb=0 tp=0 op=0
+  ident=[{type=0, ratType=20, subscriberId=310260..., metered=true, defaultNetwork=false, oemManaged=OEM_NONE, subId=1, transports={0}}] uid=10179 set=DEFAULT tag=0x0
+    NetworkStatsHistory: bucketDuration=7200
+      st=1798567200 rb=0 rp=0 tb=40 tp=1 op=0
+  ident=[{type=1, ratType=COMBINED, wifiNetworkKey="AndroidWifi"open, metered=false, defaultNetwork=false, oemManaged=OEM_NONE, subId=-1, transports={1}}] uid=0 set=DEFAULT tag=0x0
+    NetworkStatsHistory: bucketDuration=7200
+      st=1798567200 rb=0 rp=0 tb=676 tp=8 op=0
+  ident=[{type=1, ratType=COMBINED, wifiNetworkKey="AndroidWifi"open, metered=false, defaultNetwork=false, oemManaged=OEM_NONE, subId=-1, transports={1}}] uid=1000 set=DEFAULT tag=0x0
+    NetworkStatsHistory: bucketDuration=7200
+      st=1798567200 rb=1079 rp=10 tb=274 tp=2 op=0
+  ident=[{type=1, ratType=COMBINED, wifiNetworkKey="AndroidWifi"open, metered=false, defaultNetwork=false, oemManaged=OEM_NONE, subId=-1, transports={1}}] uid=1020 set=DEFAULT tag=0x0
+    NetworkStatsHistory: bucketDuration=7200
+      st=1798567200 rb=1757 rp=11 tb=0 tp=0 op=0
+  ident=[{type=1, ratType=COMBINED, wifiNetworkKey="AndroidWifi"open, metered=false, defaultNetwork=false, oemManaged=OEM_NONE, subId=-1, transports={1}}] uid=1051 set=DEFAULT tag=0x0
+    NetworkStatsHistory: bucketDuration=7200
+      st=1798567200 rb=0 rp=0 tb=64 tp=1 op=0
+  ident=[{type=1, ratType=COMBINED, wifiNetworkKey="AndroidWifi"open, metered=false, defaultNetwork=false, oemManaged=OEM_NONE, subId=-1, transports={1}}] uid=1073 set=FOREGROUND tag=0x0
+    NetworkStatsHistory: bucketDuration=7200
+      st=1798567200 rb=3539 rp=20 tb=1986 tp=18 op=0
+  ident=[{type=1, ratType=COMBINED, wifiNetworkKey="AndroidWifi"open, metered=false, defaultNetwork=true, oemManaged=OEM_NONE, subId=-1, transports={1}}] uid=0 set=DEFAULT tag=0x0
+    NetworkStatsHistory: bucketDuration=7200
+      st=1798567200 rb=0 rp=0 tb=2154 tp=39 op=0
+  ident=[{type=1, ratType=COMBINED, wifiNetworkKey="AndroidWifi"open, metered=false, defaultNetwork=true, oemManaged=OEM_NONE, subId=-1, transports={1}}] uid=1000 set=DEFAULT tag=0x0
+    NetworkStatsHistory: bucketDuration=7200
+      st=1798567200 rb=128207 rp=223 tb=20835 tp=112 op=0
+  ident=[{type=1, ratType=COMBINED, wifiNetworkKey="AndroidWifi"open, metered=false, defaultNetwork=true, oemManaged=OEM_NONE, subId=-1, transports={1}}] uid=1020 set=DEFAULT tag=0x0
+    NetworkStatsHistory: bucketDuration=7200
+      st=1798567200 rb=35158 rp=66 tb=0 tp=0 op=0
+  ident=[{type=1, ratType=COMBINED, wifiNetworkKey="AndroidWifi"open, metered=false, defaultNetwork=true, oemManaged=OEM_NONE, subId=-1, transports={1}}] uid=1051 set=DEFAULT tag=0x0
+    NetworkStatsHistory: bucketDuration=7200
+      st=1798567200 rb=40 rp=1 tb=600 tp=10 op=0
+  ident=[{type=1, ratType=COMBINED, wifiNetworkKey="AndroidWifi"open, metered=false, defaultNetwork=true, oemManaged=OEM_NONE, subId=-1, transports={1}}] uid=10112 set=DEFAULT tag=0x0
+    NetworkStatsHistory: bucketDuration=7200
+      st=1798567200 rb=640 rp=16 tb=320 tp=8 op=8
+  ident=[{type=1, ratType=COMBINED, wifiNetworkKey="AndroidWifi"open, metered=false, defaultNetwork=true, oemManaged=OEM_NONE, subId=-1, transports={1}}] uid=10112 set=FOREGROUND tag=0x0
+    NetworkStatsHistory: bucketDuration=7200
+      st=1798567200 rb=560 rp=14 tb=280 tp=7 op=5
+  ident=[{type=1, ratType=COMBINED, wifiNetworkKey="AndroidWifi"open, metered=false, defaultNetwork=true, oemManaged=OEM_NONE, subId=-1, transports={1}}] uid=10147 set=DEFAULT tag=0x0
+    NetworkStatsHistory: bucketDuration=7200
+      st=1798567200 rb=1060854 rp=803 tb=36625 tp=256 op=0
+  ident=[{type=1, ratType=COMBINED, wifiNetworkKey="AndroidWifi"open, metered=false, defaultNetwork=true, oemManaged=OEM_NONE, subId=-1, transports={1}}] uid=10147 set=FOREGROUND tag=0x0
+    NetworkStatsHistory: bucketDuration=7200
+      st=1798567200 rb=29929 rp=25 tb=1929 tp=26 op=0
+  ident=[{type=1, ratType=COMBINED, wifiNetworkKey="AndroidWifi"open, metered=false, defaultNetwork=true, oemManaged=OEM_NONE, subId=-1, transports={1}}] uid=10158 set=DEFAULT tag=0x0
+    NetworkStatsHistory: bucketDuration=7200
+      st=1798567200 rb=18306 rp=29 tb=5225 tp=30 op=0
+  ident=[{type=1, ratType=COMBINED, wifiNetworkKey="AndroidWifi"open, metered=false, defaultNetwork=true, oemManaged=OEM_NONE, subId=-1, transports={1}}] uid=10162 set=FOREGROUND tag=0x0
+    NetworkStatsHistory: bucketDuration=7200
+      st=1798567200 rb=1122800 rp=870 tb=45659 tp=370 op=0
+  ident=[{type=1, ratType=COMBINED, wifiNetworkKey="AndroidWifi"open, metered=false, defaultNetwork=true, oemManaged=OEM_NONE, subId=-1, transports={1}}] uid=10163 set=DEFAULT tag=0x0
+    NetworkStatsHistory: bucketDuration=7200
+      st=1798567200 rb=0 rp=0 tb=80 tp=2 op=0
+  ident=[{type=1, ratType=COMBINED, wifiNetworkKey="AndroidWifi"open, metered=false, defaultNetwork=true, oemManaged=OEM_NONE, subId=-1, transports={1}}] uid=10163 set=FOREGROUND tag=0x0
+    NetworkStatsHistory: bucketDuration=7200
+      st=1798567200 rb=141153526 rp=95481 tb=807854 tp=19726 op=0
+  ident=[{type=1, ratType=COMBINED, wifiNetworkKey="AndroidWifi"open, metered=false, defaultNetwork=true, oemManaged=OEM_NONE, subId=-1, transports={1}}] uid=10179 set=DEFAULT tag=0x0
+    NetworkStatsHistory: bucketDuration=7200
+      st=1798567200 rb=37592362 rp=25507 tb=224979 tp=5266 op=0
+  ident=[{type=1, ratType=COMBINED, wifiNetworkKey="AndroidWifi"open, metered=false, defaultNetwork=true, oemManaged=OEM_NONE, subId=-1, transports={1}}] uid=10182 set=DEFAULT tag=0x0
+    NetworkStatsHistory: bucketDuration=7200
+      st=1798567200 rb=8991 rp=19 tb=9596 tp=16 op=0
+  ident=[{type=1, ratType=COMBINED, wifiNetworkKey="AndroidWifi"open, metered=false, defaultNetwork=true, oemManaged=OEM_NONE, subId=-1, transports={1}}] uid=10201 set=DEFAULT tag=0x0
+    NetworkStatsHistory: bucketDuration=7200
+      st=1798567200 rb=59353 rp=56 tb=2834 tp=16 op=0
+  ident=[{type=1, ratType=COMBINED, wifiNetworkKey="AndroidWifi"open, metered=false, defaultNetwork=true, oemManaged=OEM_NONE, subId=-1, transports={1}}] uid=10201 set=FOREGROUND tag=0x0
+    NetworkStatsHistory: bucketDuration=7200
+      st=1798567200 rb=201799 rp=189 tb=13369 tp=130 op=0
+  ident=[{type=1, ratType=COMBINED, wifiNetworkKey="AndroidWifi"open, metered=false, defaultNetwork=true, oemManaged=OEM_NONE, subId=-1, transports={1}}] uid=10209 set=FOREGROUND tag=0x0
+    NetworkStatsHistory: bucketDuration=7200
+      st=1798567200 rb=1747497 rp=1785 tb=373436 tp=1001 op=0
+  ident=[{type=1, ratType=COMBINED, wifiNetworkKey="AndroidWifi"open, metered=false, defaultNetwork=true, oemManaged=OEM_NONE, subId=-1, transports={1}}] uid=10229 set=DEFAULT tag=0x0
+    NetworkStatsHistory: bucketDuration=7200
+      st=1798567200 rb=22027 rp=27 tb=5098 tp=24 op=0
+  ident=[{type=1, ratType=COMBINED, wifiNetworkKey="AndroidWifi"open, metered=false, defaultNetwork=true, oemManaged=OEM_NONE, subId=-1, transports={1}}] uid=10234 set=DEFAULT tag=0x0
+    NetworkStatsHistory: bucketDuration=7200
+      st=1798567200 rb=41400 rp=1035 tb=1527300 tp=1035 op=0
+  ident=[{type=1, ratType=COMBINED, wifiNetworkKey="AndroidWifi"open, metered=false, defaultNetwork=true, oemManaged=OEM_NONE, subId=-1, transports={1}}] uid=10234 set=FOREGROUND tag=0x0
+    NetworkStatsHistory: bucketDuration=7200
+      st=1798567200 rb=71804 rp=1795 tb=2647384 tp=1796 op=0
+UID tag stats:
+  Pending bytes: 1591840
+  History since boot:
+  ident=[{type=0, ratType=13, subscriberId=310260..., metered=true, defaultNetwork=false, oemManaged=OEM_NONE, subId=1, transports={0}}] uid=1051 set=DEFAULT tag=0xffffff82
+    NetworkStatsHistory: bucketDuration=7200
+      st=1798567200 rb=40 rp=1 tb=64 tp=1 op=0
+  ident=[{type=0, ratType=13, subscriberId=310260..., metered=true, defaultNetwork=true, oemManaged=OEM_NONE, subId=1, transports={0}}] uid=1000 set=DEFAULT tag=0xffffff41
+    NetworkStatsHistory: bucketDuration=7200
+      st=1798567200 rb=76 rp=1 tb=76 tp=1 op=0
+  ident=[{type=0, ratType=13, subscriberId=310260..., metered=true, defaultNetwork=true, oemManaged=OEM_NONE, subId=1, transports={0}}] uid=1000 set=DEFAULT tag=0xffffff82
+    NetworkStatsHistory: bucketDuration=7200
+      st=1798567200 rb=300 rp=2 tb=124 tp=2 op=0
+  ident=[{type=0, ratType=13, subscriberId=310260..., metered=true, defaultNetwork=true, oemManaged=OEM_NONE, subId=1, transports={0}}] uid=1051 set=DEFAULT tag=0xffffff82
+    NetworkStatsHistory: bucketDuration=7200
+      st=1798567200 rb=40 rp=1 tb=64 tp=1 op=0
+  ident=[{type=0, ratType=13, subscriberId=310260..., metered=true, defaultNetwork=true, oemManaged=OEM_NONE, subId=1, transports={0}}] uid=1073 set=FOREGROUND tag=0xffffff81
+    NetworkStatsHistory: bucketDuration=7200
+      st=1798567200 rb=5556 rp=13 tb=1626 tp=13 op=0
+  ident=[{type=0, ratType=13, subscriberId=310260..., metered=true, defaultNetwork=true, oemManaged=OEM_NONE, subId=1, transports={0}}] uid=1073 set=FOREGROUND tag=0xffffff82
+    NetworkStatsHistory: bucketDuration=7200
+      st=1798567200 rb=666 rp=4 tb=270 tp=4 op=0
+  ident=[{type=0, ratType=13, subscriberId=310260..., metered=true, defaultNetwork=true, oemManaged=OEM_NONE, subId=1, transports={0}}] uid=10179 set=DEFAULT tag=0xffffff82
+    NetworkStatsHistory: bucketDuration=7200
+      st=1798567200 rb=944 rp=4 tb=240 tp=4 op=0
+  ident=[{type=1, ratType=COMBINED, wifiNetworkKey="AndroidWifi"open, metered=false, defaultNetwork=false, oemManaged=OEM_NONE, subId=-1, transports={1}}] uid=1051 set=DEFAULT tag=0xffffff82
+    NetworkStatsHistory: bucketDuration=7200
+      st=1798567200 rb=0 rp=0 tb=64 tp=1 op=0
+  ident=[{type=1, ratType=COMBINED, wifiNetworkKey="AndroidWifi"open, metered=false, defaultNetwork=false, oemManaged=OEM_NONE, subId=-1, transports={1}}] uid=1073 set=FOREGROUND tag=0xfffffe01
+    NetworkStatsHistory: bucketDuration=7200
+      st=1798567200 rb=1152 rp=2 tb=0 tp=0 op=0
+  ident=[{type=1, ratType=COMBINED, wifiNetworkKey="AndroidWifi"open, metered=false, defaultNetwork=false, oemManaged=OEM_NONE, subId=-1, transports={1}}] uid=1073 set=FOREGROUND tag=0xffffff81
+    NetworkStatsHistory: bucketDuration=7200
+      st=1798567200 rb=1601 rp=11 tb=1636 tp=12 op=0
+  ident=[{type=1, ratType=COMBINED, wifiNetworkKey="AndroidWifi"open, metered=false, defaultNetwork=false, oemManaged=OEM_NONE, subId=-1, transports={1}}] uid=1073 set=FOREGROUND tag=0xffffff82
+    NetworkStatsHistory: bucketDuration=7200
+      st=1798567200 rb=666 rp=4 tb=270 tp=4 op=0
+  ident=[{type=1, ratType=COMBINED, wifiNetworkKey="AndroidWifi"open, metered=false, defaultNetwork=true, oemManaged=OEM_NONE, subId=-1, transports={1}}] uid=1000 set=DEFAULT tag=0xffffff01
+    NetworkStatsHistory: bucketDuration=7200
+      st=1798567200 rb=102915 rp=106 tb=9903 tp=92 op=0
+  ident=[{type=1, ratType=COMBINED, wifiNetworkKey="AndroidWifi"open, metered=false, defaultNetwork=true, oemManaged=OEM_NONE, subId=-1, transports={1}}] uid=1051 set=DEFAULT tag=0xffffff82
+    NetworkStatsHistory: bucketDuration=7200
+      st=1798567200 rb=40 rp=1 tb=600 tp=10 op=0
+  ident=[{type=1, ratType=COMBINED, wifiNetworkKey="AndroidWifi"open, metered=false, defaultNetwork=true, oemManaged=OEM_NONE, subId=-1, transports={1}}] uid=10112 set=DEFAULT tag=0xffffff01
+    NetworkStatsHistory: bucketDuration=7200
+      st=1798567200 rb=0 rp=0 tb=0 tp=0 op=8
+  ident=[{type=1, ratType=COMBINED, wifiNetworkKey="AndroidWifi"open, metered=false, defaultNetwork=true, oemManaged=OEM_NONE, subId=-1, transports={1}}] uid=10112 set=FOREGROUND tag=0xffffff01
+    NetworkStatsHistory: bucketDuration=7200
+      st=1798567200 rb=0 rp=0 tb=0 tp=0 op=5
+  ident=[{type=1, ratType=COMBINED, wifiNetworkKey="AndroidWifi"open, metered=false, defaultNetwork=true, oemManaged=OEM_NONE, subId=-1, transports={1}}] uid=10147 set=DEFAULT tag=0xffffff01
+    NetworkStatsHistory: bucketDuration=7200
+      st=1798567200 rb=808443 rp=585 tb=13259 tp=175 op=0
+  ident=[{type=1, ratType=COMBINED, wifiNetworkKey="AndroidWifi"open, metered=false, defaultNetwork=true, oemManaged=OEM_NONE, subId=-1, transports={1}}] uid=10147 set=DEFAULT tag=0x4001203
+    NetworkStatsHistory: bucketDuration=7200
+      st=1798567200 rb=252411 rp=218 tb=23366 tp=81 op=0
+  ident=[{type=1, ratType=COMBINED, wifiNetworkKey="AndroidWifi"open, metered=false, defaultNetwork=true, oemManaged=OEM_NONE, subId=-1, transports={1}}] uid=10147 set=FOREGROUND tag=0xffffff01
+    NetworkStatsHistory: bucketDuration=7200
+      st=1798567200 rb=29929 rp=25 tb=1929 tp=26 op=0
+  ident=[{type=1, ratType=COMBINED, wifiNetworkKey="AndroidWifi"open, metered=false, defaultNetwork=true, oemManaged=OEM_NONE, subId=-1, transports={1}}] uid=10158 set=DEFAULT tag=0xffffff82
+    NetworkStatsHistory: bucketDuration=7200
+      st=1798567200 rb=1030 rp=4 tb=326 tp=4 op=0
+  ident=[{type=1, ratType=COMBINED, wifiNetworkKey="AndroidWifi"open, metered=false, defaultNetwork=true, oemManaged=OEM_NONE, subId=-1, transports={1}}] uid=10158 set=DEFAULT tag=0x8001
+    NetworkStatsHistory: bucketDuration=7200
+      st=1798567200 rb=6611 rp=11 tb=1894 tp=12 op=0
+  ident=[{type=1, ratType=COMBINED, wifiNetworkKey="AndroidWifi"open, metered=false, defaultNetwork=true, oemManaged=OEM_NONE, subId=-1, transports={1}}] uid=10162 set=FOREGROUND tag=0x5065fff
+    NetworkStatsHistory: bucketDuration=7200
+      st=1798567200 rb=10866 rp=25 tb=14298 tp=28 op=0
+  ident=[{type=1, ratType=COMBINED, wifiNetworkKey="AndroidWifi"open, metered=false, defaultNetwork=true, oemManaged=OEM_NONE, subId=-1, transports={1}}] uid=10163 set=FOREGROUND tag=0xffffff82
+    NetworkStatsHistory: bucketDuration=7200
+      st=1798567200 rb=676 rp=4 tb=312 tp=4 op=0
+  ident=[{type=1, ratType=COMBINED, wifiNetworkKey="AndroidWifi"open, metered=false, defaultNetwork=true, oemManaged=OEM_NONE, subId=-1, transports={1}}] uid=10179 set=DEFAULT tag=0xffffff82
+    NetworkStatsHistory: bucketDuration=7200
+      st=1798567200 rb=646 rp=4 tb=250 tp=4 op=0
+  ident=[{type=1, ratType=COMBINED, wifiNetworkKey="AndroidWifi"open, metered=false, defaultNetwork=true, oemManaged=OEM_NONE, subId=-1, transports={1}}] uid=10182 set=DEFAULT tag=0x5065fff
+    NetworkStatsHistory: bucketDuration=7200
+      st=1798567200 rb=8991 rp=19 tb=9596 tp=16 op=0
+  ident=[{type=1, ratType=COMBINED, wifiNetworkKey="AndroidWifi"open, metered=false, defaultNetwork=true, oemManaged=OEM_NONE, subId=-1, transports={1}}] uid=10201 set=DEFAULT tag=0x9234ceef
+    NetworkStatsHistory: bucketDuration=7200
+      st=1798567200 rb=59353 rp=56 tb=2834 tp=16 op=0
+  ident=[{type=1, ratType=COMBINED, wifiNetworkKey="AndroidWifi"open, metered=false, defaultNetwork=true, oemManaged=OEM_NONE, subId=-1, transports={1}}] uid=10201 set=FOREGROUND tag=0x9234ceef
+    NetworkStatsHistory: bucketDuration=7200
+      st=1798567200 rb=201317 rp=187 tb=13239 tp=128 op=0
+  ident=[{type=1, ratType=COMBINED, wifiNetworkKey="AndroidWifi"open, metered=false, defaultNetwork=true, oemManaged=OEM_NONE, subId=-1, transports={1}}] uid=10201 set=FOREGROUND tag=0xffffff82
+    NetworkStatsHistory: bucketDuration=7200
+      st=1798567200 rb=482 rp=2 tb=130 tp=2 op=0
+  ident=[{type=1, ratType=COMBINED, wifiNetworkKey="AndroidWifi"open, metered=false, defaultNetwork=true, oemManaged=OEM_NONE, subId=-1, transports={1}}] uid=10209 set=FOREGROUND tag=0xffffff82
+    NetworkStatsHistory: bucketDuration=7200
+      st=1798567200 rb=5070 rp=25 tb=1712 tp=25 op=0
+  ident=[{type=1, ratType=COMBINED, wifiNetworkKey="AndroidWifi"open, metered=false, defaultNetwork=true, oemManaged=OEM_NONE, subId=-1, transports={1}}] uid=10209 set=FOREGROUND tag=0x107
+    NetworkStatsHistory: bucketDuration=7200
+      st=1798567200 rb=11741 rp=20 tb=2983 tp=22 op=0
+  ident=[{type=1, ratType=COMBINED, wifiNetworkKey="AndroidWifi"open, metered=false, defaultNetwork=true, oemManaged=OEM_NONE, subId=-1, transports={1}}] uid=10209 set=FOREGROUND tag=0x407
+    NetworkStatsHistory: bucketDuration=7200
+      st=1798567200 rb=6220 rp=10 tb=1372 tp=11 op=0
+  ident=[{type=1, ratType=COMBINED, wifiNetworkKey="AndroidWifi"open, metered=false, defaultNetwork=true, oemManaged=OEM_NONE, subId=-1, transports={1}}] uid=10209 set=FOREGROUND tag=0x408
+    NetworkStatsHistory: bucketDuration=7200
+      st=1798567200 rb=81045 rp=93 tb=34566 tp=81 op=0
+  ident=[{type=1, ratType=COMBINED, wifiNetworkKey="AndroidWifi"open, metered=false, defaultNetwork=true, oemManaged=OEM_NONE, subId=-1, transports={1}}] uid=10209 set=FOREGROUND tag=0x4901
+    NetworkStatsHistory: bucketDuration=7200
+      st=1798567200 rb=6082 rp=15 tb=1726 tp=17 op=0
+  ident=[{type=1, ratType=COMBINED, wifiNetworkKey="AndroidWifi"open, metered=false, defaultNetwork=true, oemManaged=OEM_NONE, subId=-1, transports={1}}] uid=10209 set=FOREGROUND tag=0x10101
+    NetworkStatsHistory: bucketDuration=7200
+      st=1798567200 rb=76 rp=1 tb=76 tp=1 op=0
+  ident=[{type=1, ratType=COMBINED, wifiNetworkKey="AndroidWifi"open, metered=false, defaultNetwork=true, oemManaged=OEM_NONE, subId=-1, transports={1}}] uid=10209 set=FOREGROUND tag=0x4000401
+    NetworkStatsHistory: bucketDuration=7200
+      st=1798567200 rb=30299 rp=73 tb=32896 tp=73 op=0
+  ident=[{type=1, ratType=COMBINED, wifiNetworkKey="AndroidWifi"open, metered=false, defaultNetwork=true, oemManaged=OEM_NONE, subId=-1, transports={1}}] uid=10209 set=FOREGROUND tag=0x4000407
+    NetworkStatsHistory: bucketDuration=7200
+      st=1798567200 rb=18314 rp=42 tb=12335 tp=36 op=0
+  ident=[{type=1, ratType=COMBINED, wifiNetworkKey="AndroidWifi"open, metered=false, defaultNetwork=true, oemManaged=OEM_NONE, subId=-1, transports={1}}] uid=10209 set=FOREGROUND tag=0x4001000
+    NetworkStatsHistory: bucketDuration=7200
+      st=1798567200 rb=8956 rp=12 tb=3263 tp=9 op=0
+  ident=[{type=1, ratType=COMBINED, wifiNetworkKey="AndroidWifi"open, metered=false, defaultNetwork=true, oemManaged=OEM_NONE, subId=-1, transports={1}}] uid=10209 set=FOREGROUND tag=0x4001203
+    NetworkStatsHistory: bucketDuration=7200
+      st=1798567200 rb=538629 rp=468 tb=80185 tp=182 op=0
+  ident=[{type=1, ratType=COMBINED, wifiNetworkKey="AndroidWifi"open, metered=false, defaultNetwork=true, oemManaged=OEM_NONE, subId=-1, transports={1}}] uid=10209 set=FOREGROUND tag=0x4001803
+    NetworkStatsHistory: bucketDuration=7200
+      st=1798567200 rb=646274 rp=566 tb=83366 tp=217 op=0
+  ident=[{type=1, ratType=COMBINED, wifiNetworkKey="AndroidWifi"open, metered=false, defaultNetwork=true, oemManaged=OEM_NONE, subId=-1, transports={1}}] uid=10209 set=FOREGROUND tag=0x4002500
+    NetworkStatsHistory: bucketDuration=7200
+      st=1798567200 rb=27394 rp=85 tb=13471 tp=83 op=0
+  ident=[{type=1, ratType=COMBINED, wifiNetworkKey="AndroidWifi"open, metered=false, defaultNetwork=true, oemManaged=OEM_NONE, subId=-1, transports={1}}] uid=10209 set=FOREGROUND tag=0x4003000
+    NetworkStatsHistory: bucketDuration=7200
+      st=1798567200 rb=13421 rp=33 tb=47344 tp=49 op=0
+  ident=[{type=1, ratType=COMBINED, wifiNetworkKey="AndroidWifi"open, metered=false, defaultNetwork=true, oemManaged=OEM_NONE, subId=-1, transports={1}}] uid=10209 set=FOREGROUND tag=0x4004800
+    NetworkStatsHistory: bucketDuration=7200
+      st=1798567200 rb=23471 rp=32 tb=8155 tp=39 op=0
+  ident=[{type=1, ratType=COMBINED, wifiNetworkKey="AndroidWifi"open, metered=false, defaultNetwork=true, oemManaged=OEM_NONE, subId=-1, transports={1}}] uid=10209 set=FOREGROUND tag=0x4006001
+    NetworkStatsHistory: bucketDuration=7200
+      st=1798567200 rb=302177 rp=213 tb=4111 tp=47 op=0
+  ident=[{type=1, ratType=COMBINED, wifiNetworkKey="AndroidWifi"open, metered=false, defaultNetwork=true, oemManaged=OEM_NONE, subId=-1, transports={1}}] uid=10209 set=FOREGROUND tag=0x4008100
+    NetworkStatsHistory: bucketDuration=7200
+      st=1798567200 rb=7537 rp=29 tb=20064 tp=31 op=0
+  ident=[{type=1, ratType=COMBINED, wifiNetworkKey="AndroidWifi"open, metered=false, defaultNetwork=true, oemManaged=OEM_NONE, subId=-1, transports={1}}] uid=10209 set=FOREGROUND tag=0x5065fff
+    NetworkStatsHistory: bucketDuration=7200
+      st=1798567200 rb=12515 rp=39 tb=21287 tp=44 op=0
+  ident=[{type=1, ratType=COMBINED, wifiNetworkKey="AndroidWifi"open, metered=false, defaultNetwork=true, oemManaged=OEM_NONE, subId=-1, transports={1}}] uid=10209 set=FOREGROUND tag=0xc010301
+    NetworkStatsHistory: bucketDuration=7200
+      st=1798567200 rb=7756 rp=16 tb=3948 tp=22 op=0
+  ident=[{type=1, ratType=COMBINED, wifiNetworkKey="AndroidWifi"open, metered=false, defaultNetwork=true, oemManaged=OEM_NONE, subId=-1, transports={1}}] uid=10229 set=DEFAULT tag=0xffffff82
+    NetworkStatsHistory: bucketDuration=7200
+      st=1798567200 rb=510 rp=2 tb=158 tp=2 op=0
+  ident=[{type=1, ratType=COMBINED, wifiNetworkKey="AndroidWifi"open, metered=false, defaultNetwork=true, oemManaged=OEM_NONE, subId=-1, transports={1}}] uid=10229 set=DEFAULT tag=0x1
+    NetworkStatsHistory: bucketDuration=7200
+      st=1798567200 rb=21517 rp=25 tb=4940 tp=22 op=0
+
+InterfaceMapHelper:
+  BPF map status:
+    IfaceIndexNameMap: OK
+  BPF map content:
+    IfaceIndexNameMap:
+      ifaceIndex=15 ifaceName=wlan0
+      ifaceIndex=1 ifaceName=lo
+      ifaceIndex=16 ifaceName=eth0
+      ifaceIndex=2 ifaceName=dummy0
+
+BPF map status:
+  mCookieTagMap: OK
+  mUidCounterSetMap: OK
+  mAppUidStatsMap: OK
+  mStatsMapA: OK
+  mStatsMapB: OK
+  mIfaceStatsMap: OK
+
+BPF map content:
+  mCookieTagMap:
+    cookie=12397 tag=0x9234ceef uid=10201
+    cookie=358 tag=0x408 uid=10209
+    cookie=4581 tag=0x408 uid=10209
+    cookie=8424 tag=0x8001 uid=10158
+    cookie=442 tag=0x4000401 uid=10209
+    cookie=247 tag=0x4001803 uid=10209
+    cookie=12535 tag=0x107 uid=10209
+    cookie=12477 tag=0x408 uid=10209
+    cookie=229 tag=0x1 uid=10229
+    cookie=12431 tag=0x9234ceef uid=10201
+    cookie=8469 tag=0x407 uid=10209
+    cookie=8526 tag=0x4004800 uid=10209
+    cookie=4452 tag=0x407 uid=10209
+    cookie=4521 tag=0x107 uid=10209
+    cookie=8282 tag=0xfffffe01 uid=1073
+  mUidCounterSetMap:
+    uid=1073 set=1
+    uid=10209 set=1
+    uid=10198 set=1
+    uid=10161 set=1
+    uid=10225 set=1
+    uid=1001 set=1
+    uid=10162 set=1
+    uid=1068 set=1
+    uid=10219 set=1
+    uid=1002 set=1
+    uid=10189 set=1
+  mAppUidStatsMap:
+    uid rxBytes rxPackets txBytes txPackets
+    10163 141153526 95481 807934 19728
+    0 866 16 6696 111
+    10179 37619635 25554 234497 5317
+    10234 117804 2945 4344424 2947
+    10162 1122800 870 45659 370
+    1020 55946 169 5882 37
+    10147 1090783 828 38554 282
+    10158 18306 29 5225 30
+    10209 1748057 1799 374276 1015
+    1073 9881 40 3962 37
+    10229 22027 27 5098 24
+    10201 261152 245 16203 146
+    10182 8991 19 9596 16
+    1051 120 3 792 13
+    10112 1200 30 600 15
+    1000 132598 268 21309 117
+  mStatsMapA:
+    ifaceIndex ifaceName tag_hex uid_int cnt_set rxBytes rxPackets txBytes txPackets
+  mStatsMapB:
+    ifaceIndex ifaceName tag_hex uid_int cnt_set rxBytes rxPackets txBytes txPackets
+  mIfaceStatsMap:
+    ifaceIndex ifaceName rxBytes rxPackets txBytes txPackets
+    16 eth0 41315 114 20154 130
+    2 dummy0 4569 31 9530 69
+    15 wlan0 183271927 128049 5922094 30199
+    1 lo 2325 41 2325 41
+
+SkDestroyListener logs:
+
+NetworkStatsFactory logs:
+  Top distinct tag counts in UidTagSets:
+    10209=19
+    1000=3
+    1073=3
+    10147=2
+    10158=2
+    10201=2
+    10229=2
+    1051=1
+    10162=1
+    10163=1
+    10179=1
+    10182=1
+##### dumpsys netd (0.02 s, 24 znaków)
+Can't find service: netd
+##### cat /proc/net/xt_qtaguid/stats (0.01 s, 58 znaków)
+cat: /proc/net/xt_qtaguid/stats: No such file or directory
+##### dumpsys connectivity --short (0.02 s, 61885 znaków)
+NetworkProviders for:
+  5: TelephonyNetworkProvider
+  6: WifiNetworkFactory
+  3: L2capNetworkProvider
+  9: OemPaidWifiNetworkFactory
+  10: MultiInternetWifiNetworkFactory
+  4: VpnNetworkProvider:0
+  8: RestrictedWifiNetworkFactory
+  2: VcnNetworkProvider
+  7: UntrustedWifiNetworkFactory
+  1: ThreadNetwork
+
+Active default network: 101
+
+Current network preferences: 
+  Default requests:
+    Request: [uid/pid:1000/673] - Satisfier: [101] Preference order: 40 Tracked UIDs: {10153-10153}
+    Request: [uid/pid:1000/673] - Satisfier: [101] Preference order: 40 Tracked UIDs: {10145-10145, 10171-10171, 10175-10175, 10209-10209}
+
+Current Networks:
+  NetworkAgentInfo{network{100}  handle{432902426637}  ni{MOBILE[LTE] CONNECTED extra: epc.tmobile.com} created=2026-12-29T19:49:13.381Z Score(Policies : TRANSPORT_PRIMARY&EVER_EVALUATED&EVER_VALIDATED&IS_VALIDATED ; KeepConnected : 0)  created 46205 firstValidated 49281 lastValidated 49281  lp{{InterfaceName: eth0 LinkAddresses: [ 10.0.2.15/24 ] DnsAddresses: [ /10.0.2.3 ] Domains: null MTU: 1500 TcpBufferSizes: 2097152,6291456,16777216,512000,2097152,8388608 Routes: [ 0.0.0.0/0 -> 10.0.2.2 eth0 mtu 1500,10.0.2.0/24 -> 0.0.0.0 eth0 mtu 0 ]}}  nc{[ Transports: CELLULAR Capabilities: MMS&SUPL&DUN&FOTA&IMS&CBS&INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&VALIDATED&NOT_ROAMING&NOT_CONGESTED&NOT_SUSPENDED&NOT_VCN_MANAGED&MMTEL&NOT_BANDWIDTH_CONSTRAINED LinkUpBandwidth>=60000Kbps LinkDnBandwidth>=145000Kbps Specifier: <TelephonyNetworkSpecifier [mSubId = 1]> SubscriptionIds: {1} UnderlyingNetworks: Null]}  factorySerialNumber=5}
+    Nat464Xlat:
+      <not started>
+    Requests: REQUEST:0 LISTEN:11 BACKGROUND_REQUEST:1 total:12
+      NetworkRequest [ BACKGROUND_REQUEST id=2, [ Transports: CELLULAR Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
+      NetworkRequest [ LISTEN id=11, [ Capabilities: NOT_RESTRICTED&TRUSTED&NOT_VPN&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 1000 RequestorUid: 1000 RequestorPkg: android MatchNonThreadLocalNetworks UnderlyingNetworks: Null] ]
+      NetworkRequest [ LISTEN id=15, [ Transports: CELLULAR Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 1000 RequestorUid: 1000 RequestorPkg: android MatchNonThreadLocalNetworks UnderlyingNetworks: Null] ]
+      NetworkRequest [ LISTEN id=16, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&VALIDATED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 1000 RequestorUid: 1000 RequestorPkg: android MatchNonThreadLocalNetworks UnderlyingNetworks: Null] ]
+      NetworkRequest [ LISTEN id=35, [ Transports: CELLULAR|WIFI Capabilities: NOT_VPN RequestorUid: 10189 RequestorPkg: com.android.systemui MatchNonThreadLocalNetworks UnderlyingNetworks: Null] ]
+      NetworkRequest [ LISTEN id=48, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 1001 RequestorUid: 1001 RequestorPkg: com.android.phone MatchNonThreadLocalNetworks UnderlyingNetworks: Null] ]
+      NetworkRequest [ LISTEN id=56, [ RequestorUid: 1000 RequestorPkg: android MatchNonThreadLocalNetworks UnderlyingNetworks: Null] ]
+      NetworkRequest [ LISTEN id=63, [ Capabilities: NOT_RESTRICTED&TRUSTED&NOT_VPN&VALIDATED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 1001 RequestorUid: 1001 RequestorPkg: com.android.ons MatchNonThreadLocalNetworks UnderlyingNetworks: Null] ]
+      NetworkRequest [ LISTEN id=88, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10209 RequestorUid: 10209 RequestorPkg: com.google.android.gms MatchNonThreadLocalNetworks UnderlyingNetworks: Null] ]
+      NetworkRequest [ LISTEN id=91, [ Capabilities: INTERNET&TRUSTED&NOT_VCN_MANAGED Uid: 10209 RequestorUid: 10209 RequestorPkg: com.google.android.gms MatchNonThreadLocalNetworks UnderlyingNetworks: Null] ]
+      NetworkRequest [ LISTEN id=128, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10209 RequestorUid: 10209 RequestorPkg: com.google.android.gms MatchNonThreadLocalNetworks UnderlyingNetworks: Null] ]
+      NetworkRequest [ LISTEN id=158, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10209 RequestorUid: 10209 RequestorPkg: com.google.android.gms MatchNonThreadLocalNetworks UnderlyingNetworks: Null] ]
+    Inactivity Timers:
+  NetworkAgentInfo{network{101}  handle{437197393933}  ni{WIFI CONNECTED extra: } created=2026-12-29T19:49:14.626Z Score(Policies : TRANSPORT_PRIMARY&EVER_EVALUATED&IS_UNMETERED&EVER_VALIDATED&IS_VALIDATED ; KeepConnected : 0)  created 47234 firstValidated 51241 lastValidated 51241  lp{{InterfaceName: wlan0 LinkAddresses: [ fe80::dd47:bcb:6b94:3ad8/64,fec0::35a1:a9e6:46d1:8999/64,fec0::7132:dfa4:6874:217f/64,10.0.2.16/24 ] DnsAddresses: [ /10.0.2.3 ] Domains: null MTU: 0 ServerAddress: /10.0.2.2 TcpBufferSizes: 524288,1048576,2097152,262144,524288,1048576 Routes: [ fe80::/64 -> :: wlan0 mtu 0,::/0 -> fe80::2 wlan0 mtu 0,fec0::/64 -> :: wlan0 mtu 0,10.0.2.0/24 -> 0.0.0.0 wlan0 mtu 0,0.0.0.0/0 -> 10.0.2.2 wlan0 mtu 0 ]}}  nc{[ Transports: WIFI Capabilities: NOT_METERED&INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&VALIDATED&NOT_ROAMING&FOREGROUND&NOT_CONGESTED&NOT_SUSPENDED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED LinkUpBandwidth>=12000Kbps LinkDnBandwidth>=30000Kbps Specifier: <WifiNetworkAgentSpecifier [WifiConfiguration=, SSID="AndroidWifi", BSSID=02:15:b2:00:00:01, band=1, mMatchLocalOnlySpecifiers=false]> TransportInfo: <SSID: "AndroidWifi", BSSID: 02:15:b2:00:00:01, MAC: 02:15:b2:00:00:00, IP: /10.0.2.16, Security type: 0, Supplicant state: COMPLETED, Wi-Fi standard: legacy, RSSI: -50, Link speed: 24Mbps, Tx Link speed: 24Mbps, Max Supported Tx Link speed: 54Mbps, Calculated Tx : 0Mbps, Rx Link speed: 2Mbps, Max Supported Rx Link speed: 54Mbps, Calculated Rx : 0Mbps, Frequency: 2437MHz, Net ID: 0, Metered hint: false, score: 100, isUsable: true, CarrierMerged: false, SubscriptionId: -1, IsPrimary: 1, Trusted: true, Restricted: false, Ephemeral: false, OEM paid: false, OEM private: false, OSU AP: false, FQDN: <none>, Provider friendly name: <none>, Requesting package name: <none>"AndroidWifi"openMLO Information: , Is TID-To-Link negotiation supported by the AP: false, AP MLD Address: <none>, AP MLO Link Id: <none>, AP MLO Affiliated links: <none>, Vendor Data: <none>> SignalStrength: -50 OwnerUid: 10191 AdminUids: [10191] SSID: "AndroidWifi" UnderlyingNetworks: Null]}  factorySerialNumber=6}
+    Nat464Xlat:
+      <not started>
+    Requests: REQUEST:27 LISTEN:44 BACKGROUND_REQUEST:0 total:71
+      NetworkRequest [ REQUEST id=1, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
+      NetworkRequest [ LISTEN id=5, [ Transports: WIFI Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&FOREGROUND&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 1000 RequestorUid: 1000 RequestorPkg: android MatchNonThreadLocalNetworks UnderlyingNetworks: Null] ]
+      NetworkRequest [ LISTEN id=6, [ Capabilities: FOREGROUND RequestorUid: 1000 RequestorPkg: android MatchNonThreadLocalNetworks UnderlyingNetworks: Null] ]
+      NetworkRequest [ TRACK_DEFAULT id=7, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 1000 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
+      NetworkRequest [ LISTEN id=9, [ Capabilities: FOREGROUND RequestorUid: 1000 RequestorPkg: android MatchNonThreadLocalNetworks UnderlyingNetworks: Null] ]
+      NetworkRequest [ LISTEN id=10, [ Capabilities: FOREGROUND RequestorUid: 1000 RequestorPkg: android MatchNonThreadLocalNetworks UnderlyingNetworks: Null] ]
+      NetworkRequest [ LISTEN id=11, [ Capabilities: NOT_RESTRICTED&TRUSTED&NOT_VPN&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 1000 RequestorUid: 1000 RequestorPkg: android MatchNonThreadLocalNetworks UnderlyingNetworks: Null] ]
+      NetworkRequest [ LISTEN id=16, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&VALIDATED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 1000 RequestorUid: 1000 RequestorPkg: android MatchNonThreadLocalNetworks UnderlyingNetworks: Null] ]
+      NetworkRequest [ TRACK_DEFAULT id=17, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 1000 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
+      NetworkRequest [ TRACK_DEFAULT id=19, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 1073 RequestorUid: 1073 RequestorPkg: com.google.android.networkstack UnderlyingNetworks: Null] ]
+      NetworkRequest [ LISTEN id=21, [ Transports: WIFI Capabilities: NOT_RESTRICTED&TRUSTED&NOT_VPN&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 1073 RequestorUid: 1073 RequestorPkg: com.google.android.networkstack MatchNonThreadLocalNetworks UnderlyingNetworks: Null] ]
+      NetworkRequest [ TRACK_DEFAULT id=22, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uids: <{10145-10145, 10171-10171, 10175-10175, 10209-10209}> RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
+      NetworkRequest [ TRACK_DEFAULT id=24, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10153 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
+      NetworkRequest [ TRACK_SYSTEM_DEFAULT id=27, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED RequestorUid: 1073 RequestorPkg: com.google.android.networkstack.tethering UnderlyingNetworks: Null] ]
+      NetworkRequest [ REQUEST id=29, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10189 RequestorUid: 10189 RequestorPkg: com.android.systemui UnderlyingNetworks: Null] ]
+      NetworkRequest [ LISTEN_FOR_BEST id=30, [ Capabilities: INTERNET&TRUSTED&NOT_VPN&NOT_VCN_MANAGED Uid: 10189 RequestorUid: 10189 RequestorPkg: com.android.systemui MatchNonThreadLocalNetworks UnderlyingNetworks: Null] ]
+      NetworkRequest [ REQUEST id=32, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 1001 RequestorUid: 1001 RequestorPkg: com.android.phone UnderlyingNetworks: Null] ]
+      NetworkRequest [ TRACK_SYSTEM_DEFAULT id=33, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED RequestorUid: 1001 RequestorPkg: com.android.phone UnderlyingNetworks: Null] ]
+      NetworkRequest [ TRACK_SYSTEM_DEFAULT id=34, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED RequestorUid: 1001 RequestorPkg: com.android.phone UnderlyingNetworks: Null] ]
+      NetworkRequest [ LISTEN id=35, [ Transports: CELLULAR|WIFI Capabilities: NOT_VPN RequestorUid: 10189 RequestorPkg: com.android.systemui MatchNonThreadLocalNetworks UnderlyingNetworks: Null] ]
+      NetworkRequest [ REQUEST id=37, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10189 RequestorUid: 10189 RequestorPkg: com.android.systemui UnderlyingNetworks: Null] ]
+      NetworkRequest [ REQUEST id=39, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10189 RequestorUid: 10189 RequestorPkg: com.android.systemui UnderlyingNetworks: Null] ]
+      NetworkRequest [ LISTEN id=40, [ Transports: WIFI Capabilities: INTERNET&TRUSTED&NOT_VPN&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 1001 RequestorUid: 1001 RequestorPkg: com.android.phone MatchNonThreadLocalNetworks UnderlyingNetworks: Null] ]
+      NetworkRequest [ LISTEN_FOR_BEST id=41, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&NOT_VCN_MANAGED Uid: 1001 RequestorUid: 1001 RequestorPkg: com.android.phone MatchNonThreadLocalNetworks UnderlyingNetworks: Null] ]
+      NetworkRequest [ REQUEST id=44, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 1001 RequestorUid: 1001 RequestorPkg: com.android.phone UnderlyingNetworks: Null] ]
+      NetworkRequest [ REQUEST id=46, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 1001 RequestorUid: 1001 RequestorPkg: com.android.phone UnderlyingNetworks: Null] ]
+      NetworkRequest [ LISTEN id=47, [ Transports: WIFI Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 1001 RequestorUid: 1001 RequestorPkg: com.android.phone MatchNonThreadLocalNetworks UnderlyingNetworks: Null] ]
+      NetworkRequest [ LISTEN id=48, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 1001 RequestorUid: 1001 RequestorPkg: com.android.phone MatchNonThreadLocalNetworks UnderlyingNetworks: Null] ]
+      NetworkRequest [ LISTEN id=50, [ Transports: WIFI Capabilities: NOT_VPN RequestorUid: 10189 RequestorPkg: com.android.systemui MatchNonThreadLocalNetworks UnderlyingNetworks: Null] ]
+      NetworkRequest [ REQUEST id=52, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10189 RequestorUid: 10189 RequestorPkg: com.android.systemui UnderlyingNetworks: Null] ]
+      NetworkRequest [ LISTEN id=56, [ RequestorUid: 1000 RequestorPkg: android MatchNonThreadLocalNetworks UnderlyingNetworks: Null] ]
+      NetworkRequest [ REQUEST id=58, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10160 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
+      NetworkRequest [ REQUEST id=60, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 1000 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
+      NetworkRequest [ REQUEST id=62, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10179 RequestorUid: 10179 RequestorPkg: com.google.android.inputmethod.latin UnderlyingNetworks: Null] ]
+      NetworkRequest [ LISTEN id=63, [ Capabilities: NOT_RESTRICTED&TRUSTED&NOT_VPN&VALIDATED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 1001 RequestorUid: 1001 RequestorPkg: com.android.ons MatchNonThreadLocalNetworks UnderlyingNetworks: Null] ]
+      NetworkRequest [ LISTEN id=64, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&FOREGROUND&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10179 RequestorUid: 10179 RequestorPkg: com.google.android.inputmethod.latin UnderlyingNetworks: Null] ]
+      NetworkRequest [ REQUEST id=66, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10179 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
+      NetworkRequest [ TRACK_DEFAULT id=68, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10209 RequestorUid: 10209 RequestorPkg: com.google.android.gms UnderlyingNetworks: Null] ]
+      NetworkRequest [ REQUEST id=71, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10163 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
+      NetworkRequest [ REQUEST id=75, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10159 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
+      NetworkRequest [ REQUEST id=77, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10161 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
+      NetworkRequest [ REQUEST id=80, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10163 RequestorUid: 10163 RequestorPkg: com.google.android.as.oss UnderlyingNetworks: Null] ]
+      NetworkRequest [ LISTEN id=81, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&FOREGROUND&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10163 RequestorUid: 10163 RequestorPkg: com.google.android.as.oss UnderlyingNetworks: Null] ]
+      NetworkRequest [ LISTEN_FOR_BEST id=82, [ Transports: CELLULAR|WIFI|BLUETOOTH|ETHERNET|SATELLITE Capabilities: INTERNET&TRUSTED&NOT_VPN&NOT_VCN_MANAGED Uid: 10209 RequestorUid: 10209 RequestorPkg: com.google.android.gms MatchNonThreadLocalNetworks UnderlyingNetworks: Null] ]
+      NetworkRequest [ TRACK_DEFAULT id=86, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10209 RequestorUid: 10209 RequestorPkg: com.google.android.gms UnderlyingNetworks: Null] ]
+      NetworkRequest [ LISTEN id=88, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10209 RequestorUid: 10209 RequestorPkg: com.google.android.gms MatchNonThreadLocalNetworks UnderlyingNetworks: Null] ]
+      NetworkRequest [ REQUEST id=90, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10181 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
+      NetworkRequest [ LISTEN id=91, [ Capabilities: INTERNET&TRUSTED&NOT_VCN_MANAGED Uid: 10209 RequestorUid: 10209 RequestorPkg: com.google.android.gms MatchNonThreadLocalNetworks UnderlyingNetworks: Null] ]
+      NetworkRequest [ TRACK_DEFAULT id=93, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10209 RequestorUid: 10209 RequestorPkg: com.google.android.gms UnderlyingNetworks: Null] ]
+      NetworkRequest [ REQUEST id=96, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10182 RequestorUid: 10182 RequestorPkg: com.google.android.apps.photos UnderlyingNetworks: Null] ]
+      NetworkRequest [ REQUEST id=98, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10182 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
+      NetworkRequest [ REQUEST id=100, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10162 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
+      NetworkRequest [ REQUEST id=104, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10148 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
+      NetworkRequest [ REQUEST id=113, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10219 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
+      NetworkRequest [ REQUEST id=115, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10223 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
+      NetworkRequest [ REQUEST id=122, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10229 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
+      NetworkRequest [ TRACK_DEFAULT id=126, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10209 RequestorUid: 10209 RequestorPkg: com.google.android.gms UnderlyingNetworks: Null] ]
+      NetworkRequest [ LISTEN id=128, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10209 RequestorUid: 10209 RequestorPkg: com.google.android.gms MatchNonThreadLocalNetworks UnderlyingNetworks: Null] ]
+      NetworkRequest [ TRACK_DEFAULT id=132, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10209 RequestorUid: 10209 RequestorPkg: com.google.android.gms UnderlyingNetworks: Null] ]
+      NetworkRequest [ TRACK_DEFAULT id=135, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10209 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
+      NetworkRequest [ REQUEST id=138, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10158 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
+      NetworkRequest [ REQUEST id=142, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10147 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
+      NetworkRequest [ REQUEST id=144, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10155 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
+      NetworkRequest [ LISTEN id=145, [ Transports: WIFI Capabilities: NOT_RESTRICTED&TRUSTED&NOT_VPN&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10209 RequestorUid: 10209 RequestorPkg: com.google.android.gms MatchNonThreadLocalNetworks UnderlyingNetworks: Null] ]
+      NetworkRequest [ LISTEN id=146, [ Transports: WIFI Capabilities: NOT_RESTRICTED&TRUSTED&NOT_VPN&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10209 RequestorUid: 10209 RequestorPkg: com.google.android.gms MatchNonThreadLocalNetworks UnderlyingNetworks: Null] ]
+      NetworkRequest [ TRACK_DEFAULT id=148, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10209 RequestorUid: 10209 RequestorPkg: com.google.android.gms UnderlyingNetworks: Null] ]
+      NetworkRequest [ LISTEN id=150, [ Transports: WIFI Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10209 RequestorUid: 10209 RequestorPkg: com.google.android.gms MatchNonThreadLocalNetworks UnderlyingNetworks: Null] ]
+      NetworkRequest [ TRACK_DEFAULT id=152, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10209 RequestorUid: 10209 RequestorPkg: com.google.android.gms UnderlyingNetworks: Null] ]
+      NetworkRequest [ LISTEN id=154, [ Transports: WIFI Capabilities: NOT_RESTRICTED&TRUSTED&NOT_VPN&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED RequestorUid: 10209 RequestorPkg: com.google.android.gms MatchNonThreadLocalNetworks UnderlyingNetworks: Null] ]
+      NetworkRequest [ TRACK_DEFAULT id=156, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10209 RequestorUid: 10209 RequestorPkg: com.google.android.gms UnderlyingNetworks: Null] ]
+      NetworkRequest [ LISTEN id=158, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10209 RequestorUid: 10209 RequestorPkg: com.google.android.gms MatchNonThreadLocalNetworks UnderlyingNetworks: Null] ]
+    Inactivity Timers:
+
+Status for known UIDs:
+  UID=10147 blockedReasons=40
+  UID=10155 blockedReasons=40
+  UID=10158 blockedReasons=40
+  UID=10160 blockedReasons=40
+  UID=10161 blockedReasons=40
+  UID=10181 blockedReasons=40
+  UID=10182 blockedReasons=40
+  
+Network Requests:
+  uid/pid:1000/673 activeRequest: 1 callbackRequest: 1 [NetworkRequest [ REQUEST id=1, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647 isUidTracked: false declaredMethods: NONE
+  uid/pid:1000/673 activeRequest: 2 callbackRequest: 2 [NetworkRequest [ BACKGROUND_REQUEST id=2, [ Transports: CELLULAR Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647 isUidTracked: false declaredMethods: NONE
+  uid/pid:1000/673 activeRequest: null callbackRequest: 5 [NetworkRequest [ LISTEN id=5, [ Transports: WIFI Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&FOREGROUND&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 1000 RequestorUid: 1000 RequestorPkg: android MatchNonThreadLocalNetworks UnderlyingNetworks: Null] ]] callback flags: 1 order: 2147483647 isUidTracked: true declaredMethods: AVAIL|LOST|NC
+  uid/pid:1000/673 activeRequest: null callbackRequest: 6 [NetworkRequest [ LISTEN id=6, [ Capabilities: FOREGROUND RequestorUid: 1000 RequestorPkg: android MatchNonThreadLocalNetworks UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647 isUidTracked: true declaredMethods: AVAIL|LOST|NC
+  uid/pid:1000/673 activeRequest: 7 callbackRequest: 7 [NetworkRequest [ TRACK_DEFAULT id=7, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 1000 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647 isUidTracked: true declaredMethods: AVAIL|LOST|NC
+  uid/pid:1000/673 activeRequest: null callbackRequest: 9 [NetworkRequest [ LISTEN id=9, [ Capabilities: FOREGROUND RequestorUid: 1000 RequestorPkg: android MatchNonThreadLocalNetworks UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647 isUidTracked: true declaredMethods: AVAIL|LOST|NC
+  uid/pid:1000/673 activeRequest: null callbackRequest: 10 [NetworkRequest [ LISTEN id=10, [ Capabilities: FOREGROUND RequestorUid: 1000 RequestorPkg: android MatchNonThreadLocalNetworks UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647 isUidTracked: true declaredMethods: AVAIL|LOST|NC|LP
+  uid/pid:1000/673 activeRequest: null callbackRequest: 11 [NetworkRequest [ LISTEN id=11, [ Capabilities: NOT_RESTRICTED&TRUSTED&NOT_VPN&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 1000 RequestorUid: 1000 RequestorPkg: android MatchNonThreadLocalNetworks UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647 isUidTracked: true declaredMethods: AVAIL|LOST|NC|LP
+  uid/pid:1000/673 activeRequest: null callbackRequest: 14 [NetworkRequest [ LISTEN id=14, [ Transports: SATELLITE Capabilities: INTERNET RequestorUid: 1000 RequestorPkg: android MatchNonThreadLocalNetworks UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647 isUidTracked: true declaredMethods: LOST
+  uid/pid:1000/673 activeRequest: null callbackRequest: 15 [NetworkRequest [ LISTEN id=15, [ Transports: CELLULAR Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 1000 RequestorUid: 1000 RequestorPkg: android MatchNonThreadLocalNetworks UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647 isUidTracked: true declaredMethods: AVAIL|LOST|NC
+  uid/pid:1000/673 activeRequest: null callbackRequest: 16 [NetworkRequest [ LISTEN id=16, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&VALIDATED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 1000 RequestorUid: 1000 RequestorPkg: android MatchNonThreadLocalNetworks UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647 isUidTracked: true declaredMethods: AVAIL|LOST|NC
+  uid/pid:1000/673 activeRequest: 17 callbackRequest: 17 [NetworkRequest [ TRACK_DEFAULT id=17, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 1000 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647 isUidTracked: true declaredMethods: AVAIL|LOST
+  uid/pid:1073/1265 activeRequest: 19 callbackRequest: 19 [NetworkRequest [ TRACK_DEFAULT id=19, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 1073 RequestorUid: 1073 RequestorPkg: com.google.android.networkstack UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647 isUidTracked: true declaredMethods: AVAIL|LOST
+  uid/pid:1073/1265 activeRequest: null callbackRequest: 21 [NetworkRequest [ LISTEN id=21, [ Transports: WIFI Capabilities: NOT_RESTRICTED&TRUSTED&NOT_VPN&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 1073 RequestorUid: 1073 RequestorPkg: com.google.android.networkstack MatchNonThreadLocalNetworks UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647 isUidTracked: true declaredMethods: AVAIL|LOST|NC|LP
+  uid/pid:1000/673 activeRequest: 22 callbackRequest: 22 [NetworkRequest [ TRACK_DEFAULT id=22, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uids: <{10145-10145, 10171-10171, 10175-10175, 10209-10209}> RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ], NetworkRequest [ REQUEST id=23, [ Transports: SATELLITE Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&NOT_VCN_MANAGED Uids: <{10145-10145, 10171-10171, 10175-10175, 10209-10209}> UnderlyingNetworks: Null] ]] callback flags: 0 order: 40 isUidTracked: false declaredMethods: NONE
+  uid/pid:1000/673 activeRequest: 24 callbackRequest: 24 [NetworkRequest [ TRACK_DEFAULT id=24, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10153 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ], NetworkRequest [ REQUEST id=25, [ Transports: SATELLITE Capabilities: INTERNET&TRUSTED&NOT_VPN&NOT_VCN_MANAGED Uid: 10153 UnderlyingNetworks: Null] ], NetworkRequest [ REQUEST id=26, [ Transports: SATELLITE Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&NOT_VCN_MANAGED Uid: 10153 UnderlyingNetworks: Null] ]] callback flags: 0 order: 40 isUidTracked: false declaredMethods: NONE
+  uid/pid:1073/1265 activeRequest: 27 callbackRequest: 27 [NetworkRequest [ TRACK_SYSTEM_DEFAULT id=27, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED RequestorUid: 1073 RequestorPkg: com.google.android.networkstack.tethering UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647 isUidTracked: true declaredMethods: AVAIL|LOST|NC|LP
+  uid/pid:10189/1158 activeRequest: 29 callbackRequest: 28 [NetworkRequest [ REQUEST id=29, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10189 RequestorUid: 10189 RequestorPkg: com.android.systemui UnderlyingNetworks: Null] ]] callback flags: 1 order: 2147483647 isUidTracked: true declaredMethods: AVAIL|LOST|NC
+  uid/pid:10189/1158 activeRequest: 30 callbackRequest: 30 [NetworkRequest [ LISTEN_FOR_BEST id=30, [ Capabilities: INTERNET&TRUSTED&NOT_VPN&NOT_VCN_MANAGED Uid: 10189 RequestorUid: 10189 RequestorPkg: com.android.systemui MatchNonThreadLocalNetworks UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647 isUidTracked: true declaredMethods: AVAIL|LOST|NC
+  uid/pid:1001/1323 activeRequest: 32 callbackRequest: 31 [NetworkRequest [ REQUEST id=32, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 1001 RequestorUid: 1001 RequestorPkg: com.android.phone UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647 isUidTracked: true declaredMethods: AVAIL|LOST|NC
+  uid/pid:1001/1323 activeRequest: 33 callbackRequest: 33 [NetworkRequest [ TRACK_SYSTEM_DEFAULT id=33, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED RequestorUid: 1001 RequestorPkg: com.android.phone UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647 isUidTracked: true declaredMethods: AVAIL|LOST|NC
+  uid/pid:1001/1323 activeRequest: 34 callbackRequest: 34 [NetworkRequest [ TRACK_SYSTEM_DEFAULT id=34, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED RequestorUid: 1001 RequestorPkg: com.android.phone UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647 isUidTracked: true declaredMethods: AVAIL|LOST|NC
+  uid/pid:10189/1158 activeRequest: null callbackRequest: 35 [NetworkRequest [ LISTEN id=35, [ Transports: CELLULAR|WIFI Capabilities: NOT_VPN RequestorUid: 10189 RequestorPkg: com.android.systemui MatchNonThreadLocalNetworks UnderlyingNetworks: Null] ]] callback flags: 1 order: 2147483647 isUidTracked: true declaredMethods: AVAIL|LOST|NC
+  uid/pid:10189/1158 activeRequest: 37 callbackRequest: 36 [NetworkRequest [ REQUEST id=37, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10189 RequestorUid: 10189 RequestorPkg: com.android.systemui UnderlyingNetworks: Null] ]] callback flags: 1 order: 2147483647 isUidTracked: true declaredMethods: AVAIL|LOST|NC
+  uid/pid:10189/1158 activeRequest: 39 callbackRequest: 38 [NetworkRequest [ REQUEST id=39, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10189 RequestorUid: 10189 RequestorPkg: com.android.systemui UnderlyingNetworks: Null] ]] callback flags: 1 order: 2147483647 isUidTracked: true declaredMethods: AVAIL|LOST|NC
+  uid/pid:1001/1323 activeRequest: null callbackRequest: 40 [NetworkRequest [ LISTEN id=40, [ Transports: WIFI Capabilities: INTERNET&TRUSTED&NOT_VPN&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 1001 RequestorUid: 1001 RequestorPkg: com.android.phone MatchNonThreadLocalNetworks UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647 isUidTracked: true declaredMethods: AVAIL|LOST
+  uid/pid:1001/1323 activeRequest: 41 callbackRequest: 41 [NetworkRequest [ LISTEN_FOR_BEST id=41, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&NOT_VCN_MANAGED Uid: 1001 RequestorUid: 1001 RequestorPkg: com.android.phone MatchNonThreadLocalNetworks UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647 isUidTracked: true declaredMethods: AVAIL|LOST|NC
+  uid/pid:1001/1323 activeRequest: 44 callbackRequest: 43 [NetworkRequest [ REQUEST id=44, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 1001 RequestorUid: 1001 RequestorPkg: com.android.phone UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647 isUidTracked: true declaredMethods: AVAIL|LOST|NC
+  uid/pid:1001/1323 activeRequest: 46 callbackRequest: 45 [NetworkRequest [ REQUEST id=46, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 1001 RequestorUid: 1001 RequestorPkg: com.android.phone UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647 isUidTracked: true declaredMethods: AVAIL|LOST|NC
+  uid/pid:1001/1323 activeRequest: null callbackRequest: 47 [NetworkRequest [ LISTEN id=47, [ Transports: WIFI Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 1001 RequestorUid: 1001 RequestorPkg: com.android.phone MatchNonThreadLocalNetworks UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647 isUidTracked: true declaredMethods: AVAIL|LOST|NC
+  uid/pid:1001/1323 activeRequest: null callbackRequest: 48 [NetworkRequest [ LISTEN id=48, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 1001 RequestorUid: 1001 RequestorPkg: com.android.phone MatchNonThreadLocalNetworks UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647 isUidTracked: true declaredMethods: AVAIL
+  uid/pid:10189/1158 activeRequest: null callbackRequest: 49 [NetworkRequest [ LISTEN id=49, [ Transports: VPN RequestorUid: 10189 RequestorPkg: com.android.systemui MatchNonThreadLocalNetworks UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647 isUidTracked: true declaredMethods: AVAIL|LOST|NC|LP
+  uid/pid:10189/1158 activeRequest: null callbackRequest: 50 [NetworkRequest [ LISTEN id=50, [ Transports: WIFI Capabilities: NOT_VPN RequestorUid: 10189 RequestorPkg: com.android.systemui MatchNonThreadLocalNetworks UnderlyingNetworks: Null] ]] callback flags: 1 order: 2147483647 isUidTracked: true declaredMethods: AVAIL|LOST|NC|LP
+  uid/pid:10189/1158 activeRequest: 52 callbackRequest: 51 [NetworkRequest [ REQUEST id=52, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10189 RequestorUid: 10189 RequestorPkg: com.android.systemui UnderlyingNetworks: Null] ]] callback flags: 1 order: 2147483647 isUidTracked: true declaredMethods: AVAIL|LOST|NC|LP
+  uid/pid:10189/1158 activeRequest: null callbackRequest: 55 [NetworkRequest [ LISTEN id=55, [ Capabilities: NOT_RESTRICTED&TRUSTED&NOT_VPN&PRIORITIZE_LATENCY&NOT_BANDWIDTH_CONSTRAINED Uid: 10189 RequestorUid: 10189 RequestorPkg: com.android.systemui SubscriptionIds: {1} MatchNonThreadLocalNetworks UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647 isUidTracked: true declaredMethods: AVAIL|LOST
+  uid/pid:1000/673 activeRequest: null callbackRequest: 56 [NetworkRequest [ LISTEN id=56, [ RequestorUid: 1000 RequestorPkg: android MatchNonThreadLocalNetworks UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647 isUidTracked: true declaredMethods: AVAIL|LOST|NC|LP
+  uid/pid:1000/673 asUid: 10160 activeRequest: 58 callbackRequest: 57 [NetworkRequest [ REQUEST id=58, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10160 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647 isUidTracked: true declaredMethods: AVAIL|LOST|BLK
+  uid/pid:1000/673 activeRequest: 60 callbackRequest: 59 [NetworkRequest [ REQUEST id=60, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 1000 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647 isUidTracked: true declaredMethods: AVAIL|LOST|BLK
+  uid/pid:10179/1774 activeRequest: 62 callbackRequest: 61 [NetworkRequest [ REQUEST id=62, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10179 RequestorUid: 10179 RequestorPkg: com.google.android.inputmethod.latin UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647 isUidTracked: true declaredMethods: AVAIL|LOST|NC|LP
+  uid/pid:1001/1323 activeRequest: null callbackRequest: 63 [NetworkRequest [ LISTEN id=63, [ Capabilities: NOT_RESTRICTED&TRUSTED&NOT_VPN&VALIDATED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 1001 RequestorUid: 1001 RequestorPkg: com.android.ons MatchNonThreadLocalNetworks UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647 isUidTracked: true declaredMethods: AVAIL|LOST
+  uid/pid:10179/1774 activeRequest: null callbackRequest: 64 [NetworkRequest [ LISTEN id=64, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&FOREGROUND&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10179 RequestorUid: 10179 RequestorPkg: com.google.android.inputmethod.latin UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647 isUidTracked: true declaredMethods: AVAIL|LOSING|LOST|NC
+  uid/pid:1000/673 asUid: 10179 activeRequest: 66 callbackRequest: 65 [NetworkRequest [ REQUEST id=66, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10179 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647 isUidTracked: true declaredMethods: AVAIL|LOST|BLK
+  uid/pid:10209/1498 activeRequest: 68 callbackRequest: 67 [NetworkRequest [ TRACK_DEFAULT id=68, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10209 RequestorUid: 10209 RequestorPkg: com.google.android.gms UnderlyingNetworks: Null] ], NetworkRequest [ REQUEST id=69, [ Transports: SATELLITE Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10209 RequestorUid: 10209 RequestorPkg: com.google.android.gms UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647 isUidTracked: true declaredMethods: AVAIL|LOSING|LOST|UNAVAIL|NC|LP|BLK
+  uid/pid:1000/673 asUid: 10163 activeRequest: 71 callbackRequest: 70 [NetworkRequest [ REQUEST id=71, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10163 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647 isUidTracked: true declaredMethods: AVAIL|LOST|BLK
+  uid/pid:1000/673 asUid: 10159 activeRequest: 75 callbackRequest: 74 [NetworkRequest [ REQUEST id=75, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10159 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647 isUidTracked: true declaredMethods: AVAIL|LOST|BLK
+  uid/pid:1000/673 asUid: 10161 activeRequest: 77 callbackRequest: 76 [NetworkRequest [ REQUEST id=77, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10161 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647 isUidTracked: true declaredMethods: AVAIL|LOST|BLK
+  uid/pid:10163/2435 activeRequest: 80 callbackRequest: 79 [NetworkRequest [ REQUEST id=80, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10163 RequestorUid: 10163 RequestorPkg: com.google.android.as.oss UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647 isUidTracked: true declaredMethods: AVAIL|LOST|NC|LP
+  uid/pid:10163/2435 activeRequest: null callbackRequest: 81 [NetworkRequest [ LISTEN id=81, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&FOREGROUND&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10163 RequestorUid: 10163 RequestorPkg: com.google.android.as.oss UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647 isUidTracked: true declaredMethods: AVAIL|LOSING|LOST|NC
+  uid/pid:10209/1498 activeRequest: 82 callbackRequest: 82 [NetworkRequest [ LISTEN_FOR_BEST id=82, [ Transports: CELLULAR|WIFI|BLUETOOTH|ETHERNET|SATELLITE Capabilities: INTERNET&TRUSTED&NOT_VPN&NOT_VCN_MANAGED Uid: 10209 RequestorUid: 10209 RequestorPkg: com.google.android.gms MatchNonThreadLocalNetworks UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647 isUidTracked: true declaredMethods: AVAIL|LOSING|LOST|UNAVAIL|NC|LP|BLK
+  uid/pid:10209/2731 activeRequest: 86 callbackRequest: 85 [NetworkRequest [ TRACK_DEFAULT id=86, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10209 RequestorUid: 10209 RequestorPkg: com.google.android.gms UnderlyingNetworks: Null] ], NetworkRequest [ REQUEST id=87, [ Transports: SATELLITE Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10209 RequestorUid: 10209 RequestorPkg: com.google.android.gms UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647 isUidTracked: true declaredMethods: AVAIL|LOST|NC|LP
+  uid/pid:10209/2731 activeRequest: null callbackRequest: 88 [NetworkRequest [ LISTEN id=88, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10209 RequestorUid: 10209 RequestorPkg: com.google.android.gms MatchNonThreadLocalNetworks UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647 isUidTracked: true declaredMethods: AVAIL|LOSING|LOST|NC
+  uid/pid:1000/673 asUid: 10181 activeRequest: 90 callbackRequest: 89 [NetworkRequest [ REQUEST id=90, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10181 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647 isUidTracked: true declaredMethods: AVAIL|LOST|BLK
+  uid/pid:10209/1498 activeRequest: null callbackRequest: 91 [NetworkRequest [ LISTEN id=91, [ Capabilities: INTERNET&TRUSTED&NOT_VCN_MANAGED Uid: 10209 RequestorUid: 10209 RequestorPkg: com.google.android.gms MatchNonThreadLocalNetworks UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647 isUidTracked: true declaredMethods: AVAIL|LOSING|LOST|UNAVAIL|NC|LP|BLK
+  uid/pid:10209/1498 activeRequest: 93 callbackRequest: 92 [NetworkRequest [ TRACK_DEFAULT id=93, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10209 RequestorUid: 10209 RequestorPkg: com.google.android.gms UnderlyingNetworks: Null] ], NetworkRequest [ REQUEST id=94, [ Transports: SATELLITE Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10209 RequestorUid: 10209 RequestorPkg: com.google.android.gms UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647 isUidTracked: true declaredMethods: AVAIL|LOSING|LOST|UNAVAIL|NC|LP|BLK
+  uid/pid:10182/2961 activeRequest: 96 callbackRequest: 95 [NetworkRequest [ REQUEST id=96, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10182 RequestorUid: 10182 RequestorPkg: com.google.android.apps.photos UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647 isUidTracked: true declaredMethods: AVAIL|LOST
+  uid/pid:1000/673 asUid: 10182 activeRequest: 98 callbackRequest: 97 [NetworkRequest [ REQUEST id=98, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10182 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647 isUidTracked: true declaredMethods: AVAIL|LOST|BLK
+  uid/pid:1000/673 asUid: 10162 activeRequest: 100 callbackRequest: 99 [NetworkRequest [ REQUEST id=100, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10162 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647 isUidTracked: true declaredMethods: AVAIL|LOST|BLK
+  uid/pid:1000/673 asUid: 10148 activeRequest: 104 callbackRequest: 103 [NetworkRequest [ REQUEST id=104, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10148 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647 isUidTracked: true declaredMethods: AVAIL|LOST|BLK
+  uid/pid:1000/673 asUid: 10219 activeRequest: 113 callbackRequest: 112 [NetworkRequest [ REQUEST id=113, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10219 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647 isUidTracked: true declaredMethods: AVAIL|LOST|BLK
+  uid/pid:1000/673 asUid: 10223 activeRequest: 115 callbackRequest: 114 [NetworkRequest [ REQUEST id=115, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10223 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647 isUidTracked: true declaredMethods: AVAIL|LOST|BLK
+  uid/pid:1000/673 asUid: 10229 activeRequest: 122 callbackRequest: 121 [NetworkRequest [ REQUEST id=122, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10229 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647 isUidTracked: true declaredMethods: AVAIL|LOST|BLK
+  uid/pid:10209/1498 activeRequest: 126 callbackRequest: 125 [NetworkRequest [ TRACK_DEFAULT id=126, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10209 RequestorUid: 10209 RequestorPkg: com.google.android.gms UnderlyingNetworks: Null] ], NetworkRequest [ REQUEST id=127, [ Transports: SATELLITE Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10209 RequestorUid: 10209 RequestorPkg: com.google.android.gms UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647 isUidTracked: true declaredMethods: AVAIL|LOST|NC|LP
+  uid/pid:10209/1498 activeRequest: null callbackRequest: 128 [NetworkRequest [ LISTEN id=128, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10209 RequestorUid: 10209 RequestorPkg: com.google.android.gms MatchNonThreadLocalNetworks UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647 isUidTracked: true declaredMethods: AVAIL|LOSING|LOST|NC
+  uid/pid:10209/1498 activeRequest: 132 callbackRequest: 131 [NetworkRequest [ TRACK_DEFAULT id=132, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10209 RequestorUid: 10209 RequestorPkg: com.google.android.gms UnderlyingNetworks: Null] ], NetworkRequest [ REQUEST id=133, [ Transports: SATELLITE Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10209 RequestorUid: 10209 RequestorPkg: com.google.android.gms UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647 isUidTracked: true declaredMethods: AVAIL|LOST|NC
+  uid/pid:1000/673 asUid: 10209 activeRequest: 135 callbackRequest: 134 [NetworkRequest [ TRACK_DEFAULT id=135, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10209 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ], NetworkRequest [ REQUEST id=136, [ Transports: SATELLITE Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10209 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647 isUidTracked: true declaredMethods: AVAIL|LOST|BLK
+  uid/pid:1000/673 asUid: 10158 activeRequest: 138 callbackRequest: 137 [NetworkRequest [ REQUEST id=138, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10158 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647 isUidTracked: true declaredMethods: AVAIL|LOST|BLK
+  uid/pid:1000/673 asUid: 10147 activeRequest: 142 callbackRequest: 141 [NetworkRequest [ REQUEST id=142, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10147 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647 isUidTracked: true declaredMethods: AVAIL|LOST|BLK
+  uid/pid:1000/673 asUid: 10155 activeRequest: 144 callbackRequest: 143 [NetworkRequest [ REQUEST id=144, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10155 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647 isUidTracked: true declaredMethods: AVAIL|LOST|BLK
+  uid/pid:10209/1498 activeRequest: null callbackRequest: 145 [NetworkRequest [ LISTEN id=145, [ Transports: WIFI Capabilities: NOT_RESTRICTED&TRUSTED&NOT_VPN&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10209 RequestorUid: 10209 RequestorPkg: com.google.android.gms MatchNonThreadLocalNetworks UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647 isUidTracked: true declaredMethods: AVAIL|LOSING|LOST|UNAVAIL|NC|LP|BLK
+  uid/pid:10209/1498 activeRequest: null callbackRequest: 146 [NetworkRequest [ LISTEN id=146, [ Transports: WIFI Capabilities: NOT_RESTRICTED&TRUSTED&NOT_VPN&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10209 RequestorUid: 10209 RequestorPkg: com.google.android.gms MatchNonThreadLocalNetworks UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647 isUidTracked: true declaredMethods: AVAIL|LOSING|LOST|UNAVAIL|NC|LP|BLK
+  uid/pid:10209/1632 activeRequest: 148 callbackRequest: 147 [NetworkRequest [ TRACK_DEFAULT id=148, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10209 RequestorUid: 10209 RequestorPkg: com.google.android.gms UnderlyingNetworks: Null] ], NetworkRequest [ REQUEST id=149, [ Transports: SATELLITE Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10209 RequestorUid: 10209 RequestorPkg: com.google.android.gms UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647 isUidTracked: true declaredMethods: AVAIL|LOST
+  uid/pid:10209/1498 activeRequest: null callbackRequest: 150 [NetworkRequest [ LISTEN id=150, [ Transports: WIFI Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10209 RequestorUid: 10209 RequestorPkg: com.google.android.gms MatchNonThreadLocalNetworks UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647 isUidTracked: true declaredMethods: AVAIL|LOSING|LOST|UNAVAIL|NC|LP|BLK
+  uid/pid:10209/1498 activeRequest: 152 callbackRequest: 151 [NetworkRequest [ TRACK_DEFAULT id=152, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10209 RequestorUid: 10209 RequestorPkg: com.google.android.gms UnderlyingNetworks: Null] ], NetworkRequest [ REQUEST id=153, [ Transports: SATELLITE Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10209 RequestorUid: 10209 RequestorPkg: com.google.android.gms UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647 isUidTracked: true declaredMethods: AVAIL|LOSING|LOST|UNAVAIL|NC|LP|BLK
+  uid/pid:10209/1498 activeRequest: null callbackRequest: 154 [NetworkRequest [ LISTEN id=154, [ Transports: WIFI Capabilities: NOT_RESTRICTED&TRUSTED&NOT_VPN&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED RequestorUid: 10209 RequestorPkg: com.google.android.gms MatchNonThreadLocalNetworks UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647 isUidTracked: true declaredMethods: AVAIL|LOST|UNAVAIL|LP
+  uid/pid:10209/1632 activeRequest: 156 callbackRequest: 155 [NetworkRequest [ TRACK_DEFAULT id=156, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10209 RequestorUid: 10209 RequestorPkg: com.google.android.gms UnderlyingNetworks: Null] ], NetworkRequest [ REQUEST id=157, [ Transports: SATELLITE Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10209 RequestorUid: 10209 RequestorPkg: com.google.android.gms UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647 isUidTracked: true declaredMethods: AVAIL|LOST|NC|LP
+  uid/pid:10209/1632 activeRequest: null callbackRequest: 158 [NetworkRequest [ LISTEN id=158, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10209 RequestorUid: 10209 RequestorPkg: com.google.android.gms MatchNonThreadLocalNetworks UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647 isUidTracked: true declaredMethods: AVAIL|LOSING|LOST|NC
+
+Network Offers:
+  NetworkOffer [ Provider Id (1) Score(Policies : EVER_EVALUATED&IS_UNMETERED ; KeepConnected : 0) Caps [ Transports: THREAD Capabilities: NOT_METERED&NOT_RESTRICTED&TRUSTED&NOT_VPN&NOT_ROAMING&NOT_CONGESTED&NOT_SUSPENDED&NOT_VCN_MANAGED&LOCAL_NETWORK&NOT_BANDWIDTH_CONSTRAINED LinkUpBandwidth>=100Kbps LinkDnBandwidth>=100Kbps Specifier: <android.net.MatchAllNetworkSpecifier@0> UnderlyingNetworks: Null] Needed by []]
+  NetworkOffer [ Provider Id (2) Score(Policies : TRANSPORT_PRIMARY&VCN&EVER_EVALUATED&IS_UNMETERED&EVER_VALIDATED&IS_VALIDATED ; KeepConnected : 0) Caps [ Transports: CELLULAR Capabilities: MMS&SUPL&DUN&FOTA&IMS&CBS&IA&RCS&XCAP&EIMS&INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&MCX&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED UnderlyingNetworks: Null] Needed by [2]]
+  NetworkOffer [ Provider Id (3) Score(Policies : EVER_EVALUATED&IS_UNMETERED ; KeepConnected : 0) Caps [ Transports: BLUETOOTH Capabilities: NOT_METERED&NOT_VPN&NOT_ROAMING&NOT_CONGESTED&NOT_SUSPENDED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Specifier: <L2capNetworkSpecifier(ROLE_SERVER, HEADER_COMPRESSION_ANY, RemoteAddress=null, PSM=PSM_ANY)> ReservationId: * UnderlyingNetworks: Null] Needed by []]
+  NetworkOffer [ Provider Id (3) Score(Policies : EVER_EVALUATED&IS_UNMETERED ; KeepConnected : 0) Caps [ Transports: BLUETOOTH Capabilities: NOT_METERED&NOT_VPN&NOT_ROAMING&NOT_CONGESTED&NOT_SUSPENDED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Specifier: <L2capNetworkSpecifier(ROLE_CLIENT, HEADER_COMPRESSION_ANY, RemoteAddress=null, PSM=PSM_ANY)> UnderlyingNetworks: Null] Needed by []]
+  NetworkOffer [ Provider Id (5) Score(Policies : EVER_EVALUATED&IS_UNMETERED&EVER_VALIDATED&IS_VALIDATED ; KeepConnected : 0) Caps [ Transports: CELLULAR|SATELLITE Capabilities: MMS&SUPL&DUN&FOTA&IMS&CBS&IA&RCS&XCAP&EIMS&INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&MCX&NOT_VCN_MANAGED&ENTERPRISE&VSIM&BIP&MMTEL&PRIORITIZE_LATENCY&PRIORITIZE_BANDWIDTH&NOT_BANDWIDTH_CONSTRAINED&PRIORITIZE_UNIFIED_COMMUNICATIONS Specifier: <android.net.MatchAllNetworkSpecifier@0> EnterpriseId: 1&2&3&4&5 UnderlyingNetworks: Null] Needed by [2]]
+  NetworkOffer [ Provider Id (6) Score(Policies : EVER_EVALUATED&IS_UNMETERED&EVER_VALIDATED&IS_VALIDATED ; KeepConnected : 0) Caps [ Transports: WIFI Capabilities: NOT_METERED&INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&NOT_ROAMING&NOT_CONGESTED&NOT_SUSPENDED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED LinkUpBandwidth>=1048576Kbps LinkDnBandwidth>=1048576Kbps Specifier: <android.net.MatchAllNetworkSpecifier@0> SubscriptionIds: {1} UnderlyingNetworks: Null] Needed by [44, 39, 46, 37, 62, 142, 100, 104, 96, 29, 138, 90, 113, 122, 66, 115, 1, 32, 77, 80, 144, 60, 58, 71, 98, 75, 52]]
+  NetworkOffer [ Provider Id (7) Score(Policies : EVER_EVALUATED&IS_INVINCIBLE&IS_UNMETERED&EVER_VALIDATED&IS_VALIDATED ; KeepConnected : 0) Caps [ Transports: WIFI Capabilities: NOT_METERED&INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&NOT_ROAMING&NOT_CONGESTED&NOT_SUSPENDED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED LinkUpBandwidth>=1048576Kbps LinkDnBandwidth>=1048576Kbps Specifier: <android.net.MatchAllNetworkSpecifier@0> SubscriptionIds: {1} UnderlyingNetworks: Null] Needed by [44, 39, 46, 37, 62, 142, 100, 104, 96, 29, 138, 90, 113, 122, 66, 115, 1, 32, 77, 80, 144, 60, 58, 71, 98, 75, 52]]
+  NetworkOffer [ Provider Id (8) Score(Policies : EVER_EVALUATED&IS_INVINCIBLE&IS_UNMETERED&EVER_VALIDATED&IS_VALIDATED ; KeepConnected : 0) Caps [ Transports: WIFI Capabilities: NOT_METERED&INTERNET&TRUSTED&NOT_VPN&NOT_ROAMING&NOT_CONGESTED&NOT_SUSPENDED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED LinkUpBandwidth>=1048576Kbps LinkDnBandwidth>=1048576Kbps Specifier: <android.net.MatchAllNetworkSpecifier@0> SubscriptionIds: {1} UnderlyingNetworks: Null] Needed by []]
+  NetworkOffer [ Provider Id (9) Score(Policies : EVER_EVALUATED&IS_INVINCIBLE&IS_UNMETERED&EVER_VALIDATED&IS_VALIDATED ; KeepConnected : 0) Caps [ Transports: WIFI Capabilities: NOT_METERED&INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&NOT_ROAMING&NOT_CONGESTED&NOT_SUSPENDED&OEM_PAID&OEM_PRIVATE&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED LinkUpBandwidth>=1048576Kbps LinkDnBandwidth>=1048576Kbps Specifier: <android.net.MatchAllNetworkSpecifier@0> UnderlyingNetworks: Null] Needed by [44, 39, 46, 37, 62, 142, 100, 104, 96, 29, 138, 90, 113, 122, 66, 115, 1, 32, 77, 80, 144, 60, 58, 71, 98, 75, 52]]
+  NetworkOffer [ Provider Id (10) Score(Policies : EVER_EVALUATED&IS_INVINCIBLE&IS_UNMETERED&EVER_VALIDATED&IS_VALIDATED ; KeepConnected : 0) Caps [ Transports: WIFI Capabilities: NOT_METERED&INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&NOT_ROAMING&NOT_CONGESTED&NOT_SUSPENDED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED LinkUpBandwidth>=1048576Kbps LinkDnBandwidth>=1048576Kbps Specifier: <android.net.MatchAllNetworkSpecifier@0> UnderlyingNetworks: Null] Needed by [44, 39, 46, 37, 62, 142, 100, 104, 96, 29, 138, 90, 113, 122, 66, 115, 1, 32, 77, 80, 144, 60, 58, 71, 98, 75, 52]]
+
+mLegacyTypeTracker:
+  Supported types: 0 1 2 3 4 5 7 10 11 12 13 14 15 17
+  Current state:
+    1 [101 WIFI]
+
+
+Supported Socket keepalives: [1, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+Reserved Privileged keepalives: 2
+Allowed Unprivileged keepalives per uid: 2
+Socket keepalives:
+AutomaticOnOff enabled: true
+Events (most recent first):
+
+KeepaliveStatsTracker enabled: true
+  # android.net.connectivity.com.android.metrics.DailykeepaliveInfoReported@5f99a5c5
+  duration_per_num_of_keepalive {
+    duration_for_num_of_keepalive {
+      keepalive_active_durations_msec: 328376
+      keepalive_registered_durations_msec: 328376
+    }
+  }
+  keepalive_lifetime_per_carrier {
+  }
+
+Bad Wi-Fi avoidance: unrestricted
+
+DestroySockets:
+  mDestroyFrozenSockets=true
+  mDelayDestroySockets=true
+  mDestroySocketPendingUids:
+Bpf Program Status:
+  CGROUP_INET_INGRESS: 23
+  CGROUP_INET_EGRESS: 24
+  CGROUP_INET_SOCK_CREATE: 30
+  CGROUP_INET4_BIND: 32
+  CGROUP_INET6_BIND: 33
+  CGROUP_INET4_CONNECT: 34
+  CGROUP_INET6_CONNECT: 35
+  CGROUP_UDP4_SENDMSG: 38
+  CGROUP_UDP6_SENDMSG: 39
+  CGROUP_UDP4_RECVMSG: 36
+  CGROUP_UDP6_RECVMSG: 37
+  CGROUP_GETSOCKOPT: 40
+  CGROUP_SETSOCKOPT: 41
+  CGROUP_INET_SOCK_RELEASE: 31
+
+CarrierPrivilegeAuthenticator:
+mRequestRestrictedWifiEnabled = true
+Logical slot = 0 : uid = -1 : subId = -1
+
+
+
+Permission Monitor:
+  Interface filtering rules:
+  
+  Lockd

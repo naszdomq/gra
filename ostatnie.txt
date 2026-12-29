@@ -1,0 +1,117 @@
+### przed kill
+* Recent #0: Task{d536b5a #3 type=home I=com.google.android.apps.nexuslauncher/.NexusLauncherActivity}
+    intent={act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.google.android.apps.nexuslauncher/.NexusLauncherActivity}
+    lastActiveTime=448911 (inactive for 4s)
+  * Recent #1: Task{e87e907 #19 type=standard A=10234:pl.test.hog}
+    affinity=10234:pl.test.hog
+    intent={flg=0x10000000 xflg=0x4 cmp=pl.test.hog/.Tlo}
+    mActivityComponent=pl.test.hog/.Tlo
+    Activities=[ActivityRecord{51315526 u0 pl.test.hog/.Tlo t19}]
+    mRootProcess=ProcessRecord{4a80dd2 7058:pl.test.hog/u0a234}
+    lastActiveTime=448907 (inactive for 4s)
+  * Recent #2: Task{9398a0e #16 type=standard A=10234:pl.test.hog}
+    affinity=10234:pl.test.hog
+    intent={flg=0x10000000 xflg=0x4 cmp=pl.test.hog/.Tlo}
+    mActivityComponent=pl.test.hog/.Tlo
+    lastActiveTime=304865 (inactive for 148s)
+    id=19 userId=0 hasTask=true lastActiveTime=448907
+    baseIntent=Intent { flg=0x10000000 cmp=pl.test.hog/.Tlo }
+    baseActivity={pl.test.hog/pl.test.hog.Tlo}
+    topActivity={pl.test.hog/pl.test.hog.Tlo}
+    realActivity={pl.test.hog/pl.test.hog.Tlo}
+### po kill
+* Recent #0: Task{d536b5a #3 type=home I=com.google.android.apps.nexuslauncher/.NexusLauncherActivity}
+    intent={act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.google.android.apps.nexuslauncher/.NexusLauncherActivity}
+    lastActiveTime=448911 (inactive for 7s)
+  * Recent #1: Task{e87e907 #19 type=standard A=10234:pl.test.hog}
+    affinity=10234:pl.test.hog
+    intent={flg=0x10000000 xflg=0x4 cmp=pl.test.hog/.Tlo}
+    mActivityComponent=pl.test.hog/.Tlo
+    Activities=[ActivityRecord{51315526 u0 pl.test.hog/.Tlo t19}]
+    lastActiveTime=448907 (inactive for 7s)
+  * Recent #2: Task{9398a0e #16 type=standard A=10234:pl.test.hog}
+    affinity=10234:pl.test.hog
+    intent={flg=0x10000000 xflg=0x4 cmp=pl.test.hog/.Tlo}
+    mActivityComponent=pl.test.hog/.Tlo
+    lastActiveTime=304865 (inactive for 151s)
+    id=19 userId=0 hasTask=true lastActiveTime=448907
+    baseIntent=Intent { flg=0x10000000 cmp=pl.test.hog/.Tlo }
+    baseActivity={pl.test.hog/pl.test.hog.Tlo}
+    topActivity={pl.test.hog/pl.test.hog.Tlo}
+    realActivity={pl.test.hog/pl.test.hog.Tlo}
+### przed stop-app
+* Recent #0: Task{d536b5a #3 type=home I=com.google.android.apps.nexuslauncher/.NexusLauncherActivity}
+    intent={act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.google.android.apps.nexuslauncher/.NexusLauncherActivity}
+    lastActiveTime=473932 (inactive for 4s)
+  * Recent #1: Task{6c82e1b #20 type=standard A=10234:pl.test.hog}
+    affinity=10234:pl.test.hog
+    intent={flg=0x10000000 xflg=0x4 cmp=pl.test.hog/.Tlo}
+    mActivityComponent=pl.test.hog/.Tlo
+    Activities=[ActivityRecord{122134570 u0 pl.test.hog/.Tlo t20}]
+    mRootProcess=ProcessRecord{79794f6 7209:pl.test.hog/u0a234}
+    lastActiveTime=473928 (inactive for 4s)
+  * Recent #2: Task{9398a0e #16 type=standard A=10234:pl.test.hog}
+    affinity=10234:pl.test.hog
+    intent={flg=0x10000000 xflg=0x4 cmp=pl.test.hog/.Tlo}
+    mActivityComponent=pl.test.hog/.Tlo
+    lastActiveTime=304865 (inactive for 173s)
+    id=20 userId=0 hasTask=true lastActiveTime=473928
+    baseIntent=Intent { flg=0x10000000 cmp=pl.test.hog/.Tlo }
+    baseActivity={pl.test.hog/pl.test.hog.Tlo}
+    topActivity={pl.test.hog/pl.test.hog.Tlo}
+    realActivity={pl.test.hog/pl.test.hog.Tlo}
+### po stop-app
+* Recent #0: Task{d536b5a #3 type=home I=com.google.android.apps.nexuslauncher/.NexusLauncherActivity}
+    intent={act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.google.android.apps.nexuslauncher/.NexusLauncherActivity}
+    lastActiveTime=473932 (inactive for 7s)
+  * Recent #1: Task{6c82e1b #20 type=standard A=10234:pl.test.hog}
+    affinity=10234:pl.test.hog
+    intent={flg=0x10000000 xflg=0x4 cmp=pl.test.hog/.Tlo}
+    mActivityComponent=pl.test.hog/.Tlo
+    lastActiveTime=473928 (inactive for 7s)
+  * Recent #2: Task{9398a0e #16 type=standard A=10234:pl.test.hog}
+    affinity=10234:pl.test.hog
+    intent={flg=0x10000000 xflg=0x4 cmp=pl.test.hog/.Tlo}
+    mActivityComponent=pl.test.hog/.Tlo
+    lastActiveTime=304865 (inactive for 176s)
+    id=20 userId=0 hasTask=false lastActiveTime=473928
+    baseIntent=Intent { flg=0x10000000 cmp=pl.test.hog/.Tlo }
+    realActivity={pl.test.hog/pl.test.hog.Tlo}
+### przed force-stop
+* Recent #0: Task{d536b5a #3 type=home I=com.google.android.apps.nexuslauncher/.NexusLauncherActivity}
+    intent={act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.google.android.apps.nexuslauncher/.NexusLauncherActivity}
+    lastActiveTime=499083 (inactive for 4s)
+  * Recent #1: Task{4216e1 #21 type=standard A=10234:pl.test.hog}
+    affinity=10234:pl.test.hog
+    intent={flg=0x10000000 xflg=0x4 cmp=pl.test.hog/.Tlo}
+    mActivityComponent=pl.test.hog/.Tlo
+    Activities=[ActivityRecord{136591432 u0 pl.test.hog/.Tlo t21}]
+    mRootProcess=ProcessRecord{a6890f4 7360:pl.test.hog/u0a234}
+    lastActiveTime=499080 (inactive for 4s)
+  * Recent #2: Task{9398a0e #16 type=standard A=10234:pl.test.hog}
+    affinity=10234:pl.test.hog
+    intent={flg=0x10000000 xflg=0x4 cmp=pl.test.hog/.Tlo}
+    mActivityComponent=pl.test.hog/.Tlo
+    lastActiveTime=304865 (inactive for 198s)
+    id=21 userId=0 hasTask=true lastActiveTime=499080
+    baseIntent=Intent { flg=0x10000000 cmp=pl.test.hog/.Tlo }
+    baseActivity={pl.test.hog/pl.test.hog.Tlo}
+    topActivity={pl.test.hog/pl.test.hog.Tlo}
+    realActivity={pl.test.hog/pl.test.hog.Tlo}
+### po force-stop
+* Recent #0: Task{d536b5a #3 type=home I=com.google.android.apps.nexuslauncher/.NexusLauncherActivity}
+    intent={act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.google.android.apps.nexuslauncher/.NexusLauncherActivity}
+    lastActiveTime=499083 (inactive for 7s)
+  * Recent #1: Task{4216e1 #21 type=standard A=10234:pl.test.hog}
+    affinity=10234:pl.test.hog
+    intent={flg=0x10000000 xflg=0x4 cmp=pl.test.hog/.Tlo}
+    mActivityComponent=pl.test.hog/.Tlo
+    lastActiveTime=499080 (inactive for 7s)
+  * Recent #2: Task{9398a0e #16 type=standard A=10234:pl.test.hog}
+    affinity=10234:pl.test.hog
+    intent={flg=0x10000000 xflg=0x4 cmp=pl.test.hog/.Tlo}
+    mActivityComponent=pl.test.hog/.Tlo
+    lastActiveTime=304865 (inactive for 201s)
+    id=21 userId=0 hasTask=false lastActiveTime=499080
+    baseIntent=Intent { flg=0x10000000 cmp=pl.test.hog/.Tlo }
+    realActivity={pl.test.hog/pl.test.hog.Tlo}
