@@ -62,8 +62,12 @@ ck(playing(),'gra dalej mimo zerwania i głębokiego uśpienia'); ck('przerwa' i
 sh('dumpsys deviceidle unforce'); sh('input keyevent 224'); sh('wm dismiss-keyguard'); time.sleep(1); sh(GO); time.sleep(2)
 # duży odtwarzacz
 tap('Radio Nocne',-1); time.sleep(2); t=text(); ck('Teraz gra' in t and 'Minutnik snu' in t,'duży odtwarzacz'); shot('7-teraz-gra')
-tap('Pauza'); time.sleep(7); ck(not playing(),'pauza'); tap('Wznów'); ck(wait(playing,20),'wznowienie'); ck('od bieżącej chwili' in logi(),'wraca do teraz')
-sh('input keyevent 4'); time.sleep(1); ck('Teraz gra' not in text() and playing(),'wstecz zwija odtwarzacz, dźwięk gra')
+duzy=lambda l:max(find(l),key=lambda r:(r[2]-r[0])*(r[3]-r[1]),default=None)
+def kl(l):
+    r=duzy(l); ck(bool(r),'duży przycisk '+l)
+    if r: print(l,r); sh(f'input tap {(r[0]+r[2])//2} {(r[1]+r[3])//2}'); time.sleep(1.5)
+kl('Pauza'); time.sleep(7); ck(not playing(),'pauza'); shot('19-pauza'); kl('Wznów'); ck(wait(playing,20),'wznowienie'); ck('od bieżącej chwili' in logi(),'wraca do teraz')
+sh('input keyevent 4'); time.sleep(1); ck('Teraz gra' not in text() and playing(),'wstecz zwija odtwarzacz, dźwięk gra'); tap('Pauza'); time.sleep(2); ck(not playing(),'pauza w małym odtwarzaczu'); tap('Wznów'); ck(wait(playing,15),'wznowienie w małym')
 for u in('spi','konczy'): send(P,u); time.sleep(4); tap('Dodaj do ulubionych',0); tap('Zamknij podgląd'); time.sleep(1)
 shot('8-ulubieni'); t=text(); ck('Kasia Gotuje' in t and 'Teraz nie nadają' in t,'lista pokazuje, kto nadaje'); ck(playing(),'przeglądanie nie przerywa słuchania')
 # ustawienia
