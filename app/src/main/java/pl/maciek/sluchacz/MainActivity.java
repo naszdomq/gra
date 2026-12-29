@@ -36,7 +36,7 @@ import java.util.concurrent.Executors;
 
 /** Cztery zakładki, mały odtwarzacz nad nimi, a na wierzchu podgląd i duży odtwarzacz. */
 public final class MainActivity extends Activity {
-    static final String LISTEN = "pl.maciek.sluchacz.LISTEN", LOOK = "pl.maciek.sluchacz.LOOK", PLAYER = "pl.maciek.sluchacz.PLAYER";
+    static final String LISTEN = "pl.maciek.sluchacz.LISTEN", LOOK = "pl.maciek.sluchacz.LOOK", PLAYER = "pl.maciek.sluchacz.PLAYER", RESUME = "pl.maciek.sluchacz.RESUME";
     /** Co wiemy o twórcach z listy; ważne przez minutę, żeby nie pytać TikToka bez potrzeby. */
     private static final Map<String, Info> KNOWN = new HashMap<>();
     private static final ExecutorService ASK = Executors.newCachedThreadPool(), LIST = Executors.newSingleThreadExecutor();
@@ -165,6 +165,7 @@ public final class MainActivity extends Activity {
         l.addView(Ui.head(this, "Nie znasz nicku?", 17), Ui.gap(this, 32));
         l.addView(text("Wybierz live'a na stronie TikToka, a otworzy się tutaj.", 15, Ui.DIM), Ui.gap(this, 4));
         Button w = Ui.soft(this, "Przeglądaj live'y"); w.setOnClickListener(v -> startActivity(new Intent(this, WebActivity.class))); l.addView(w, Ui.gap(this, 12));
+        l.addView(text("Uwaga: na stronie TikToka możesz być widoczny jako widz. Żeby tylko słuchać, wpisz nick wyżej.", 14, Ui.DIM), Ui.gap(this, 8));
         l.addView(Ui.head(this, "Najszybciej z TikToka", 17), Ui.gap(this, 32));
         l.addView(text("Na live'ie kliknij Udostępnij, potem Więcej i Słuchacz Live.", 15, Ui.DIM), Ui.gap(this, 4));
         return l;
@@ -177,9 +178,10 @@ public final class MainActivity extends Activity {
         return l;
     }
     private void showOwn() {
+        String draft = State.own.isEmpty() && nick != null ? nick.getText().toString() : "";
         ownBox.removeAllViews();
         if (State.own.isEmpty()) {
-            nick = field("Twój nick, np. @maciek"); ownBox.addView(nick);
+            nick = field("Twój nick, np. @maciek"); nick.setText(draft); ownBox.addView(nick);
             Button s = Ui.main(this, "Zapisz"); ownBox.addView(s, Ui.gap(this, 10));
             TextView err = text("", 15, Ui.RED); err.setVisibility(View.GONE); ownBox.addView(err, Ui.gap(this, 8));
             s.setOnClickListener(v -> {
@@ -192,14 +194,14 @@ public final class MainActivity extends Activity {
         String u = State.own;
         Row r = new Row(this, u, x -> look(x, true), x -> play(x)); r.update(KNOWN.get(u)); ownBox.addView(r.view);
         Button s = Ui.main(this, "Pokaż podgląd"); s.setOnClickListener(v -> look(u, true)); ownBox.addView(s, Ui.gap(this, 10));
-        Button c = Ui.soft(this, "Zmień nick"); c.setOnClickListener(v -> { Store.own(this, ""); showOwn(); }); ownBox.addView(c, Ui.gap(this, 8));
+        Button c = Ui.soft(this, "Zmień nick"); c.setOnClickListener(v -> { String old = State.own; Store.own(this, ""); showOwn(); nick.setText(old); }); ownBox.addView(c, Ui.gap(this, 8));
         LinearLayout k = Ui.card(this);
         boolean in = in();
         k.addView(Ui.head(this, in ? "Konto na tym telefonie: zalogowane" : "Live prywatny lub 18+?", 17));
         k.addView(text((in ? "" : "Zaloguj się tu kontem, które może go oglądać.\n") + "• Prywatny: konto musi być zaakceptowanym obserwującym.\n• 18+: konto musi należeć do osoby dorosłej.\n"
                 + "Jeśli TikTok nie wpuści tego samego konta, z którego nadajesz, użyj drugiego.", 15, Ui.DIM), Ui.gap(this, 6));
         if (!in) { Button g = Ui.soft(this, "Zaloguj się"); g.setOnClickListener(v -> { blocked = u; blockedOwn = true; login(); }); k.addView(g, Ui.gap(this, 12)); }
-        else { Button g = Ui.soft(this, "Otwórz na TikToku"); g.setOnClickListener(v -> startActivity(new Intent(this, WebActivity.class).putExtra(WebActivity.WATCH, u))); k.addView(g, Ui.gap(this, 12)); }
+        else { Button g = Ui.soft(this, "Otwórz na TikToku"); g.setOnClickListener(v -> startActivity(new Intent(this, WebActivity.class).putExtra(WebActivity.WATCH, u))); k.addView(g, Ui.gap(this, 12)); k.addView(text("Na stronie TikToka widać Cię jako widza.", 14, Ui.DIM), Ui.gap(this, 6)); }
         ownBox.addView(k, Ui.gap(this, 24));
     }
     private void checkOwn() {
@@ -221,7 +223,13 @@ public final class MainActivity extends Activity {
         LinearLayout s = Ui.card(this);
         s.addView(toggle("Wyrównaj głośność", "Krzyki ciszej, ciche głosy głośniej.", "glosnosc"));
         s.addView(toggle("Po końcu włącz następnego", "Szuka wśród ulubionych, kto teraz nadaje.", "nastepny"), Ui.gap(this, 16));
+        s.addView(toggle("Wyraźniejsza mowa", "Mniej dudnienia, łatwiej zrozumieć słowa.", "glos"), Ui.gap(this, 16));
+        s.addView(alerts(), Ui.gap(this, 16));
         l.addView(s, Ui.gap(this, 16));
+        LinearLayout q = Ui.card(this);
+        q.addView(Ui.head(this, "Skróty", 17));
+        q.addView(text("Przytrzymaj osobę na liście, żeby dodać jej ikonę na ekran główny.\nW szybkich ustawieniach telefonu (u góry, ołówek) możesz dodać kafelek „Słuchaj live”.", 15, Ui.DIM), Ui.gap(this, 4));
+        l.addView(q, Ui.gap(this, 16));
         LinearLayout a = Ui.card(this);
         a.addView(Ui.head(this, "Konto TikTok", 17));
         accountText = text("", 15, Ui.DIM); a.addView(accountText, Ui.gap(this, 4));
@@ -248,6 +256,30 @@ public final class MainActivity extends Activity {
         });
         l.addView(s, new LinearLayout.LayoutParams(-1, -2)); l.addView(text(more, 14, Ui.DIM));
         return l;
+    }
+    private View alerts() {
+        LinearLayout l = Ui.column(this);
+        Switch s = new Switch(this); s.setText("Powiadom, gdy ulubiony zacznie"); s.setTextSize(17); s.setTypeface(Ui.MEDIUM); s.setTextColor(Ui.TEXT); s.setMinHeight(dp(48));
+        s.setChecked(Store.on(this, "powiadom"));
+        s.setOnCheckedChangeListener((v, on) -> {
+            Store.prefs(this).edit().putBoolean("powiadom", on).apply();
+            if (on && Build.VERSION.SDK_INT >= 33 && checkSelfPermission("android.permission.POST_NOTIFICATIONS") != android.content.pm.PackageManager.PERMISSION_GRANTED)
+                requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, 1);
+            FavJob.plan(this);
+        });
+        l.addView(s, new LinearLayout.LayoutParams(-1, -2));
+        l.addView(text("Sprawdza co ok. pół godziny, bez Twojego konta. Telefon może to opóźniać.", 14, Ui.DIM));
+        return l;
+    }
+    private void menu(String u) {
+        boolean fav = State.favs.contains(u);
+        new android.app.AlertDialog.Builder(this).setTitle("@" + u)
+                .setItems(new String[]{fav ? "Usuń z ulubionych" : "Dodaj do ulubionych", "Ikona na ekran główny", "Usuń z historii"}, (d, w) -> {
+                    if (w == 0) Store.toggle(this, u);
+                    else if (w == 1) { if (!fav) Store.toggle(this, u); if (!Store.pin(this, u)) android.widget.Toast.makeText(this, "Ten ekran główny nie przyjmuje ikon.", android.widget.Toast.LENGTH_LONG).show(); }
+                    else Store.drop(this, u);
+                    showLists();
+                }).show();
     }
     private static boolean in() { return Resolver.cookies.get() != null && !State.relogin; }
     private void login() { startActivity(new Intent(this, WebActivity.class).putExtra(WebActivity.LOGIN, true)); }
@@ -338,11 +370,11 @@ public final class MainActivity extends Activity {
         super.onStart();
         // wczorajszy komunikat nikomu się nie przyda
         if (!State.active && System.nanoTime() / 1_000_000 - State.saidAt > 600_000) State.say("", false);
-        account(); showLists(); check(); main.removeCallbacks(tick); main.post(tick);
+        preview.visible = true; account(); showLists(); check(); main.removeCallbacks(tick); main.post(tick);
         if (!blocked.isEmpty() && in()) { String u = blocked; blocked = ""; main.post(() -> look(u, blockedOwn)); }
     }
     @Override protected void onResume() { super.onResume(); account(); }
-    @Override protected void onStop() { super.onStop(); round++; main.removeCallbacks(tick); preview.stopVideo(""); }
+    @Override protected void onStop() { super.onStop(); round++; main.removeCallbacks(tick); preview.visible = false; preview.stopVideo(""); }
     @SuppressWarnings("deprecation")
     @Override public void onBackPressed() {
         if (preview.shown()) preview.hide(); else if (big.shown()) big.hide(); else if (tab != 0) go(0); else super.onBackPressed();
@@ -350,6 +382,7 @@ public final class MainActivity extends Activity {
     private void incoming(Intent i) {
         if (i == null || i.getAction() == null || (i.getFlags() & Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY) != 0) return;
         String t = i.getStringExtra("target");
+        if (RESUME.equals(i.getAction())) { List<String> last = Store.recent(this); if (!last.isEmpty()) main.post(() -> play(last.get(0))); return; }
         // startService działa pewnie dopiero, gdy okno jest już na wierzchu
         if (LOOK.equals(i.getAction()) && t != null) main.post(() -> { Hook.magic(t); look(t, false); });
         else if (LISTEN.equals(i.getAction()) && t != null) main.post(() -> { if (State.favs.contains(t)) play(t); else look(t, false); });
@@ -375,16 +408,17 @@ public final class MainActivity extends Activity {
         int n = ++asked;
         big.hide();
         String quick = Resolver.userFromText(t);
-        preview.loading(quick == null ? "live" : quick, quick == null ? null : KNOWN.get(quick), own);
+        preview.loading(quick == null ? "live" : quick, quick == null ? null : KNOWN.get(quick), own, t);
         ASK.execute(() -> {
             Info i = null; String err = null;
             try { i = Resolver.smart(Resolver.user(t), false); }
             catch (LiveException e) { err = e.getMessage(); }
-            catch (IOException e) { State.log("podgląd: " + e); err = String.valueOf(e.getMessage()).startsWith("TikTok") ? "TikTok nie odpowiada jak trzeba. Spróbuj za chwilę." : "Nie udało się sprawdzić. Zobacz, czy masz internet."; }
+            catch (IOException e) { State.log("podgląd: " + e); err = String.valueOf(e.getMessage()).startsWith("TikTok") ? e.getMessage() : "Nie udało się sprawdzić. Zobacz, czy masz internet."; }
+            catch (RuntimeException e) { State.log("podgląd: " + e); err = "Coś poszło nie tak. Spróbuj ponownie."; }
             Info got = i; String bad = err;
             main.post(() -> {
                 if (n != asked || isDestroyed()) return;
-                if (got == null) { input.setText(t); preview.fail(bad); if (!preview.shown()) return; say(bad); return; }
+                if (got == null) { input.setText(t); if (preview.shown()) preview.fail(bad); else say(bad); return; }
                 KNOWN.put(got.user, got); showLists();
                 if (typed().equals(t)) input.setText("");
                 if (preview.shown()) preview.show(got, own || got.user.equalsIgnoreCase(State.own));
@@ -429,14 +463,14 @@ public final class MainActivity extends Activity {
     }
     private View row(String u) {
         Row r = rows.get(u);
-        if (r == null) rows.put(u, r = new Row(this, u, x -> look(x, false), this::play));
+        if (r == null) { rows.put(u, r = new Row(this, u, x -> look(x, false), this::play)); r.view.setOnLongClickListener(v -> { menu(u); return true; }); }
         if (r.view.getParent() != null) ((android.view.ViewGroup) r.view.getParent()).removeView(r.view);
         return r.view;
     }
     private static Info ask(String u, boolean smart) {
         try { return smart ? Resolver.smart(u, false) : Resolver.info(u, false, false); }
         catch (LiveException e) { Info i = new Info(); i.user = u; return i; }
-        catch (IOException e) { Info i = new Info(); i.user = u; i.error = true; State.log("lista " + u + ": " + e); return i; }
+        catch (IOException | RuntimeException e) { Info i = new Info(); i.user = u; i.error = true; State.log("lista " + u + ": " + e); return i; }
     }
     /** Sprawdza po kolei, kto nadaje. Tylko gdy aplikacja jest otwarta. */
     private void check() {
@@ -453,6 +487,7 @@ public final class MainActivity extends Activity {
                 Info i = ask(u, false);
                 main.post(() -> {
                     // wiersze odświeżają się od razu, kolejność dopiero na końcu, żeby nic nie uciekało spod palca
+                    Info old = KNOWN.get(u); if (i.error && old != null) { i.nick = old.nick; i.avatar = old.avatar; }
                     got.put(u, i); Row r = rows.get(u); if (r != null) r.update(i);
                     if (n == round && end) { KNOWN.putAll(got); showLists(); refresh.setText("Odśwież"); }
                 });

@@ -7,6 +7,7 @@ import android.content.pm.PackageManager;
 import android.media.audiofx.DynamicsProcessing;
 import android.net.Uri;
 import android.os.Build;
+import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.os.SystemClock;
@@ -26,7 +27,11 @@ import androidx.media3.exoplayer.upstream.DefaultLoadErrorHandlingPolicy;
 import androidx.media3.extractor.Extractor;
 import androidx.media3.extractor.ExtractorsFactory;
 import androidx.media3.extractor.ts.AdtsExtractor;
+import androidx.media3.session.CommandButton;
 import androidx.media3.session.MediaSession;
+import androidx.media3.session.SessionCommand;
+import androidx.media3.session.SessionResult;
+import com.google.common.collect.ImmutableList;
 import androidx.media3.session.MediaSessionService;
 import com.google.common.util.concurrent.Futures;
 import com.google.common.util.concurrent.ListenableFuture;
@@ -38,6 +43,7 @@ import java.util.List;
 public final class PlayerService extends MediaSessionService {
     static final String P = "pl.maciek.sluchacz.", PLAY = P + "PLAY", STOP = P + "STOP", TOGGLE = P + "TOGGLE",
             SLEEP = P + "SLEEP", SOUND = P + "SOUND";
+    private static final SessionCommand END = new SessionCommand(P + "END", Bundle.EMPTY);
     private static final String WAIT = "*wait";
     private final Handler main = new Handler(Looper.getMainLooper());
     private ExoPlayer player;
@@ -71,7 +77,7 @@ public final class PlayerService extends MediaSessionService {
         player.addListener(new Player.Listener() {
             @Override public void onIsPlayingChanged(boolean playing) {
                 State.playing = playing;
-                Store.prefs(PlayerService.this).edit().putBoolean("gral", playing).apply();
+                if (playing) Store.prefs(PlayerService.this).edit().putBoolean("gral", true).apply();
                 if (playing) { stuckAt = 0; playedAt = SystemClock.elapsedRealtime(); ever = true; }
                 else stuckAt = SystemClock.elapsedRealtime();
                 main.removeCallbacks(tick); main.postDelayed(tick, 1000);
@@ -81,6 +87,7 @@ public final class PlayerService extends MediaSessionService {
                 main.removeCallbacks(idleStop);
                 State.paused = !play;
                 if (!play) {
+                    Store.prefs(PlayerService.this).edit().putBoolean("gral", false).apply();
                     pausedAt = SystemClock.elapsedRealtime();
                     main.postDelayed(idleStop, 10 * 60_000);
                 } else if (pausedAt > 0) {
@@ -124,7 +131,16 @@ public final class PlayerService extends MediaSessionService {
         });
         PendingIntent open = PendingIntent.getActivity(this, 0, new Intent(this, MainActivity.class).setAction(MainActivity.PLAYER),
                 PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
-        session = new MediaSession.Builder(this, player).setSessionActivity(open).setCallback(new MediaSession.Callback() {
+        CommandButton end = new CommandButton.Builder().setDisplayName("Zatrzymaj").setIconResId(R.drawable.i_stop).setSessionCommand(END).build();
+        session = new MediaSession.Builder(this, player).setSessionActivity(open).setCustomLayout(ImmutableList.of(end)).setCallback(new MediaSession.Callback() {
+            @Override public MediaSession.ConnectionResult onConnect(MediaSession s, MediaSession.ControllerInfo c) {
+                return new MediaSession.ConnectionResult.AcceptedResultBuilder(s).setAvailableSessionCommands(
+                        MediaSession.ConnectionResult.DEFAULT_SESSION_COMMANDS.buildUpon().add(END).build()).build();
+            }
+            @Override public ListenableFuture<SessionResult> onCustomCommand(MediaSession s, MediaSession.ControllerInfo c, SessionCommand cmd, Bundle args) {
+                if (END.customAction.equals(cmd.customAction)) finish("");
+                return Futures.immediateFuture(new SessionResult(SessionResult.RESULT_SUCCESS));
+            }
             @Override public ListenableFuture<MediaSession.MediaItemsWithStartPosition> onPlaybackResumption(
                     MediaSession s, MediaSession.ControllerInfo c) {
                 List<String> l = Store.recent(PlayerService.this);
@@ -288,19 +304,27 @@ public final class PlayerService extends MediaSessionService {
         return false;
     }
 
-    /** Wyrównanie głośności: krzyki ciszej, ciche głosy głośniej. */
+    /** Wyrównanie głośności (krzyki ciszej) i wyraźniejsza mowa (mniej dudnienia, więcej sylab). */
     private void sound() {
         if (effect != null) { effect.release(); effect = null; }
-        if (Build.VERSION.SDK_INT < 28 || !Store.on(this, "glosnosc")) return;
+        boolean level = Store.on(this, "glosnosc"), voice = Store.on(this, "glos");
+        if (Build.VERSION.SDK_INT < 28 || !level && !voice) return;
         try {
-            DynamicsProcessing.Config c = new DynamicsProcessing.Config.Builder(
-                    DynamicsProcessing.VARIANT_FAVOR_FREQUENCY_RESOLUTION, 2, false, 0, true, 1, false, 0, true)
-                    .setMbcAllChannelsTo(mbc())
-                    .setLimiterAllChannelsTo(new DynamicsProcessing.Limiter(true, true, 0, 1, 60, 10, -2, 0)).build();
-            effect = new DynamicsProcessing(0, player.getAudioSessionId(), c);
+            DynamicsProcessing.Config.Builder b = new DynamicsProcessing.Config.Builder(
+                    DynamicsProcessing.VARIANT_FAVOR_FREQUENCY_RESOLUTION, 2, voice, voice ? 4 : 0, level, level ? 1 : 0, false, 0, true);
+            if (voice) {
+                DynamicsProcessing.Eq eq = new DynamicsProcessing.Eq(true, true, 4);
+                float[][] bands = {{150, -8}, {1200, 0}, {4500, 5}, {20000, -1}};
+                for (int k = 0; k < 4; k++) eq.setBand(k, new DynamicsProcessing.EqBand(true, bands[k][0], bands[k][1]));
+                b.setPreEqAllChannelsTo(eq);
+            }
+            if (level) b.setMbcAllChannelsTo(mbc());
+            b.setLimiterAllChannelsTo(new DynamicsProcessing.Limiter(true, true, 0, 1, 60, 10, -2, 0));
+            effect = new DynamicsProcessing(0, player.getAudioSessionId(), b.build());
             effect.setEnabled(true);
-            State.log("wyrównanie głośności włączone");
-        } catch (RuntimeException e) { effect = null; State.log("wyrównanie głośności: " + e); }
+            if (level) State.log("wyrównanie głośności włączone");
+            if (voice) State.log("wyraźniejsza mowa włączona");
+        } catch (RuntimeException e) { effect = null; State.log("poprawa dźwięku: " + e); }
     }
     private static DynamicsProcessing.Mbc mbc() {
         DynamicsProcessing.Mbc m = new DynamicsProcessing.Mbc(true, true, 1);
@@ -326,6 +350,7 @@ public final class PlayerService extends MediaSessionService {
         State.gen.incrementAndGet();
         State.active = false; State.playing = false;
         if (effect != null) effect.release();
+        if (Store.recent(this).isEmpty()) headset(false);
         session.release();
         player.release();
         super.onDestroy();

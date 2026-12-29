@@ -34,11 +34,14 @@ public final class WebActivity extends Activity {
     private WebView web;
     private Button listen;
     private String watch;
-    private boolean login, handed;
+    private boolean login, handed, stopping;
+    private volatile boolean here = true;
 
     /** Ciasteczka TikToka albo null, gdy nikt nie jest zalogowany. */
     static String session() {
-        String c = CookieManager.getInstance().getCookie("https://www.tiktok.com/");
+        String c;
+        try { c = CookieManager.getInstance().getCookie("https://www.tiktok.com/"); }
+        catch (RuntimeException e) { return null; } // przeglądarka systemowa właśnie się aktualizuje
         return c != null && c.matches("(?s)(.*;\\s*)?sessionid=[^;\\s]+.*") ? c : null;
     }
     static void logout(Activity a, Runnable done) {
@@ -59,6 +62,7 @@ public final class WebActivity extends Activity {
     @SuppressLint("SetJavaScriptEnabled")
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
+        Store.init(this);
         watch = getIntent().getStringExtra(WATCH);
         login = getIntent().getBooleanExtra(LOGIN, false);
         LinearLayout root = Ui.column(this); root.setBackgroundColor(Ui.BG);
@@ -93,7 +97,11 @@ public final class WebActivity extends Activity {
                 if (chosen(r.getUrl().toString())) return true;
                 return !allowed(r.getUrl().getHost()); // obca strona mogłaby udawać logowanie
             }
-            @Override public void doUpdateVisitedHistory(WebView v, String url, boolean reload) { step(url); }
+            @Override public void doUpdateVisitedHistory(WebView v, String url, boolean reload) {
+                // strumień przypisujemy twórcy tylko, dopóki to jego strona
+                if (watch != null) here = url.toLowerCase(Locale.ROOT).startsWith("https://www.tiktok.com/@" + watch.toLowerCase(Locale.ROOT) + "/live");
+                step(url);
+            }
             @Override public void onPageStarted(WebView v, String url, Bitmap i) { host.setText(String.valueOf(android.net.Uri.parse(url).getHost())); }
             @Override public void onPageFinished(WebView v, String url) {
                 step(url);
@@ -105,8 +113,13 @@ public final class WebActivity extends Activity {
             }
             @Override public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest r) {
                 // Własna sesja użytkownika otworzyła live'a: ten sam adres pozwala słuchać go przy zgaszonym ekranie.
-                if (watch != null && r.getUrl().getPath() != null && r.getUrl().getPath().endsWith(".flv") && Resolver.seen(watch, r.getUrl().toString()))
-                    runOnUiThread(() -> { if (listen != null) listen.setVisibility(View.VISIBLE); });
+                if (watch != null && here && r.getUrl().getPath() != null && r.getUrl().getPath().endsWith(".flv") && Resolver.seen(watch, r.getUrl().toString()))
+                    runOnUiThread(() -> {
+                        if (listen == null) return;
+                        listen.setVisibility(View.VISIBLE);
+                        // obraz na stronie grzeje telefon, więc po 3 minutach ją zamykamy; przycisk zostaje
+                        if (!stopping) { stopping = true; listen.postDelayed(() -> { if (web != null) web.loadUrl("about:blank"); }, 180_000); }
+                    });
                 return null;
             }
             @Override public boolean onRenderProcessGone(WebView v, RenderProcessGoneDetail d) {
@@ -124,7 +137,10 @@ public final class WebActivity extends Activity {
             v.setPadding(0, in.getSystemWindowInsetTop(), 0, in.getSystemWindowInsetBottom()); return in;
         });
         setContentView(root);
-        web.loadUrl(login ? "https://www.tiktok.com/login" : watch != null ? "https://www.tiktok.com/@" + watch + "/live" : "https://www.tiktok.com/live");
+        String url = login ? "https://www.tiktok.com/login" : watch != null ? "https://www.tiktok.com/@" + watch + "/live" : "https://www.tiktok.com/live";
+        // wygasła sesja: bez wyczyszczenia ekran logowania zamknąłby się od razu
+        if (login && State.relogin && session() != null) CookieManager.getInstance().removeAllCookies(ok -> { if (web != null) web.loadUrl(url); });
+        else web.loadUrl(url);
     }
     private void step(String url) {
         if (login && !handed && session() != null) {

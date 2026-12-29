@@ -45,6 +45,11 @@ final class Row {
         Ui.set(title, i.title); Ui.see(title, live && !i.title.isEmpty());
         Ui.see(play, live && !i.locked || i.error);
         face.setAlpha(live || i.error ? 1 : .55f);
+        if (live) {
+            android.graphics.drawable.GradientDrawable ring = new android.graphics.drawable.GradientDrawable();
+            ring.setShape(android.graphics.drawable.GradientDrawable.OVAL); ring.setStroke(Ui.dp(view.getContext(), 2), Ui.LIVE);
+            face.setForeground(ring);
+        } else face.setForeground(null);
         Pics.show(face, i.avatar, 160);
         view.setContentDescription("Podgląd: " + i.name() + ", " + (live ? "na żywo, " : "") + m);
     }

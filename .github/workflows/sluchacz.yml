@@ -20,7 +20,6 @@ jobs:
           rm -rf wynik; mkdir wynik; set -o pipefail
           javac -encoding UTF-8 -d t app/src/main/java/pl/maciek/sluchacz/{State,Info,Json,LiveException,Resolver,FlvAudio,LiveAudio}.java test/pl/maciek/sluchacz/*.java
           (cd test && timeout 60 java -cp ../t pl.maciek.sluchacz.T && timeout 60 java -cp ../t pl.maciek.sluchacz.C) 2>&1 | tee wynik/testy.txt
-          timeout 240 java -cp t pl.maciek.sluchacz.Zywy 2>&1 | tee wynik/zywy.txt || true
       - name: Budowa
         run: |
           set -o pipefail

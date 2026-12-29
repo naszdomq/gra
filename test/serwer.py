@@ -33,6 +33,7 @@ class H(http.server.BaseHTTPRequestHandler):
                     loop += 1
             except OSError: return
         u = q.split('uniqueId=')[-1] if 'uniqueId=' in q else 'moj' if 'room_id=9' in q else ''
+        if 'uniqueId=' in q and u == 'zakaz': return self.send_error(403)
         if 'uniqueId=' in q and u not in NICK: return self.out(b'{"statusCode":19881007,"message":"user_not_found"}')
         sd = json.dumps({'data': {'ld': {'main': {'flv': f'{B}/flv?u={u}&s=1', 'sdk_params': '{"vbitrate":500000,"VCodec":"h264"}'}}}})
         if '/webcast/room/info' in q:

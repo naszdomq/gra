@@ -104,7 +104,10 @@ final class Resolver {
                     + URLEncoder.encode(user.toLowerCase(Locale.ROOT), "UTF-8"), page, k == 0));
             if (String.valueOf(Json.get(j, "message")).contains("user_not_found"))
                 throw new LiveException("Nie ma takiego nicku: @" + user);
-            if (Json.get(j, "data") == null) throw new IOException("TikTok nie podał danych");
+            if (Json.get(j, "data") == null) {
+                State.log("api: statusCode=" + Json.get(j, "statusCode") + " message=" + Json.get(j, "message"));
+                throw new IOException("TikTok nie podał danych o @" + user + ". Sprawdź nick. Jeśli jest dobry, spróbuj za kilka minut.");
+            }
             if (k == 0) State.relogin = false;
             n = new Info(); n.user = user;
             Object u = Json.get(j, "data", "user"), l = Json.get(j, "data", "liveRoom");
@@ -130,19 +133,21 @@ final class Resolver {
         // strona live'a: gdy api zawiodło albo nie dało adresów
         if (deep || (!off && n.audio.isEmpty())) try {
             Matcher m = Pattern.compile("<script[^>]*application/json[^>]*>(.*?)</script>", Pattern.DOTALL).matcher(get(page, base + "/", me));
+            boolean found = false;
             while (m.find()) try {
                 Object lr = Json.get(Json.parse(m.group(1)), "LiveRoom", "liveRoomUserInfo");
                 if (lr == null) continue;
-                known = true;
+                known = true; found = true;
                 if (st == null) st = num(Json.get(lr, "liveRoom", "status"));
                 if (n.room.isEmpty()) n.room = roomId(Json.get(lr, "user", "roomId"));
                 if (n.nick.isEmpty()) n.nick = str(Json.get(lr, "user", "nickname"));
                 if (n.title.isEmpty()) n.title = str(Json.get(lr, "liveRoom", "title")).trim();
                 collect(Json.get(lr, "liveRoom"), n);
             } catch (IllegalArgumentException e) { /* inny skrypt na stronie */ }
+            if (!found) State.log("strona: brak danych o live'ie");
             State.log("strona: status=" + st + " adresów=" + n.audio.size());
             off = known && (st == null || st == 4);
-        } catch (IOException e) { net = e; State.log("strona: " + e); }
+        } catch (IOException e) { if (net == null) net = e; State.log("strona: " + e); }
 
         // pokój: jedyne miejsce, które przy koncie z dostępem oddaje live'y 18+ i prywatne
         if (!n.room.isEmpty() && (deep || (!off && n.audio.isEmpty()) || (off && me))) try {
@@ -163,12 +168,12 @@ final class Resolver {
                     collect(d, n);
                 }
             }
-        } catch (IOException e) { net = e; State.log("pokój: " + e);
+        } catch (IOException e) { if (net == null) net = e; State.log("pokój: " + e);
         } catch (IllegalArgumentException e) { State.log("pokój: to nie JSON"); }
 
         String own = seen(user);
         if (own != null && (st == null || st != 4 || n.secret)) { add(n.audio, own); if (n.video.isEmpty()) add(n.video, own); st = 2L; known = true; }
-        if (!known) throw net != null ? net : new IOException("TikTok nie podał danych");
+        if (!known) throw net != null ? net : new IOException("TikTok nie podał danych o @" + user + ". Spróbuj za kilka minut.");
         n.live = st != null && st == 2;
         n.locked = n.live && n.audio.isEmpty();
         return n;
@@ -176,14 +181,25 @@ final class Resolver {
 
     /** Najpierw bez konta; z kontem tylko wtedy, gdy live jest z ograniczeniem albo to Twój własny. */
     static Info smart(String user, boolean deep) throws IOException {
-        boolean me = cookies.get() != null;
-        Info i = null; LiveException no = null;
-        try { i = info(user, false, deep); }
-        catch (LiveException e) { if (!me || !user.equalsIgnoreCase(State.own)) throw e; no = e; }
-        if (me && (i == null || i.locked || seen(user) != null || (!i.live && (i.secret || user.equalsIgnoreCase(State.own))))) try {
+        boolean me = cookies.get() != null, mine = user.equalsIgnoreCase(State.own);
+        Info i = null; LiveException no = null; IOException net = null;
+        try {
+            try { i = info(user, false, deep); }
+            catch (IOException e) {
+                if (e instanceof LiveException || String.valueOf(e.getMessage()).matches("(?s).*kod (403|429).*")) throw e;
+                // chwilowa czkawka: jedna spokojna powtórka, już z dokładniejszym sprawdzeniem
+                State.log("powtórka po: " + e);
+                try { Thread.sleep(900); } catch (InterruptedException x) { Thread.currentThread().interrupt(); throw e; }
+                i = info(user, false, true);
+            }
+        } catch (LiveException e) { if (!me || !mine) throw e; no = e; }
+        catch (IOException e) { if (seen(user) == null && !(me && mine)) throw e; net = e; }
+        if (me && (i == null || i.locked || seen(user) != null || (!i.live && (i.secret || mine)))) try {
             Info k = info(user, true, deep);
             if (i == null || k.live || seen(user) != null) return k;
-        } catch (LiveException e) { if (i == null) throw no; }
+        } catch (LiveException e) { if (i == null) throw no != null ? no : e; }
+          catch (IOException e) { if (i == null) throw e; }
+        if (i == null) { if (net != null) throw net; throw no != null ? no : offline(user); }
         return i;
     }
 
@@ -250,7 +266,9 @@ final class Resolver {
         if (ck != null) { ACCOUNT.set(true); c.setInstanceFollowRedirects(false); c.setRequestProperty("Cookie", ck); }
         try {
             int code = c.getResponseCode();
-            State.log(url + " -> " + code);
+            State.log((url.contains("/api-live/") ? "api " : url.contains("/webcast/") ? "pokój " : "strona ") + url + " -> " + code);
+            if (code == 429) throw new IOException("TikTok chwilowo ogranicza zapytania (kod 429). Odczekaj kilka minut.");
+            if (code == 403) throw new IOException("TikTok odmówił dostępu (kod 403). Spróbuj za kilka minut.");
             if (code != 200) throw new IOException("TikTok odpowiedział kodem " + code);
             return text(c);
         } finally { ACCOUNT.remove(); c.disconnect(); }

@@ -16,6 +16,9 @@ public class T {
       if(mode>=9)hits=0; if(mode==8){hits=0;sd="{\"data\":{\"ao\":{\"main\":{\"flv\":\""+B+"/f/a.flv\"},\"backup\":{\"flv\":\""+B+"/f/b2.flv\"}}}}";}
       String room="{\"status\":"+(hits++>=2?4:2)+",\"streamData\":{\"pull_data\":{\"stream_data\":\""+esc(sd)+"\"}}}";
       if(p.startsWith("/api-live")){
+        if(mode==11){send(x,429,new byte[0]);return;}
+        if(mode==12){send(x,403,new byte[0]);return;}
+        if(mode==13){send(x,200,"{\"statusCode\":10000,\"message\":\"\"}".getBytes());return;}
         if(mode==3){send(x,200,"{\"statusCode\":19881007,\"message\":\"user_not_found\"}".getBytes());return;}
         if(mode==7){boolean on=p.contains("uniqueId=zyje");send(x,200,("{\"statusCode\":0,\"data\":{\"user\":{\"nickname\":\"N\"},\"liveRoom\":{\"status\":"+(on?2:4)+",\"title\":\"Tytuł\",\"startTime\":1,\"liveRoomStats\":{\"userCount\":12345},\"streamData\":{\"pull_data\":{\"stream_data\":\""+esc(sd)+"\"}}}}}").getBytes("UTF-8"));return;}
         if(mode==4){send(x,200,"<html>captcha</html>".getBytes());return;}
@@ -32,6 +35,8 @@ public class T {
     mode=3;hits=0;System.out.println(err("jan")); mode=5;System.out.println(err("jan")); mode=1;hits=9;System.out.println(err("jan"));
     System.out.println(err("https://evil.example/x")); System.out.println(err("coś dziwnego !!"));
     State.heard=false;State.info=null;mode=6;hits=0;ao="a.flv";LiveAudio l=new LiveAudio("jan");l.open();try{byte[] b=new byte[999];while(true)l.read(b,0,999);}catch(IOException e){ck(e instanceof LiveAudio.ConfigChanged,"zmiana formatu "+e);}
+    for(int[] m:new int[][]{{11,429},{12,403},{13,0}}){ mode=m[0]; String w; try{Resolver.info("jan",false,false);w="brak";}catch(IOException e){w=e.getMessage();}
+      ck(w.startsWith("TikTok")&&w.contains(m[1]==0?"nie podał danych":"kod "+m[1]),"zła odpowiedź: "+w); }
     mode=7; Info n=Resolver.info("zyje",false,false); ck(n.live&&n.viewers==12345&&n.title.equals("Tytuł")&&n.video.toString().contains("v.flv")&&n.meta().contains("12 tys. widzów"),"podgląd: "+n.meta()); ck(!Resolver.info("spi",false,false).live,"podgląd: nie nadaje");
     State.favs=Arrays.asList("spi","gral","tez_spi","zyje"); State.skip="gral"; State.heard=false; LiveAudio z=new LiveAudio(LiveAudio.NEXT); z.open(); ck(State.user.equals("zyje"),"następny ulubiony: "+State.user);
     State.gen.incrementAndGet(); State.status="nowy"; try{byte[] b=new byte[9999];while(true)z.read(b,0,9999);}catch(InterruptedIOException e){ck(State.status.equals("nowy"),"stare połączenie milknie");}

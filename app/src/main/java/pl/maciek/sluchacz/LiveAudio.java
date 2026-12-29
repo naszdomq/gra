@@ -50,7 +50,7 @@ final class LiveAudio implements Closeable {
             check();
             boolean had = State.heard;
             if (!had && round == 0 && now() - begin > step * 24) throw tooLong(true);
-            if (round > 0) sleep(Math.min(step * (round + fails), step * (now() - begin < step * 40 ? 2 : 6)));
+            if (round > 0) sleep(Math.min(step * (round + fails), step * (now() - begin < step * 40 ? 2 : now() - begin < step * 120 ? 6 : 14)));
             try {
                 if (offline == 0) say(had ? "Łączę ponownie…" : "Łączę…");
                 if (user == null) {
@@ -60,7 +60,7 @@ final class LiveAudio implements Closeable {
                 }
                 // pierwsze podejście korzysta z adresów, które przed chwilą pobrał podgląd
                 Info i = State.info;
-                if (round > 0 || had || i == null || !user.equals(i.user) || i.age() > 30_000 || i.audio.isEmpty())
+                if (round > 0 || i == null || !user.equals(i.user) || i.age() > (had ? 600_000 : 30_000) || i.audio.isEmpty())
                     i = Resolver.smart(user, round > 0 && answered);
                 check();
                 answered = true;

@@ -44,6 +44,10 @@ final class Preview {
     private Info info;
     private boolean own, open, muted;
     private int at, tries;
+    private long until;
+    private String asked;
+    /** Schowana aplikacja nie dekoduje obrazu. */
+    boolean visible = true;
 
     Preview(Context c, Host host) {
         this.c = c; this.host = host;
@@ -110,8 +114,8 @@ final class Preview {
     void bottom(int px) { int p = Ui.dp(c, 16); sheet.setPadding(p, Ui.dp(c, 8), p, p + px); }
 
     /** Arkusz pojawia się od razu; resztę dopisuje, gdy TikTok odpowie. */
-    void loading(String user, Info old, boolean own) {
-        this.own = own;
+    void loading(String user, Info old, boolean own, String typed) {
+        this.own = own; asked = typed;
         Info i = old;
         if (i == null) { i = new Info(); i.user = user; }
         fill(i, true); appear();
@@ -124,6 +128,14 @@ final class Preview {
     void fail(String msg) {
         note.setText(msg); note.setTextColor(Ui.RED); Ui.see(note, true); Ui.see(badge, false); meta.setText("");
         go.setText("Spróbuj ponownie"); Ui.see(go, true); go.setTag("ponow");
+        Ui.see(frame, info != null && !info.art().isEmpty()); Ui.see(face, info != null && !info.avatar.isEmpty());
+        Ui.see(title, false); Ui.see(peek, false); Ui.see(sound, false); Ui.see(other, false);
+        if (info != null && info.user.equals("live")) { Ui.see(star, false); nick.setText("Link do live'a"); }
+        // TikTok odmówił apce: zostaje jego własna strona, którą widać i na której decyduje użytkownik
+        if (info != null && !info.user.equals("live") && msg.startsWith("TikTok")) {
+            note.setText(msg + "\n\nMożesz otworzyć live'a na stronie TikToka i stamtąd włączyć słuchanie. Tam widać Cię jako widza.");
+            other.setText("Otwórz na TikToku"); Ui.see(other, true);
+        }
     }
     private void appear() {
         if (open) return;
@@ -152,14 +164,15 @@ final class Preview {
         note.setTextColor(Ui.DIM);
         boolean in = Resolver.cookies.get() != null && !State.relogin;
         String n = "";
-        if (live && i.locked) n = Resolver.locked().getMessage();
+        if (live && i.locked) n = Resolver.locked().getMessage() + (in ? "\n„Otwórz na TikToku” pokaże Cię tam jako widza." : "");
         else if (!loading && !i.live && own) n = in ? "Gdy włączysz live'a na drugim telefonie, kliknij „Sprawdź ponownie”."
                 : "Jeśli live właśnie trwa, a tu go nie widać, to jest prywatny lub 18+. Zaloguj się kontem, które może go oglądać.";
         Ui.set(note, n); Ui.see(note, !n.isEmpty());
         boolean playing = State.active && i.user.equalsIgnoreCase(State.user);
         go.setTag(live && i.locked || !loading && !i.live && own ? in ? "ponow" : "login" : "graj");
         go.setText("login".equals(go.getTag()) ? "Zaloguj się" : "ponow".equals(go.getTag()) ? "Sprawdź ponownie" : playing ? "Już grasz ten live" : "Słuchaj");
-        Ui.see(go, loading ? false : i.live || own);
+        Ui.see(go, loading ? !own && !"live".equals(i.user) : i.live || own);
+        Ui.see(face, loading || !i.avatar.isEmpty()); Ui.see(star, !(loading && i.user.equals("live")));
         other.setText("Otwórz na TikToku"); Ui.see(other, live && in && (i.locked || i.video.isEmpty()));
         Ui.see(peek, live && !i.video.isEmpty()); if (player == null) { Ui.see(sound, false); peek.setText("Pokaż obraz"); }
         star();
@@ -167,7 +180,7 @@ final class Preview {
     private void act() {
         String u = info.user, a = String.valueOf(go.getTag());
         if (a.equals("login")) { hide(); host.login(u); }
-        else if (a.equals("ponow")) host.again(u, own);
+        else if (a.equals("ponow")) host.again(go.getText().toString().startsWith("Spróbuj") && asked != null ? asked : u, own);
         else { hide(); host.play(u); }
     }
     private void star() {
@@ -178,8 +191,9 @@ final class Preview {
     /** Wołane co chwilę: gorący telefon nie powinien jeszcze dekodować obrazu. */
     void heat() {
         if (player == null || Build.VERSION.SDK_INT < 29) return;
+        // własny live bywa oglądany długo, więc dopiero przy mocnym grzaniu
         int h = c.getSystemService(PowerManager.class).getCurrentThermalStatus();
-        if (h >= (own ? PowerManager.THERMAL_STATUS_CRITICAL : PowerManager.THERMAL_STATUS_SEVERE)) stopVideo("Telefon jest gorący, więc obraz został wyłączony.");
+        if (h >= (own ? PowerManager.THERMAL_STATUS_SEVERE : PowerManager.THERMAL_STATUS_MODERATE)) stopVideo("Telefon jest gorący, więc obraz został wyłączony.");
     }
     private void mute() {
         if (player == null) return;
@@ -189,10 +203,12 @@ final class Preview {
     }
     private void startVideo() {
         release();
+        if (!visible) return;
         muted = State.active || own; // własny live z drugiego telefonu obok zacząłby piszczeć
         DefaultHttpDataSource.Factory http = new DefaultHttpDataSource.Factory().setUserAgent(Resolver.UA).setConnectTimeoutMs(5000).setReadTimeoutMs(6000)
                 .setDefaultRequestProperties(Collections.singletonMap("Referer", "https://www.tiktok.com/"));
-        player = new ExoPlayer.Builder(c).setMediaSourceFactory(new DefaultMediaSourceFactory(http)).build();
+        player = new ExoPlayer.Builder(c).setMediaSourceFactory(new DefaultMediaSourceFactory(http))
+                .setLoadControl(new androidx.media3.exoplayer.DefaultLoadControl.Builder().setBufferDurationsMs(4000, 8000, 1000, 2000).build()).build();
         ExoPlayer mine = player;
         mute();
         player.setVideoTextureView(video);
@@ -216,7 +232,9 @@ final class Preview {
         player.setMediaItem(MediaItem.fromUri(info.video.get(at % info.video.size())));
         player.prepare(); player.play();
         view.removeCallbacks(end);
-        if (!own) view.postDelayed(end, SECONDS * 1000);
+        // jeden limit na cały podgląd: ponawianie źródeł go nie przedłuża
+        if (until == 0) until = android.os.SystemClock.uptimeMillis() + (own ? 180 : SECONDS) * 1000L;
+        view.postDelayed(end, Math.max(0, until - android.os.SystemClock.uptimeMillis()));
     }
     private void nextSource(String why) {
         State.log("podgląd: " + why);
@@ -231,7 +249,7 @@ final class Preview {
         if (p != null) { p.stop(); view.post(p::release); }
     }
     void stopVideo(String why) {
-        view.removeCallbacks(end);
+        view.removeCallbacks(end); until = 0;
         release();
         video.setVisibility(View.GONE); video.setKeepScreenOn(false); cover.setVisibility(View.VISIBLE);
         frame.setLayoutParams(new LinearLayout.LayoutParams(-1, Ui.dp(c, 220)));

@@ -82,6 +82,8 @@ sh('input keyevent 3'); time.sleep(8); sh(f'am kill {P}'); time.sleep(2); sh('in
 sh(GO); time.sleep(3); tap('Stop'); time.sleep(2); ck(not playing(),'stop')
 # wieczne ładowanie: źródło daje ułamek dźwięku i milknie
 send(P,'zepsuty'); time.sleep(4); t0=time.time(); ek('Słuchaj'); time.sleep(3); shot('11-laduje'); ck(wait(lambda:'nie oddaje dźwięku' in text(),45),'zepsuty live kończy się jasnym komunikatem'); print('po %.0f s (w prawdziwej wersji limit to ok. 40 s)'%(time.time()-t0)); shot('12-blad'); ck('Ponów' in text(),'jest przycisk Ponów'); tap('Zamknij komunikat')
+# TikTok odmawia: jasny powód, czysty arkusz i droga przez stronę
+send(P,'https://www.tiktok.com/@zakaz/live'); time.sleep(6); t=text(); shot('26-odmowa'); ck('kod 403' in t and 'Spróbuj ponownie' in t and 'Otwórz na TikToku' in t,'odmowa TikToka: powód i wyjście'); tap('Zamknij podgląd'); time.sleep(1)
 # mój live: prywatny
 tap('Mój live',-1); time.sleep(1); shot('13-moj-start'); tap('Twój nick'); sh('input text moj'); tap('Zapisz'); time.sleep(4); shot('14-moj-bez-konta'); tap('Pokaż podgląd'); time.sleep(4); t=text(); ck('Zaloguj się' in t and 'ograniczeni' in t,'prywatny bez konta: prosi o logowanie'); shot('15-moj-zablokowany'); tap('Zamknij podgląd'); time.sleep(1)
 sh(f"am start -n {P}/pl.maciek.sluchacz.MainActivity -a pl.maciek.sluchacz.LOOK --es target zaloguj_mnie"); time.sleep(4); tap('Zamknij podgląd'); time.sleep(1)

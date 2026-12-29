@@ -46,7 +46,18 @@ final class Ui {
     private static Button button(Context c, String s, int bg, int fg) {
         Button b = new Button(c); b.setText(s); b.setAllCaps(false); b.setTextSize(17); b.setTypeface(MEDIUM); b.setTextColor(fg);
         b.setBackground(touch(c, bg, 16)); b.setStateListAnimator(null); b.setMinHeight(dp(c, 56)); b.setMinimumHeight(dp(c, 56));
-        b.setPadding(dp(c, 12), dp(c, 6), dp(c, 12), dp(c, 6)); return b;
+        b.setPadding(dp(c, 12), dp(c, 6), dp(c, 12), dp(c, 6)); return press(b);
+    }
+    /** Przycisk lekko ugina się pod palcem. */
+    @android.annotation.SuppressLint("ClickableViewAccessibility")
+    static <T extends View> T press(T v) {
+        v.setOnTouchListener((x, e) -> {
+            int a = e.getActionMasked();
+            if (a == android.view.MotionEvent.ACTION_DOWN) x.animate().scaleX(.96f).scaleY(.96f).setDuration(70).start();
+            else if (a == android.view.MotionEvent.ACTION_UP || a == android.view.MotionEvent.ACTION_CANCEL) x.animate().scaleX(1).scaleY(1).setDuration(120).start();
+            return false;
+        });
+        return v;
     }
     static ImageButton icon(Context c, int res, String say, int tint, int bg) {
         ImageButton b = new ImageButton(c); b.setImageResource(res); b.setImageTintList(ColorStateList.valueOf(tint));

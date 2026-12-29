@@ -28,7 +28,8 @@ final class NowPlaying {
 
     NowPlaying(Context c, Host host) {
         this.c = c;
-        view = new FrameLayout(c); view.setBackgroundColor(Ui.BG); view.setVisibility(View.GONE); view.setClickable(true);
+        view = new FrameLayout(c);
+        view.setBackground(new android.graphics.drawable.GradientDrawable(android.graphics.drawable.GradientDrawable.Orientation.TOP_BOTTOM, new int[]{0xFF232B4A, Ui.BG, Ui.BG})); view.setVisibility(View.GONE); view.setClickable(true);
         if (Build.VERSION.SDK_INT >= 28) view.setAccessibilityPaneTitle("Teraz gra");
         LinearLayout root = Ui.column(c); int p = Ui.dp(c, 20); root.setPadding(p, Ui.dp(c, 8), p, Ui.dp(c, 24));
         LinearLayout top = Ui.line(c);

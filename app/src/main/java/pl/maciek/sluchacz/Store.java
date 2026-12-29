@@ -25,6 +25,7 @@ final class Store {
         if (!l.remove(u)) l.add(u);
         prefs(c).edit().putString("lista", String.join("\n", l)).apply();
         load(c);
+        FavJob.plan(c);
     }
     static void heard(Context c, String u) {
         List<String> l = recent(c);
@@ -32,6 +33,20 @@ final class Store {
         l.remove(u); l.add(0, u);
         while (l.size() > 6) l.remove(l.size() - 1);
         prefs(c).edit().putString("ostatni", String.join("\n", l)).apply();
+    }
+    static void drop(Context c, String u) {
+        List<String> l = recent(c);
+        if (l.remove(u)) prefs(c).edit().putString("ostatni", String.join("\n", l)).apply();
+    }
+    private static ShortcutInfo shortcut(Context c, String u) {
+        return new ShortcutInfo.Builder(c, u).setShortLabel("@" + u).setIcon(Icon.createWithResource(c, R.mipmap.ic))
+                .setIntent(new Intent(c, MainActivity.class).setAction(MainActivity.LISTEN).putExtra("target", u)).build();
+    }
+    static boolean pin(Context c, String u) {
+        try {
+            ShortcutManager m = c.getSystemService(ShortcutManager.class);
+            return m.isRequestPinShortcutSupported() && m.requestPinShortcut(shortcut(c, u), null);
+        } catch (RuntimeException e) { State.log("ikona: " + e); return false; }
     }
     static boolean on(Context c, String key) { return prefs(c).getBoolean(key, false); }
 
@@ -46,6 +61,7 @@ final class Store {
         State.own = prefs(c).getString("moj", "");
         Hook.init();
         load(c);
+        FavJob.plan(c);
         // proces zginął w trakcie grania, czyli telefon nas ubił
         if (!State.active && on(c, "gral")) prefs(c).edit().putBoolean("gral", false).putBoolean("ubita", true).apply();
     }
@@ -58,8 +74,7 @@ final class Store {
         try {
             List<ShortcutInfo> s = new ArrayList<>();
             for (String u : l.subList(0, Math.min(4, l.size())))
-                s.add(new ShortcutInfo.Builder(c, u).setShortLabel("@" + u).setIcon(Icon.createWithResource(c, R.mipmap.ic))
-                        .setIntent(new Intent(c, MainActivity.class).setAction(MainActivity.LISTEN).putExtra("target", u)).build());
+                s.add(shortcut(c, u));
             c.getSystemService(ShortcutManager.class).setDynamicShortcuts(s);
         } catch (RuntimeException e) { State.log("skróty: " + e); }
     }
