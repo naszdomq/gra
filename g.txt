@@ -1,0 +1,95 @@
+=== limit pobierania
+bez limitu 45356620 B, 60.5 Mbit/s
+filter protocol all pref 1 matchall chain 0 
+filter protocol all pref 1 matchall chain 0 handle 0x1 
+  not_in_hw
+	action order 1:  police 0x1 rate 2Mbit burst 128Kb mtu 2Kb action pipe/continue overhead 0b
+limit 2 Mbit 659872 B, 0.7 Mbit/s
+po zdjęciu 45479126 B, 60.6 Mbit/s
+=== oszczędzanie baterii
+1
+  Battery Saver is currently: ON
+  mSettingBatterySaverEnabled=true
+0
+=== łagodne zatrzymanie
+pid 1397
+stopped=false
+6
+=== stan kompilacji
+[com.android.chrome]
+    path: /data/app/~~TBu1wzYYKPtaDK0GAsYTMA==/com.android.chrome-DWCCoxFDn71MOPUjkylgSw==/Chrome.apk
+      x86_64: [status=verify] [reason=first-boot] [primary-abi]
+        [location is /data/app/~~TBu1wzYYKPtaDK0GAsYTMA==/com.android.chrome-DWCCoxFDn71MOPUjkylgSw==/oat/x86_64/Chrome.odex]
+  [com.android.companiondevicemanager]
+    path: /system/app/CompanionDeviceManager/CompanionDeviceManager.apk
+      x86_64: [status=verify] [reason=prebuilt] [primary-abi]
+        [location is /system/app/CompanionDeviceManager/oat/x86_64/CompanionDeviceManager.odex]
+  [com.android.companiondevicemanager.auto_generated_characteristics_rro]
+  [com.android.compos.payload]
+  [com.android.contactspicker]
+    path: /system/priv-app/ContactsPicker/ContactsPicker.apk
+      x86_64: [status=verify] [reason=prebuilt] [primary-abi]
+--
+  [com.google.android.youtube]
+    path: /product/app/YouTube/YouTube.apk
+      x86_64: [status=verify] [reason=prebuilt] [primary-abi]
+        [location is /product/app/YouTube/oat/x86_64/YouTube.odex]
+  [com.google.mainline.adservices]
+  [com.google.mainline.telemetry]
+  [pl.test.hog]
+    path: /data/app/~~cMrnBbg8nFujDVB8zBjkdQ==/pl.test.hog-qcnga13ZgO0kKbyVX3Misg==/base.apk
+      x86_64: [status=run-from-apk] [reason=unknown] [primary-abi]
+        [location is error]
+  
+  Package Usage Scores:
+    Current Time (ms): 1798572225530
+    com.google.android.nfc - 80.9756
+    com.android.vending - 6.9965
+    com.google.android.gms - 4.9976
+    com.android.chrome - 3.9982
+    com.google.android.googlequicksearchbox - 2.9984
+    com.google.android.apps.photos - 1.9992
+Success
+  [pl.test.hog]
+    path: /data/app/~~cMrnBbg8nFujDVB8zBjkdQ==/pl.test.hog-qcnga13ZgO0kKbyVX3Misg==/base.apk
+      x86_64: [status=verify] [reason=cmdline] [primary-abi]
+        [location is /data/app/~~cMrnBbg8nFujDVB8zBjkdQ==/pl.test.hog-qcnga13ZgO0kKbyVX3Misg==/oat/x86_64/base.odex]
+  
+  Package Usage Scores:
+    Current Time (ms): 1798572225775
+    com.google.android.nfc - 80.9755
+    com.android.vending - 6.9965
+Success
+  [pl.test.hog]
+    path: /data/app/~~cMrnBbg8nFujDVB8zBjkdQ==/pl.test.hog-qcnga13ZgO0kKbyVX3Misg==/base.apk
+      x86_64: [status=verify] [reason=cmdline] [primary-abi]
+        [location is /data/app/~~cMrnBbg8nFujDVB8zBjkdQ==/pl.test.hog-qcnga13ZgO0kKbyVX3Misg==/oat/x86_64/base.odex]
+  
+  Package Usage Scores:
+    Current Time (ms): 1798572225987
+    com.google.android.nfc - 80.9755
+    com.android.vending - 6.9965
+=== trim apki z usługą
+Exception occurred while executing 'send-trim-memory':
+java.lang.IllegalArgumentException: Unknown process: com.google.android.gms.persistent
+RUNNING_MODERATE kod 0
+
+Exception occurred while executing 'send-trim-memory':
+java.lang.IllegalArgumentException: Unknown process: com.google.android.gms.persistent
+RUNNING_LOW kod 0
+
+Exception occurred while executing 'send-trim-memory':
+java.lang.IllegalArgumentException: Unknown process: com.google.android.gms.persistent
+RUNNING_CRITICAL kod 0
+=== gorączka 3
+IsStatusOverride: true
+ThermalEventListeners:
+	callbacks: 5
+IsStatusOverride: false
+ThermalEventListeners:
+	callbacks: 5
+=== czujniki cieplne
+Temperature{mValue=30.2, mType=2, mName=battery, mStatus=0}
+	Temperature{mValue=30.1, mType=3, mName=skin, mStatus=0}
+	Temperature{mValue=30.1, mType=3, mName=skin, mStatus=0}
+	Temperature{mValue=30.2, mType=2, mName=battery, mStatus=0}
