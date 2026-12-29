@@ -120,7 +120,7 @@ public final class WebActivity extends Activity {
                         if (stopping) return;
                         stopping = true;
                         if (auto) { // nic nie klikasz: od razu włącz słuchanie i zamknij stronę (mniej grzania)
-                            startService(new Intent(this, PlayerService.class).setAction(PlayerService.PLAY).putExtra("target", watch));
+                            startService(new Intent(WebActivity.this, PlayerService.class).setAction(PlayerService.PLAY).putExtra("target", watch));
                             finish();
                             return;
                         }
