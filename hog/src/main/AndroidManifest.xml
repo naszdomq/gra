@@ -2,6 +2,10 @@
     <uses-permission android:name="android.permission.INTERNET"/>
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK"/>
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM"/>
     <!-- Tylko do testu: apka, która celowo obciąża procesor. -->
     <application android:label="Grzałka testowa" android:appCategory="${kat}">
         <service android:name=".Work"/>
@@ -16,6 +20,14 @@
         <service android:name=".Net" android:exported="false" android:foregroundServiceType="specialUse">
             <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE" android:value="Connectivity probe for tests"/>
         </service>
+        <!-- Praca w tle na różne sposoby, do testów wyjścia z apki. -->
+        <activity android:name=".Tlo" android:exported="true" android:supportsPictureInPicture="true"/>
+        <service android:name=".Tlo$Dane" android:foregroundServiceType="dataSync"/>
+        <service android:name=".Tlo$Muzyka" android:foregroundServiceType="mediaPlayback"/>
+        <service android:name=".Tlo$Lepka"/>
+        <service android:name=".Tlo$Zadanie" android:permission="android.permission.BIND_JOB_SERVICE"/>
+        <receiver android:name=".Tlo$Budzik"/>
+        <receiver android:name=".Tlo$Odbior" android:exported="true"/>
         <activity android:name=".Hog" android:exported="true"><intent-filter>
             <action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/>
         </intent-filter></activity>
