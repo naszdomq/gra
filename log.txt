@@ -1,0 +1,96 @@
+17
+uid=2000(shell) gid=2000(shell) groups=2000(shell),1004(input),1007(log),1011(adb),1015(sdcard_rw),1028(sdcard_r),1078(ext_data_rw),1079(ext_obb_rw),3001(net_bt_admin),3002(net_bt),3003(inet),3006(net_bw_stats),3009(readproc),3011(uhid),3012(readtracefs) context=u:r:shell:s0
+263
+package:com.google.android.overlay.googlewebview
+package:com.google.android.webview
+package:com.google.android.apps.youtube.music
+package:com.android.chrome
+package:com.google.android.youtube
+-rw-r--r-- 1 runner runner 875899 Dec 29 18:43 proba/out/policy
+/usr/bin/sesearch
+== shell -> untrusted_app
+Invalid policy: proba/out/policy. A binary policy must be specified. (use e.g. policy.35 or sepolicy) Source policies are not supported.
+== shell -> untrusted_app_34
+Invalid policy: proba/out/policy. A binary policy must be specified. (use e.g. policy.35 or sepolicy) Source policies are not supported.
+== shell -> untrusted_app_32
+Invalid policy: proba/out/policy. A binary policy must be specified. (use e.g. policy.35 or sepolicy) Source policies are not supported.
+== shell -> platform_app
+Invalid policy: proba/out/policy. A binary policy must be specified. (use e.g. policy.35 or sepolicy) Source policies are not supported.
+== shell -> priv_app
+Invalid policy: proba/out/policy. A binary policy must be specified. (use e.g. policy.35 or sepolicy) Source policies are not supported.
+== shell -> isolated_app
+Invalid policy: proba/out/policy. A binary policy must be specified. (use e.g. policy.35 or sepolicy) Source policies are not supported.
+== shell -> appdomain
+Invalid policy: proba/out/policy. A binary policy must be specified. (use e.g. policy.35 or sepolicy) Source policies are not supported.
+== adbd -> appdomain
+Invalid policy: proba/out/policy. A binary policy must be specified. (use e.g. policy.35 or sepolicy) Source policies are not supported.
+== shell set_prop
+proba/out/policy. == shell cgroup
+Invalid policy: proba/out/policy. A binary policy must be specified. (use e.g. policy.35 or sepolicy) Source policies are not supported.
+Invalid policy: proba/out/policy. A binary policy must be specified. (use e.g. policy.35 or sepolicy) Source policies are not supported.
+/dev/cpuset:
+total 0
+dr-xr-xr-x  9 system system    0 2026-12-29 18:43 .
+drwxr-xr-x 19 root   root   3080 2026-12-29 18:43 ..
+drwxr-xr-x  2 system system    0 2026-12-29 18:43 background
+drwxr-xr-x  2 system system    0 2026-12-29 18:43 camera-daemon
+-rw-r--r--  1 root   root      0 2026-12-29 18:43 cgroup.clone_children
+-rw-rw-r--  1 system system    0 2026-12-29 18:43 cgroup.procs
+-r--r--r--  1 root   root      0 2026-12-29 18:43 cgroup.sane_behavior
+-rw-r--r--  1 root   root      0 2026-12-29 18:43 cpu_exclusive
+-rw-r--r--  1 root   root      0 2026-12-29 18:43 cpus
+-r--r--r--  1 root   root      0 2026-12-29 18:43 effective_cpus
+-r--r--r--  1 root   root      0 2026-12-29 18:43 effective_mems
+drwxr-xr-x  2 system system    0 2026-12-29 18:43 foreground
+drwxr-xr-x  2 system system    0 2026-12-29 18:43 foreground_window
+-rw-r--r--  1 root   root      0 2026-12-29 18:43 mem_exclusive
+-rw-r--r--  1 root   root      0 2026-12-29 18:43 mem_hardwall
+-rw-r--r--  1 root   root      0 2026-12-29 18:43 memory_migrate
+-r--r--r--  1 root   root      0 2026-12-29 18:43 memory_pressure
+-rw-r--r--  1 root   root      0 2026-12-29 18:43 memory_pressure_enabled
+-rw-r--r--  1 root   root      0 2026-12-29 18:43 memory_spread_page
+-rw-r--r--  1 root   root      0 2026-12-29 18:43 memory_spread_slab
+-rw-r--r--  1 root   root      0 2026-12-29 18:43 mems
+-rw-r--r--  1 root   root      0 2026-12-29 18:43 notify_on_release
+-rw-r--r--  1 root   root      0 2026-12-29 18:43 release_agent
+drwxr-xr-x  2 system system    0 2026-12-29 18:43 restricted
+-rw-r--r--  1 root   root      0 2026-12-29 18:43 sched_load_balance
+-rw-r--r--  1 root   root      0 2026-12-29 18:43 sched_relax_domain_level
+drwxrwxr-x  2 system system    0 2026-12-29 18:43 system-background
+-rw-rw-r--  1 system system    0 2026-12-29 18:43 tasks
+drwxr-xr-x  2 system system    0 2026-12-29 18:43 top-app
+
+/dev/cpuset/background:
+total 0
+drwxr-xr-x 2 system system 0 2026-12-29 18:43 .
+dr-xr-xr-x 9 system system 0 2026-12-29 18:43 ..
+-rw-r--r-- 1 root   root   0 2026-12-29 18:44 cgroup.clone_children
+-rw-rw-r-- 1 system system 0 2026-12-29 18:43 cgroup.procs
+-rw-r--r-- 1 root   root   0 2026-12-29 18:44 cpu_exclusive
+-rw-r--r-- 1 root   root   0 2026-12-29 18:43 cpus
+-r--r--r-- 1 root   root   0 2026-12-29 18:44 effective_cpus
+-r--r--r-- 1 root   root   0 2026-12-29 18:44 effective_mems
+-rw-r--r-- 1 root   root   0 2026-12-29 18:44 mem_exclusive
+-rw-r--r-- 1 root   root   0 2026-12-29 18:44 mem_hardwall
+-rw-r--r-- 1 root   root   0 2026-12-29 18:44 memory_migrate
+-r--r--r-- 1 root   root   0 2026-12-29 18:44 memory_pressure
+-rw-r--r-- 1 root   root   0 2026-12-29 18:44 memory_spread_page
+-rw-r--r-- 1 root   root   0 2026-12-29 18:44 memory_spread_slab
+-rw-r--r-- 1 root   root   0 2026-12-29 18:43 mems
+-rw-r--r-- 1 root   root   0 2026-12-29 18:44 notify_on_release
+-rw-r--r-- 1 root   root   0 2026-12-29 18:44 sched_load_balance
+-rw-r--r-- 1 root   root   0 2026-12-29 18:44 sched_relax_domain_level
+-rw-rw-r-- 1 system system 0 2026-12-29 18:43 tasks
+
+/sys/fs/cgroup:
+total 0
+drwxrwxr-x  4 system system 0 2026-12-29 18:43 .
+drwxr-xr-x 12 root   root   0 2026-12-29 18:42 ..
+drwxrwxr-x 48 system system 0 2026-12-29 18:44 apps
+-rwxrwxr-x  1 system system 0 2026-12-29 18:43 cgroup.controllers
+== ustawienia
+TotalTime: 1091
+WaitTime: 1099
+Complete
+9222
+kod 0
