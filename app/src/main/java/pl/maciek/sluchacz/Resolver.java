@@ -193,7 +193,7 @@ final class Resolver {
                 i = info(user, false, true);
             }
         } catch (LiveException e) { if (!me || !mine) throw e; no = e; }
-        catch (IOException e) { if (seen(user) == null && !(me && mine)) throw e; net = e; }
+        catch (IOException e) { if (!me && seen(user) == null) throw e; net = e; } // zalogowany: spróbuj jeszcze raz własną sesją, nawet przy 403
         if (me && (i == null || i.locked || seen(user) != null || (!i.live && (i.secret || mine)))) try {
             Info k = info(user, true, deep);
             if (i == null || k.live || seen(user) != null) return k;
