@@ -54,6 +54,7 @@ public final class PlayerService extends MediaSessionService {
     @Override public void onCreate() {
         super.onCreate();
         Store.init(this);
+        headset(true); // przed utworzeniem sesji, bo sesja szuka go tylko raz
         DataSource.Factory data = Source::new;
         ExtractorsFactory ex = () -> new Extractor[] {new AdtsExtractor()};
         ProgressiveMediaSource.Factory sources = new ProgressiveMediaSource.Factory(data, ex);
@@ -74,7 +75,7 @@ public final class PlayerService extends MediaSessionService {
                 if (playing) { stuckAt = 0; playedAt = SystemClock.elapsedRealtime(); ever = true; }
                 else stuckAt = SystemClock.elapsedRealtime();
                 main.removeCallbacks(tick); main.postDelayed(tick, 1000);
-                if (playing) { Store.heard(PlayerService.this, State.user); headset(); describe(); }
+                if (playing) { Store.heard(PlayerService.this, State.user); describe(); }
             }
             @Override public void onPlayWhenReadyChanged(boolean play, int reason) {
                 main.removeCallbacks(idleStop);
@@ -163,11 +164,11 @@ public final class PlayerService extends MediaSessionService {
         return START_NOT_STICKY;
     }
 
-    /** Od pierwszego słuchania przycisk na słuchawkach lub w aucie umie wznowić ostatniego live'a. */
-    private void headset() {
+    /** Przycisk na słuchawkach lub w aucie wznawia ostatniego live'a. Bez żadnego w pamięci nie miałby czego wznowić, więc wtedy jest wyłączony. */
+    private void headset(boolean on) {
         ComponentName n = new ComponentName(this, "androidx.media3.session.MediaButtonReceiver");
-        if (getPackageManager().getComponentEnabledSetting(n) != PackageManager.COMPONENT_ENABLED_STATE_ENABLED)
-            getPackageManager().setComponentEnabledSetting(n, PackageManager.COMPONENT_ENABLED_STATE_ENABLED, PackageManager.DONT_KILL_APP);
+        int want = on ? PackageManager.COMPONENT_ENABLED_STATE_ENABLED : PackageManager.COMPONENT_ENABLED_STATE_DISABLED;
+        if (getPackageManager().getComponentEnabledSetting(n) != want) getPackageManager().setComponentEnabledSetting(n, want, PackageManager.DONT_KILL_APP);
     }
 
     private boolean others() {
@@ -314,6 +315,7 @@ public final class PlayerService extends MediaSessionService {
         State.say(msg, !msg.isEmpty());
         pausedAt = 0; lostFocusAt = 0;
         Store.prefs(this).edit().putBoolean("gral", false).apply();
+        if (Store.recent(this).isEmpty()) headset(false);
         player.stop();
         player.clearMediaItems();
         player.setVolume(1);

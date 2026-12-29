@@ -58,7 +58,7 @@ public final class MainActivity extends Activity {
     private Button login, logout, retry;
     private String shownList = "", blocked = "", lastTarget = "";
     private boolean blockedOwn;
-    private View dot;
+    private View dot, under;
     private final Runnable tick = new Runnable() {
         @Override public void run() { refresh(); preview.heat(); main.postDelayed(this, State.active && !State.playing ? 300 : 1000); }
     };
@@ -67,7 +67,7 @@ public final class MainActivity extends Activity {
         super.onCreate(b);
         Store.init(this);
         FrameLayout all = new FrameLayout(this); all.setBackgroundColor(Ui.BG);
-        LinearLayout root = Ui.column(this);
+        LinearLayout root = Ui.column(this); under = root;
         FrameLayout stage = new FrameLayout(this);
         LinearLayout[] in = {start(), search(), own(), settings()};
         for (int i = 0; i < 4; i++) {
@@ -283,7 +283,7 @@ public final class MainActivity extends Activity {
         miniStatus = Ui.lines(text("", 13, Ui.DIM), 2); miniStatus.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
         t.addView(miniName); t.addView(miniStatus); mini.addView(t, Ui.wide(this, 10));
         miniPause = Ui.icon(this, R.drawable.i_pause, "Pauza", Ui.AMBER, 0); miniPause.setOnClickListener(v -> send(PlayerService.TOGGLE, 0));
-        miniStop = Ui.icon(this, R.drawable.i_close, "Stop", Ui.TEXT, 0);
+        miniStop = Ui.icon(this, R.drawable.i_stop, "Stop", Ui.TEXT, 0);
         miniStop.setOnClickListener(v -> { if (State.active) send(PlayerService.STOP, 0); else { State.say("", false); refresh(); } });
         retry = Ui.main(this, "Ponów"); retry.setTextSize(15); retry.setMinHeight(dp(48)); retry.setMinimumHeight(dp(48));
         retry.setOnClickListener(v -> {
@@ -293,7 +293,7 @@ public final class MainActivity extends Activity {
         });
         mini.addView(retry, new LinearLayout.LayoutParams(-2, -2));
         mini.addView(miniPause, Ui.box(this, 48, 48, 0)); mini.addView(miniStop, Ui.box(this, 48, 48, 0));
-        mini.setOnClickListener(v -> big.show()); mini.setVisibility(View.GONE);
+        mini.setOnClickListener(v -> { big.show(); refresh(); }); mini.setVisibility(View.GONE);
         return mini;
     }
     static String status(Context c) {
@@ -324,6 +324,12 @@ public final class MainActivity extends Activity {
             Ui.set(retry, s.contains("raport") ? "Raport" : s.contains("Zaloguj") ? "Zaloguj" : "Ponów");
         }
         big.update();
+        // to, co zasłonięte, nie istnieje też dla czytnika ekranu
+        hide(under, preview.shown() || big.shown()); hide(big.view, preview.shown());
+    }
+    private static void hide(View v, boolean on) {
+        int x = on ? View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS : View.IMPORTANT_FOR_ACCESSIBILITY_AUTO;
+        if (v.getImportantForAccessibility() != x) v.setImportantForAccessibility(x);
     }
 
     // ---------- zdarzenia ----------

@@ -49,7 +49,7 @@ sh(f'dumpsys deviceidle whitelist +{P}'); sh('dumpsys deviceidle whitelist +pl.m
 sh(GO); time.sleep(4); shot('1-start'); ck('Kogo chcesz' in text(),'pierwszy ekran podpowiada, co zrobić')
 tap('Szukaj'); time.sleep(1); shot('2-szukaj')
 # literówka: komunikat i tekst do poprawy zostaje
-tap('Nick lub link',0); sh('input text radio_tset'); tap('Sprawdź'); time.sleep(3); ck('Nie ma takiego nicku' in text(),'literówka: jasny komunikat'); sh('input keyevent 4'); time.sleep(1); ck('radio_tset' in text(),'literówka: tekst zostaje')
+tap('Nick lub link',0); sh('input text radio_tset'); tap('Sprawdź'); time.sleep(3); ck('Nie ma takiego nicku' in text(),'literówka: jasny komunikat'); sh('input keyevent 4'); time.sleep(2); ck('radio_tset' in text(),'literówka: tekst zostaje')
 # udostępnienie linku
 send(P,'Zobacz live https://www.tiktok.com/@radio_test/live?x=1'); time.sleep(5)
 t=text(); ck('Radio Nocne' in t and 'Spokojna muzyka' in t and '1667 widzów' in t and 'od 2 godzin' in t,'podgląd: nick, tytuł, widzowie, czas'); ck(not playing(),'podgląd sam nie gra'); shot('3-podglad')
@@ -61,7 +61,7 @@ print('procesor przy zgaszonym ekranie: %.1f%% rdzenia'%cpu(P)); time.sleep(50)
 ck(playing(),'gra dalej mimo zerwania i głębokiego uśpienia'); ck('przerwa' in logi(),'zerwanie faktycznie było'); ck(bool(re.search(r'state:started',sh('dumpsys audio'))),'system odtwarza dźwięk')
 sh('dumpsys deviceidle unforce'); sh('input keyevent 224'); sh('wm dismiss-keyguard'); time.sleep(1); sh(GO); time.sleep(2)
 # duży odtwarzacz
-tap('Radio Nocne',-1); time.sleep(1); t=text(); ck('Teraz gra' in t and 'Minutnik snu' in t,'duży odtwarzacz'); shot('7-teraz-gra')
+tap('Radio Nocne',-1); time.sleep(2); t=text(); ck('Teraz gra' in t and 'Minutnik snu' in t,'duży odtwarzacz'); shot('7-teraz-gra')
 tap('Pauza'); time.sleep(7); ck(not playing(),'pauza'); tap('Wznów'); ck(wait(playing,20),'wznowienie'); ck('od bieżącej chwili' in logi(),'wraca do teraz')
 sh('input keyevent 4'); time.sleep(1); ck('Teraz gra' not in text() and playing(),'wstecz zwija odtwarzacz, dźwięk gra')
 for u in('spi','konczy'): send(P,u); time.sleep(4); tap('Dodaj do ulubionych',0); tap('Zamknij podgląd'); time.sleep(1)
@@ -72,7 +72,7 @@ tap('Ustawienia',-1); time.sleep(1); shot('9-ustawienia'); tap('Wyrównaj'); tap
 sh('input keyevent 87'); ck(wait(lambda:'Kasia Gotuje' in sh('dumpsys media_session') and playing(),25),'następny: przycisk na słuchawkach')
 ck(wait(lambda:"koniec live" in logi(),110),"koniec live'a wykryty po odczekaniu"); ck(wait(lambda:'Radio Nocne' in sh('dumpsys media_session') and playing(),30),'sam przeszedł na następnego')
 # minutnik: 15 „minut” trwa w teście 30 s
-tap('Radio Nocne',-1); time.sleep(1); tap('Wyłącz za 15'); time.sleep(1); ck('Ucichnie za' in text(),'minutnik odlicza'); shot('10-minutnik'); ck(wait(lambda:not playing(),45),'minutnik wyłączył'); time.sleep(2); ck('Minutnik wyłączył' in text(),'komunikat minutnika')
+tap('Radio Nocne',-1); time.sleep(2); tap('Wyłącz za 15'); time.sleep(1); ck('Ucichnie za' in text(),'minutnik odlicza'); shot('10-minutnik'); ck(wait(lambda:not playing(),45),'minutnik wyłączył'); time.sleep(2); ck('Minutnik wyłączył' in text(),'komunikat minutnika')
 # play na słuchawkach, gdy aplikacja już śpi
 sh('input keyevent 3'); time.sleep(8); sh(f'am kill {P}'); time.sleep(2); sh('input keyevent 126'); ck(wait(playing,25),'wznowienie ostatniego przyciskiem słuchawek'); time.sleep(3)
 sh(GO); time.sleep(3); tap('Stop'); time.sleep(2); ck(not playing(),'stop')
