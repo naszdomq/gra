@@ -237,6 +237,11 @@ final class Reporter {
             if (!t.isEmpty()) hidden.add(t);
             if (hidden.lines.isEmpty()) hidden.add("brak danych" + (in.access ? "" : ", wymaga pełnego dostępu"));
         });
+        Health.Section fresh9 = new Health.Section("NOWE METODY", 2, 40);
+        for (Unit u : Units.ALL) {
+            for (String x : get(u.id, 6, new ArrayList<String>(), () -> u.report(c))) fresh9.add(u.id + ": " + x);
+            for (String[] x : get(u.id + " dane", 3, new ArrayList<String[]>(), () -> u.data(c))) data.put(x[0], x[1]);
+        }
         section(verdict, () -> {
             in.capacity = capacity(bat);
             in.guardOn = Engine.prefs(c).getBoolean("watch", false);
@@ -265,7 +270,7 @@ final class Reporter {
         for (String s : Health.compare(old, data)) change.add(s);
         if (was != null && was.matches("\\d{1,11}")) change.lines.add(0, "Poprzedni raport: " + Health.date(Long.parseLong(was) * 1000, ZONE) + ", wersja " + old.get("app"));
         section(log, () -> diary(log));
-        List<Health.Section> all = new ArrayList<>(java.util.Arrays.asList(verdict, change, cpu, hidden, power, heat, patch, prevent, log));
+        List<Health.Section> all = new ArrayList<>(java.util.Arrays.asList(verdict, change, cpu, fresh9, hidden, power, heat, patch, prevent, log));
         long took = (SystemClock.elapsedRealtime() - t0) / 1000;
         r.text = Health.compose(head(now, rows, bat, took), all, data);
         try {

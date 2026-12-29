@@ -42,7 +42,7 @@ final class BlackBox {
         return r == null || System.currentTimeMillis() - r.t > 3 * 60_000L ? Double.NaN : r.skin;
     }
 
-    static List<Detective.Row> recent() { return new ArrayList<>(RECENT); }
+    static synchronized List<Detective.Row> recent() { return new ArrayList<>(RECENT); }
 
     private static File file(Context c) { return new File(c.getFilesDir(), "zapis.csv"); }
 
@@ -76,9 +76,13 @@ final class BlackBox {
             o.write((r.line() + "\n").getBytes(StandardCharsets.UTF_8));
         } catch (Exception ignored) { }
         if (file(c).length() > 1_500_000) trim(c);
+        keep(r);
+        return Detective.willReach(RECENT, 43, 8);
+    }
+
+    static synchronized void keep(Detective.Row r) {
         RECENT.add(r);
         while (RECENT.size() > 20) RECENT.remove(0);
-        return Detective.willReach(RECENT, 43, 8);
     }
 
     private static long netT;

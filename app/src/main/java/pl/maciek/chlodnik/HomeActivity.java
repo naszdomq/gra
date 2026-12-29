@@ -64,6 +64,7 @@ public class HomeActivity extends Activity {
     private LinearLayout todo;
     private String todoShown;
     private List<Prevent.Rule> needs = new ArrayList<>();
+    private List<Unit.Tip> tips = new ArrayList<>();
     private double degrees;
     /** go = użytkownik prosił o pełny dostęp, więc uruchamiam go bez kolejnego stukania; heal = potem leczę. */
     private boolean wizard, repair, known, resumed, go, heal, copied, made, loud = true;
@@ -556,8 +557,10 @@ public class HomeActivity extends Activity {
                 android.util.Log.w("Chlodnik", "zasady", e);
                 return;
             }
+            List<Unit.Tip> more = Units.tips(app);
             ui.post(() -> {
                 needs = l;
+                tips = more;
                 if (Link.ready) { // załatwione, więc następnym razem znowu przypomnę
                     Set<String> skip = skipped(this);
                     boolean gone = skip.removeIf(x -> {
@@ -601,6 +604,13 @@ public class HomeActivity extends Activity {
             }));
         }
         for (Prevent.Rule r : needs) l.add(new Todo("z_" + r.id, r.title, r.detail, "Otwórz", r.open == null ? null : () -> open(r.open)));
+        for (Unit.Tip t : tips) l.add(new Todo(t.id, t.title, t.why, t.button, t.open != null ? () -> open(t.open) : t.act == null ? null : () -> {
+            Context app = getApplicationContext();
+            Link.POOL.execute(() -> {
+                for (Unit u : Units.ALL) if (t.id.startsWith(u.id)) Units.act(app, u.id, t.act, null);
+                ui.post(this::loadNeeds);
+            });
+        }));
         Set<String> skip = skipped(this);
         l.removeIf(t -> skip.contains(t.id));
         // Leczenie i tak zaczyna od pełnego dostępu, więc nie proszę o to samo dwa razy.
