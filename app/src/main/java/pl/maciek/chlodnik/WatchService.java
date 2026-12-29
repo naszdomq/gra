@@ -287,6 +287,12 @@ public class WatchService extends Service {
         getSystemService(ConnectivityManager.class).unregisterNetworkCallback(wifi);
         getSystemService(ConnectivityManager.class).unregisterNetworkCallback(online);
         getSystemService(PowerManager.class).removeThermalStatusListener(thermal);
+        // Pilnowanie wyłączone w trakcie zmiany: nikt już nie zauważy zapalenia ekranu ani wyjścia z apki, więc wszystko wraca teraz.
+        Context app = getApplicationContext();
+        Link.WORK.execute(() -> {
+            Units.screen(app, true);
+            Temp.all(app);
+        });
     }
 
     @Override

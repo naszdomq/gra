@@ -6,7 +6,6 @@ import java.io.InputStream;
 import java.net.InetAddress;
 import java.net.ServerSocket;
 import java.net.Socket;
-import java.net.SocketTimeoutException;
 import java.nio.file.Files;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -33,90 +32,121 @@ public final class Daemon {
         int port = Integer.parseInt(a[0]);
         File apk = new File(a[1]);
         java.util.concurrent.ExecutorService pool = java.util.concurrent.Executors.newFixedThreadPool(4);
-        if (PROMISES.exists()) { exec("sh", PROMISES.getPath()); PROMISES.delete(); } // poprzedni moduł zginął w połowie zmiany
-        new Thread(Daemon::watchdog).start();
+        if (PROMISES.exists()) { exec("sh", PROMISES.getPath()); PROMISES.delete(); } // poprzedni moduł zginął w połowie zmiany razem ze strażnikiem
+        new Thread(() -> watchdog(apk)).start();
         try (ServerSocket ss = new ServerSocket(port, 8, InetAddress.getByAddress(new byte[]{127, 0, 0, 1}))) {
-            ss.setSoTimeout(600_000);
             while (true) {
-                try {
-                    Socket s = ss.accept();
-                    pool.execute(() -> {
-                        try (Socket c = s) {
-                            Wire.serve(c, key, Daemon::handle);
-                        } catch (Exception ignored) { }
-                    });
-                } catch (SocketTimeoutException ignored) { }
-                if (!apk.exists()) { undo(); System.exit(0); } // apkę odinstalowano lub zaktualizowano
+                Socket s = ss.accept();
+                if (!apk.exists()) return; // nowa wersja apki dostanie od razu odmowę, a nie odpowiedź starego modułu
+                pool.execute(() -> {
+                    try (Socket c = s) {
+                        Wire.serve(c, key, Daemon::handle);
+                    } catch (Exception ignored) { }
+                });
             }
+        } finally {
+            bye();
         }
     }
 
     private static volatile long lastCall = System.nanoTime();
-    private static volatile boolean fever, idle;
-    private static volatile List<String> silent = new ArrayList<>();
 
-    /** Gdyby apka zniknęła, moduł sam przywraca internet apkom, prawdziwy odczyt temperatury i zwykłą pracę w tle. */
-    private static void watchdog() {
+    /** Gdy apka zniknie w połowie zmiany, moduł najdalej po pół minuty sam wszystko przywraca. */
+    private static void watchdog(File apk) {
         while (true) try {
             Thread.sleep(30_000);
-            synchronized (Daemon.class) {
-                if (System.nanoTime() - lastCall >= 240_000_000_000L) undo();
-            }
+            if (!apk.exists()) bye();
+            if (lost()) undo();
         } catch (Exception ignored) { }
     }
 
-    /** Zmiany żyją w systemie, nie w tym procesie, więc przed końcem trzeba je zdjąć. */
+    /** Apkę odinstalowano albo zaktualizowano. */
+    private static void bye() {
+        undo();
+        // Po odinstalowaniu nikt już nie zauważy, że serwer naszego DNS zamilkł i nie działa internet, więc wraca ustawienie automatyczne.
+        try {
+            if (!exec("pm", "path", ME).contains("package:")) exec("sh", "-c", "[ \"$(settings get global private_dns_specifier)\" = dns.adguard-dns.com ] && settings delete global private_dns_mode && settings delete global private_dns_specifier");
+        } catch (Exception ignored) { }
+        System.exit(0);
+    }
+
+    /** Nie ma już kto cofnąć zmian: proces apki, który je zrobił, zginął albo od godziny się nie odzywa. */
+    private static synchronized boolean lost() {
+        long quiet = (System.nanoTime() - lastCall) / 1_000_000_000L; // bez czasu, gdy telefon spał
+        return !promises.isEmpty() && (owner > 0 ? !runs(owner) || quiet > 3600 : quiet > 240);
+    }
+
+    private static boolean runs(int pid) { return read("/proc/" + pid + "/cmdline").equals(ME); }
+
+    private static int app() {
+        String[] all = new File("/proc").list();
+        if (all != null) for (String p : all) if (p.matches("\\d+") && runs(Integer.parseInt(p))) return Integer.parseInt(p);
+        return 0;
+    }
+
+    /** Zmiany żyją w systemie, nie w tym procesie. Czego telefon nie przyjął, próbujemy jeszcze kilka razy co pół minuty. */
     private static synchronized void undo() {
-        try { if (!silent.isEmpty()) net(silent, true); } catch (Exception ignored) { }
+        if (promises.isEmpty()) return;
         try {
-            if (fever) { exec("cmd", "thermalservice", "reset"); fever = false; }
+            Process p = new ProcessBuilder("sh", PROMISES.getPath()).redirectInput(NULL).redirectOutput(NULL).redirectErrorStream(true).start();
+            boolean ok = p.waitFor(60, TimeUnit.SECONDS) && p.exitValue() == 0;
+            if (!ok && ++tries < 5) return;
         } catch (Exception ignored) { }
-        try {
-            if (idle) { exec("cmd", "deviceidle", "unforce"); idle = false; }
-        } catch (Exception ignored) { }
-        try {
-            if (!promises.isEmpty()) { exec("sh", PROMISES.getPath()); promises.clear(); PROMISES.delete(); }
-        } catch (Exception ignored) { }
+        tries = 0;
+        promises.clear();
+        PROMISES.delete();
     }
 
+    private static final File NULL = new File("/dev/null");
     /** Obietnice: co przywrócić, gdy zginie apka albo moduł. Plik czyta też strażnik w powłoce, więc działa po nagłej śmierci modułu. */
     private static final File PROMISES = new File("/data/local/tmp/chlodnik_cofnij");
     private static final java.util.Map<String, String> promises = new java.util.LinkedHashMap<>();
+    /** Proces apki, do którego należą obietnice; 0 = nieznany. */
+    private static int owner, tries;
 
     /** Wołać przed zmianą. Polecenie musi być stałe albo złożone ze sprawdzonych wartości. */
     static synchronized void promise(String id, String cmd) throws Exception {
+        int now = app();
+        if (now != owner) undo(); // zmiany sprzed ponownego startu apki
+        owner = now;
         guard();
-        promises.putIfAbsent(id, cmd);
-        write();
+        if (promises.putIfAbsent(id, cmd) == null) try { write(); } catch (Exception e) { promises.remove(id); throw e; }
     }
 
     static synchronized void kept(String id) throws Exception { if (promises.remove(id) != null) write(); }
 
+    /** Skrypt kończy się błędem, gdy choć jedno polecenie się nie udało. Podmiana pliku na raz, żeby nagła śmierć nie zostawiła połowy. */
     private static void write() throws Exception {
-        if (promises.isEmpty()) PROMISES.delete();
-        else Files.write(PROMISES.toPath(), (String.join("\n", promises.values()) + "\n").getBytes("UTF-8"));
+        if (promises.isEmpty()) { PROMISES.delete(); return; }
+        StringBuilder s = new StringBuilder("e=0\n");
+        for (String p : promises.values()) s.append("{ ").append(p).append("; } || e=1\n");
+        File t = new File(PROMISES + ".nowy");
+        try (java.io.FileOutputStream o = new java.io.FileOutputStream(t)) {
+            o.write(s.append("exit $e\n").toString().getBytes("UTF-8"));
+            o.getFD().sync();
+        }
+        if (!t.renameTo(PROMISES)) throw new java.io.IOException("brak miejsca na zapis starego stanu");
     }
 
-    /** Gdyby system zabił ten moduł nagle, mały strażnik w powłoce i tak to przywróci. */
-    private static boolean guard;
-    private static synchronized void guard() throws Exception {
-        if (guard) return;
-        guard = true;
-        String pid = new File("/proc/self").getCanonicalFile().getName();
-        new ProcessBuilder("setsid", "sh", "-c", "for g in /acct /dev/cg2_bpf /sys/fs/cgroup; do echo $$ > $g/cgroup.procs; done 2>/dev/null;"
-                + "while kill -0 " + pid + " 2>/dev/null; do sleep 20; done; cmd connectivity set-chain3-enabled false; cmd thermalservice reset; cmd deviceidle unforce; [ -f " + PROMISES + " ] && sh " + PROMISES + " && rm " + PROMISES)
-                .redirectInput(new File("/dev/null")).redirectOutput(new File("/dev/null")).redirectErrorStream(true).start();
+    /** Mały strażnik w powłoce, gdyby system nagle zabił moduł. Nic nie odpytuje: czeka na wejściu, które zamyka się razem z modułem. */
+    private static Process guard;
+    private static void guard() throws Exception {
+        if (guard == null || !guard.isAlive()) guard = new ProcessBuilder("sh", "-c", "for g in /acct /dev/cg2_bpf /sys/fs/cgroup; do echo $$ > $g/cgroup.procs; done 2>/dev/null; read x;"
+                + "for i in 1 2 3 4 5; do [ -f " + PROMISES + " ] || exit; sh " + PROMISES + " && rm " + PROMISES + "; sleep 10; done")
+                .redirectOutput(NULL).redirectErrorStream(true).start();
     }
 
     /** Lista jest już sprawdzona wzorcem nazwy pakietu, więc bezpieczna w poleceniu powłoki. */
     private static synchronized String net(List<String> pkgs, boolean on) throws Exception {
-        if (!on) guard();
-        StringBuilder s = new StringBuilder(on ? "cmd connectivity set-chain3-enabled false;" : "cmd connectivity set-chain3-enabled true;");
-        for (String p : pkgs) s.append("cmd connectivity set-package-networking-enabled ").append(on).append(' ').append(p).append(";");
-        if (!on) silent = pkgs;
-        exec("sh", "-c", s.toString());
+        StringBuilder all = new StringBuilder("cmd connectivity set-chain3-enabled false"), none = new StringBuilder("cmd connectivity set-chain3-enabled true");
+        for (String p : pkgs) {
+            all.append("; cmd connectivity set-package-networking-enabled true ").append(p);
+            none.append("; cmd connectivity set-package-networking-enabled false ").append(p);
+        }
+        if (!on) promise("cisza", all + "; cmd connectivity get-chain3-enabled | grep -q disabled");
+        exec("sh", "-c", (on ? all : none).toString());
         String now = exec("cmd", "connectivity", "get-chain3-enabled");
-        if (on && now.contains("disabled")) silent = new ArrayList<>(); // inaczej strażnik spróbuje jeszcze raz
+        if (on && now.contains("disabled")) kept("cisza"); // inaczej obietnica zostaje
         return now;
     }
 
@@ -174,11 +204,10 @@ public final class Daemon {
                 String d = exec("dumpsys", "thermalservice");
                 if (on) {
                     if (d.matches("(?s).*Thermal Status: [2-9].*")) throw new Exception("telefon już jest naprawdę gorący");
-                    guard();
-                    fever = true;
+                    promise("goraczka", "cmd thermalservice reset");
                     return exec("cmd", "thermalservice", "override-status", "2");
                 }
-                if (off) { fever = false; return exec("cmd", "thermalservice", "reset"); }
+                if (off) { String r = exec("cmd", "thermalservice", "reset"); kept("goraczka"); return r; }
                 return d.contains("IsStatusOverride: true") ? "1" : "0";
             }
             default: throw new Exception("niedozwolone");
@@ -211,10 +240,13 @@ public final class Daemon {
             }
             case "ticks": return ProcSampler.ticks();
             case "idle": {
-                boolean on = c[1].equals("1");
-                if (on) guard();
-                idle = on;
-                return on ? exec("cmd", "deviceidle", "force-idle", "deep") : exec("cmd", "deviceidle", "unforce");
+                if (c[1].equals("1")) {
+                    promise("idle", "cmd deviceidle unforce");
+                    return exec("cmd", "deviceidle", "force-idle", "deep");
+                }
+                String r = exec("cmd", "deviceidle", "unforce");
+                kept("idle");
+                return r;
             }
             case "refresh": {
                 // Bez argumentów: odczyt "szczyt minimum". Z dwoma: zapis, "keep" = nie ruszaj, "null" = usuń.
