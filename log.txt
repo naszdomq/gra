@@ -1,0 +1,211 @@
+userdebug
+uid=2000(shell) gid=2000(shell) groups=2000(shell),1004(input),1007(log),1011(adb),1015(sdcard_rw),1028(sdcard_r),1078(ext_data_rw),1079(ext_obb_rw),3001(net_bt_admin),3002(net_bt),3003(inet),3006(net_bw_stats),3009(readproc),3011(uhid),3012(readtracefs) context=u:r:shell:s0
+interfejsy lo               UNKNOWN        127.0.0.1/8 ::1/128 
+dummy0           UNKNOWN        fe80::8c6:d0ff:fe2a:2a10/64 
+ifb0             DOWN           
+ifb1             DOWN           
+tunl0@NONE       DOWN           
+gre0@NONE        DOWN           
+gretap0@NONE     DOWN           
+erspan0@NONE     DOWN           
+ip_vti0@NONE     DOWN           
+ip6_vti0@NONE    DOWN           
+sit0@NONE        DOWN           
+ip6tnl0@NONE     DOWN           
+ip6gre0@NONE     DOWN           
+hwsim0           DOWN           
+wlan0            UP             10.0.2.16/24 fec0::af45:186e:c997:9c51/64 fec0::c112:6fc5:ed8b:ca7c/64 fe80::e124:e212:300a:d94/64 
+eth0             UP             10.0.2.15/24 fec0::5054:ff:fe12:3456/64 fe80::5054:ff:fe12:3456/64 
+thread-wpan      DOWN           
+10.0.2.2 dev wlan0 table 1015 src 10.0.2.16 uid 2000 
+    cache 
+/system/bin/nc
+/system/bin/tc
+LIMIT brak | 929+13827 records out 60460990 bytes (58 M) copied, 8.049 s, 7.1 M/s Terminated | {'wlan0': 105456, 'eth0': 0} kB 8.1 s
+LIMIT 250000 | 5+155 records out 452648 bytes (442 K) copied, 8.008 s, 55 K/s Terminated | {'wlan0': 3790, 'eth0': 0} kB 8.0 s
+LIMIT 400000 | 4+150 records out 476640 bytes (465 K) copied, 8.010 s, 58 K/s Terminated | {'wlan0': 2131, 'eth0': 0} kB 8.0 s
+LIMIT 600000 | 2+146 records out 429472 bytes (419 K) copied, 8.010 s, 52 K/s Terminated | {'wlan0': 2309, 'eth0': 0} kB 8.0 s
+filter protocol all pref 1 matchall chain 0 
+filter protocol all pref 1 matchall chain 0 handle 0x1 
+  not_in_hw
+	action order 1:  police 0x1 rate 4800Kbit burst 128Kb mtu 2Kb action pipe/continue overhead 0b 
+	ref 1 bind 1 installed 9 sec used 0 sec
+	Action statistics:
+	Sent 2756860 bytes 1895 pkt (dropped 0, overlimits 250 requeues 0) 
+	backlog 0b 0p requeues 0 
+
+	action order 2: bpf prog_netd_schedact_ingress_account:[*fsobj] id 27 tag fb359b1fd2fc4509 default-action drop
+	index 1 ref 1 bind 1 installed 9 sec used 0 sec
+ 	Action statistics:
+	Sent 369280 bytes 250 pkt (dropped 0, overlimits 0 requeues 0) 
+	backlog 0b 0p requeues 0 
+
+filter protocol all pref 1 matchall chain 0 
+filter protocol all pref 1 matchall chain 0 handle 0x1 
+  not_in_hw
+	action order 1:  police 0x2 rate 4800Kbit burst 128Kb mtu 2Kb action pipe/continue overhead 0b 
+	ref 1 bind 1 installed 9 sec used 9 sec
+	Action statistics:
+	Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) 
+	backlog 0b 0p requeues 0 
+
+	action order 2: bpf prog_netd_schedact_ingress_account:[*fsobj] id 27 tag fb359b1fd2fc4509 default-action drop
+	index 2 ref 1 bind 1 installed 9 sec used 9 sec
+ 	Action statistics:
+	Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) 
+	backlog 0b 0p requeues 0 
+
+qdisc noqueue 0: dev lo root refcnt 2 
+qdisc noqueue 0: dev dummy0 root refcnt 2 
+qdisc noqueue 0: dev wlan0 root refcnt 2 
+qdisc clsact ffff: dev wlan0 parent ffff:fff1 
+qdisc pfifo_fast 0: dev eth0 root refcnt 2 bands 3 priomap  1 2 2 2 1 2 0 0 1 1 1 1 1 1 1 1
+qdisc clsact ffff: dev eth0 parent ffff:fff1 
+  CGROUP_INET_INGRESS: 23
+IngressToVpnAddressFiltering: true
+LIMIT 800000 | 2+210 records out 681472 bytes (666 K) copied, 8.011 s, 83 K/s Terminated | {'wlan0': 1716, 'eth0': 0} kB 8.0 s
+LIMIT 1000000 | 2+228 records out 695872 bytes (680 K) copied, 8.010 s, 85 K/s Terminated | {'wlan0': 1742, 'eth0': 0} kB 8.0 s
+LIMIT 1500000 | 5+232 records out 723232 bytes (706 K) copied, 8.010 s, 88 K/s Terminated | {'wlan0': 1819, 'eth0': 0} kB 8.0 s
+LIMIT delete | 1762+19857 records out 98476932 bytes (94 M) copied, 8.022 s, 12 M/s Terminated | {'wlan0': 150867, 'eth0': 0} kB 8.1 s
+po usunięciu null
+Starting: Intent { cmp=pl.test.hog/.Hog (has extras) }
+Status: ok
+LaunchState: COLD
+Activity: pl.test.hog/.Hog
+TotalTime: 1104
+WaitTime: 1107
+Complete
+
+1
+143359
+dumpsys power 17 ms
+2206
+dumpsys media_session 7 ms
+13215
+dumpsys media.audio_flinger 8 ms
+30680
+dumpsys audio 11 ms
+1004
+dumpsys thermalservice 10 ms
+7988
+dumpsys location 10 ms
+dzwiek:   PARTIAL_WAKE_LOCK                 'AudioMix' ACQ=-10s45ms (uid=1041 isFrozen=false isAttributedUidCached=false ws=WorkSource{ chains=WorkChain{(10235), (1041)}} powerGroupId=-1)
+==
+package=com.android.server.telecom
+package=pl.test.hog
+PlaybackState {state=PLAYING(3
+
+pid 5185
+5185 (pl.test.hog) S 457 457 0 0 -1 4194624 4460 0 4 0 9 7 0 0 20 0 24 0 12781 17118691328 40459 18446744073709551615 1 1 0 0 0 0 4612 1 1073775864 0 0 0 17 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+5186 (Signal Catcher) S 457 457 0 0 -1 4194368 37 0 0 0 0 0 0 0 0 -20 24 0 12785 17118691328 40459 18446744073709551615 1 1 0 0 0 0 20480 1 1073775864 0 0 0 -1 1 0 0 0 0 0 0 0 0 0 0 0 0 0
+5187 (perfetto_hprof_) S 457 457 0 0 -1 4194368 8 0 0 0 0 0 0 0 0 -20 24 0 12785 17118691328 40459 18446744073709551615 1 1 0 0 0 0 20996 1 1073775864 0 0 0 -1 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+5188 (ADB-JDWP Connec) S 457 457 0 0 -1 4194368 7 0 0 0 0 0 0 0 0 -20 24 0 12785 17118691328 40459 18446744073709551615 1 1 0 0 0 0 20996 1 1073775864 0 0 0 -1 1 0 0 0 0 0 0 0 0 0 0 0 0 0
+5189 (Jit thread pool) S 457 457 0 0 -1 4194368 4586 0 0 0 58 27 0 0 29 9 24 0 12785 17118691328 40459 18446744073709551615 1 1 0 0 0 0 20996 1 1073775864 0 0 0 -1 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+5190 (HeapTaskDaemon) S 457 457 0 0 -1 4194368 26 0 0 0 0 0 0 0 24 4 24 0 12785 17118691328 40459 18446744073709551615 1 1 0 0 0 0 20996 1 1073775864 0 0 0 -1 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+5191 (ReferenceQueueD) S 457 457 0 0 -1 4194368 5 0 0 0 0 0 0 0 24 4 24 0 12785 17118691328 40459 18446744073709551615 1 1 0 0 0 0 20996 1 1073775864 0 0 0 -1 1 0 0 0 0 0 0 0 0 0 0 0 0 0
+5192 (FinalizerDaemon) S 457 457 0 0 -1 4194368 4 0 0 0 0 0 0 0 24 4 24 0 12785 17118691328 40459 18446744073709551615 1 1 0 0 0 0 20996 1 1073775864 0 0 0 -1 1 0 0 0 0 0 0 0 0 0 0 0 0 0
+5193 (FinalizerWatchd) S 457 457 0 0 -1 4194368 4 0 0 0 0 0 0 0 24 4 24 0 12785 17118691328 40459 18446744073709551615 1 1 0 0 0 0 20996 1 1073775864 0 0 0 -1 1 0 0 0 0 0 0 0 0 0 0 0 0 0
+5194 (binder:5185_1) S 457 457 0 0 -1 4194368 45 0 0 0 0 0 0 0 20 0 24 0 12786 17118691328 40459 18446744073709551615 1 1 0 0 0 0 20996 1 1073775864 0 0 0 -1 1 0 0 0 0 0 0 0 0 0 0 0 0 0
+5195 (binder:5185_2) S 457 457 0 0 -1 4194368 103 0 0 0 0 0 0 0 20 0 24 0 12786 17118691328 40459 18446744073709551615 1 1 0 0 0 0 20996 1 1073775864 0 0 0 -1 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+5196 (binder:5185_3) S 457 457 0 0 -1 4194368 99 0 1 0 0 0 0 0 20 0 24 0 12804 17118691328 40459 18446744073709551615 1 1 0 0 0 0 20996 1 1073775864 0 0 0 -1 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+5197 (Profile Saver) S 457 457 0 0 -1 4194368 11 0 0 0 0 0 0 0 29 9 24 0 12808 17118691328 40459 18446744073709551615 1 1 0 0 0 0 4612 1 1073775864 0 0 0 -1 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+5198 (RenderThread) S 457 457 0 0 -1 4194368 2584 0 0 0 4 42 0 0 16 -4 24 0 12810 17118691328 40459 18446744073709551615 1 1 0 0 0 0 4612 1 1073775864 0 0 0 -1 1 0 0 0 0 0 0 0 0 0 0 0 0 0
+5199 (TracingMuxer) S 457 457 0 0 -1 4194368 34 0 0 0 0 0 0 0 10 -10 24 0 12810 17118691328 40459 18446744073709551615 1 1 0 0 0 0 4612 1 1073775864 0 0 0 -1 1 0 0 0 0 0 0 0 0 0 0 0 0 0
+5201 (AudioTrack) S 457 457 0 0 -1 4194368 6 0 0 0 0 0 0 0 4 -16 24 0 12815 17118691328 40459 18446744073709551615 1 1 0 0 0 0 4612 1 1073775864 0 0 0 -1 2 0 0 0 0 0 0 0 0 0 0 0 0 0
+5203 (Thread-2) S 457 457 0 0 -1 4194368 46 0 0 0 0 0 0 0 20 0 24 0 12822 17118691328 40459 18446744073709551615 1 1 0 0 0 0 4612 1 1073775864 0 0 0 -1 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+5205 (AudioPortEventH) S 457 457 0 0 -1 4194368 7 0 0 0 0 0 0 0 20 0 24 0 12825 17118691328 40459 18446744073709551615 1 1 0 0 0 0 20996 1 1073775864 0 0 0 -1 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+5207 (ProtoLogBackgro) S 457 457 0 0 -1 4194368 13 0 0 0 0 0 0 0 20 0 24 0 12830 17118691328 40459 18446744073709551615 1 1 0 0 0 0 4612 1 1073775864 0 0 0 -1 3 0 0 0 0 0 0 0 0 0 0 0 0 0
+5208 (hwuiTask0) S 457 457 0 0 -1 4194368 8 0 0 0 0 0 0 0 18 -2 24 0 12830 17118691328 40459 18446744073709551615 1 1 0 0 0 0 4612 1 1073775864 0 0 0 -1 3 0 0 0 0 0 0 0 0 0 0 0 0 0
+5209 (hwuiTask1) S 457 457 0 0 -1 4194368 80 0 0 0 0 0 0 0 18 -2 24 0 12830 17118691328 40459 18446744073709551615 1 1 0 0 0 0 4612 1 1073775864 0 0 0 -1 1 0 0 0 0 0 0 0 0 0 0 0 0 0
+5210 (SurfaceSyncGrou) S 457 457 0 0 -1 4194368 7 0 0 0 0 0 0 0 20 0 24 0 12837 17118691328 40459 18446744073709551615 1 1 0 0 0 0 4612 1 1073775864 0 0 0 -1 1 0 0 0 0 0 0 0 0 0 0 0 0 0
+5213 (binder:5185_4) S 457 457 0 0 -1 4194368 24 0 0 0 0 0 0 0 20 0 24 0 12897 17118691328 40459 18446744073709551615 1 1 0 0 0 0 20996 1 1073775864 0 0 0 -1 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+5214 (binder:5185_3) S 457 457 0 0 -1 4194368 1 0 0 0 0 0 0 0 20 0 24 0 12897 17118691328 40459 18446744073709551615 1 1 0 0 0 0 20996 1 1073775864 0 0 0 -1 3 0 0 0 0 0 0 0 0 0 0 0 0 0
+/sys/devices/system/cpu/cpufreq/policy0 0 cur 1 max 2
+1 13411
+2 0
+/sys/devices/system/cpu/cpufreq/policy1 1 cur 1 max 2
+1 13412
+2 0
+/sys/devices/system/cpu/cpufreq/policy2 2 cur 1 max 2
+1 13414
+2 0
+/sys/devices/system/cpu/cpufreq/policy3 3 cur 1 max 2
+1 13416
+2 0
+cpu  5771 3002 10580 27277 862 586 398 7188 0 0
+cpu0 1683 699 2275 7054 248 204 12 1761 0 0
+cpu1 1499 819 2660 6805 190 97 51 1768 0 0
+cpu2 1526 710 2849 6727 214 165 13 1703 0 0
+cpu3 1062 774 2795 6690 208 119 320 1954 0 0
+cat: /sys/devices/system/cpu/cpu*/cpu_capacity: No such file or directory
+cmdline wszystkich 324 1276 ms
+trim RUNNING_CRITICAL kod 0
+trim RUNNING_CRITICAL kod 255
+
+Exception occurred while executing 'send-trim-memory':
+java.lang.IllegalArgumentException: Unable to set a higher trim level than current level
+	at com.android.server.am.ActivityManagerService.setProcessMemoryTrimLevel(ActivityManagerService.java:3756)
+	at com.android.server.am.ActivityMana
+trim COMPLETE kod 0
+trim pid kod 255
+
+Exception occurred while executing 'send-trim-memory':
+java.lang.IllegalArgumentException: Unable to set a higher trim level than current level
+	at com.android.server.am.ActivityManagerService.setProcessMemoryTrimLevel(ActivityManagerService.java:3756)
+	at com.android.server.am.ActivityMana
+kod 0
+IsStatusOverride: true
+Thermal Status: 3
+IsStatusOverride: false
+Thermal Status: 0
+oszcz kod 0
+1
+1
+  Battery Saver is currently: ON
+  mState=2
+  mSettingBatterySaverEnabledSticky=true
+lepkość 0 1
+0
+  Battery Saver is currently: ON
+  mState=2
+  mSettingBatterySaverEnabledSticky=false
+kabel 0
+0
+  Battery Saver is currently: OFF
+  mState=1
+  mSettingBatterySaverEnabledSticky=false
+bez kabla 0
+0
+  Battery Saver is currently: OFF
+  mState=1
+  mSettingBatterySaverEnabledSticky=false
+off 0
+0
+  Battery Saver is currently: OFF
+  mState=1
+  mSettingBatterySaverEnabledSticky=false
+kod z kablem 0
+0
+0
+  Battery Saver is currently: OFF
+  mState=1
+  mSettingBatterySaverEnabledSticky=false
+package=com.android.server.telecom
+    state=null
+  Media button session is pl.test.hog/grzałka/2 (userId=0)
+      package=pl.test.hog
+      state=PlaybackState {state=PAUSED(2), position=0, buffered position=0, speed=0.0, updated=146543, actions=518, custom actions=[], active item id=-1, error=null}
+  PARTIAL_WAKE_LOCK                 'AudioMix' ACQ=-243ms (uid=1041 isFrozen=false isAttributedUidCached=false powerGroupId=-1)
+         1798573848.931   527   527 I adbd    : adbd service requested 'shell,v2,raw:cmd media_session dispatch pause; sleep 2; dumpsys media_session | grep -E "Media button session|state=|package="; dumpsys power | grep "'Audio"; logcat -d -v epoch | grep -iE "MediaSessionService|MediaFocus|AudioService" | tail -30'
+         1798573848.940   668  2394 D MediaSessionService: Sending KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_MEDIA_PAUSE, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=146539000000, downTime=146539000000, deviceId=-1, source=0x101, displayId=-1 } to pl.test.hog/grzałka/2 (userId=0)
+         1798573848.940   668  2394 I MediaSessionService: tempAllowlistTargetPkgIfPossible callingPackage:com.android.shell targetPackage:pl.test.hog reason:action=ACTION_DOWN;code=KEYCODE_MEDIA_PAUSE [WIU] [FGS]
+         1798573848.942   668  2394 D MediaSessionService: Sending KeyEvent { action=ACTION_UP, keyCode=KEYCODE_MEDIA_PAUSE, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=146539000000, downTime=146539000000, deviceId=-1, source=0x101, displayId=-1 } to pl.test.hog/grzałka/2 (userId=0)
+         1798573848.942   668  2394 I MediaSessionService: tempAllowlistTargetPkgIfPossible callingPackage:com.android.shell targetPackage:pl.test.hog reason:action=ACTION_UP;code=KEYCODE_MEDIA_PAUSE [WIU] [FGS]
+         1798573848.943   668  2394 D MediaSessionService: onSessionPlaybackStateChanged: record=pl.test.hog/grzałka/2 (userId=0) playbackState=PlaybackState {state=PAUSED(2), position=0, buffered position=0, speed=0.0, updated=146543, actions=518, custom actions=[], active item id=-1, error=null}
+package=com.android.server.telecom
+    state=null
+  Media button session is null
+  PARTIAL_WAKE_LOCK                 'AudioMix' ACQ=-2s317ms (uid=1041 isFrozen=false isAttributedUidCached=false powerGroupId=-1)
+2
+TEST ZALICZONY
+kod 0
