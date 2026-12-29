@@ -1,0 +1,242 @@
+15
+uid=2000(shell) gid=2000(shell) groups=2000(shell),1004(input),1007(log),1011(adb),1015(sdcard_rw),1028(sdcard_r),1078(ext_data_rw),1079(ext_obb_rw),3001(net_bt_admin),3002(net_bt),3003(inet),3006(net_bw_stats),3009(readproc),3011(uhid),3012(readtracefs) context=u:r:shell:s0
+241
+package:com.google.android.overlay.googlewebview
+package:com.google.android.webview
+package:com.google.android.apps.youtube.music
+package:com.android.chrome
+package:com.google.android.youtube
+-rw-r--r-- 1 runner runner 729211 Dec 29 18:42 proba/out/policy
+/usr/bin/sesearch
+== shell -> untrusted_app
+allow appdomain appdomain:binder { call transfer };
+allow appdomain appdomain:fd use;
+allow appdomain appdomain:fifo_file { append getattr ioctl lock map open read watch watch_reads write };
+allow appdomain appdomain:unix_stream_socket { getattr getopt read shutdown write };
+allow shell domain:dir { getattr open read search };
+allow shell domain:file { getattr open read };
+allow shell domain:lnk_file { getattr open read };
+allow shell domain:process getattr;
+allowxperm domain domain:blk_file ioctl 0x5450-0x5451;
+allowxperm domain domain:dir ioctl 0x5450-0x5451;
+allowxperm domain domain:fifo_file ioctl { 0x5401 0x5450-0x5451 };
+allowxperm domain domain:file ioctl 0x5450-0x5451;
+allowxperm domain domain:icmp_socket ioctl { 0x5401-0x5404 0x540b 0x540e-0x5411 0x5413-0x5414 0x5450-0x5451 };
+allowxperm domain domain:icmp_socket ioctl { 0x8906-0x8907 0x8910 0x8912-0x8913 0x8915 0x8917 0x8919 0x891b 0x8921 0x8933 0x8938 0x8942 };
+allowxperm domain domain:icmp_socket ioctl { 0x8b01 0x8b05 0x8b07 0x8b09 0x8b0b 0x8b0d 0x8b0f 0x8b11-0x8b13 0x8b21 0x8b23 0x8b25 0x8b27 0x8b29 0x8b2d };
+allowxperm domain domain:lnk_file ioctl 0x5450-0x5451;
+allowxperm domain domain:rawip_socket ioctl { 0x5401-0x5404 0x540b 0x540e-0x5411 0x5413-0x5414 0x5450-0x5451 };
+allowxperm domain domain:rawip_socket ioctl { 0x8906-0x8907 0x8910 0x8912-0x8913 0x8915 0x8917 0x8919 0x891b 0x8921 0x8933 0x8938 0x8942 };
+allowxperm domain domain:rawip_socket ioctl { 0x8b01 0x8b05 0x8b07 0x8b09 0x8b0b 0x8b0d 0x8b0f 0x8b11-0x8b13 0x8b21 0x8b23 0x8b25 0x8b27 0x8b29 0x8b2d };
+allowxperm domain domain:sock_file ioctl 0x5450-0x5451;
+== shell -> untrusted_app_34
+untrusted_app_34 is not a valid type attribute
+== shell -> untrusted_app_32
+allow appdomain appdomain:binder { call transfer };
+allow appdomain appdomain:fd use;
+allow appdomain appdomain:fifo_file { append getattr ioctl lock map open read watch watch_reads write };
+allow appdomain appdomain:unix_stream_socket { getattr getopt read shutdown write };
+allow shell domain:dir { getattr open read search };
+allow shell domain:file { getattr open read };
+allow shell domain:lnk_file { getattr open read };
+allow shell domain:process getattr;
+allowxperm domain domain:blk_file ioctl 0x5450-0x5451;
+allowxperm domain domain:dir ioctl 0x5450-0x5451;
+allowxperm domain domain:fifo_file ioctl { 0x5401 0x5450-0x5451 };
+allowxperm domain domain:file ioctl 0x5450-0x5451;
+allowxperm domain domain:icmp_socket ioctl { 0x5401-0x5404 0x540b 0x540e-0x5411 0x5413-0x5414 0x5450-0x5451 };
+allowxperm domain domain:icmp_socket ioctl { 0x8906-0x8907 0x8910 0x8912-0x8913 0x8915 0x8917 0x8919 0x891b 0x8921 0x8933 0x8938 0x8942 };
+allowxperm domain domain:icmp_socket ioctl { 0x8b01 0x8b05 0x8b07 0x8b09 0x8b0b 0x8b0d 0x8b0f 0x8b11-0x8b13 0x8b21 0x8b23 0x8b25 0x8b27 0x8b29 0x8b2d };
+allowxperm domain domain:lnk_file ioctl 0x5450-0x5451;
+allowxperm domain domain:rawip_socket ioctl { 0x5401-0x5404 0x540b 0x540e-0x5411 0x5413-0x5414 0x5450-0x5451 };
+allowxperm domain domain:rawip_socket ioctl { 0x8906-0x8907 0x8910 0x8912-0x8913 0x8915 0x8917 0x8919 0x891b 0x8921 0x8933 0x8938 0x8942 };
+allowxperm domain domain:rawip_socket ioctl { 0x8b01 0x8b05 0x8b07 0x8b09 0x8b0b 0x8b0d 0x8b0f 0x8b11-0x8b13 0x8b21 0x8b23 0x8b25 0x8b27 0x8b29 0x8b2d };
+allowxperm domain domain:sock_file ioctl 0x5450-0x5451;
+== shell -> platform_app
+allow appdomain appdomain:binder { call transfer };
+allow appdomain appdomain:fd use;
+allow appdomain appdomain:fifo_file { append getattr ioctl lock map open read watch watch_reads write };
+allow appdomain appdomain:unix_stream_socket { getattr getopt read shutdown write };
+allow shell domain:dir { getattr open read search };
+allow shell domain:file { getattr open read };
+allow shell domain:lnk_file { getattr open read };
+allow shell domain:process getattr;
+allowxperm domain domain:blk_file ioctl 0x5450-0x5451;
+allowxperm domain domain:dir ioctl 0x5450-0x5451;
+allowxperm domain domain:fifo_file ioctl { 0x5401 0x5450-0x5451 };
+allowxperm domain domain:file ioctl 0x5450-0x5451;
+allowxperm domain domain:icmp_socket ioctl { 0x5401-0x5404 0x540b 0x540e-0x5411 0x5413-0x5414 0x5450-0x5451 };
+allowxperm domain domain:icmp_socket ioctl { 0x8906-0x8907 0x8910 0x8912-0x8913 0x8915 0x8917 0x8919 0x891b 0x8921 0x8933 0x8938 0x8942 };
+allowxperm domain domain:icmp_socket ioctl { 0x8b01 0x8b05 0x8b07 0x8b09 0x8b0b 0x8b0d 0x8b0f 0x8b11-0x8b13 0x8b21 0x8b23 0x8b25 0x8b27 0x8b29 0x8b2d };
+allowxperm domain domain:lnk_file ioctl 0x5450-0x5451;
+allowxperm domain domain:rawip_socket ioctl { 0x5401-0x5404 0x540b 0x540e-0x5411 0x5413-0x5414 0x5450-0x5451 };
+allowxperm domain domain:rawip_socket ioctl { 0x8906-0x8907 0x8910 0x8912-0x8913 0x8915 0x8917 0x8919 0x891b 0x8921 0x8933 0x8938 0x8942 };
+allowxperm domain domain:rawip_socket ioctl { 0x8b01 0x8b05 0x8b07 0x8b09 0x8b0b 0x8b0d 0x8b0f 0x8b11-0x8b13 0x8b21 0x8b23 0x8b25 0x8b27 0x8b29 0x8b2d };
+allowxperm domain domain:sock_file ioctl 0x5450-0x5451;
+== shell -> priv_app
+allow appdomain appdomain:binder { call transfer };
+allow appdomain appdomain:fd use;
+allow appdomain appdomain:fifo_file { append getattr ioctl lock map open read watch watch_reads write };
+allow appdomain appdomain:unix_stream_socket { getattr getopt read shutdown write };
+allow shell domain:dir { getattr open read search };
+allow shell domain:file { getattr open read };
+allow shell domain:lnk_file { getattr open read };
+allow shell domain:process getattr;
+allowxperm domain domain:blk_file ioctl 0x5450-0x5451;
+allowxperm domain domain:dir ioctl 0x5450-0x5451;
+allowxperm domain domain:fifo_file ioctl { 0x5401 0x5450-0x5451 };
+allowxperm domain domain:file ioctl 0x5450-0x5451;
+allowxperm domain domain:icmp_socket ioctl { 0x5401-0x5404 0x540b 0x540e-0x5411 0x5413-0x5414 0x5450-0x5451 };
+allowxperm domain domain:icmp_socket ioctl { 0x8906-0x8907 0x8910 0x8912-0x8913 0x8915 0x8917 0x8919 0x891b 0x8921 0x8933 0x8938 0x8942 };
+allowxperm domain domain:icmp_socket ioctl { 0x8b01 0x8b05 0x8b07 0x8b09 0x8b0b 0x8b0d 0x8b0f 0x8b11-0x8b13 0x8b21 0x8b23 0x8b25 0x8b27 0x8b29 0x8b2d };
+allowxperm domain domain:lnk_file ioctl 0x5450-0x5451;
+allowxperm domain domain:rawip_socket ioctl { 0x5401-0x5404 0x540b 0x540e-0x5411 0x5413-0x5414 0x5450-0x5451 };
+allowxperm domain domain:rawip_socket ioctl { 0x8906-0x8907 0x8910 0x8912-0x8913 0x8915 0x8917 0x8919 0x891b 0x8921 0x8933 0x8938 0x8942 };
+allowxperm domain domain:rawip_socket ioctl { 0x8b01 0x8b05 0x8b07 0x8b09 0x8b0b 0x8b0d 0x8b0f 0x8b11-0x8b13 0x8b21 0x8b23 0x8b25 0x8b27 0x8b29 0x8b2d };
+allowxperm domain domain:sock_file ioctl 0x5450-0x5451;
+== shell -> isolated_app
+allow appdomain appdomain:binder { call transfer };
+allow appdomain appdomain:fd use;
+allow appdomain appdomain:fifo_file { append getattr ioctl lock map open read watch watch_reads write };
+allow appdomain appdomain:unix_stream_socket { getattr getopt read shutdown write };
+allow shell domain:dir { getattr open read search };
+allow shell domain:file { getattr open read };
+allow shell domain:lnk_file { getattr open read };
+allow shell domain:process getattr;
+allowxperm domain domain:blk_file ioctl 0x5450-0x5451;
+allowxperm domain domain:dir ioctl 0x5450-0x5451;
+allowxperm domain domain:fifo_file ioctl { 0x5401 0x5450-0x5451 };
+allowxperm domain domain:file ioctl 0x5450-0x5451;
+allowxperm domain domain:icmp_socket ioctl { 0x5401-0x5404 0x540b 0x540e-0x5411 0x5413-0x5414 0x5450-0x5451 };
+allowxperm domain domain:icmp_socket ioctl { 0x8906-0x8907 0x8910 0x8912-0x8913 0x8915 0x8917 0x8919 0x891b 0x8921 0x8933 0x8938 0x8942 };
+allowxperm domain domain:icmp_socket ioctl { 0x8b01 0x8b05 0x8b07 0x8b09 0x8b0b 0x8b0d 0x8b0f 0x8b11-0x8b13 0x8b21 0x8b23 0x8b25 0x8b27 0x8b29 0x8b2d };
+allowxperm domain domain:lnk_file ioctl 0x5450-0x5451;
+allowxperm domain domain:rawip_socket ioctl { 0x5401-0x5404 0x540b 0x540e-0x5411 0x5413-0x5414 0x5450-0x5451 };
+allowxperm domain domain:rawip_socket ioctl { 0x8906-0x8907 0x8910 0x8912-0x8913 0x8915 0x8917 0x8919 0x891b 0x8921 0x8933 0x8938 0x8942 };
+allowxperm domain domain:rawip_socket ioctl { 0x8b01 0x8b05 0x8b07 0x8b09 0x8b0b 0x8b0d 0x8b0f 0x8b11-0x8b13 0x8b21 0x8b23 0x8b25 0x8b27 0x8b29 0x8b2d };
+allowxperm domain domain:sock_file ioctl 0x5450-0x5451;
+== shell -> appdomain
+allow appdomain appdomain:binder { call transfer };
+allow appdomain appdomain:fd use;
+allow appdomain appdomain:fifo_file { append getattr ioctl lock map open read watch watch_reads write };
+allow appdomain appdomain:unix_stream_socket { getattr getopt read shutdown write };
+allow appdomain binderservicedomain:binder { call transfer };
+allow appdomain binderservicedomain:fd use;
+allow appdomain ephemeral_app:binder { call transfer };
+allow appdomain ephemeral_app:fd use;
+allow appdomain sdk_sandbox_all:binder { call transfer };
+allow appdomain sdk_sandbox_all:fd use;
+allow appdomain shell:process sigchld;
+allow domain su:fd use;
+allow domain su:fifo_file { getattr write };
+allow domain su:key search;
+allow domain su:process sigchld;
+allow domain su:unix_dgram_socket sendto;
+allow domain su:unix_stream_socket { connectto getattr getopt read shutdown write };
+allow shell domain:dir { getattr open read search };
+allow shell domain:file { getattr open read };
+allow shell domain:lnk_file { getattr open read };
+== adbd -> appdomain
+allow adbd appdomain:unix_stream_socket connectto;
+allowxperm domain domain:blk_file ioctl 0x5450-0x5451;
+allowxperm domain domain:dir ioctl 0x5450-0x5451;
+allowxperm domain domain:fifo_file ioctl { 0x5401 0x5450-0x5451 };
+allowxperm domain domain:file ioctl 0x5450-0x5451;
+allowxperm domain domain:icmp_socket ioctl { 0x5401-0x5404 0x540b 0x540e-0x5411 0x5413-0x5414 0x5450-0x5451 };
+allowxperm domain domain:icmp_socket ioctl { 0x8906-0x8907 0x8910 0x8912-0x8913 0x8915 0x8917 0x8919 0x891b 0x8921 0x8933 0x8938 0x8942 };
+allowxperm domain domain:icmp_socket ioctl { 0x8b01 0x8b05 0x8b07 0x8b09 0x8b0b 0x8b0d 0x8b0f 0x8b11-0x8b13 0x8b21 0x8b23 0x8b25 0x8b27 0x8b29 0x8b2d };
+allowxperm domain domain:lnk_file ioctl 0x5450-0x5451;
+allowxperm domain domain:rawip_socket ioctl { 0x5401-0x5404 0x540b 0x540e-0x5411 0x5413-0x5414 0x5450-0x5451 };
+== shell set_prop
+arm64_memtag_prop:property_service ctl_bugreport_prop:property_service ctl_dumpstate_prop:property_service ctl_gsid_prop:property_service ctl_snapuserd_prop:property_service debug_prop:property_service dumpstate_prop:property_service dynamic_system_prop:property_service exported_dumpstate_prop:property_service gwp_asan_prop:property_service heapprofd_enabled_prop:property_service kcmdline_prop:property_service log_prop:property_service log_tag_prop:property_service logd_auditrate_prop:property_service logpersistd_logging_prop:property_service lpdumpd_prop:property_service mock_ota_prop:property_service perf_drop_caches_prop:property_service permissive_mte_prop:property_service persist_debug_prop:property_service persist_sysui_builder_extras_prop:property_service persist_sysui_ranking_update_prop:property_service persist_wm_debug_prop:property_service power_debug_prop:property_service powerctl_prop:property_service remote_prov_prop:property_service rollback_test_prop:property_service shell_prop:property_service sqlite_log_prop:property_service traced_enabled_prop:property_service traced_perf_enabled_prop:property_service userspace_reboot_test_prop:property_service wifi_log_prop:property_service == shell cgroup
+allow domain cgroup:dir search;
+allow domain fs_type:dir getattr;
+allow domain fs_type:filesystem getattr;
+allow shell cgroup:dir { getattr ioctl lock open read search watch watch_reads };
+allow shell cgroup:file { getattr ioctl lock map open read watch watch_reads };
+allow shell cgroup:lnk_file { getattr ioctl lock map open read watch watch_reads };
+allowxperm domain fs_type:blk_file ioctl 0x5450-0x5451;
+allowxperm domain fs_type:dir ioctl 0x5450-0x5451;
+allowxperm domain fs_type:fifo_file ioctl 0x5450-0x5451;
+allowxperm domain fs_type:file ioctl { 0x5401 0x5450-0x5451 };
+allowxperm domain fs_type:lnk_file ioctl 0x5450-0x5451;
+allowxperm domain fs_type:sock_file ioctl 0x5450-0x5451;
+allow domain cgroup_v2:dir search;
+allow domain fs_type:dir getattr;
+allow domain fs_type:filesystem getattr;
+allow shell cgroup_v2:dir { getattr ioctl lock open read search watch watch_reads };
+allow shell cgroup_v2:file { getattr ioctl lock map open read watch watch_reads };
+allow shell cgroup_v2:lnk_file { getattr ioctl lock map open read watch watch_reads };
+allowxperm domain fs_type:blk_file ioctl 0x5450-0x5451;
+allowxperm domain fs_type:dir ioctl 0x5450-0x5451;
+allowxperm domain fs_type:fifo_file ioctl 0x5450-0x5451;
+allowxperm domain fs_type:file ioctl { 0x5401 0x5450-0x5451 };
+allowxperm domain fs_type:lnk_file ioctl 0x5450-0x5451;
+allowxperm domain fs_type:sock_file ioctl 0x5450-0x5451;
+/dev/cpuset:
+total 0
+dr-xr-xr-x  8 system system    0 2026-12-29 18:41 .
+drwxr-xr-x 21 root   root   2780 2026-12-29 18:41 ..
+drwxr-xr-x  2 system system    0 2026-12-29 18:41 background
+drwxr-xr-x  2 system system    0 2026-12-29 18:41 camera-daemon
+-rw-r--r--  1 root   root      0 2026-12-29 18:41 cgroup.clone_children
+-rw-rw-r--  1 system system    0 2026-12-29 18:41 cgroup.procs
+-r--r--r--  1 root   root      0 2026-12-29 18:41 cgroup.sane_behavior
+-rw-r--r--  1 root   root      0 2026-12-29 18:41 cpu_exclusive
+-rw-r--r--  1 root   root      0 2026-12-29 18:41 cpus
+-r--r--r--  1 root   root      0 2026-12-29 18:41 effective_cpus
+-r--r--r--  1 root   root      0 2026-12-29 18:41 effective_mems
+drwxr-xr-x  2 system system    0 2026-12-29 18:41 foreground
+-rw-r--r--  1 root   root      0 2026-12-29 18:41 mem_exclusive
+-rw-r--r--  1 root   root      0 2026-12-29 18:41 mem_hardwall
+-rw-r--r--  1 root   root      0 2026-12-29 18:41 memory_migrate
+-r--r--r--  1 root   root      0 2026-12-29 18:41 memory_pressure
+-rw-r--r--  1 root   root      0 2026-12-29 18:41 memory_pressure_enabled
+-rw-r--r--  1 root   root      0 2026-12-29 18:41 memory_spread_page
+-rw-r--r--  1 root   root      0 2026-12-29 18:41 memory_spread_slab
+-rw-r--r--  1 root   root      0 2026-12-29 18:41 mems
+-rw-r--r--  1 root   root      0 2026-12-29 18:41 notify_on_release
+-rw-r--r--  1 root   root      0 2026-12-29 18:41 release_agent
+drwxr-xr-x  2 system system    0 2026-12-29 18:41 restricted
+-rw-r--r--  1 root   root      0 2026-12-29 18:41 sched_load_balance
+-rw-r--r--  1 root   root      0 2026-12-29 18:41 sched_relax_domain_level
+drwxrwxr-x  2 system system    0 2026-12-29 18:41 system-background
+-rw-rw-r--  1 system system    0 2026-12-29 18:41 tasks
+drwxr-xr-x  2 system system    0 2026-12-29 18:41 top-app
+
+/dev/cpuset/background:
+total 0
+drwxr-xr-x 2 system system 0 2026-12-29 18:41 .
+dr-xr-xr-x 8 system system 0 2026-12-29 18:41 ..
+-rw-r--r-- 1 root   root   0 2026-12-29 18:42 cgroup.clone_children
+-rw-rw-r-- 1 system system 0 2026-12-29 18:41 cgroup.procs
+-rw-r--r-- 1 root   root   0 2026-12-29 18:42 cpu_exclusive
+-rw-r--r-- 1 root   root   0 2026-12-29 18:41 cpus
+-r--r--r-- 1 root   root   0 2026-12-29 18:42 effective_cpus
+-r--r--r-- 1 root   root   0 2026-12-29 18:42 effective_mems
+-rw-r--r-- 1 root   root   0 2026-12-29 18:42 mem_exclusive
+-rw-r--r-- 1 root   root   0 2026-12-29 18:42 mem_hardwall
+-rw-r--r-- 1 root   root   0 2026-12-29 18:42 memory_migrate
+-r--r--r-- 1 root   root   0 2026-12-29 18:42 memory_pressure
+-rw-r--r-- 1 root   root   0 2026-12-29 18:42 memory_spread_page
+-rw-r--r-- 1 root   root   0 2026-12-29 18:42 memory_spread_slab
+-rw-r--r-- 1 root   root   0 2026-12-29 18:41 mems
+-rw-r--r-- 1 root   root   0 2026-12-29 18:42 notify_on_release
+-rw-r--r-- 1 root   root   0 2026-12-29 18:42 sched_load_balance
+-rw-r--r-- 1 root   root   0 2026-12-29 18:42 sched_relax_domain_level
+-rw-rw-r-- 1 system system 0 2026-12-29 18:41 tasks
+
+/sys/fs/cgroup:
+total 0
+drwxrwxr-x 82 system system 0 2026-12-29 18:42 .
+drwxr-xr-x 11 root   root   0 2026-12-29 18:41 ..
+-rwxrwxr-x  1 system system 0 2026-12-29 18:41 cgroup.controllers
+-rwxrwxr-x  1 system system 0 2026-12-29 18:41 cgroup.max.depth
+-rwxrwxr-x  1 system system 0 2026-12-29 18:41 cgroup.max.descendants
+== ustawienia
+TotalTime: 1598
+WaitTime: 1602
+Complete
+0000000000000000: 00000002 00000000 00010000 0001 01 18950 @webview_devtools_remote_1646
+9222
+kod 0
