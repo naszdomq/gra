@@ -1,30 +1,9 @@
 OK   link pełny
 OK   nick
 OK   krótki link do rozwinięcia
-     koniec: @jan teraz nie nadaje
-OK   tryb 1 bajtów 196268 obraz=true
-     koniec: @jan teraz nie nadaje
-OK   tryb 2 bajtów 196268 obraz=true
-     koniec: @jan teraz nie nadaje
-OK   tryb 4 bajtów 98134 obraz=true
-LiveException: Nie ma takiego nicku: @jan
-Locked: Ten live jest z ograniczeniem (18+ lub prywatny). Zaloguj się kontem, które może go oglądać.
-Offline: @jan teraz nie nadaje
-LiveException: To nie jest link z TikToka.
-LiveException: To nie wygląda na nick ani link z TikToka.
-OK   zmiana formatu pl.maciek.sluchacz.LiveAudio$ConfigChanged
-OK   podgląd: 12 tys. widzów
-OK   podgląd: nie nadaje
-OK   następny ulubiony: zyje
-OK   stare połączenie milknie
-OK   nikt nie nadaje
-OK   urywające się źródło: przeskok na zapasowe
-OK   złe źródło 9 kończy się komunikatem po 481 ms: Live trwa, ale TikTok nie oddaje dźwięku. Spróbuj ponownie.
-OK   złe źródło 10 kończy się komunikatem po 6049 ms: Live trwa, ale TikTok nie oddaje dźwięku. Spróbuj ponownie.
-OK   odmiana
-OK   adres ze strony tylko z serwerów TikToka
-OK   raport bez parametrów
-{/@jan/live=[sessionid=abc], /api-live/user/room=[sessionid=abc], /cdn=null, /webcast/room/info/=[sessionid=abc]}
-OK   live z ograniczeniem przez konto, serwer strumienia bez ciasteczek
-OK   bez konta: Ten live jest z ograniczeniem (18+ lub prywatny). Zaloguj się kontem, które może go oglądać.
-OK log
+Exception in thread "main" java.lang.OutOfMemoryError: Java heap space
+	at java.base/java.util.Arrays.copyOf(Arrays.java:3537)
+	at java.base/java.io.ByteArrayOutputStream.ensureCapacity(ByteArrayOutputStream.java:100)
+	at java.base/java.io.ByteArrayOutputStream.write(ByteArrayOutputStream.java:130)
+	at pl.maciek.sluchacz.T.run(T.java:9)
+	at pl.maciek.sluchacz.T.main(T.java:34)
