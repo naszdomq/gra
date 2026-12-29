@@ -17,8 +17,8 @@ Daemon will be stopped at the end of the build
 > Task :app:stripReleaseDebugSymbols NO-SOURCE
 > Task :app:extractReleaseNativeSymbolTables NO-SOURCE
 > Task :app:mergeReleaseNativeDebugMetadata NO-SOURCE
-> Task :app:checkReleaseDuplicateClasses
 > Task :app:javaPreCompileRelease
+> Task :app:checkReleaseDuplicateClasses
 > Task :app:generateReleaseResValues
 > Task :app:checkReleaseAarMetadata
 > Task :app:mapReleaseSourceSetPaths
@@ -34,8 +34,8 @@ Daemon will be stopped at the end of the build
 > Task :app:mergeReleaseStartupProfile
 > Task :app:mergeReleaseArtProfile
 > Task :app:mergeReleaseShaders
-> Task :app:compileReleaseShaders NO-SOURCE
 > Task :app:processReleaseManifestForPackage
+> Task :app:compileReleaseShaders NO-SOURCE
 > Task :app:generateReleaseAssets UP-TO-DATE
 > Task :app:mergeReleaseAssets
 > Task :app:compressReleaseAssets
@@ -46,74 +46,30 @@ Daemon will be stopped at the end of the build
 > Task :app:mergeExtDexRelease
 
 > Task :app:compileReleaseJavaWithJavac
+/home/runner/work/gra/gra/app/src/main/java/pl/maciek/sluchacz/WebActivity.java:123: error: no suitable constructor found for Intent(<anonymous WebViewClient>,Class<PlayerService>)
+                            startService(new Intent(this, PlayerService.class).setAction(PlayerService.PLAY).putExtra("target", watch));
+                                         ^
+    constructor Intent.Intent(String,Uri) is not applicable
+      (argument mismatch; <anonymous WebViewClient> cannot be converted to String)
+    constructor Intent.Intent(Context,Class<?>) is not applicable
+      (argument mismatch; <anonymous WebViewClient> cannot be converted to Context)
 Note: Some input files use or override a deprecated API.
 Note: Recompile with -Xlint:deprecation for details.
+Note: Some messages have been simplified; recompile with -Xdiags:verbose to get full output
+1 error
 
-> Task :app:dexBuilderRelease
-> Task :app:mergeReleaseGlobalSynthetics
-> Task :app:collectReleaseDependencies
-> Task :app:sdkReleaseDependencyData
-> Task :app:optimizeReleaseResources
-> Task :app:validateSigningRelease
-> Task :app:writeReleaseAppMetadata
-> Task :app:writeReleaseSigningConfigVersions
-> Task :app:preProbaBuild UP-TO-DATE
-> Task :app:mergeProbaJniLibFolders
-> Task :app:mergeProbaNativeLibs NO-SOURCE
-> Task :app:stripProbaDebugSymbols NO-SOURCE
-> Task :app:extractProbaNativeSymbolTables NO-SOURCE
-> Task :app:mergeProbaNativeDebugMetadata NO-SOURCE
-> Task :app:checkProbaDuplicateClasses
-> Task :app:javaPreCompileProba
-> Task :app:generateProbaResValues
-> Task :app:checkProbaAarMetadata
-> Task :app:mapProbaSourceSetPaths
-> Task :app:generateProbaResources
-> Task :app:mergeDexRelease
-> Task :app:compileReleaseArtProfile
-> Task :app:mergeProbaResources
-> Task :app:packageProbaResources
-> Task :app:createProbaCompatibleScreenManifests
-> Task :app:parseProbaLocalResources
-> Task :app:extractDeepLinksProba
-> Task :app:processProbaMainManifest
-> Task :app:processProbaManifest
-> Task :app:desugarProbaFileDependencies
-> Task :app:mergeProbaStartupProfile
-> Task :app:processProbaManifestForPackage
-> Task :app:mergeProbaArtProfile
-> Task :app:processProbaResources
-> Task :app:mergeProbaShaders
+> Task :app:compileReleaseJavaWithJavac FAILED
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798568892407.json
 
-> Task :app:compileProbaJavaWithJavac
-Note: Some input files use or override a deprecated API.
-Note: Recompile with -Xlint:deprecation for details.
+FAILURE: Build failed with an exception.
 
-> Task :app:packageRelease
-> Task :app:createReleaseApkListingFileRedirect
-> Task :app:assembleRelease
-> Task :app:mergeExtDexProba
-> Task :app:dexBuilderProba
-> Task :app:compileProbaShaders NO-SOURCE
-> Task :app:generateProbaAssets UP-TO-DATE
-> Task :app:mergeProbaGlobalSynthetics
-> Task :app:mergeProbaAssets
-> Task :app:compressProbaAssets
-> Task :app:extractProbaVersionControlInfo
-> Task :app:processProbaJavaRes NO-SOURCE
-> Task :app:collectProbaDependencies
-> Task :app:sdkProbaDependencyData
-> Task :app:validateSigningProba
-> Task :app:writeProbaAppMetadata
-> Task :app:writeProbaSigningConfigVersions
-> Task :app:optimizeProbaResources
-> Task :app:mergeProbaJavaResource
-> Task :app:mergeDexProba
-> Task :app:compileProbaArtProfile
-> Task :app:packageProba
-> Task :app:createProbaApkListingFileRedirect
-> Task :app:assembleProba
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798567652319.json
+* What went wrong:
+Execution failed for task ':app:compileReleaseJavaWithJavac'.
+> Compilation failed; see the compiler error output for details.
 
-BUILD SUCCESSFUL in 57s
-76 actionable tasks: 76 executed
+* Try:
+> Run with --info option to get more log output.
+> Run with --scan to get full insights.
+
+BUILD FAILED in 49s
+26 actionable tasks: 26 executed
