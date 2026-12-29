@@ -25,6 +25,8 @@ jobs:
       - id: f
         run: |
           mkdir -p proba/out wynik
+          A='${{ matrix.api }}'; echo "api=${A%%:*}" >> "$GITHUB_OUTPUT"
+          case "$A" in *:*) echo "cel=${A#*:}";; *) echo cel=google_apis;; esac >> "$GITHUB_OUTPUT"
           [ -f proba/buduj ] && echo buduj=1 >> "$GITHUB_OUTPUT"
           [ -f proba/bez_emulatora ] || echo emu=1 >> "$GITHUB_OUTPUT"
           true
@@ -49,8 +51,8 @@ jobs:
       - if: steps.f.outputs.emu
         uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: ${{ matrix.api }}
-          target: google_apis
+          api-level: ${{ steps.f.outputs.api }}
+          target: ${{ steps.f.outputs.cel }}
           arch: x86_64
           profile: pixel_6
           cores: 4
@@ -65,4 +67,4 @@ jobs:
           git checkout -q --orphan w && git rm -rfq --cached . && git clean -fdxq
           cp -r /tmp/out/. . && find . -size +40M -not -path './.git/*' -delete
           git config user.name github-actions && git config user.email actions@github.com
-          git add -A && git commit -qm "Wynik próby" && git push -qf origin "HEAD:refs/heads/proba-wynik/${GITHUB_REF_NAME#proba/}-${{ matrix.api }}"
+          git add -A && git commit -qm "Wynik próby" && A='${{ matrix.api }}' && git push -qf origin "HEAD:refs/heads/proba-wynik/${GITHUB_REF_NAME#proba/}-${A%%:*}"
