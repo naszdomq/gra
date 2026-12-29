@@ -30,7 +30,7 @@ final class Preview {
     private final TextureView video;
     private final ImageView cover, face;
     private final TextView nick, title, meta;
-    private final Button peek, star;
+    private final Button peek, star, go;
     private final Runnable end = this::stopVideo;
     private ExoPlayer player;
     private Info info;
@@ -59,7 +59,7 @@ final class Preview {
         title = Ui.lines(Ui.text(c, "", 16, Ui.TEXT), 3);
         view.addView(title, Ui.gap(c, 6));
 
-        Button go = Ui.button(c, "▶  Słuchaj", Ui.GREEN, Ui.BG);
+        go = Ui.button(c, "▶  Słuchaj", Ui.GREEN, Ui.BG);
         go.setOnClickListener(v -> { String u = info.user; hide(); host.play(u); });
         view.addView(go, Ui.gap(c, 10));
         peek = Ui.button(c, "Pokaż obraz", Ui.SOFT, Ui.TEXT); star = Ui.button(c, "", Ui.SOFT, Ui.TEXT);
@@ -67,7 +67,8 @@ final class Preview {
         peek.setOnClickListener(v -> { if (player == null) startVideo(); else stopVideo(); });
         star.setOnClickListener(v -> { Store.toggle(c, info.user); star(); host.favsChanged(); });
         close.setOnClickListener(v -> hide());
-        view.addView(Ui.row(c, peek, star, close), Ui.gap(c, 8));
+        view.addView(star, Ui.gap(c, 8));
+        view.addView(Ui.row(c, peek, close), Ui.gap(c, 8));
         view.setVisibility(View.GONE);
     }
 
@@ -81,11 +82,11 @@ final class Preview {
         nick.setText(i.nick.isEmpty() ? "@" + i.user : i.nick + "  @" + i.user);
         meta.setText(i.meta()); meta.setTextColor(i.live ? Ui.GREEN : Ui.DIM);
         title.setText(i.title); Ui.see(title, i.live && !i.title.isEmpty());
-        peek.setEnabled(i.live && !i.video.isEmpty()); peek.setAlpha(peek.isEnabled() ? 1 : .4f);
+        Ui.see(go, i.live); Ui.see(peek, i.live && !i.video.isEmpty());
         star();
         view.setVisibility(View.VISIBLE);
     }
-    private void star() { star.setText(State.favs.contains(info.user) ? "★ Z ulubionych" : "☆ Do ulubionych"); }
+    private void star() { star.setText(State.favs.contains(info.user) ? "★ Usuń z ulubionych" : "☆ Do ulubionych"); }
     void hide() { stopVideo(); view.setVisibility(View.GONE); }
 
     private void startVideo() {

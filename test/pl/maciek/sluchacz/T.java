@@ -13,6 +13,7 @@ public class T {
     s.createContext("/",x->{String p=x.getRequestURI().toString();
       if(p.startsWith("/f/")){ if(mode==2&&p.contains("only_audio")){send(x,403,new byte[0]);return;} send(x,200,Files.readAllBytes(Paths.get(p.substring(3).split("\\?")[0])));return;}
       String sd="{\"data\":{\"hd\":{\"main\":{\"flv\":\""+B+"/f/zla.flv\",\"sdk_params\":\"{\\\"vbitrate\\\":3000000}\"}},\"ld\":{\"main\":{\"flv\":\""+B+"/f/v.flv?x=1\",\"sdk_params\":\"{\\\"vbitrate\\\":500000}\"}}"+(mode==1||mode==6?",\"ao\":{\"main\":{\"flv\":\""+B+"/f/"+ao+"\"}}":"")+"}}";
+      if(mode==8){hits=0;sd="{\"data\":{\"ao\":{\"main\":{\"flv\":\""+B+"/f/a.flv\"},\"backup\":{\"flv\":\""+B+"/f/b2.flv\"}}}}";}
       String room="{\"status\":"+(hits++>=2?4:2)+",\"streamData\":{\"pull_data\":{\"stream_data\":\""+esc(sd)+"\"}}}";
       if(p.startsWith("/api-live")){
         if(mode==3){send(x,200,"{\"statusCode\":19881007,\"message\":\"user_not_found\"}".getBytes());return;}
@@ -35,5 +36,6 @@ public class T {
     State.favs=Arrays.asList("spi","gral","tez_spi","zyje"); State.skip="gral"; State.heard=false; LiveAudio z=new LiveAudio(LiveAudio.NEXT); z.open(); ck(State.user.equals("zyje"),"następny ulubiony: "+State.user);
     State.gen.incrementAndGet(); State.status="nowy"; try{byte[] b=new byte[9999];while(true)z.read(b,0,9999);}catch(InterruptedIOException e){ck(State.status.equals("nowy"),"stare połączenie milknie");}
     State.favs=Arrays.asList("spi","gral"); State.heard=false; ck(err(LiveAudio.NEXT).contains("Nikt inny"),"nikt nie nadaje");
+    State.heard=false; hits=0; mode=8; LiveAudio w=new LiveAudio("jan"); w.open(); byte[] bb=new byte[4096]; long t0=System.currentTimeMillis(); int got=0; while(got<400000) got+=w.read(bb,0,4096); w.close(); ck(State.report().split("f/b2.flv").length>1,"urywające się źródło: przeskok na zapasowe");
     ck(!State.report().contains("x=1"),"raport bez parametrów"); s.stop(0); System.exit(0);
   }}

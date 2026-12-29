@@ -270,7 +270,7 @@ public final class MainActivity extends Activity {
             Ui.set(info, s.toString());
             info.setTextColor(mobile && State.sawVideo ? Ui.RED : Ui.DIM);
             Ui.set(pause, State.paused ? "▶  Wznów" : "Pauza");
-            Ui.set(star, State.favs.contains(u) ? "★ Z ulubionych" : "☆ Do ulubionych");
+            Ui.set(star, State.favs.contains(u) ? "★ Usuń z ulubionych" : "☆ Do ulubionych");
             star.setEnabled(!u.isEmpty());
             boolean other = false; for (String f : State.favs) other |= !f.equals(u);
             Ui.see(next, other);

@@ -53,7 +53,7 @@ sh('input keyevent 224'); sh('wm dismiss-keyguard'); time.sleep(1); sh(GO); time
 tap('Pauza'); time.sleep(7); ck(not playing(),'pauza w aplikacji'); shot('5-pauza'); tap('Wznów'); ck(wait(playing,20),'wznowienie'); ck('od bieżącej chwili' in logi(),'wraca do teraz')
 # drugi i trzeci ulubiony
 for u in('spi','konczy'): send(P,u); time.sleep(4); tap('Do ulubionych',0); tap('Zamknij')
-top(); shot('6-lista'); t=text(); ck('Kasia Gotuje' in t and 'Teraz nie nadaje' in t,'lista pokazuje, kto nadaje'); ck(playing(),'przeglądanie nie przerywa słuchania')
+top(); shot('6-lista'); t=text(); sh('input swipe 540 1900 540 1300 300'); time.sleep(1); t+=text(); ck('Kasia Gotuje' in t and 'Teraz nie nadaje' in t,'lista pokazuje, kto nadaje'); ck(playing(),'przeglądanie nie przerywa słuchania')
 # opcje
 sh('input swipe 540 1900 540 500 300'); time.sleep(1); tap('Ustawienia',0,3); time.sleep(1); shot('7-ustawienia'); tap('Wyrównaj',scroll=2); tap('Po końcu',scroll=2); time.sleep(1); ck('wyrównanie głośności włączone' in logi(),'wyrównanie głośności'); shot('8-opcje'); ck(playing(),'gra z wyrównaniem')
 # następny ze słuchawek pomija śpiocha
@@ -70,7 +70,7 @@ R='pl.maciek.sluchacz'; sh(f'am force-stop {P}')
 if os.path.exists('zywy.txt'):
     u=open('zywy.txt').read(); subprocess.run(['adb','logcat','-c']); send(R,u); time.sleep(10); shot('12-prawdziwy-podglad'); tap('Pokaż obraz'); ck(wait(lambda:'podgląd obrazu działa' in logi(),30),'PRAWDZIWY podgląd obrazu: @'+u); time.sleep(2); shot('13-prawdziwy-obraz')
     tap('▶  Słuchaj'); ck(wait(playing,40),'PRAWDZIWY TikTok gra: @'+u); time.sleep(8); shot('14-prawdziwy')
-    sh('input keyevent 26'); time.sleep(60); ck(playing(),'PRAWDZIWY gra minutę bez ekranu')
+    sh('input keyevent 26'); time.sleep(5); g=[playing() or time.sleep(1.9) for _ in range(40) if not time.sleep(1.5)]; print('grał w %d z 40 sprawdzeń'%sum(x is True for x in g)); ck(sum(x is True for x in g)>=36,'PRAWDZIWY gra bez ekranu')
     sh('input keyevent 224'); sh('wm dismiss-keyguard'); time.sleep(1)
 sh(f'am start -n {R}/pl.maciek.sluchacz.MainActivity'); time.sleep(2); tap('Przeglądaj',scroll=3); time.sleep(20); shot('15-przegladaj')
 srv.kill(); log=subprocess.run(['adb','logcat','-d'],capture_output=True,text=True).stdout

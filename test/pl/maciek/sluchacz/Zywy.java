@@ -12,7 +12,7 @@ public class Zywy { public static void main(String[] a) throws Exception {
   l.addAll(Arrays.asList("lofigirl", "skynews", "abcnews", "nbcnews", "tvp.info", "tvn24", "aljazeeraenglish", "dwnews", "gbnews", "newsmax", "livenowfox", "cbsnews"));
   System.out.println(l);
   for (String u : l) { Thread.sleep(800); try { LiveAudio x = new LiveAudio(u); x.open(); byte[] b = new byte[4096]; int n = 0; long t = System.currentTimeMillis();
-      while (System.currentTimeMillis() - t < 8000) n += x.read(b, 0, 4096);
+      while (System.currentTimeMillis() - t < 45000) n += x.read(b, 0, 4096);
       System.out.println("ZYWY " + u + " dźwięku=" + n + " pobrano=" + State.bytes + " obraz=" + State.sawVideo);
       try (FileWriter w = new FileWriter("zywy.txt")) { w.write(u); } return; }
     catch (IOException e) { System.out.println(u + ": " + e); } }

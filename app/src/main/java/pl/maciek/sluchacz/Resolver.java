@@ -154,8 +154,8 @@ final class Resolver {
     private static Long num(Object o) { return o instanceof Number ? (Long) ((Number) o).longValue() : null; }
 
     private static void collect(Object j, List<String> out) {
-        String audio = null;
-        TreeMap<Long, String> byRate = new TreeMap<>();
+        List<String> audio = new ArrayList<>();
+        TreeMap<Long, String> spare = new TreeMap<>(), byRate = new TreeMap<>();
         List<Object> found = new ArrayList<>();
         Json.find(j, "stream_data", found);
         for (Object f : found) {
@@ -166,7 +166,8 @@ final class Resolver {
             for (Map.Entry<?, ?> q : ((Map<?, ?>) data).entrySet()) {
                 Object flv = Json.get(q.getValue(), "main", "flv");
                 if (!(flv instanceof String) || ((String) flv).isEmpty()) continue;
-                if ("ao".equals(q.getKey())) { audio = (String) flv; continue; }
+                String two = str(Json.get(q.getValue(), "backup", "flv"));
+                if ("ao".equals(q.getKey())) { audio.add((String) flv); if (!two.isEmpty()) audio.add(two); continue; }
                 int r = Arrays.asList("ld", "sd", "hd", "uhd", "origin").indexOf(q.getKey());
                 long rate = 1_000_000L * (r < 0 ? 5 : r + 1);
                 try {
@@ -175,15 +176,19 @@ final class Resolver {
                 } catch (IllegalArgumentException e) { /* brak danych o jakości */ }
                 while (byRate.containsKey(rate)) rate++;
                 byRate.put(rate, (String) flv);
+                if (!two.isEmpty()) spare.put(rate, two);
             }
         }
-        if (audio != null) add(out, audio);
+        for (String u : audio) add(out, u);
         // prośba o wersję bez obrazu; jeśli serwer odmówi, próbowany jest zwykły adres
-        if (audio == null && !byRate.isEmpty()) {
+        if (audio.isEmpty() && !byRate.isEmpty()) {
             String u = byRate.firstEntry().getValue();
             add(out, u + (u.contains("?") ? "&" : "?") + "only_audio=1");
         }
-        for (String u : byRate.values()) add(out, u);
+        for (Map.Entry<Long, String> e : byRate.entrySet()) {
+            add(out, e.getValue());
+            if (spare.containsKey(e.getKey())) add(out, spare.get(e.getKey()));
+        }
         found.clear();
         Json.find(j, "flv_pull_url", found);
         for (Object f : found) if (f instanceof Map) {

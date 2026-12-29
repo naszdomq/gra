@@ -19,6 +19,7 @@ import androidx.media3.common.Player;
 import androidx.media3.datasource.DataSource;
 import androidx.media3.datasource.DataSpec;
 import androidx.media3.datasource.TransferListener;
+import androidx.media3.exoplayer.DefaultLoadControl;
 import androidx.media3.exoplayer.ExoPlayer;
 import androidx.media3.exoplayer.source.ProgressiveMediaSource;
 import androidx.media3.exoplayer.upstream.DefaultLoadErrorHandlingPolicy;
@@ -61,7 +62,8 @@ public final class PlayerService extends MediaSessionService {
             // ponowne łączenie robi LiveAudio, więc błąd, który tu dotarł, jest ostateczny
             @Override public long getRetryDelayMsFor(LoadErrorInfo info) { return C.TIME_UNSET; }
         });
-        player = new ExoPlayer.Builder(this).setMediaSourceFactory(sources).build();
+        player = new ExoPlayer.Builder(this).setMediaSourceFactory(sources)
+                .setLoadControl(new DefaultLoadControl.Builder().setBufferDurationsMs(50_000, 50_000, 1500, 2500).build()).build();
         player.setAudioAttributes(new AudioAttributes.Builder().setUsage(C.USAGE_MEDIA)
                 .setContentType(C.AUDIO_CONTENT_TYPE_MUSIC).build(), true);
         player.setHandleAudioBecomingNoisy(true);
@@ -206,6 +208,10 @@ public final class PlayerService extends MediaSessionService {
         main.removeCallbacks(tick);
         if (!State.active) return;
         long next = 5000;
+        // ulubiony dodany lub usunięty w trakcie słuchania
+        int count = player.getMediaItemCount();
+        if (count == 1 && others()) player.addMediaItem(item(State.gen.get(), WAIT));
+        else if (count == 2 && !others() && player.getCurrentMediaItemIndex() == 0) player.removeMediaItem(1);
         if (State.sleepAt > 0) {
             long left = State.sleepAt - SystemClock.elapsedRealtime(), fade = State.minute / 2;
             if (left <= 0) { finish("Minutnik wyłączył live'a"); State.bad = false; return; }
