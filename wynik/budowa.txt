@@ -32,9 +32,9 @@ Daemon will be stopped at the end of the build
 > Task :app:processReleaseManifest
 > Task :app:desugarReleaseFileDependencies
 > Task :app:mergeReleaseStartupProfile
+> Task :app:processReleaseManifestForPackage
 > Task :app:mergeReleaseArtProfile
 > Task :app:mergeReleaseShaders
-> Task :app:processReleaseManifestForPackage
 > Task :app:compileReleaseShaders NO-SOURCE
 > Task :app:generateReleaseAssets UP-TO-DATE
 > Task :app:mergeReleaseAssets
@@ -46,30 +46,74 @@ Daemon will be stopped at the end of the build
 > Task :app:mergeExtDexRelease
 
 > Task :app:compileReleaseJavaWithJavac
-/home/runner/work/gra/gra/app/src/main/java/pl/maciek/sluchacz/WebActivity.java:123: error: no suitable constructor found for Intent(<anonymous WebViewClient>,Class<PlayerService>)
-                            startService(new Intent(this, PlayerService.class).setAction(PlayerService.PLAY).putExtra("target", watch));
-                                         ^
-    constructor Intent.Intent(String,Uri) is not applicable
-      (argument mismatch; <anonymous WebViewClient> cannot be converted to String)
-    constructor Intent.Intent(Context,Class<?>) is not applicable
-      (argument mismatch; <anonymous WebViewClient> cannot be converted to Context)
 Note: Some input files use or override a deprecated API.
 Note: Recompile with -Xlint:deprecation for details.
-Note: Some messages have been simplified; recompile with -Xdiags:verbose to get full output
-1 error
 
-> Task :app:compileReleaseJavaWithJavac FAILED
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798568892407.json
+> Task :app:dexBuilderRelease
+> Task :app:mergeReleaseGlobalSynthetics
+> Task :app:collectReleaseDependencies
+> Task :app:sdkReleaseDependencyData
+> Task :app:optimizeReleaseResources
+> Task :app:validateSigningRelease
+> Task :app:writeReleaseAppMetadata
+> Task :app:writeReleaseSigningConfigVersions
+> Task :app:preProbaBuild UP-TO-DATE
+> Task :app:mergeProbaJniLibFolders
+> Task :app:mergeProbaNativeLibs NO-SOURCE
+> Task :app:stripProbaDebugSymbols NO-SOURCE
+> Task :app:extractProbaNativeSymbolTables NO-SOURCE
+> Task :app:mergeProbaNativeDebugMetadata NO-SOURCE
+> Task :app:javaPreCompileProba
+> Task :app:checkProbaAarMetadata
+> Task :app:checkProbaDuplicateClasses
+> Task :app:generateProbaResValues
+> Task :app:mapProbaSourceSetPaths
+> Task :app:generateProbaResources
+> Task :app:packageProbaResources
+> Task :app:createProbaCompatibleScreenManifests
+> Task :app:extractDeepLinksProba
+> Task :app:processProbaMainManifest
+> Task :app:processProbaManifest
+> Task :app:processProbaManifestForPackage
+> Task :app:parseProbaLocalResources
+> Task :app:desugarProbaFileDependencies
+> Task :app:mergeProbaStartupProfile
+> Task :app:mergeProbaResources
+> Task :app:mergeProbaArtProfile
+> Task :app:mergeProbaShaders
+> Task :app:compileProbaShaders NO-SOURCE
+> Task :app:generateProbaAssets UP-TO-DATE
+> Task :app:mergeDexRelease
+> Task :app:mergeProbaAssets
+> Task :app:compileReleaseArtProfile
+> Task :app:compressProbaAssets
+> Task :app:extractProbaVersionControlInfo
+> Task :app:processProbaJavaRes NO-SOURCE
+> Task :app:processProbaResources
+> Task :app:mergeProbaJavaResource
 
-FAILURE: Build failed with an exception.
+> Task :app:compileProbaJavaWithJavac
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
 
-* What went wrong:
-Execution failed for task ':app:compileReleaseJavaWithJavac'.
-> Compilation failed; see the compiler error output for details.
+> Task :app:mergeExtDexProba
+> Task :app:dexBuilderProba
+> Task :app:packageRelease
+> Task :app:createReleaseApkListingFileRedirect
+> Task :app:assembleRelease
+> Task :app:mergeProbaGlobalSynthetics
+> Task :app:collectProbaDependencies
+> Task :app:sdkProbaDependencyData
+> Task :app:validateSigningProba
+> Task :app:writeProbaAppMetadata
+> Task :app:writeProbaSigningConfigVersions
+> Task :app:optimizeProbaResources
+> Task :app:mergeDexProba
+> Task :app:compileProbaArtProfile
+> Task :app:packageProba
+> Task :app:createProbaApkListingFileRedirect
+> Task :app:assembleProba
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798568993822.json
 
-* Try:
-> Run with --info option to get more log output.
-> Run with --scan to get full insights.
-
-BUILD FAILED in 49s
-26 actionable tasks: 26 executed
+BUILD SUCCESSFUL in 1m 17s
+76 actionable tasks: 76 executed
