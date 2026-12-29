@@ -60,7 +60,7 @@ final class LiveAudio implements Closeable {
                 }
                 // pierwsze podejście korzysta z adresów, które przed chwilą pobrał podgląd
                 Info i = State.info;
-                if (round > 0 || i == null || !user.equals(i.user) || i.age() > (had ? 600_000 : 30_000) || i.audio.isEmpty())
+                if (round > 0 || had || i == null || !user.equals(i.user) || i.age() > 30_000 || i.audio.isEmpty())
                     i = Resolver.smart(user, round > 0 && answered);
                 check();
                 answered = true;
