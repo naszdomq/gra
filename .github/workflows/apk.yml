@@ -27,13 +27,8 @@ jobs:
           set -o pipefail
           rm -rf wynik && mkdir wynik
           {
-            javac -encoding UTF-8 -d "$RUNNER_TEMP/t" app/src/main/java/pl/maciek/chlodnik/core/*.java test/T.java test/ThermalT.java test/PatchPlanT.java test/StatsT.java test/PreventT.java test/HealthT.java &&
-            java -cp "$RUNNER_TEMP/t" T &&
-            java -cp "$RUNNER_TEMP/t" ThermalT &&
-            java -cp "$RUNNER_TEMP/t" PatchPlanT &&
-            java -cp "$RUNNER_TEMP/t" StatsT &&
-            java -cp "$RUNNER_TEMP/t" PreventT &&
-            java -cp "$RUNNER_TEMP/t" HealthT
+            javac -encoding UTF-8 -d "$RUNNER_TEMP/t" app/src/main/java/pl/maciek/chlodnik/core/*.java test/*.java
+            for t in test/*T.java; do echo "== $t"; java -cp "$RUNNER_TEMP/t" "$(basename "$t" .java)" || exit 1; done
           } 2>&1 | tee wynik/budowa.txt
       - name: Budowa
         run: |

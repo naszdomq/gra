@@ -5,6 +5,14 @@
     <!-- Tylko do testu: apka, która celowo obciąża procesor. -->
     <application android:label="Grzałka testowa" android:appCategory="${kat}">
         <service android:name=".Work"/>
+        <service android:name=".Oko" android:exported="true" android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter><action android:name="android.accessibilityservice.AccessibilityService"/></intent-filter>
+            <meta-data android:name="android.accessibilityservice" android:resource="@xml/oko"/>
+        </service>
+        <service android:name=".Oko$Lekkie" android:exported="true" android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter><action android:name="android.accessibilityservice.AccessibilityService"/></intent-filter>
+            <meta-data android:name="android.accessibilityservice" android:resource="@xml/oko_lekkie"/>
+        </service>
         <service android:name=".Net" android:exported="false" android:foregroundServiceType="specialUse">
             <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE" android:value="Connectivity probe for tests"/>
         </service>

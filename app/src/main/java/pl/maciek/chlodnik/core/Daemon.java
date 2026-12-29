@@ -21,7 +21,7 @@ import java.util.regex.Pattern;
  * Przyjmuje wyłącznie polecenia z listy poniżej, nie dowolne komendy.
  */
 public final class Daemon {
-    public static final String VERSION = "8.5";
+    public static final String VERSION = "9.0";
     private static final Pattern PKG = Pattern.compile("[A-Za-z]\\w*(\\.\\w+)+");
     private static final Set<String> DUMPS = new HashSet<>(Arrays.asList(
             "activity activities", "thermalservice", "power", "location", "jobscheduler", "media.camera",
@@ -33,6 +33,7 @@ public final class Daemon {
         int port = Integer.parseInt(a[0]);
         File apk = new File(a[1]);
         java.util.concurrent.ExecutorService pool = java.util.concurrent.Executors.newFixedThreadPool(4);
+        if (PROMISES.exists()) { exec("sh", PROMISES.getPath()); PROMISES.delete(); } // poprzedni moduł zginął w połowie zmiany
         new Thread(Daemon::watchdog).start();
         try (ServerSocket ss = new ServerSocket(port, 8, InetAddress.getByAddress(new byte[]{127, 0, 0, 1}))) {
             ss.setSoTimeout(600_000);
@@ -73,6 +74,27 @@ public final class Daemon {
         try {
             if (idle) { exec("cmd", "deviceidle", "unforce"); idle = false; }
         } catch (Exception ignored) { }
+        try {
+            if (!promises.isEmpty()) { exec("sh", PROMISES.getPath()); promises.clear(); PROMISES.delete(); }
+        } catch (Exception ignored) { }
+    }
+
+    /** Obietnice: co przywrócić, gdy zginie apka albo moduł. Plik czyta też strażnik w powłoce, więc działa po nagłej śmierci modułu. */
+    private static final File PROMISES = new File("/data/local/tmp/chlodnik_cofnij");
+    private static final java.util.Map<String, String> promises = new java.util.LinkedHashMap<>();
+
+    /** Wołać przed zmianą. Polecenie musi być stałe albo złożone ze sprawdzonych wartości. */
+    static synchronized void promise(String id, String cmd) throws Exception {
+        guard();
+        promises.putIfAbsent(id, cmd);
+        write();
+    }
+
+    static synchronized void kept(String id) throws Exception { if (promises.remove(id) != null) write(); }
+
+    private static void write() throws Exception {
+        if (promises.isEmpty()) PROMISES.delete();
+        else Files.write(PROMISES.toPath(), (String.join("\n", promises.values()) + "\n").getBytes("UTF-8"));
     }
 
     /** Gdyby system zabił ten moduł nagle, mały strażnik w powłoce i tak to przywróci. */
@@ -82,7 +104,7 @@ public final class Daemon {
         guard = true;
         String pid = new File("/proc/self").getCanonicalFile().getName();
         new ProcessBuilder("setsid", "sh", "-c", "for g in /acct /dev/cg2_bpf /sys/fs/cgroup; do echo $$ > $g/cgroup.procs; done 2>/dev/null;"
-                + "while kill -0 " + pid + " 2>/dev/null; do sleep 20; done; cmd connectivity set-chain3-enabled false; cmd thermalservice reset; cmd deviceidle unforce")
+                + "while kill -0 " + pid + " 2>/dev/null; do sleep 20; done; cmd connectivity set-chain3-enabled false; cmd thermalservice reset; cmd deviceidle unforce; [ -f " + PROMISES + " ] && sh " + PROMISES + " && rm " + PROMISES)
                 .redirectInput(new File("/dev/null")).redirectOutput(new File("/dev/null")).redirectErrorStream(true).start();
     }
 
@@ -296,7 +318,7 @@ public final class Daemon {
                     System.exit(0);
                 }).start();
                 return "";
-            default: throw new Exception("niedozwolone");
+            default: return Extra.run(c);
         }
     }
 
@@ -326,12 +348,12 @@ public final class Daemon {
         return uid;
     }
 
-    private static String pkg(String p) throws Exception {
+    static String pkg(String p) throws Exception {
         if (!PKG.matcher(p).matches()) throw new Exception("zła nazwa");
         return p;
     }
 
-    private static String read(String f) {
+    static String read(String f) {
         try {
             return new String(Files.readAllBytes(new File(f).toPath())).trim();
         } catch (Exception e) {
@@ -339,7 +361,7 @@ public final class Daemon {
         }
     }
 
-    private static String exec(String... argv) throws Exception {
+    static String exec(String... argv) throws Exception {
         Process p = new ProcessBuilder(argv).redirectErrorStream(true).start();
         p.getOutputStream().close();
         ByteArrayOutputStream b = new ByteArrayOutputStream();

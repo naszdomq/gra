@@ -1,0 +1,30 @@
+package pl.maciek.chlodnik.core;
+
+/** Polecenia modułu dodane w wersji 9. Każde sprawdza argumenty samo; dowolnych komend nie ma. */
+final class Extra {
+    private Extra() { }
+
+    static String run(String[] c) throws Exception {
+        switch (c[0]) {
+            case "chwilowe": { // klucz, wartość, stara wartość albo "koniec"
+                String key = c[1], v = c[2], old = c[3];
+                if (!Fleeting.ok(key, v) || !old.equals("koniec") && !Fleeting.ok(key, old)) throw new Exception("niedozwolone");
+                if (!old.equals("koniec")) Daemon.promise(key, put(key, old));
+                String out = Daemon.exec("sh", "-c", put(key, v));
+                if (old.equals("koniec")) Daemon.kept(key);
+                return out;
+            }
+            case "karty": return TabsCmd.run(c);
+            case "web": return WebCmd.run(c);
+            case "sluchanie": return ListenCmd.run(c);
+            case "watki": return ThreadsCmd.run(c);
+            case "producent": return VendorCmd.run(c);
+            case "klatki": return FramesCmd.run(c);
+            case "dex": return DexCmd.run(c);
+            case "tlo": return FeedsCmd.run(c);
+            default: throw new Exception("niedozwolone");
+        }
+    }
+
+    private static String put(String key, String v) { return v.equals("null") ? "settings delete global " + key : "settings put global " + key + " " + v; }
+}

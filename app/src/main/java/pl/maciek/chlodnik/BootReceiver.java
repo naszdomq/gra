@@ -25,6 +25,7 @@ public class BootReceiver extends BroadcastReceiver {
         new Handler(Looper.getMainLooper()).postDelayed(end, 50_000);
         Link.WORK.execute(() -> {
             try {
+                Temp.all(app); // najpierw, bo nie czeka na moduł
                 Cool.cancel(app);
                 Restore.guarded(app);
             } finally {

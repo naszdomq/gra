@@ -97,7 +97,11 @@ public class WatchService extends Service {
     };
 
     private final BroadcastReceiver screen = new BroadcastReceiver() {
-        @Override public void onReceive(Context c, Intent i) { ui.postDelayed(play, 4000); }
+        @Override public void onReceive(Context c, Intent i) {
+            boolean on = Intent.ACTION_SCREEN_ON.equals(i.getAction());
+            if (on) ui.postDelayed(play, 4000);
+            Link.POOL.execute(() -> Units.screen(WatchService.this, on));
+        }
     };
 
     /** Gra uruchomiona zwykłą ikoną też dostaje tryb gry. */
@@ -131,6 +135,12 @@ public class WatchService extends Service {
 
     static void start(Context c) { c.startForegroundService(new Intent(c, WatchService.class)); }
 
+    /** Przycisk powiadomienia: woła act() wybranej metody. Kod musi być inny dla każdego przycisku. */
+    static PendingIntent action(Context c, int code, String unit, String act, String extra) {
+        return PendingIntent.getForegroundService(c, code, new Intent(c, WatchService.class).putExtra("metoda", unit).putExtra("akcja", act).putExtra("co", extra),
+                PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
+    }
+
     @Override
     public void onCreate() {
         NotificationManager nm = getSystemService(NotificationManager.class);
@@ -145,9 +155,14 @@ public class WatchService extends Service {
         Restore.upgrade(this); // system potrafi wznowić usługę przed odbiornikiem aktualizacji
         getSystemService(PowerManager.class).addThermalStatusListener(getMainExecutor(), thermal);
         Link.refresh(this, () -> shown = Integer.MIN_VALUE);
-        Link.WORK.execute(() -> Prevent.resume(this)); // gdyby apka zginęła w połowie zmiany
+        Link.WORK.execute(() -> { // gdyby apka zginęła w połowie zmiany
+            Prevent.resume(this);
+            Temp.all(this);
+        });
         registerReceiver(battery, new IntentFilter(Intent.ACTION_BATTERY_CHANGED));
-        registerReceiver(screen, new IntentFilter(Intent.ACTION_SCREEN_ON));
+        IntentFilter sc = new IntentFilter(Intent.ACTION_SCREEN_ON);
+        sc.addAction(Intent.ACTION_SCREEN_OFF);
+        registerReceiver(screen, sc);
         // Po restarcie telefonu moduł wraca sam, gdy tylko pojawi się znajome Wi-Fi.
         getSystemService(ConnectivityManager.class).registerNetworkCallback(
                 new NetworkRequest.Builder().addTransportType(NetworkCapabilities.TRANSPORT_WIFI).build(), wifi);
@@ -175,6 +190,8 @@ public class WatchService extends Service {
                 ui.post(tick);
             });
         }
+        String unit = i == null ? null : i.getStringExtra("metoda");
+        if (unit != null) Link.POOL.execute(() -> Units.act(this, unit, i.getStringExtra("akcja"), i));
         String pkg = i == null ? null : i.getStringExtra("stop");
         if (pkg != null) Engine.stop(this, pkg,
                 r -> getSystemService(NotificationManager.class).notify(2, note("alert", "Gotowe", r.note, null)));
