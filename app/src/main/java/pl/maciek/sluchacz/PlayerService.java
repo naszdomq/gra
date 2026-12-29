@@ -43,18 +43,17 @@ public final class PlayerService extends MediaSessionService {
     private ExoPlayer player;
     private MediaSession session;
     private DynamicsProcessing effect;
-    private long pausedAt, lostFocusAt;
+    private long pausedAt, lostFocusAt, stuckAt, playedAt;
+    private long debt, seenAt, lastPos = -1, jumpedAt;
+    private int kicks, faults;
+    private boolean ever, resumed, restart;
+    private String target = "";
     private final Runnable idleStop = () -> finish("");
     private final Runnable tick = this::tick;
 
     @Override public void onCreate() {
         super.onCreate();
-        Resolver.cookies = WebActivity::session;
-        Hook.init();
-        Store.load(this);
-        // od pierwszego słuchania przycisk na słuchawkach lub w aucie umie wznowić ostatniego live'a
-        getPackageManager().setComponentEnabledSetting(new ComponentName(this, "androidx.media3.session.MediaButtonReceiver"),
-                PackageManager.COMPONENT_ENABLED_STATE_ENABLED, PackageManager.DONT_KILL_APP);
+        Store.init(this);
         DataSource.Factory data = Source::new;
         ExtractorsFactory ex = () -> new Extractor[] {new AdtsExtractor()};
         ProgressiveMediaSource.Factory sources = new ProgressiveMediaSource.Factory(data, ex);
@@ -71,7 +70,11 @@ public final class PlayerService extends MediaSessionService {
         player.addListener(new Player.Listener() {
             @Override public void onIsPlayingChanged(boolean playing) {
                 State.playing = playing;
-                if (playing) { Store.heard(PlayerService.this, State.user); describe(); }
+                Store.prefs(PlayerService.this).edit().putBoolean("gral", playing).apply();
+                if (playing) { stuckAt = 0; playedAt = SystemClock.elapsedRealtime(); ever = true; }
+                else stuckAt = SystemClock.elapsedRealtime();
+                main.removeCallbacks(tick); main.postDelayed(tick, 1000);
+                if (playing) { Store.heard(PlayerService.this, State.user); headset(); describe(); }
             }
             @Override public void onPlayWhenReadyChanged(boolean play, int reason) {
                 main.removeCallbacks(idleStop);
@@ -83,15 +86,17 @@ public final class PlayerService extends MediaSessionService {
                     boolean stale = SystemClock.elapsedRealtime() - pausedAt > 5000;
                     pausedAt = 0;
                     // po pauzie wracamy do tego, co leci teraz, a nie do starego bufora
-                    if (stale) again();
+                    if (stale || restart) again();
                 }
             }
             @Override public void onPlaybackSuppressionReasonChanged(int reason) { // np. rozmowa telefoniczna
+                State.held = reason != Player.PLAYBACK_SUPPRESSION_REASON_NONE;
+                stuckAt = SystemClock.elapsedRealtime();
                 if (reason == Player.PLAYBACK_SUPPRESSION_REASON_TRANSIENT_AUDIO_FOCUS_LOSS) lostFocusAt = SystemClock.elapsedRealtime();
                 else if (lostFocusAt > 0) {
                     boolean stale = SystemClock.elapsedRealtime() - lostFocusAt > 5000;
                     lostFocusAt = 0;
-                    if (stale && player.getPlayWhenReady()) again();
+                    if ((stale || restart) && player.getPlayWhenReady()) again();
                 }
             }
             @Override public void onMediaItemTransition(MediaItem m, int reason) {
@@ -99,23 +104,24 @@ public final class PlayerService extends MediaSessionService {
                 if (player.getCurrentMediaItemIndex() == 1) main.post(() -> begin(LiveAudio.NEXT, true));
             }
             @Override public void onPlayerError(PlaybackException e) {
-                String msg = "Błąd odtwarzania. Wyślij raport.";
-                boolean offline = false;
+                String msg = "Coś przerwało dźwięk. Wyślij raport.";
+                boolean offline = false, live = false;
                 for (Throwable t = e; t != null; t = t.getCause()) {
                     State.log("odtwarzacz: " + t);
                     if (t instanceof LiveAudio.ConfigChanged) { again(); return; }
-                    if (t instanceof LiveException) msg = t.getMessage();
+                    if (t instanceof LiveException) { msg = t.getMessage(); live = true; }
                     offline |= t instanceof LiveException.Offline;
                 }
-                if (offline && State.heard) {
-                    msg = "Live się skończył";
+                if (offline && (State.heard || resumed)) {
+                    if (State.heard) msg = "Twórca zakończył live'a";
                     if (Store.on(PlayerService.this, "nastepny") && others()) { begin(LiveAudio.NEXT, true); return; }
                     finish(msg); State.bad = false; return;
                 }
+                if (!live && faults++ < 3) { LiveAudio.blame(); again(); return; }
                 finish(msg);
             }
         });
-        PendingIntent open = PendingIntent.getActivity(this, 0, new Intent(this, MainActivity.class),
+        PendingIntent open = PendingIntent.getActivity(this, 0, new Intent(this, MainActivity.class).setAction(MainActivity.PLAYER),
                 PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
         session = new MediaSession.Builder(this, player).setSessionActivity(open).setCallback(new MediaSession.Callback() {
             @Override public ListenableFuture<MediaSession.MediaItemsWithStartPosition> onPlaybackResumption(
@@ -123,12 +129,15 @@ public final class PlayerService extends MediaSessionService {
                 List<String> l = Store.recent(PlayerService.this);
                 if (l.isEmpty()) return Futures.immediateFailedFuture(new IllegalStateException("nic jeszcze nie grało"));
                 State.log("wznowienie przyciskiem: " + l.get(0));
-                reset(l.get(0));
+                reset(l.get(0)); resumed = true;
                 main.removeCallbacks(tick); main.postDelayed(tick, 1000);
                 return Futures.immediateFuture(new MediaSession.MediaItemsWithStartPosition(items(l.get(0)), 0, 0));
             }
         }).build();
         addSession(session);
+        setListener(new Listener() {
+            @Override public void onForegroundServiceStartNotAllowedException() { State.log("system nie pozwolił grać w tle"); }
+        });
         sound();
     }
 
@@ -144,6 +153,7 @@ public final class PlayerService extends MediaSessionService {
                 int m = i.getIntExtra("minutes", 0);
                 if (!State.active) { stopSelf(); break; }
                 State.sleepAt = m == 0 ? 0 : SystemClock.elapsedRealtime() + m * State.minute;
+                State.sleepMin = m;
                 player.setVolume(1);
                 main.removeCallbacks(tick); tick();
                 break;
@@ -151,6 +161,13 @@ public final class PlayerService extends MediaSessionService {
             default: super.onStartCommand(i, flags, id);
         }
         return START_NOT_STICKY;
+    }
+
+    /** Od pierwszego słuchania przycisk na słuchawkach lub w aucie umie wznowić ostatniego live'a. */
+    private void headset() {
+        ComponentName n = new ComponentName(this, "androidx.media3.session.MediaButtonReceiver");
+        if (getPackageManager().getComponentEnabledSetting(n) != PackageManager.COMPONENT_ENABLED_STATE_ENABLED)
+            getPackageManager().setComponentEnabledSetting(n, PackageManager.COMPONENT_ENABLED_STATE_ENABLED, PackageManager.DONT_KILL_APP);
     }
 
     private boolean others() {
@@ -161,12 +178,14 @@ public final class PlayerService extends MediaSessionService {
         if (!State.user.isEmpty()) State.skip = State.user;
         String nick = LiveAudio.NEXT.equals(target) ? null : Resolver.userFromText(target);
         State.user = nick == null ? "" : nick;
-        State.info = null; State.heard = false; State.sawVideo = false;
-        State.bytes.set(0); State.startedAt = SystemClock.elapsedRealtime();
+        Info r = State.ready; State.info = r != null && r.user.equals(State.user) ? r : null; State.heard = false; State.sawVideo = false;
+        this.target = target; debt = 0; faults = 0; restart = false; lastPos = -1; seenAt = SystemClock.elapsedRealtime();
+        kicks = 0; ever = false; resumed = false; stuckAt = SystemClock.elapsedRealtime();
+        State.held = false; State.bytes.set(0); State.startedAt = SystemClock.elapsedRealtime();
         State.active = true; State.paused = false; State.say("Łączę…", false);
     }
     private void begin(String target, boolean fresh) {
-        pausedAt = 0; lostFocusAt = 0;
+        pausedAt = 0; lostFocusAt = 0; restart = false;
         main.removeCallbacks(idleStop);
         if (fresh) reset(target);
         // bez stop(): odtwarzacz ani na chwilę nie traci pierwszego planu
@@ -174,10 +193,17 @@ public final class PlayerService extends MediaSessionService {
         player.setPlaybackSpeed(1);
         player.prepare();
         player.play();
+        if (!player.getPlayWhenReady()) { // system nie oddał nam dźwięku, np. trwa rozmowa
+            State.paused = true; pausedAt = SystemClock.elapsedRealtime(); main.postDelayed(idleStop, 600_000);
+        }
         main.removeCallbacks(tick); main.postDelayed(tick, 1000);
     }
     /** Ten sam twórca od bieżącej chwili. */
-    private void again() { State.log("od bieżącej chwili"); begin(State.user, false); }
+    private void again() {
+        // w pauzie i podczas rozmowy tylko zapamiętujemy, żeby samo nie zaczęło grać
+        if (!player.getPlayWhenReady() || State.held) { restart = true; return; }
+        State.log("od bieżącej chwili"); begin(State.user.isEmpty() ? target : State.user, false);
+    }
 
     private List<MediaItem> items(String target) {
         int g = State.gen.incrementAndGet();
@@ -218,16 +244,47 @@ public final class PlayerService extends MediaSessionService {
             if (left < fade) player.setVolume(Math.max(0.02f, (float) left / fade));
             next = left < fade + 5000 ? Math.min(1000, Math.max(50, fade / 20)) : 5000;
         }
-        if (player.isPlaying()) {
+        if (watch()) return;
+        if (!player.isPlaying()) { if (player.getPlayWhenReady()) next = Math.min(next, 1000); }
+        else {
+            if (SystemClock.elapsedRealtime() - playedAt > 20_000) { kicks = 0; faults = 0; }
             describe();
             // po zerwaniach zbiera się opóźnienie: nadrabiamy je niesłyszalnie szybszym graniem
             long ahead = player.getTotalBufferedDuration();
             float speed = player.getPlaybackParameters().speed;
-            if (ahead > 30_000) { again(); return; }
+            if (ahead > 30_000 && SystemClock.elapsedRealtime() - jumpedAt > 60_000) { jumpedAt = SystemClock.elapsedRealtime(); again(); return; }
             if (ahead > 14_000 && speed == 1) player.setPlaybackSpeed(1.07f);
             else if (ahead < 6_000 && speed != 1) player.setPlaybackSpeed(1);
         }
         main.postDelayed(tick, next);
+    }
+
+    /**
+     * Strażnik ładowania: zmienia źródło, a gdy to nic nie daje, mówi o tym wprost. Liczy tylko czas prawdziwego czekania.
+     * Prawda = zaczęto od nowa albo zakończono, ten tick już nic nie robi.
+     */
+    private boolean watch() {
+        long now = SystemClock.elapsedRealtime(), dt = Math.min(now - seenAt, 6000), pos = player.getCurrentPosition();
+        seenAt = now;
+        boolean playing = player.isPlaying(), moving = playing && pos != lastPos;
+        lastPos = pos;
+        String s = State.status;
+        if (!player.getPlayWhenReady() || State.held || s.startsWith("Szukam") || s.startsWith("Live się przerwał")
+                || getSystemService(android.net.ConnectivityManager.class).getActiveNetwork() == null) { stuckAt = now; return false; }
+        if (moving) { stuckAt = now; debt = Math.max(0, debt - dt / 2); return false; }
+        debt += dt;
+        if (debt > (ever ? 180_000 : Math.max(15_000, 32 * LiveAudio.step))) {
+            State.log("strażnik: poddaję się");
+            finish(ever ? "Dźwięk ciągle się urywa. Spróbuj ponownie za chwilę." : "Live trwa, ale TikTok nie oddaje dźwięku. Spróbuj ponownie.");
+            return true;
+        }
+        // połączenie twierdzi, że gra, a dźwięku dalej nie ma
+        if (s.equals("Gra") && now - stuckAt > 9000) {
+            State.log("strażnik: zmieniam źródło"); kicks++; LiveAudio.blame();
+            if (playing && kicks >= 2 && effect != null) { effect.release(); effect = null; }
+            again(); stuckAt = now; return true;
+        }
+        return false;
     }
 
     /** Wyrównanie głośności: krzyki ciszej, ciche głosy głośniej. */
@@ -253,9 +310,10 @@ public final class PlayerService extends MediaSessionService {
     private void finish(String msg) {
         main.removeCallbacks(idleStop); main.removeCallbacks(tick);
         State.gen.incrementAndGet();
-        State.active = false; State.playing = false; State.paused = false; State.sleepAt = 0;
+        State.active = false; State.playing = false; State.paused = false; State.held = false; State.sleepAt = 0; State.sleepMin = 0;
         State.say(msg, !msg.isEmpty());
         pausedAt = 0; lostFocusAt = 0;
+        Store.prefs(this).edit().putBoolean("gral", false).apply();
         player.stop();
         player.clearMediaItems();
         player.setVolume(1);

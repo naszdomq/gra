@@ -35,6 +35,22 @@ final class Store {
     }
     static boolean on(Context c, String key) { return prefs(c).getBoolean(key, false); }
 
+    static void own(Context c, String u) { prefs(c).edit().putString("moj", u).apply(); State.own = u; }
+
+    /** Wspólny start okna i odtwarzacza. */
+    static void init(Context x) {
+        Context c = x.getApplicationContext();
+        // znacznik oszczędza uruchamiania całej przeglądarki u kogoś, kto się nie loguje
+        if (!prefs(c).contains("konto")) prefs(c).edit().putBoolean("konto", new java.io.File(c.getDataDir(), "app_webview").exists() && WebActivity.session() != null).apply();
+        Resolver.cookies = () -> on(c, "konto") ? WebActivity.session() : null;
+        State.own = prefs(c).getString("moj", "");
+        Hook.init();
+        load(c);
+        // proces zginął w trakcie grania, czyli telefon nas ubił
+        if (!State.active && on(c, "gral")) prefs(c).edit().putBoolean("gral", false).putBoolean("ubita", true).apply();
+    }
+    static void account(Context c, boolean in) { prefs(c).edit().putBoolean("konto", in).apply(); State.relogin = false; }
+
     /** Odświeża listę dla odtwarzacza i skróty pod przytrzymaniem ikony. */
     static void load(Context c) {
         List<String> l = favs(c);

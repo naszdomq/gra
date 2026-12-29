@@ -5,7 +5,10 @@ import java.io.*;
 /** Czyta strumień FLV, wyrzuca obraz bez dekodowania i oddaje ramki dźwięku AAC (ADTS). */
 final class FlvAudio {
     private final DataInputStream in;
+    private static final int[] RATES = {96000, 88200, 64000, 48000, 44100, 32000, 24000, 22050, 16000, 12000, 11025, 8000, 7350};
     private int profile, rate = -1, channels;
+    /** Długość jednej ramki w milisekundach. */
+    int seconds1000() { return rate < 0 ? 0 : 1_024_000 / RATES[rate]; }
 
     FlvAudio(InputStream raw) throws IOException {
         in = new DataInputStream(new BufferedInputStream(raw, 32768));
@@ -23,7 +26,9 @@ final class FlvAudio {
     /** Następna ramka; EOFException, gdy strumień się skończył. */
     byte[] next() throws IOException {
         int skipped = 0;
+        long until = System.nanoTime() + 6_500_000_000L; // sam obraz bez dźwięku to też awaria źródła
         while (true) {
+            if (System.nanoTime() > until) throw new IOException("źródło nie dało dźwięku na czas");
             int type = in.readUnsignedByte() & 31;
             int size = in.readUnsignedByte() << 16 | in.readUnsignedShort();
             skip(7);
