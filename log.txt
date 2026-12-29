@@ -1,0 +1,124 @@
+Success
+8000
+szyfr bez {'ch': 2, 'ch:privileged_process0': 92, 'ch:sandboxed_process0:org.chro': 11, 'surfaceflinger': 11, 'system+hog': [5]}
+szyfr lekkie {'ch': 9, 'ch:privileged_process0': 85, 'ch:sandboxed_process0:org.chro': 11, 'surfaceflinger': 9, 'system+hog': [6, 0]}
+    ['attributes:{id=0, touchExplorationEnabled=false, serviceHandlesDoubleTap=false, requestMultiFingerGestures=false, requestTwoFingerPassthrough=false, sendMotionEventsEnabledfalse, displayMagnificationEnabled=false, autoclickEnabled=false, nonInteractiveUiTimeou', 'Bound services:{Service[label=Grzałka testowa, feedbackType[FEEDBACK_GENERIC], capabilities=0, eventTypes=TYPE_WINDOW_STATE_CHANGED, notificationTimeout=0, requestA11yBtn=false]}']
+szyfr pełne {'ch': 11, 'ch:privileged_process0': 85, 'ch:sandboxed_process0:org.chro': 12, 'surfaceflinger': 9, 'system+hog': [5, 0]}
+    ['attributes:{id=0, touchExplorationEnabled=false, serviceHandlesDoubleTap=false, requestMultiFingerGestures=false, requestTwoFingerPassthrough=false, sendMotionEventsEnabledfalse, displayMagnificationEnabled=false, autoclickEnabled=false, nonInteractiveUiTimeou', 'Bound services:{Service[label=Grzałka testowa, feedbackType[FEEDBACK_GENERIC], capabilities=1, eventTypes=TYPES_ALL_MASK, notificationTimeout=0, requestA11yBtn=false]}']
+szyfr bez2 {'ch': 3, 'ch:privileged_process0': 95, 'ch:sandboxed_process0:org.chro': 10, 'surfaceflinger': 10, 'system+hog': [2, 0]}
+interwal bez {'ch': 2, 'ch:privileged_process0': 93, 'ch:sandboxed_process0:org.chro': 11, 'surfaceflinger': 10, 'system+hog': [1, 0]}
+interwal lekkie {'ch': 7, 'ch:privileged_process0': 92, 'ch:sandboxed_process0:org.chro': 12, 'surfaceflinger': 11, 'system+hog': [1, 0]}
+interwal pełne {'ch': 6, 'ch:privileged_process0': 92, 'ch:sandboxed_process0:org.chro': 14, 'surfaceflinger': 10, 'system+hog': [1, 0]}
+interwal bez2 {'ch': 3, 'ch:privileged_process0': 95, 'ch:sandboxed_process0:org.chro': 11, 'surfaceflinger': 10, 'system+hog': [1, 0]}
+spokoj bez {'system+hog': [0, 0]}
+spokoj lekkie {'system+hog': [1, 0]}
+spokoj pełne {'system+hog': [0, 0]}
+spokoj bez2 {'system+hog': [1, 0]}
+--- co zostaje po uciszeniu zegarów
+przed {'ch': 3, 'ch:privileged_process0': 97, 'ch:sandboxed_process0:org.chro': 12, 'surfaceflinger': 10}
+{'virtualTimeTicksBase': 390034.791}
+sama pauza zegara {} 872
+872
+po rozłączeniu {}
+stuk
+klik działa? 1 zegar 872
+zegar 872 {}
+rAF przed {'ch': 8, 'ch:privileged_process0': 94, 'ch:sandboxed_process0:org.chro': 11, 'surfaceflinger': 11}
+rAF przy pauzie zegara {'ch': 2, 'ch:privileged_process0': 96, 'ch:sandboxed_process0:org.chro': 10, 'surfaceflinger': 11} 306
+po rozłączeniu {'ch': 2, 'ch:privileged_process0': 96, 'ch:sandboxed_process0:org.chro': 10, 'surfaceflinger': 10}
+css przed {'ch:privileged_process0': 84, 'ch:sandboxed_process0:org.chro': 2, 'surfaceflinger': 40}
+css przy pauzie zegara {'ch:privileged_process0': 80, 'ch:sandboxed_process0:org.chro': 3, 'surfaceflinger': 42}
+css tempo 0 {}
+po rozłączeniu {}
+ukryj animacje arkuszem {} {} {}
+czy da się wstrzymać wszystkie animacje jednym stałym poleceniem: 80
+css po pauzie animacji {}
+po rozłączeniu {}
+=== limit pobierania
+bez limitu 73235392 B, 97.6 Mbit/s
+filter protocol all pref 1 matchall chain 0 
+filter protocol all pref 1 matchall chain 0 handle 0x1 
+  not_in_hw
+	action order 1:  police 0x2 rate 2Mbit burst 128Kb mtu 2Kb action pipe/continue overhead 0b
+limit 2 Mbit 652672 B, 0.7 Mbit/s
+po zdjęciu 70167211 B, 93.6 Mbit/s
+=== oszczędzanie baterii
+1
+  Battery Saver is currently: ON
+  mSettingBatterySaverEnabled=true
+0
+=== łagodne zatrzymanie
+pid 1418
+stopped=false
+6
+=== stan kompilacji
+[com.android.chrome]
+    path: /data/app/~~ubUirTkDjfi2fhdgP_K84Q==/com.android.chrome-PPHj-bE60wz-KOCsD5IxSw==/Chrome.apk
+      x86_64: [status=verify] [reason=first-boot] [primary-abi]
+        [location is /data/app/~~ubUirTkDjfi2fhdgP_K84Q==/com.android.chrome-PPHj-bE60wz-KOCsD5IxSw==/oat/x86_64/Chrome.odex]
+  [com.android.companiondevicemanager]
+    path: /system/app/CompanionDeviceManager/CompanionDeviceManager.apk
+      x86_64: [status=verify] [reason=prebuilt] [primary-abi]
+        [location is /system/app/CompanionDeviceManager/oat/x86_64/CompanionDeviceManager.odex]
+  [com.android.companiondevicemanager.auto_generated_characteristics_rro]
+  [com.android.compos.payload]
+  [com.android.contactspicker]
+    path: /system/priv-app/ContactsPicker/ContactsPicker.apk
+      x86_64: [status=verify] [reason=prebuilt] [primary-abi]
+--
+  [com.google.android.youtube]
+    path: /product/app/YouTube/YouTube.apk
+      x86_64: [status=verify] [reason=prebuilt] [primary-abi]
+        [location is /product/app/YouTube/oat/x86_64/YouTube.odex]
+  [com.google.mainline.adservices]
+  [com.google.mainline.telemetry]
+  [pl.test.hog]
+    path: /data/app/~~vI0HAhK8putZzIuDDYrmUQ==/pl.test.hog-4upEoGi1nWLehF6N3PUjLg==/base.apk
+      x86_64: [status=run-from-apk] [reason=unknown] [primary-abi]
+        [location is error]
+  
+  Package Usage Scores:
+    Current Time (ms): 1798572177944
+    com.google.android.googlequicksearchbox - 2.9983
+    com.google.android.settings.intelligence - 1.9990
+    com.google.android.ext.services - 1.9988
+    com.android.providers.downloads - 1.9988
+    com.google.android.gms - 1.9988
+    pl.test.hog - 0.9995
+Success
+  [pl.test.hog]
+    path: /data/app/~~vI0HAhK8putZzIuDDYrmUQ==/pl.test.hog-4upEoGi1nWLehF6N3PUjLg==/base.apk
+      x86_64: [status=verify] [reason=cmdline] [primary-abi]
+        [location is /data/app/~~vI0HAhK8putZzIuDDYrmUQ==/pl.test.hog-4upEoGi1nWLehF6N3PUjLg==/oat/x86_64/base.odex]
+  
+  Package Usage Scores:
+    Current Time (ms): 1798572178129
+    com.google.android.googlequicksearchbox - 2.9983
+    com.google.android.settings.intelligence - 1.9990
+Success
+  [pl.test.hog]
+    path: /data/app/~~vI0HAhK8putZzIuDDYrmUQ==/pl.test.hog-4upEoGi1nWLehF6N3PUjLg==/base.apk
+      x86_64: [status=verify] [reason=cmdline] [primary-abi]
+        [location is /data/app/~~vI0HAhK8putZzIuDDYrmUQ==/pl.test.hog-4upEoGi1nWLehF6N3PUjLg==/oat/x86_64/base.odex]
+  
+  Package Usage Scores:
+    Current Time (ms): 1798572178285
+    com.google.android.googlequicksearchbox - 2.9983
+    com.google.android.settings.intelligence - 1.9990
+=== trim apki z usługą
+RUNNING_MODERATE kod 0
+RUNNING_LOW kod 0
+RUNNING_CRITICAL kod 0
+=== gorączka 3
+IsStatusOverride: true
+ThermalEventListeners:
+	callbacks: 5
+IsStatusOverride: false
+ThermalEventListeners:
+	callbacks: 5
+=== czujniki cieplne
+Temperature{mValue=30.2, mType=2, mName=battery, mStatus=0}
+	Temperature{mValue=30.1, mType=3, mName=skin, mStatus=0}
+	Temperature{mValue=30.1, mType=3, mName=skin, mStatus=0}
+	Temperature{mValue=30.2, mType=2, mName=battery, mStatus=0}
+kod 0
