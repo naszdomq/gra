@@ -224,6 +224,7 @@ public final class MainActivity extends Activity {
         s.addView(toggle("Wyrównaj głośność", "Krzyki ciszej, ciche głosy głośniej.", "glosnosc"));
         s.addView(toggle("Po końcu włącz następnego", "Szuka wśród ulubionych, kto teraz nadaje.", "nastepny"), Ui.gap(this, 16));
         s.addView(toggle("Wyraźniejsza mowa", "Mniej dudnienia, łatwiej zrozumieć słowa.", "glos"), Ui.gap(this, 16));
+        s.addView(toggle("Gdy TikTok blokuje — otwórz przez stronę", "Jeśli nie da się słuchać po cichu (błąd 403), apka sama otworzy live na stronie TikToka i stamtąd włączy słuchanie. Tam widać Cię jako widza i zużywa więcej baterii.", "autostrona"), Ui.gap(this, 16));
         s.addView(alerts(), Ui.gap(this, 16));
         l.addView(s, Ui.gap(this, 16));
         LinearLayout q = Ui.card(this);
@@ -425,7 +426,17 @@ public final class MainActivity extends Activity {
             Info got = i; String bad = err;
             main.post(() -> {
                 if (n != asked || isDestroyed()) return;
-                if (got == null) { input.setText(t); if (preview.shown()) preview.fail(bad); else say(bad); return; }
+                if (got == null) {
+                    input.setText(t);
+                    boolean blocked = bad != null && (bad.contains("403") || bad.contains("429"));
+                    if (quick != null && blocked && Store.on(this, "autostrona")) {
+                        preview.hide();
+                        startActivity(new Intent(this, WebActivity.class).putExtra(WebActivity.WATCH, quick));
+                        return;
+                    }
+                    if (preview.shown()) preview.fail(bad); else say(bad);
+                    return;
+                }
                 KNOWN.put(got.user, got); showLists();
                 if (typed().equals(t)) input.setText("");
                 if (preview.shown()) preview.show(got, own || got.user.equalsIgnoreCase(State.own));

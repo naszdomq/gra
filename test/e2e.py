@@ -106,7 +106,7 @@ if u:
 tap('Szukaj',-1); tap('Przeglądaj'); time.sleep(22); shot('23-przegladaj')
 # wybór live'a na stronie: aplikacja ma sama otworzyć podgląd
 sh('input tap 560 1500'); time.sleep(3); sh('input tap 560 1500'); time.sleep(10); shot('24-wybrany'); print('po wyborze na stronie:', 'podgląd' if 'Zamknij podgląd' in text() else 'strona')
-sh('input keyevent 4'); sh('input keyevent 4'); time.sleep(1); sh(f'am start -n {R}/pl.maciek.sluchacz.MainActivity'); time.sleep(2); tap('Ustawienia',-1); tap('Zaloguj się'); time.sleep(15); shot('25-logowanie')
+sh('input keyevent 4'); sh('input keyevent 4'); time.sleep(1); sh(f'am start -n {R}/pl.maciek.sluchacz.MainActivity'); time.sleep(2); tap('Ustawienia',-1); tap('Zaloguj się',scroll=6); time.sleep(15); shot('25-logowanie')
 srv.kill(); log=subprocess.run(['adb','logcat','-d'],capture_output=True,text=True).stdout
 ck('FATAL EXCEPTION' not in log or 'maciek' not in log.split('FATAL EXCEPTION',1)[1][:600],'bez awarii')
 open(W+'/logcat.txt','w').write('\n'.join(x for x in log.splitlines() if re.search('SLUCHACZ|AndroidRuntime|ExoPlayer|maciek',x))[-150000:])
