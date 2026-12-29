@@ -27,7 +27,7 @@ public final class FavJob extends JobService {
             if (!Store.on(c, "powiadom") || Store.favs(c).isEmpty()) { s.cancel(ID); return; }
             if (s.getPendingJob(ID) != null) return;
             s.schedule(new JobInfo.Builder(ID, new ComponentName(c, FavJob.class)).setPeriodic(30 * 60_000L)
-                    .setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY).setRequiresBatteryNotLow(true).build());
+                    .setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY).setRequiresBatteryNotLow(true).setPersisted(true).build());
         } catch (RuntimeException e) { State.log("powiadomienia: " + e); }
     }
 
@@ -46,9 +46,8 @@ public final class FavJob extends JobService {
         SharedPreferences pr = Store.prefs(this);
         List<String> f = Store.favs(this);
         if (f.isEmpty()) return;
-        int at = pr.getInt("kolej", 0);
-        for (int k = 0; k < Math.min(5, f.size()) && !stop; k++) {
-            String u = f.get((at + k) % f.size()), key = "zywy_" + u;
+        for (int k = 0; k < f.size() && !stop; k++) {
+            String u = f.get(k), key = "zywy_" + u;
             try {
                 Info i = Resolver.info(u, false, false);
                 if (i.live && !pr.getBoolean(key, true)) tell(i);
@@ -57,7 +56,6 @@ public final class FavJob extends JobService {
             } catch (IOException e) { State.log("powiadomienia: " + e); break; } // TikTok nie chce: odpuszczamy do następnego razu
             try { Thread.sleep(1500); } catch (InterruptedException e) { return; }
         }
-        pr.edit().putInt("kolej", (at + 5) % f.size()).apply();
     }
 
     private void tell(Info i) {

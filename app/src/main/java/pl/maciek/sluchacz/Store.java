@@ -42,6 +42,15 @@ final class Store {
         return new ShortcutInfo.Builder(c, u).setShortLabel("@" + u).setIcon(Icon.createWithResource(c, R.mipmap.ic))
                 .setIntent(new Intent(c, MainActivity.class).setAction(MainActivity.LISTEN).putExtra("target", u)).build();
     }
+    static boolean addFav(Context c, String u) {
+        if (u.isEmpty()) return false;
+        List<String> l = favs(c);
+        if (l.contains(u)) return false;
+        l.add(u);
+        prefs(c).edit().putString("lista", String.join("\n", l)).apply();
+        load(c); FavJob.plan(c);
+        return true;
+    }
     static boolean pin(Context c, String u) {
         try {
             ShortcutManager m = c.getSystemService(ShortcutManager.class);

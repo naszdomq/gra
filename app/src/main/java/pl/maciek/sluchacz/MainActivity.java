@@ -230,6 +230,13 @@ public final class MainActivity extends Activity {
         q.addView(Ui.head(this, "Skróty", 17));
         q.addView(text("Przytrzymaj osobę na liście, żeby dodać jej ikonę na ekran główny.\nW szybkich ustawieniach telefonu (u góry, ołówek) możesz dodać kafelek „Słuchaj live”.", 15, Ui.DIM), Ui.gap(this, 4));
         l.addView(q, Ui.gap(this, 16));
+        LinearLayout kopia = Ui.card(this);
+        kopia.addView(Ui.head(this, "Kopia ulubionych", 17));
+        kopia.addView(text("Zapisz listę ulubionych do pliku albo wczytaj ją, np. na nowym telefonie. Sam plik tekstowy, same nicki.", 15, Ui.DIM), Ui.gap(this, 4));
+        Button exp = Ui.soft(this, "Zapisz ulubionych do pliku"); exp.setOnClickListener(v -> eksport()); kopia.addView(exp, Ui.gap(this, 12));
+        Button imp = Ui.soft(this, "Wczytaj ulubionych z pliku");
+        imp.setOnClickListener(v -> pick(new Intent(Intent.ACTION_GET_CONTENT).setType("*/*").addCategory(Intent.CATEGORY_OPENABLE), 7)); kopia.addView(imp, Ui.gap(this, 8));
+        l.addView(kopia, Ui.gap(this, 16));
         LinearLayout a = Ui.card(this);
         a.addView(Ui.head(this, "Konto TikTok", 17));
         accountText = text("", 15, Ui.DIM); a.addView(accountText, Ui.gap(this, 4));
@@ -442,8 +449,11 @@ public final class MainActivity extends Activity {
     private void showLists() {
         List<String> f = State.favs, on = new ArrayList<>(), off = new ArrayList<>(), last = Store.recent(this);
         for (String u : f) { Info i = KNOWN.get(u); (i == null || i.live || i.error ? on : off).add(u); }
+        // najpierw ci, co nadają najkrócej (świeżo weszli), potem reszta
+        on.sort((x, y) -> { Info a = KNOWN.get(x), b = KNOWN.get(y); return Long.compare(b == null ? 0 : b.since, a == null ? 0 : a.since); });
+        int live = 0; for (String u : on) { Info i = KNOWN.get(u); if (i != null && i.live && !i.error) live++; }
         last.removeAll(f);
-        String key = on + "|" + off + "|" + last;
+            String key = live + "#" + on + "|" + off + "|" + last;
         if (!key.equals(shownList)) {
             shownList = key;
             favs.removeAllViews(); recent.removeAllViews();
@@ -454,6 +464,7 @@ public final class MainActivity extends Activity {
                 Button b = Ui.main(this, "Znajdź live'a"); b.setOnClickListener(v -> go(1)); e.addView(b, Ui.gap(this, 14));
                 favs.addView(e, Ui.gap(this, 8));
             }
+            if (live > 0) favs.addView(text(live + " na żywo", 14, Ui.LIVE), Ui.gap(this, 2));
             for (String u : on) favs.addView(row(u), Ui.gap(this, 8));
             if (!off.isEmpty()) { favs.addView(text("Teraz nie nadają", 15, Ui.DIM), Ui.gap(this, 20)); for (String u : off) favs.addView(row(u), Ui.gap(this, 8)); }
             if (!last.isEmpty()) { recent.addView(Ui.head(this, "Ostatnio słuchane", 20)); for (String u : last) recent.addView(row(u), Ui.gap(this, 8)); }
@@ -497,6 +508,39 @@ public final class MainActivity extends Activity {
     }
 
     private String version() { try { return getPackageManager().getPackageInfo(getPackageName(), 0).versionName; } catch (Exception e) { return "?"; } }
+    private void pick(Intent i, int code) {
+        try { startActivityForResult(i, code); }
+        catch (RuntimeException e) { android.widget.Toast.makeText(this, "Nie udało się otworzyć plików.", android.widget.Toast.LENGTH_LONG).show(); }
+    }
+    private void eksport() {
+        pick(new Intent(Intent.ACTION_CREATE_DOCUMENT).setType("text/plain").addCategory(Intent.CATEGORY_OPENABLE).putExtra(Intent.EXTRA_TITLE, "sluchacz-ulubieni.txt"), 6);
+    }
+    @SuppressWarnings("deprecation")
+    @Override protected void onActivityResult(int req, int res, Intent data) {
+        super.onActivityResult(req, res, data);
+        if (res != RESULT_OK || data == null || data.getData() == null) return;
+        Uri u = data.getData();
+        try {
+            if (req == 6) {
+                StringBuilder b = new StringBuilder("# Sluchacz Live - ulubieni\n");
+                for (String n : State.favs) b.append(n).append('\n');
+                try (java.io.OutputStream o = getContentResolver().openOutputStream(u, "w")) { o.write(b.toString().getBytes(java.nio.charset.StandardCharsets.UTF_8)); }
+                android.widget.Toast.makeText(this, "Zapisano " + State.favs.size() + " ulubionych.", android.widget.Toast.LENGTH_LONG).show();
+            } else if (req == 7) {
+                int added = 0;
+                try (java.io.BufferedReader r = new java.io.BufferedReader(new java.io.InputStreamReader(getContentResolver().openInputStream(u), java.nio.charset.StandardCharsets.UTF_8))) {
+                    String line;
+                    while ((line = r.readLine()) != null) {
+                        if (line.trim().startsWith("#")) continue;
+                        String nick = Resolver.userFromText(line.trim());
+                        if (nick != null && Store.addFav(this, nick)) added++;
+                    }
+                }
+                showLists();
+                android.widget.Toast.makeText(this, "Dodano " + added + " ulubionych.", android.widget.Toast.LENGTH_LONG).show();
+            }
+        } catch (Exception e) { State.log("kopia: " + e); android.widget.Toast.makeText(this, "Nie udało się. Sprawdź, czy to właściwy plik.", android.widget.Toast.LENGTH_LONG).show(); }
+    }
     private void report() {
         String r = "Raport Słuchacz Live " + version() + "\n" + Build.MANUFACTURER + " " + Build.MODEL + ", Android " + Build.VERSION.RELEASE
                 + "\nStan: " + State.status + ", pobrano " + State.bytes.get() / 1000 + " kB, obraz: " + State.sawVideo
