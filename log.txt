@@ -1,0 +1,64 @@
+typ user android 17
+== etykiety
+[init.svc.adbd]: [u:object_r:init_service_status_prop:s0]
+[init.svc.ranchu-adb-setup]: [u:object_r:init_service_status_private_prop:s0]
+[init.svc.ranchu-adb-start]: [u:object_r:init_service_status_private_prop:s0]
+[ro.adb.secure]: [u:object_r:build_prop:s0]
+[ro.boot.qemu.adb.pubkey]: [u:object_r:bootloader_prop:s0]
+== wartosci
+[init.svc.adbd]: [running]
+[init.svc.ranchu-adb-setup]: [stopped]
+[init.svc.ranchu-adb-start]: [stopped]
+[persist.sys.usb.config]: [adb]
+[ro.adb.secure]: [1]
+[ro.boot.qemu.adb.pubkey]: [QAAAAB/8G+ohgAshinIxG75AG1Ue+z94LXto2UOP5UynggIP7/NL2WebUl3RjH2Rd0qE9f33E/7v44k/cHnHDT4I/z4F911/uuMFKQhNcgJ/0ndpAlY11IFc6fAZ4d5d9+fATLBwZ38FPS28zvX1MZJy4s/AKA/XitZIiXWBhFhtrMMTYpFu3k68FPh4CES66I74nGRiEXZ643ZhwVf+pxisKnuI1mSX2qdAu2npZQ1mkCLTteSA1OeRZhNSamnRCdHk5kmYpd3pFbk2wxCATaIays4WcJVGt7hu5U6T+4vhpPlW7COHCERI5CG3nhot1TNOuhNfy1QuvrgOX8JLB6hkSOJMKa6XXdNRvwHJ3/nB2Q5LJOzhcRaNWcmrQWzWLlU3TQV3gTdQEZ1ulVE6K0Faa3at99XkEH9Fc45r6GMnSJWdrLBWcq9LbYvV3jHHup72hEcKrGRxkhCPIjU+hplVKrR921DKCSC+GT7VBzGxUrg+ytK8oXg9HdKj489tArTAN7Ph/RfrpkGgR1W55xkyA3jByAOpigSsaFw9km/KdbYR4jYKe6rjid2yxCsoxydQAIFPl9Dqx4PZrEpgabLeGV0ULsNPsPIcJtNi6nrLRab3O0MOSP6iEyafXiDrmhwNnczSPj/tw3uMLL/iQCfC9oUSgBMN0pasQBQX78aicoM3ekwNNwEAAQA= runner@unknown]
+[sys.usb.config]: [adb]
+[sys.usb.state]: [adb]
+== nasluch
+State       Recv-Q Send-Q Local Address:Port               Peer Address:Port              
+LISTEN      0      0            *:5555                     *:*                  
+00000000000000000000000000000000:15B3
+-- setprop service.adb.listen_addrs
+kod 1
+Failed to set property 'service.adb.listen_addrs' to 'tcp:localhost:5577,tcp:5555'.
+See dmesg for error reason.
+
+-- setprop persist.adb.listen_addrs
+kod 1
+Failed to set property 'persist.adb.listen_addrs' to 'tcp:localhost:5577,tcp:5555'.
+See dmesg for error reason.
+
+-- setprop service.adb.tcp.port
+Failed to set property 'service.adb.tcp.port' to '5555'.
+See dmesg for error reason.
+kod 1
+
+-- setprop persist.adb.tcp.port
+kod 1
+Failed to set property 'persist.adb.tcp.port' to '5555'.
+See dmesg for error reason.
+
+-- setprop ctl.restart
+kod 1
+
+Failed to set property 'ctl.restart' to 'nieistnieje'.
+See dmesg for error reason.
+-- setprop ctl.stop
+Failed to set property 'ctl.stop' to 'nieistnieje'.
+See dmesg for error reason.
+kod 1
+
+== proba tcpip
+List of devices attached
+emulator-5554          device product:sdk_gphone64_x86_64 model:sdk_gphone64_x86_64 device:emu64xa transport_id:1
+
+List of devices attached
+emulator-5554          offline transport_id:2
+
+* daemon not running; starting now at tcp:5037
+* daemon started successfully
+List of devices attached
+emulator-5554          offline transport_id:1
+
+adb: device offline
+kod 1
