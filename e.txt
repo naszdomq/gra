@@ -1,0 +1,28 @@
+typ userdebug versionName=145.0.7632.218
+bez łatki, linia: chrome --disable-fre --no-first-run --no-default-browser-check --use-mobile-user-agent --top-controls-show-threshold=0.5 --top-controls-hide-threshold=0.5 --use-mobile-user-agent --enable-viewport --validate-input-event-stream --enable-longpress-drag-selection --touch-selection-strategy=direction --disable-composited-antialiasing --enable-dom-distiller --flag-switches-begin --flag-switches-end
+zwykly | reduced False | css {'ch:sandboxed_process0:org.chro': 3, 'ch:privileged_process0': 78, 'surfaceflinger': 30} | gif {'ch': 3, 'ch:privileged_process0': 65, 'ch:sandboxed_process0:org.chro': 3, 'surfaceflinger': 12}
+ruch | reduced True | css {'ch': 41, 'surfaceflinger': 23} | gif {'ch': 37, 'ch:privileged_process0': 71, 'surfaceflinger': 18}
+gif | reduced False | css {'ch:sandboxed_process0:org.chro': 3, 'ch:privileged_process0': 76, 'surfaceflinger': 26} | gif {}
+gif1 | reduced False | css {'ch:sandboxed_process0:org.chro': 3, 'ch:privileged_process0': 74, 'surfaceflinger': 31} | gif {}
+--- samodzielne trwanie łatki bez debug_app i bez usb debugging
+start 1 True
+start 2 bez debug_app True
+start 3 True
+ps z flagami: 3372 com.android.chrome_zygote   com.android.chrome_zygote
+ 6341 com.android.chrome          com.android.chrome
+ 6381 com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+ 6419 com.android.chrome:privileged_process0 com.android.chrome:privileged_process0
+ 6473 sh                          sh -c ps -A -o PID,NAME,ARGS | grep -i chrome | head -5
+--- cofanie: plik z samym disable-fre, bez debug_app
+po cofnięciu False
+--- uciszanie strony impulsem
+szyfr przed {'ch': 3, 'ch:sandboxed_process0:org.chro': 9, 'ch:privileged_process0': 95, 'surfaceflinger': 10}
+szyfr po impulsie {} licznik 333 333 widoczna visible
+interwal przed {'ch': 3, 'ch:privileged_process0': 91, 'ch:sandboxed_process0:org.chro': 10, 'surfaceflinger': 9}
+interwal po impulsie {'ch': 3, 'ch:privileged_process0': 94, 'ch:sandboxed_process0:org.chro': 11, 'surfaceflinger': 10} licznik 857 978 widoczna visible
+css przed {'ch': 2, 'ch:privileged_process0': 76, 'ch:sandboxed_process0:org.chro': 4, 'surfaceflinger': 33}
+css po impulsie {'ch': 1, 'ch:privileged_process0': 77, 'ch:sandboxed_process0:org.chro': 3, 'surfaceflinger': 27} licznik {'result': {'type': 'undefined'}} {'result': {'type': 'undefined'}} widoczna visible
+interwal skrypty stale wyłączone {}
+czas zegarów:  {'virtualTimeTicksBase': 450461.389}
+{}
+po rozłączeniu {}
