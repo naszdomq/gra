@@ -1,0 +1,210 @@
+Success
+8000
+typ user
+17
+37.2
+uid=2000(shell) gid=2000(shell) groups=2000(shell),1004(input),1007(log),1011(adb),1015(sdcard_rw),1028(sdcard_r),1078(ext_data_rw),1079(ext_obb_rw),3001(net_bt_admin),3002(net_bt),3003(inet),3006(net_bw_stats),3009(readproc),3011(uhid),3012(readtracefs) context=u:r:shell:s0
+--- przełączniki, odczyt
+# service call SurfaceFlinger 1010 
+   Result: Parcel(Error: 0xffffffffffffffff "Operation not permitted")
+# service call SurfaceFlinger 1034 i32 2 
+   Result: Parcel(Error: 0xffffffffffffffff "Operation not permitted")
+# service call SurfaceFlinger 1043 i32 2 
+   Result: Parcel(Error: 0xffffffffffffffff "Operation not permitted")
+# which sfdo 
+   /system/bin/sfdo
+# sfdo --help 
+   Execute SurfaceFlinger internal commands.
+   
+   Usage: sfdo [COMMAND]
+   
+   Commands:
+     debug-flash               [optional(--delay)] Perform a debug flash.
+     force-client-composition  state = [enabled | disabled] When enabled, it disables Hardware Overlays, and routes all window composition to the GPU. This can help check if there is a bug in HW Composer.
+     frame-rate-indicator      state = [hide | show], displays the framerate in the top left corner.
+     schedule-composite        Force composite ahead of next VSYNC.
+     schedule-commit           Force commit ahead of next VSYNC.
+     force-pacesetter          display_id = u64, Forcibly changes the pacesetter display to specified display, which will persist until the display is removed or another ForcePacesetter or ResetForcedPacesetter call is made. Valid display IDs can be obtained   through: adb shell dumpsys SurfaceFlinger --display-ids
+     reset-forc
+# service list | grep -iE "surface|composer" 
+   1	SurfaceFlinger: [android.ui.ISurfaceComposer]
+   2	SurfaceFlingerAIDL: [android.gui.ISurfaceComposer]
+   34	android.hardware.graphics.composer3.IComposer/default: []
+# settings get system min_refresh_rate; settings get system peak_refresh_rate; settings get  
+   null
+   null
+   null
+   null
+   1
+   null
+# getprop | grep -E "debug\.(hwui|layout|sf|egl|graphics)|persist\.sys\.strict|sys\.trace|pe 
+   [debug.hwui.renderer]: [skiagl]
+   [debug.hwui.skia_tracing_enabled]: [false]
+   [debug.hwui.skia_use_perfetto_track_events]: [false]
+   [debug.sf.nobootanimation]: [1]
+   [debug.sf.vsync_reactor_ignore_present_fences]: [true]
+   [persist.traced.enable]: [1]
+   [ro.boot.debug.hwui.renderer]: [skiagl]
+   [ro.boot.debug.sf.nobootanimation]: [1]
+# setprop debug.hwui.profile visual_bars; getprop debug.hwui.profile; setprop debug.hwui.pro 
+   visual_bars
+   []
+# setprop debug.layout true; getprop debug.layout; setprop debug.layout false 
+   true
+# dumpsys SurfaceFlinger | grep -iE "h/w composer|stats pool|being tracked|peak-refresh|cach 
+   GL_EXT_debug_marker GL_EXT_robustness GL_OES_EGL_sync GL_OES_EGL_image GL_OES_EGL_image_external GL_OES_depth24 GL_OES_depth32 GL_OES_element_index_uint GL_OES_texture_float GL_OES_texture_float_linear GL_OES_compressed_paletted_texture GL_OES_compressed_ETC1_RGB8_texture GL_OES_depth_texture GL_OES_texture_half_float GL_OES_texture_half_float_linear GL_OES_packed_depth_stencil GL_OES_vertex_half_float GL_OES_standard_derivatives GL_OES_texture_npot GL_OES_rgb8_rgba8 GL_EXT_color_buffer_float GL_EXT_color_buffer_half_float GL_EXT_texture_format_BGRA8888 GL_APPLE_texture_format_BGRA8888 ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requi
+# dumpsys SurfaceFlinger --timestats -dump -maxlayers 1 | head -4 
+   
+--- koszt odczytów (10 razy)
+   SurfaceFlinger -> -146ms na raz, SF 111 ms na raz, 55903 bajtow
+   SurfaceFlinger --frontend -> 40ms na raz, SF 6 ms na raz, 24750 bajtow
+   SurfaceFlinger --hwclayers -> 22ms na raz, SF 0 ms na raz, 2361 bajtow
+   SurfaceFlinger --scheduler -> 34ms na raz, SF 2 ms na raz, 1890 bajtow
+   SurfaceFlinger --displays -> 185ms na raz, SF 28 ms na raz, 1223 bajtow
+   SurfaceFlinger --display-id -> 61ms na raz, SF 11 ms na raz, 119 bajtow
+   SurfaceFlinger --timestats -dump -maxlayers 40 -> 14ms na raz, SF 1 ms na raz, 0 bajtow
+   SurfaceFlinger --list -> 32ms na raz, SF 2 ms na raz, 5524 bajtow
+   SurfaceFlinger --latency -> 71ms na raz, SF 9 ms na raz, 9 bajtow
+   power -> 66ms na raz, SF 27 ms na raz, 109466 bajtow
+   window windows -> 153ms na raz, SF 5 ms na raz, 37375 bajtow
+   activity activities -> 62ms na raz, SF 2 ms na raz, 27341 bajtow
+== pulpit | procent: {'surfaceflinger': 9.5, 'ranchu': 15.6, 'system_server': 48.4, 'systemui': 3.4}
+   klatki 112 przez 12585 ms, client 0 reuse 0 zmiany strat 0 przelaczen hz 0
+    ('10198', 'VRI-com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity#101', '', '111', '0', '110')
+    ('10198', 'none', '', '0', '0', '3')
+   widoczne: [('VRI-ScreenDecorOverlayBottom#108', '2024', 'DEVICE', '0 2337 1080 2400'), ('VRI-ScreenDecorOverlay#107', '2024', 'DEVICE', '0    0 1080  128'), ('VRI-Taskbar#69', '2019', 'DEVICE', '0 2337 1080 2400'), ('VRI-StatusBar#86', '2000', 'DEVICE', '0    0 1080  128'), ('VRI-com.google.android.apps.nexuslau[...]uslauncher.NexusLauncherActivity#101', '1', 'DEVICE', '0    0 1080 2400'), ('Wallpaper BBQ wrapper#44', '0', 'DEVICE', '0    0 1080 2400')]
+   dotyk: ['mLastInteractivePowerHintTime=61361 (14582 ms ago)', 'lastUserActivityTime=61361 (14590 ms ago)', 'lastUserActivityTimeNoChangeLights=0 (75951 ms ago)']
+--- dotyk
+['mLastInteractivePowerHintTime=76217 (64 ms ago)', 'lastUserActivityTime=76217 (94 ms ago)', 'lastUserActivityTimeNoChangeLights=0 (76311 ms ago)']
+['mLastInteractivePowerHintTime=76217 (3372 ms ago)', 'lastUserActivityTime=76217 (3403 ms ago)', 'lastUserActivityTimeNoChangeLights=0 (79620 ms ago)']
+nakładka SYSTEM_ALERT_WINDOW: allow
+Error: app is in background uid null
+== nakladka60 | procent: {'surfaceflinger': 6.5, 'ranchu': 13.2, 'system_server': 42.2, 'systemui': 1.5}
+   klatki 61 przez 10436 ms, client 0 reuse 0 zmiany strat 0 przelaczen hz 0
+    ('10198', 'VRI-com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity#101', '', '58', '0', '56')
+    ('10202', 'none', '', '0', '0', '1')
+    ('10198', 'none', '', '0', '0', '4')
+   widoczne: [('VRI-ScreenDecorOverlayBottom#108', '2024', 'DEVICE', '0 2337 1080 2400'), ('VRI-ScreenDecorOverlay#107', '2024', 'DEVICE', '0    0 1080  128'), ('VRI-Taskbar#69', '2019', 'DEVICE', '0 2337 1080 2400'), ('VRI-StatusBar#86', '2000', 'DEVICE', '0    0 1080  128'), ('VRI-com.google.android.apps.nexuslau[...]uslauncher.NexusLauncherActivity#101', '1', 'DEVICE', '0    0 1080 2400'), ('Wallpaper BBQ wrapper#44', '0', 'DEVICE', '0    0 1080 2400')]
+   dotyk: ['mLastInteractivePowerHintTime=79970 (15767 ms ago)', 'lastUserActivityTime=79970 (15779 ms ago)', 'lastUserActivityTimeNoChangeLights=0 (95749 ms ago)']
+== nakladka60-bez-pomiaru | procent: {'surfaceflinger': 0.7, 'ranchu': 0.4, 'system_server': 39.3, 'systemui': 0.5}
+   widoczne: [('VRI-ScreenDecorOverlayBottom#108', '2024', 'DEVICE', '0 2337 1080 2400'), ('VRI-ScreenDecorOverlay#107', '2024', 'DEVICE', '0    0 1080  128'), ('VRI-Taskbar#69', '2019', 'DEVICE', '0 2337 1080 2400'), ('VRI-StatusBar#86', '2000', 'DEVICE', '0    0 1080  128'), ('VRI-com.google.android.apps.nexuslau[...]uslauncher.NexusLauncherActivity#101', '1', 'DEVICE', '0    0 1080 2400'), ('Wallpaper BBQ wrapper#44', '0', 'DEVICE', '0    0 1080 2400')]
+   dotyk: ['mLastInteractivePowerHintTime=79970 (26333 ms ago)', 'lastUserActivityTime=79970 (26334 ms ago)', 'lastUserActivityTimeNoChangeLights=0 (106304 ms ago)']
+odebranie zgody: SYSTEM_ALERT_WINDOW: ignore
+== nakladka-odebrana | procent: {'surfaceflinger': 0.4, 'ranchu': 0.4, 'system_server': 19.1, 'systemui': 0.2}
+   klatki 0 przez 8613 ms, client 0 reuse 0 zmiany strat 0 przelaczen hz 0
+   widoczne: [('VRI-ScreenDecorOverlayBottom#108', '2024', 'DEVICE', '0 2337 1080 2400'), ('VRI-ScreenDecorOverlay#107', '2024', 'DEVICE', '0    0 1080  128'), ('VRI-Taskbar#69', '2019', 'DEVICE', '0 2337 1080 2400'), ('VRI-StatusBar#86', '2000', 'DEVICE', '0    0 1080  128'), ('VRI-com.google.android.apps.nexuslau[...]uslauncher.NexusLauncherActivity#101', '1', 'DEVICE', '0    0 1080 2400'), ('Wallpaper BBQ wrapper#44', '0', 'DEVICE', '0    0 1080 2400')]
+   dotyk: ['mLastInteractivePowerHintTime=79970 (37494 ms ago)', 'lastUserActivityTime=79970 (37504 ms ago)', 'lastUserActivityTimeNoChangeLights=0 (117474 ms ago)']
+oddanie: SYSTEM_ALERT_WINDOW: allow
+== nakladka-oddana | procent: {'surfaceflinger': 1.7, 'ranchu': 2.1, 'system_server': 27.8, 'systemui': 2.1}
+   klatki 12 przez 8493 ms, client 0 reuse 0 zmiany strat 0 przelaczen hz 0
+    ('10198', 'VRI-com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity#101', '', '10', '0', '9')
+    ('10198', 'none', '', '0', '0', '2')
+    ('10202', 'none', '', '0', '0', '1')
+   widoczne: [('VRI-ScreenDecorOverlayBottom#108', '2024', 'DEVICE', '0 2337 1080 2400'), ('VRI-ScreenDecorOverlay#107', '2024', 'DEVICE', '0    0 1080  128'), ('VRI-Taskbar#69', '2019', 'DEVICE', '0 2337 1080 2400'), ('VRI-StatusBar#86', '2000', 'DEVICE', '0    0 1080  128'), ('VRI-com.google.android.apps.nexuslau[...]uslauncher.NexusLauncherActivity#101', '1', 'DEVICE', '0    0 1080 2400'), ('Wallpaper BBQ wrapper#44', '0', 'DEVICE', '0    0 1080 2400')]
+   dotyk: ['mLastInteractivePowerHintTime=79970 (48288 ms ago)', 'lastUserActivityTime=79970 (48294 ms ago)', 'lastUserActivityTimeNoChangeLights=0 (128264 ms ago)']
+Error: app is in background uid null
+== nakladka-przezroczysta | procent: {'surfaceflinger': 0.4, 'ranchu': 0.4, 'system_server': 12.0, 'systemui': 0.1}
+   klatki 1 przez 8300 ms, client 0 reuse 0 zmiany strat 0 przelaczen hz 0
+    ('10198', 'none', '', '0', '0', '1')
+   widoczne: [('VRI-ScreenDecorOverlayBottom#108', '2024', 'DEVICE', '0 2337 1080 2400'), ('VRI-ScreenDecorOverlay#107', '2024', 'DEVICE', '0    0 1080  128'), ('VRI-Taskbar#69', '2019', 'DEVICE', '0 2337 1080 2400'), ('VRI-StatusBar#86', '2000', 'DEVICE', '0    0 1080  128'), ('VRI-com.google.android.apps.nexuslau[...]uslauncher.NexusLauncherActivity#101', '1', 'DEVICE', '0    0 1080 2400'), ('Wallpaper BBQ wrapper#44', '0', 'DEVICE', '0    0 1080 2400')]
+   dotyk: ['mLastInteractivePowerHintTime=79970 (58798 ms ago)', 'lastUserActivityTime=79970 (58799 ms ago)', 'lastUserActivityTimeNoChangeLights=0 (138769 ms ago)']
+Error: app is in background uid null
+== nakladka-1px | procent: {'surfaceflinger': 0.4, 'ranchu': 0.4, 'system_server': 13.2, 'systemui': 0.1}
+   klatki 0 przez 8261 ms, client 0 reuse 0 zmiany strat 0 przelaczen hz 0
+   widoczne: [('VRI-ScreenDecorOverlayBottom#108', '2024', 'DEVICE', '0 2337 1080 2400'), ('VRI-ScreenDecorOverlay#107', '2024', 'DEVICE', '0    0 1080  128'), ('VRI-Taskbar#69', '2019', 'DEVICE', '0 2337 1080 2400'), ('VRI-StatusBar#86', '2000', 'DEVICE', '0    0 1080  128'), ('VRI-com.google.android.apps.nexuslau[...]uslauncher.NexusLauncherActivity#101', '1', 'DEVICE', '0    0 1080 2400'), ('Wallpaper BBQ wrapper#44', '0', 'DEVICE', '0    0 1080 2400')]
+   dotyk: ['mLastInteractivePowerHintTime=79970 (69230 ms ago)', 'lastUserActivityTime=79970 (69231 ms ago)', 'lastUserActivityTimeNoChangeLights=0 (149201 ms ago)']
+Error: app is in background uid null
+== nakladka-5fps | procent: {'surfaceflinger': 1.4, 'ranchu': 1.7, 'system_server': 40.1, 'systemui': 3.0}
+   klatki 14 przez 8263 ms, client 0 reuse 0 zmiany strat 0 przelaczen hz 0
+    ('10198', 'VRI-com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity#101', '', '4', '0', '3')
+    ('10198', 'none', '', '0', '0', '3')
+   widoczne: [('VRI-ScreenDecorOverlayBottom#108', '2024', 'DEVICE', '0 2337 1080 2400'), ('VRI-ScreenDecorOverlay#107', '2024', 'DEVICE', '0    0 1080  128'), ('VRI-Taskbar#69', '2019', 'DEVICE', '0 2337 1080 2400'), ('VRI-StatusBar#86', '2000', 'DEVICE', '0    0 1080  128'), ('VRI-com.google.android.apps.nexuslau[...]uslauncher.NexusLauncherActivity#101', '1', 'DEVICE', '0    0 1080 2400'), ('Wallpaper BBQ wrapper#44', '0', 'DEVICE', '0    0 1080 2400')]
+   dotyk: ['mLastInteractivePowerHintTime=79970 (79642 ms ago)', 'lastUserActivityTime=79970 (79642 ms ago)', 'lastUserActivityTimeNoChangeLights=0 (159612 ms ago)']
+Error: app is in background uid null
+== ikona | procent: {'surfaceflinger': 0.4, 'ranchu': 0.8, 'system_server': 7.4, 'systemui': 0.2}
+   klatki 4 przez 10130 ms, client 0 reuse 0 zmiany strat 0 przelaczen hz 0
+    ('10198', 'VRI-com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity#101', '', '2', '0', '0')
+    ('10198', 'none', '', '0', '0', '3')
+   widoczne: [('VRI-ScreenDecorOverlayBottom#108', '2024', 'DEVICE', '0 2337 1080 2400'), ('VRI-ScreenDecorOverlay#107', '2024', 'DEVICE', '0    0 1080  128'), ('VRI-Taskbar#69', '2019', 'DEVICE', '0 2337 1080 2400'), ('VRI-StatusBar#86', '2000', 'DEVICE', '0    0 1080  128'), ('VRI-com.google.android.apps.nexuslau[...]uslauncher.NexusLauncherActivity#101', '1', 'DEVICE', '0    0 1080 2400'), ('Wallpaper BBQ wrapper#44', '0', 'DEVICE', '0    0 1080 2400')]
+   dotyk: ['mLastInteractivePowerHintTime=79970 (93892 ms ago)', 'lastUserActivityTime=79970 (93893 ms ago)', 'lastUserActivityTimeNoChangeLights=0 (173863 ms ago)']
+klucz [] drzemka: 
+== ikona-drzemka | procent: {'surfaceflinger': 0.1, 'ranchu': 0.2, 'system_server': 3.1, 'systemui': 0.0}
+   klatki 0 przez 8130 ms, client 0 reuse 0 zmiany strat 0 przelaczen hz 0
+   widoczne: [('VRI-ScreenDecorOverlayBottom#108', '2024', 'DEVICE', '0 2337 1080 2400'), ('VRI-ScreenDecorOverlay#107', '2024', 'DEVICE', '0    0 1080  128'), ('VRI-Taskbar#69', '2019', 'DEVICE', '0 2337 1080 2400'), ('VRI-StatusBar#86', '2000', 'DEVICE', '0    0 1080  128'), ('VRI-com.google.android.apps.nexuslau[...]uslauncher.NexusLauncherActivity#101', '1', 'DEVICE', '0    0 1080 2400'), ('Wallpaper BBQ wrapper#44', '0', 'DEVICE', '0    0 1080 2400')]
+   dotyk: ['mLastInteractivePowerHintTime=79970 (105120 ms ago)', 'lastUserActivityTime=79970 (105121 ms ago)', 'lastUserActivityTimeNoChangeLights=0 (185091 ms ago)']
+budzenie 
+Error: app is in background uid null
+== zegar | procent: {'surfaceflinger': 0.3, 'ranchu': 0.3, 'system_server': 1.3, 'systemui': 0.3}
+   klatki 1 przez 10133 ms, client 0 reuse 0 zmiany strat 0 przelaczen hz 0
+    ('10202', 'none', '', '0', '0', '1')
+    ('10198', 'none', '', '0', '0', '1')
+   widoczne: [('VRI-ScreenDecorOverlayBottom#108', '2024', 'DEVICE', '0 2337 1080 2400'), ('VRI-ScreenDecorOverlay#107', '2024', 'DEVICE', '0    0 1080  128'), ('VRI-Taskbar#69', '2019', 'DEVICE', '0 2337 1080 2400'), ('VRI-StatusBar#86', '2000', 'DEVICE', '0    0 1080  128'), ('VRI-com.google.android.apps.nexuslau[...]uslauncher.NexusLauncherActivity#101', '1', 'DEVICE', '0    0 1080 2400'), ('Wallpaper BBQ wrapper#44', '0', 'DEVICE', '0    0 1080 2400')]
+   dotyk: ['mLastInteractivePowerHintTime=79970 (118319 ms ago)', 'lastUserActivityTime=79970 (118319 ms ago)', 'lastUserActivityTimeNoChangeLights=0 (198289 ms ago)']
+tapeta tapeta ComponentInfo{pl.test.hog/pl.test.hog.Tapeta}
+== tapeta-pulpit | procent: {'surfaceflinger': 22.2, 'ranchu': 53.0, 'system_server': 3.8, 'systemui': 1.0, 'hog': 42.2}
+   klatki 178 przez 10721 ms, client 0 reuse 0 zmiany strat 0 przelaczen hz 0
+    ('10238', 'Wallpaper BBQ wrapper#118', '', '164', '0', '0')
+    ('10198', 'VRI-com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity#122', '', '50', '0', '48')
+    ('10202', 'VRI-StatusBar#86', '', '1', '0', '0')
+    ('10202', 'none', '', '0', '0', '2')
+    ('10198', 'none', '', '0', '0', '4')
+   widoczne: [('VRI-ScreenDecorOverlayBottom#108', '2024', 'DEVICE', '0 2337 1080 2400'), ('VRI-ScreenDecorOverlay#107', '2024', 'DEVICE', '0    0 1080  128'), ('VRI-Taskbar#69', '2019', 'DEVICE', '0 2337 1080 2400'), ('VRI-StatusBar#86', '2000', 'DEVICE', '0    0 1080  128'), ('VRI-com.google.android.apps.nexuslau[...]uslauncher.NexusLauncherActivity#122', '1', 'DEVICE', '0    0 1080 2400'), ('Wallpaper BBQ wrapper#118', '0', 'DEVICE', '0    0 1080 2400')]
+   dotyk: ['mLastInteractivePowerHintTime=202741 (12990 ms ago)', 'lastUserActivityTime=202741 (12991 ms ago)', 'lastUserActivityTimeNoChangeLights=0 (215732 ms ago)']
+== tapeta-zaslonieta | procent: {'surfaceflinger': 0.2, 'ranchu': 0.2, 'system_server': 0.5, 'systemui': 0.0, 'hog': 0.1}
+   klatki 0 przez 10147 ms, client 0 reuse 0 zmiany strat 0 przelaczen hz 0
+   widoczne: [('VRI-ScreenDecorOverlayBottom#108', '2024', 'DEVICE', '0 2337 1080 2400'), ('VRI-ScreenDecorOverlay#107', '2024', 'DEVICE', '0    0 1080  128'), ('VRI-Taskbar#69', '2019', 'DEVICE', '0 2337 1080 2400'), ('VRI-StatusBar#86', '2000', 'DEVICE', '0    0 1080  128'), ('VRI-com.android.settings/com.android[...]omepage.SettingsHomepageActivity#138', '1', 'DEVICE', '0    0 1080 2400')]
+   dotyk: ['mLastInteractivePowerHintTime=202741 (28500 ms ago)', 'lastUserActivityTime=202741 (28501 ms ago)', 'lastUserActivityTimeNoChangeLights=0 (231242 ms ago)']
+== tapeta-uparta | procent: {'surfaceflinger': 15.1, 'ranchu': 42.1, 'system_server': 2.2, 'systemui': 0.6, 'hog': 42.7}
+   klatki 324 przez 10476 ms, client 0 reuse 0 zmiany strat 0 przelaczen hz 0
+    ('10238', 'Wallpaper BBQ wrapper#118', '', '322', '0', '0')
+    ('10202', 'none', '', '0', '0', '1')
+   widoczne: [('VRI-ScreenDecorOverlayBottom#108', '2024', 'DEVICE', '0 2337 1080 2400'), ('VRI-ScreenDecorOverlay#107', '2024', 'DEVICE', '0    0 1080  128'), ('VRI-Taskbar#69', '2019', 'DEVICE', '0 2337 1080 2400'), ('VRI-StatusBar#86', '2000', 'DEVICE', '0    0 1080  128'), ('VRI-com.android.settings/com.android[...]omepage.SettingsHomepageActivity#154', '1', 'DEVICE', '0    0 1080 2400')]
+   dotyk: ['mLastInteractivePowerHintTime=231290 (17337 ms ago)', 'lastUserActivityTime=231290 (17338 ms ago)', 'lastUserActivityTimeNoChangeLights=0 (248628 ms ago)']
+tapeta null
+== okienko | procent: {'surfaceflinger': 70.2, 'ranchu': 3.3, 'system_server': 1.1, 'systemui': 0.1, 'hog': 28.5}
+   klatki 316 przez 10405 ms, client 316 reuse 0 zmiany strat 0 przelaczen hz 0
+    ('10238', 'VRI-pl.test.hog/pl.test.hog.Ruszaj#182', '', '313', '0', '311')
+    ('10238', 'none', '', '0', '0', '5')
+   widoczne: [('VRI-ScreenDecorOverlayBottom#108', '2024', 'CLIENT', '0 2337 1080 2400'), ('VRI-ScreenDecorOverlay#107', '2024', 'CLIENT', '0    0 1080  128'), ('VRI-Taskbar#69', '2019', 'CLIENT', '0 2337 1080 2400'), ('VRI-StatusBar#86', '2000', 'CLIENT', '0    0 1080  128'), ('VRI-pl.test.hog/pl.test.hog.Ruszaj#182', '1', 'CLIENT', '440 2022 1038 2358'), ('Task=10#175', '0', 'CLIENT', '374 1956 1080 2400'), ('VRI-com.google.android.apps.nexuslau[...]uslauncher.NexusLauncherActivity#189', '1', 'CLIENT', '0    0 1080 2400'), ('Wallpaper BBQ wrapper#164', '0', 'CLIENT', '0    0 1080 2400')]
+   dotyk: ['mLastInteractivePowerHintTime=256164 (12586 ms ago)', 'lastUserActivityTime=256164 (12587 ms ago)', 'lastUserActivityTimeNoChangeLights=0 (268751 ms ago)']
+== apka-rysuje | procent: {'surfaceflinger': 15.7, 'ranchu': 35.7, 'system_server': 1.3, 'systemui': 0.0, 'hog': 54.1}
+   klatki 284 przez 10635 ms, client 0 reuse 0 zmiany strat 0 przelaczen hz 0
+    ('10238', 'VRI-pl.test.hog/pl.test.hog.Ruszaj#215', '', '281', '0', '280')
+    ('10238', 'none', '', '0', '0', '3')
+   widoczne: [('VRI-ScreenDecorOverlayBottom#108', '2024', 'DEVICE', '0 2337 1080 2400'), ('VRI-ScreenDecorOverlay#107', '2024', 'DEVICE', '0    0 1080  128'), ('VRI-Taskbar#69', '2019', 'DEVICE', '0 2337 1080 2400'), ('VRI-StatusBar#86', '2000', 'DEVICE', '0    0 1080  128'), ('VRI-pl.test.hog/pl.test.hog.Ruszaj#215', '1', 'DEVICE', '0    0 1080 2400')]
+   dotyk: ['mLastInteractivePowerHintTime=256164 (28141 ms ago)', 'lastUserActivityTime=256164 (28142 ms ago)', 'lastUserActivityTimeNoChangeLights=0 (284306 ms ago)']
+== apka-wideo | procent: {'surfaceflinger': 25.3, 'ranchu': 58.8, 'system_server': 1.8, 'systemui': 0.1, 'hog': 43.7}
+   klatki 224 przez 10534 ms, client 0 reuse 0 zmiany strat 0 przelaczen hz 0
+    ('10238', '88a097c SurfaceView[pl.test.hog/pl.test.hog.Ruszaj](BLAST)#239', '', '221', '0', '0')
+   widoczne: [('VRI-ScreenDecorOverlayBottom#108', '2024', 'DEVICE', '0 2337 1080 2400'), ('VRI-ScreenDecorOverlay#107', '2024', 'DEVICE', '0    0 1080  128'), ('VRI-Taskbar#69', '2019', 'DEVICE', '0 2337 1080 2400'), ('VRI-StatusBar#86', '2000', 'DEVICE', '0    0 1080  128'), ('VRI-pl.test.hog/pl.test.hog.Ruszaj#232', '1', 'DEVICE', '0    0 1080 2400'), ('88a097c SurfaceView[pl.test.hog/pl.test.hog.Ruszaj](BLAST)#239', '0', 'DEVICE', '0  275 1080 2337')]
+   dotyk: ['mLastInteractivePowerHintTime=256164 (43286 ms ago)', 'lastUserActivityTime=256164 (43287 ms ago)', 'lastUserActivityTimeNoChangeLights=0 (299451 ms ago)']
+== chrome-spokoj | procent: {'surfaceflinger': 0.2, 'ranchu': 0.3, 'system_server': 1.2, 'systemui': 0.2}
+   klatki 1 przez 12130 ms, client 0 reuse 0 zmiany strat 0 przelaczen hz 0
+   widoczne: [('VRI-ScreenDecorOverlayBottom#108', '2024', 'DEVICE', '0 2337 1080 2400'), ('VRI-ScreenDecorOverlay#107', '2024', 'DEVICE', '0    0 1080  128'), ('VRI-Taskbar#69', '2019', 'DEVICE', '0 2337 1080 2400'), ('VRI-StatusBar#86', '2000', 'DEVICE', '0    0 1080  128'), ('VRI-com.android.chrome/org.chromium.chrome.browser.ChromeTabbedActivity#276', '2', 'DEVICE', '0  574 1080 1890'), ('Dim Layer for - Task=14#278', '0', 'SOLID_COLOR', '0    0 1080 2400'), ('VRI-com.android.chrome/org.chromium.chrome.browser.ChromeTabbedActivity#261', '1', 'DEVICE', '0    0 1080 2400'), ('35a9e50 SurfaceView[com.android.chro[...]ser.ChromeTabbedActivity](BLAST)#268', '0', 'DEVICE', '0  128 1080 2400')]
+   dotyk: ['mLastInteractivePowerHintTime=256164 (82029 ms ago)', 'lastUserActivityTime=256164 (82030 ms ago)', 'lastUserActivityTimeNoChangeLights=0 (338194 ms ago)']
+== chrome-tekst | procent: {'surfaceflinger': 11.1, 'ranchu': 47.3, 'system_server': 1.0, 'systemui': 0.1}
+   klatki 136 przez 10586 ms, client 0 reuse 0 zmiany strat 0 przelaczen hz 0
+    ('10181', '35a9e50 SurfaceView[com.android.chrome/org.chromium.chrome.browser.ChromeTabbedActivity](BLAST)#268', '', '134', '0', '0')
+   widoczne: [('VRI-ScreenDecorOverlayBottom#108', '2024', 'DEVICE', '0 2337 1080 2400'), ('VRI-ScreenDecorOverlay#107', '2024', 'DEVICE', '0    0 1080  128'), ('VRI-Taskbar#69', '2019', 'DEVICE', '0 2337 1080 2400'), ('VRI-StatusBar#86', '2000', 'DEVICE', '0    0 1080  128'), ('VRI-com.android.chrome/org.chromium.chrome.browser.ChromeTabbedActivity#276', '2', 'DEVICE', '0  574 1080 1890'), ('Dim Layer for - Task=14#278', '0', 'SOLID_COLOR', '0    0 1080 2400'), ('VRI-com.android.chrome/org.chromium.chrome.browser.ChromeTabbedActivity#261', '1', 'DEVICE', '0    0 1080 2400'), ('35a9e50 SurfaceView[com.android.chro[...]ser.ChromeTabbedActivity](BLAST)#268', '0', 'DEVICE', '0  128 1080 2400')]
+   dotyk: ['mLastInteractivePowerHintTime=256164 (100988 ms ago)', 'lastUserActivityTime=256164 (100989 ms ago)', 'lastUserActivityTimeNoChangeLights=0 (357153 ms ago)']
+== chrome-css | procent: {'surfaceflinger': 33.8, 'ranchu': 39.4, 'system_server': 2.4, 'systemui': 3.5}
+   klatki 39 przez 10364 ms, client 0 reuse 0 zmiany strat 0 przelaczen hz 0
+    ('10181', '35a9e50 SurfaceView[com.android.chrome/org.chromium.chrome.browser.ChromeTabbedActivity](BLAST)#268', '', '37', '0', '0')
+    ('10202', 'none', '', '0', '0', '1')
+   widoczne: [('VRI-ScreenDecorOverlayBottom#108', '2024', 'DEVICE', '0 2337 1080 2400'), ('VRI-ScreenDecorOverlay#107', '2024', 'DEVICE', '0    0 1080  128'), ('VRI-Taskbar#69', '2019', 'DEVICE', '0 2337 1080 2400'), ('VRI-StatusBar#86', '2000', 'DEVICE', '0    0 1080  128'), ('VRI-com.android.chrome/org.chromium.chrome.browser.ChromeTabbedActivity#276', '2', 'DEVICE', '0  574 1080 1890'), ('Dim Layer for - Task=14#278', '0', 'SOLID_COLOR', '0    0 1080 2400'), ('VRI-com.android.chrome/org.chromium.chrome.browser.ChromeTabbedActivity#261', '1', 'DEVICE', '0    0 1080 2400'), ('35a9e50 SurfaceView[com.android.chro[...]ser.ChromeTabbedActivity](BLAST)#268', '0', 'DEVICE', '0  128 1080 2400')]
+   dotyk: ['mLastInteractivePowerHintTime=256164 (120042 ms ago)', 'lastUserActivityTime=256164 (120043 ms ago)', 'lastUserActivityTimeNoChangeLights=0 (376207 ms ago)']
+--- Opcje programisty na ekranie
+^Show surface updates$ [84, 1768, 502, 1825]
+  1010: Result: Parcel(Error: 0xffffffffffffffff "Operation not permitted") 
+  1034: Result: Parcel(Error: 0xffffffffffffffff "Operation not permitted") 
+  dump: h/w composer disabled 
+  warstwy: ['CLIENT', 'CLIENT', 'CLIENT', 'CLIENT', 'CLIENT'] 
+  nazwy: ['VRI-ScreenDecorOverlayBottom#108', 'VRI-ScreenDecorOverlay#107', 'VRI-Taskbar#69', 'VRI-StatusBar#86', 'VRI-com.android.settings/com.android[...]ings$DevelopmentSettingsActivity#306']
+== opcja-Showsurfaceupdates | procent: {'surfaceflinger': 0.2, 'ranchu': 0.3, 'system_server': 0.7, 'systemui': 0.0}
+   klatki 0 przez 6136 ms, client 0 reuse 0 zmiany strat 0 przelaczen hz 0
+   widoczne: [('VRI-ScreenDecorOverlayBottom#108', '2024', 'CLIENT', '0 2337 1080 2400'), ('VRI-ScreenDecorOverlay#107', '2024', 'CLIENT', '0    0 1080  128'), ('VRI-Taskbar#69', '2019', 'CLIENT', '0 2337 1080 2400'), ('VRI-StatusBar#86', '2000', 'CLIENT', '0    0 1080  128'), ('VRI-com.android.settings/com.android[...]ings$DevelopmentSettingsActivity#306', '1', 'CLIENT', '0    0 1080 2400')]
+   dotyk: ['mLastInteractivePowerHintTime=421829 (8540 ms ago)', 'lastUserActivityTime=421829 (8541 ms ago)', 'lastUserActivityTimeNoChangeLights=0 (430370 ms ago)']
+  po wyłączeniu: h/w composer enabled
+^Show refresh rate$ None
+^Disable HW overlays$ None
+kod 0
