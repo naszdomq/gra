@@ -1,0 +1,1204 @@
+##### procesy: dumpsys activity processes pl.test.hog
+ACTIVITY MANAGER RUNNING PROCESSES (dumpsys activity processes)
+  All known processes:
+  *APP* UID 10238 ProcessRecord{cfcbf5c 9397:pl.test.hog/u0a238}
+    user #0 uid=10238 gids={3003, 50238, 20238, 9997}
+    mRequiredAbi=x86_64 instructionSet=null 
+    dir=/data/app/~~f0J_PBKKLMHNXxynLBV5aw==/pl.test.hog-rq8A3pLaufhsiTVKMUHcNQ==/base.apk publicDir=/data/app/~~f0J_PBKKLMHNXxynLBV5aw==/pl.test.hog-rq8A3pLaufhsiTVKMUHcNQ==/base.apk data=/data/user/0/pl.test.hog 
+    packageList={pl.test.hog}
+    compat={420dpi} 
+    thread=com.android.server.am.ApplicationThreadDeferred@3f7a26b 
+    pid=9397 
+    lastActivityTime=-19s547ms startUpTime=-19s811ms startElapsedTime=-19s811ms
+    startSeq=162 lruSeq=6063 
+    mountMode=DEFAULT 
+    lastCpuTime=0 
+    lastRssTime=-19s817ms rssProcState=20 rssStatType=0 nextRssTime=+16m57s238ms
+    lastRss=0.00 lastCachedRss=0.00
+    trimMemoryLevel=0
+    procStateMemTracker: best=4 () / pending state=4 highest=4 1.0x
+    lastRequestedGc=-19s661ms lastLowMemory=-19s661ms reportLowMemory=false
+    currentHostingComponentTypes=0x10 historicalHostingComponentTypes=0x10
+    adjSeq=12070 
+    oom adj: max=1001 curRaw=700 setRaw=700 cur=700 set=700 
+    mCurSchedGroup=0 setSchedGroup=0 systemNoUi=false 
+    curProcState=15 mRepProcState=15 setProcState=15 lastStateTime=-10s858ms
+    curCapability=--------I setCapability=--------I
+    curCpuTimeReasons=0x0 setCpuTimeReasons=0x0 curImplicitCpuTimeReasons=0x1 setImplicitCpuTimeReasons=0x1 
+    
+    hasShownUi=true 
+    cached=false empty=false 
+    lastTopTime=-10s858ms
+    lastInvisibleTime=2026-12-29 19:53:37.448 (-11s137ms)
+    whenUnimportant=-10s858ms
+    scheduleServiceTimeoutPending=false 
+    Connected Providers:
+      - 85a3ef7/com.android.providers.settings/.SettingsProvider->9397:pl.test.hog/u0a238 s1/1 u0/0 +19s211ms
+    mIsReceivingBroadcast=false 
+    mBroadcastReceiverSchedGroup=-2147483648 
+    lastCompactTime=0 lastCompactProfile=INVALID 
+    hasPendingCompaction=false 
+    isPendingFreeze=false isFrozen=false 
+    earliestFreezableTimeMs=--
+    Activities:
+      - ActivityRecord{100663778 u0 pl.test.hog/.Tlo t15}
+    Recent Tasks:
+      - Task{55fd973 #15 type=standard A=10238:pl.test.hog}
+    Configuration={1.0 310mcc260mnc [en_US] ldltr sw411dp w411dp h842dp 420dpi nrml long compactNeeded port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 128 - 1080, 2337) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.3 s.79 fontWeightAdjustment=0} 
+    OverrideConfiguration={1.0 310mcc260mnc [en_US] ldltr sw411dp w411dp h842dp 420dpi nrml long compactNeeded port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 128 - 1080, 2337) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.3 s.2 fontWeightAdjustment=0} 
+    mLastReportedConfiguration={1.0 310mcc260mnc [en_US] ldltr sw411dp w411dp h842dp 420dpi nrml long compactNeeded port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 128 - 1080, 2337) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.3 s.79 fontWeightAdjustment=0} 
+  
+  OOM levels:
+    -900: SYSTEM_ADJ (   73,728K)
+    -800: PERSISTENT_PROC_ADJ (   73,728K)
+    -700: PERSISTENT_SERVICE_ADJ (   73,728K)
+      0: FOREGROUND_APP_ADJ (   73,728K)
+     100: VISIBLE_APP_ADJ (   92,160K)
+     200: PERCEPTIBLE_APP_ADJ (  110,592K)
+     225: PERCEPTIBLE_MEDIUM_APP_ADJ (  129,024K)
+     250: PERCEPTIBLE_LOW_APP_ADJ (  129,024K)
+     300: BACKUP_APP_ADJ (  221,184K)
+     400: HEAVY_WEIGHT_APP_ADJ (  221,184K)
+     500: SERVICE_ADJ (  221,184K)
+     600: HOME_APP_ADJ (  221,184K)
+     700: PREVIOUS_APP_ADJ (  221,184K)
+     800: SERVICE_B_ADJ (  221,184K)
+     900: CACHED_APP_MIN_ADJ (  221,184K)
+     999: CACHED_APP_MAX_ADJ (  322,560K)
+  
+  Process OOM control (62 total, non-act at 2, non-svc at 2):
+    Proc #1: prev     b/ /LAST --------I  t: 0 9397:pl.test.hog/u0a238 (previous)
+        oom: max=1001 curRaw=700 setRaw=700 cur=700 set=700 
+        state: cur=LAST set=LAST  lastRss=0.00 lastCachedRss=0.00
+        cached=false empty=false hasAboveClient=false 
+  
+    mHomeProcess: ProcessRecord{4b99ed0 1390:com.google.android.apps.nexuslauncher/u0a198}
+    mPreviousProcess: ProcessRecord{cfcbf5c 9397:pl.test.hog/u0a238}
+
+  Raw LRU list (dumpsys activity lru):
+    Activities:
+    #60: prev     LAST --------I 9397:pl.test.hog/u0a238 act:activities|recents
+
+  Process LRU list (sorted by oom_adj, 62 total, non-act at 2, non-svc at 2):
+    Proc #1: prev     b/ /LAST --------I  t: 0 9397:pl.test.hog/u0a238 (previous)
+  
+  PID mappings:
+    PID #9397: ProcessRecord{cfcbf5c 9397:pl.test.hog/u0a238}
+  
+  mPreviousProcess: ProcessRecord{cfcbf5c 9397:pl.test.hog/u0a238}
+  mPreviousProcessVisibleTime: +4m48s168ms
+  mPendingStarts: 
+    80: ProcessRecord{d07ae7e 0:com.google.android.settings.intelligence/u0a164}
+  mDeviceIdleAllowlist=[2000, 10110, 10123, 10127, 10159, 10205, 10212, 10220, 10224, 10231]
+  mDeviceIdleExceptIdleAllowlist=[2000, 10110, 10111, 10122, 10123, 10127, 10154, 10159, 10161, 10205, 10212, 10220, 10224, 10231]
+  mDeviceIdleTempAllowlist=[]
+  mFgsStartTempAllowList:
+  mFgsBootCompletedStartTempAllowList:
+  mForceBackgroundCheck=false
+##### uslugi: dumpsys activity services pl.test.hog
+ACTIVITY MANAGER SERVICES (dumpsys activity services)
+  (nothing)
+##### recents: dumpsys activity recents
+ACTIVITY MANAGER RECENT TASKS (dumpsys activity recents)
+mRecentsUid=10198
+mRecentsComponent=ComponentInfo{com.google.android.apps.nexuslauncher/com.android.quickstep.RecentsActivity}
+mFreezeTaskListReordering=false
+mFreezeTaskListReorderingPendingTimeout=false
+  Recent tasks:
+  * Recent #0: Task{25b422d #7 type=home I=com.google.android.apps.nexuslauncher/.NexusLauncherActivity}
+    userId=0 effectiveUid=u0a198 mCallingUid=0 mUserSetupComplete=true mCallingPackage=null mCallingFeatureId=null
+    intent={act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.google.android.apps.nexuslauncher/.NexusLauncherActivity}
+    mActivityComponent=com.google.android.apps.nexuslauncher/.NexusLauncherActivity
+    autoRemoveRecents=false isPersistable=true activityType=2
+    rootWasReset=false mNeverRelinquishIdentity=true mReuseTask=false mLockTaskAuth=LOCK_TASK_AUTH_PINNABLE
+    Activities=[TaskFragment{f26ed2d mode=multi-window}, ActivityRecord{146608452 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7}]
+    mRootProcess=ProcessRecord{4b99ed0 1390:com.google.android.apps.nexuslauncher/u0a198}
+    taskId=7 rootTaskId=1
+    hasChildPipActivity=false
+    mHasBeenVisible=true
+    mResizeMode=RESIZE_MODE_RESIZEABLE mSupportsPictureInPicture=false isResizeable=true
+    isPerceptible=false
+    lastActiveTime=295346 (inactive for 11s)
+     isTrimmable=true isForceHidden=false isForceExcludedFromRecents=false
+    mSelfMovable=0
+    mHandlePackageUpdate=false
+  * Recent #1: Task{55fd973 #15 type=standard A=10238:pl.test.hog}
+    userId=0 effectiveUid=u0a238 mCallingUid=2000 mUserSetupComplete=true mCallingPackage=com.android.shell mCallingFeatureId=null
+    affinity=10238:pl.test.hog
+    intent={flg=0x10000000 xflg=0x4 cmp=pl.test.hog/.Tlo}
+    mActivityComponent=pl.test.hog/.Tlo
+    autoRemoveRecents=false isPersistable=true activityType=1
+    rootWasReset=false mNeverRelinquishIdentity=true mReuseTask=false mLockTaskAuth=LOCK_TASK_AUTH_PINNABLE
+    Activities=[ActivityRecord{100663778 u0 pl.test.hog/.Tlo t15}]
+    mRootProcess=ProcessRecord{cfcbf5c 9397:pl.test.hog/u0a238}
+    taskId=15 rootTaskId=15
+    hasChildPipActivity=false
+    mHasBeenVisible=true
+    mResizeMode=RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION mSupportsPictureInPicture=true isResizeable=true
+    isPerceptible=false
+    lastActiveTime=295344 (inactive for 11s)
+     isTrimmable=true isForceHidden=false isForceExcludedFromRecents=false
+    mSelfMovable=0
+    mHandlePackageUpdate=true
+
+  Visible recent tasks (most recent first):
+  * RecentTaskInfo #0: 
+    id=15 userId=0 hasTask=true lastActiveTime=295344
+    baseIntent=Intent { flg=0x10000000 cmp=pl.test.hog/.Tlo }
+    baseActivity={pl.test.hog/pl.test.hog.Tlo}
+    topActivity={pl.test.hog/pl.test.hog.Tlo}
+    realActivity={pl.test.hog/pl.test.hog.Tlo}
+    isExcluded=false activityType=standard windowingMode=fullscreen supportsMultiWindow=true
+    taskDescription { colorBackground=#ffededf6 colorPrimary=#ff1a1b20 iconRes=/0 iconBitmap=false resizeMode=RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION minWidth=-1 minHeight=-1 colorBackgroundFloating=#fff1f0f6 }
+##### dzwiek: dumpsys audio | sed -n '/[pP]layers/,/ducked/p'
+players:
+  AudioPlaybackConfiguration piid:79 deviceIds:[] type:android.media.SoundPool u/pid:1000/649 state:idle attr:AudioAttributes: usage=USAGE_ASSISTANCE_SONIFICATION content=CONTENT_TYPE_SONIFICATION flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null sessionId:0 mutedState:none  FormatInfo{isSpatialized=false, channelMask=0x0, sampleRate=0}
+(not logged)  AudioPlaybackConfiguration piid:87 deviceIds:[] type:android.media.SoundPool u/pid:1000/649 state:idle attr:AudioAttributes: usage=USAGE_ASSISTANCE_SONIFICATION content=CONTENT_TYPE_SONIFICATION flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null sessionId:0 mutedState:none  FormatInfo{isSpatialized=false, channelMask=0x0, sampleRate=0}
+  AudioPlaybackConfiguration piid:95 deviceIds:[] type:android.media.SoundPool u/pid:10202/1133 state:idle attr:AudioAttributes: usage=USAGE_ASSISTANCE_SONIFICATION content=CONTENT_TYPE_SONIFICATION flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null sessionId:0 mutedState:none  FormatInfo{isSpatialized=false, channelMask=0x0, sampleRate=0}
+  AudioPlaybackConfiguration piid:119 deviceIds:[2] type:android.media.AudioTrack u/pid:10238/9397 state:started attr:AudioAttributes: usage=USAGE_MEDIA content=CONTENT_TYPE_MUSIC flags=0xA00(FLAG_DEEP_BUFFER+FLAG_MUTE_HAPTIC)  tags= bundle=null sessionId:121 mutedState:clientVolume  FormatInfo{isSpatialized=false, channelMask=0x1, sampleRate=44100}
+
+  ducked players piids:
+  faded out players piids:
+
+  muted player piids due to call/ring:
+
+  banned uids:
+
+
+  muted players (piids) awaiting device connection:
+
+
+  current piid to portId map:
+  piid: 119 portId: 17
+
+
+### Playback activity
+  12-29 19:49:18:116 new player piid:79 uid/pid:1000/649 package:com.android.providers.settings type:android.media.SoundPool attr:AudioAttributes: usage=USAGE_ASSISTANCE_SONIFICATION content=CONTENT_TYPE_SONIFICATION flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null session:0
+  12-29 19:49:18:434 new player piid:87 uid/pid:1000/649 package:com.android.providers.settings type:android.media.SoundPool attr:AudioAttributes: usage=USAGE_ASSISTANCE_SONIFICATION content=CONTENT_TYPE_SONIFICATION flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null session:0
+  12-29 19:49:21:163 new player piid:95 uid/pid:10202/1133 package:com.android.systemui type:android.media.SoundPool attr:AudioAttributes: usage=USAGE_ASSISTANCE_SONIFICATION content=CONTENT_TYPE_SONIFICATION flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null session:0
+  12-29 19:52:18:394 new player piid:103 uid/pid:10238/8490 package:pl.test.hog type:android.media.AudioTrack attr:AudioAttributes: usage=USAGE_MEDIA content=CONTENT_TYPE_MUSIC flags=0xA00(FLAG_DEEP_BUFFER+FLAG_MUTE_HAPTIC)  tags= bundle=null session:105
+  12-29 19:52:18:395 port updated portId:[15] mapped to player piid:103
+  12-29 19:52:18:396 player piid:103 event:started
+  12-29 19:52:18:423 player piid:103 event:muted updated source:none 
+  12-29 19:52:18:425 player piid:103 format update:FormatInfo{isSpatialized=false, channelMask=0x1, sampleRate=44100}
+  12-29 19:52:18:445 player piid:103 event:device updated deviceIds:[2]
+  12-29 19:52:44:217 releasing player piid:103, uid:0
+  12-29 19:52:54:074 new player piid:111 uid/pid:10238/8955 package:pl.test.hog type:android.media.AudioTrack attr:AudioAttributes: usage=USAGE_MEDIA content=CONTENT_TYPE_MUSIC flags=0xA00(FLAG_DEEP_BUFFER+FLAG_MUTE_HAPTIC)  tags= bundle=null session:113
+  12-29 19:52:54:074 port updated portId:[16] mapped to player piid:111
+  12-29 19:52:54:074 player piid:111 event:started
+  12-29 19:52:54:077 player piid:111 format update:FormatInfo{isSpatialized=false, channelMask=0x1, sampleRate=44100}
+  12-29 19:52:54:078 player piid:111 event:muted updated source:none 
+  12-29 19:52:54:082 player piid:111 event:device updated deviceIds:[2]
+  12-29 19:53:13:343 releasing player piid:111, uid:0
+  12-29 19:53:29:353 new player piid:119 uid/pid:10238/9397 package:pl.test.hog type:android.media.AudioTrack attr:AudioAttributes: usage=USAGE_MEDIA content=CONTENT_TYPE_MUSIC flags=0xA00(FLAG_DEEP_BUFFER+FLAG_MUTE_HAPTIC)  tags= bundle=null session:121
+  12-29 19:53:29:355 port updated portId:[17] mapped to player piid:119
+  12-29 19:53:29:355 player piid:119 event:started
+  12-29 19:53:29:367 player piid:119 event:muted updated source:none 
+  12-29 19:53:29:367 player piid:119 format update:FormatInfo{isSpatialized=false, channelMask=0x1, sampleRate=44100}
+  12-29 19:53:29:374 player piid:119 event:device updated deviceIds:[2]
+  12-29 19:53:29:387 player piid:119 event:muted updated source:clientVolume 
+
+
+  allowed capture policies:
+## RecordActivityMonitor
+
+
+### Recording Activity
+
+  mHardeningOverride=0
+## Hardening enforcement
+  12-29 19:52:44:172 AudioHardening background playback would be muted for pl.test.hog (10238), level: partial, reason: 6, usage: USAGE_MEDIA
+  12-29 19:53:07:224 AudioHardening background playback would be muted for pl.test.hog (10238), level: partial, reason: 6, usage: USAGE_MEDIA
+  12-29 19:53:42:738 AudioHardening background playback would be muted for pl.test.hog (10238), level: partial, reason: 6, usage: USAGE_MEDIA
+
+## MediaFocusControl
+  has focus policy:false
+
+Audio Focus stack entries (last is top of stack):
+
+
+No external focus policy
+
+
+
+ Notify on duck:  true
+
+
+focus commands as seen by MediaFocusControl
+Multi Audio Focus enabled :false
+------------------------------
+AudioFocus isolation - Uid to active focus request:
+<Flag disabled>
+
+
+No additional audio focus environments.
+
+# Routing
+## AudioDeviceBroker
+  Message handler (watch for unhandled messages):
+    Handler (com.android.server.audio.AudioDeviceBroker$BrokerHandler) {d74c6f9} @ 306639
+      Looper (AudioDeviceBroker, tid 144) {7b5bea1}
+        (MessageQueue is using DeliQueue implementation)
+        (Total messages: 0, polling=true, quitting=false)
+
+    BECOMING_NOISY_INTENT_DEVICES_SET=
+ 0x400 0x800 0x8000000 0x80 0x200 0x100 0x4000000 0x2000 0x4000 0x20000000 0x20000001 0x20000 0x20000002 0x4 0x20000004 0x8
+    Preferred devices for strategy:
+
+    Non-default devices for strategy:
+
+    Connected devices:
+
+    APM Connected device:
+
+    Preferred devices for capture preset:
+
+    Applied devices roles for strategies (from API):
+
+    Applied devices roles for strategies (internal):
+
+    Applied devices roles for presets (from API):
+
+    Applied devices roles for presets (internal:
+
+devices:
+
+  RouteSelectionStack:
+    Mode owner token: null
+    Clients (top of stack first):
+
+  AudioModeSessions:
+    None
+
+  AudioModeSession events:
+
+  Computed Preferred communication device: null
+
+  Applied Preferred communication device: null
+  Active communication device: AudioDeviceAttributes: role:output type:speaker addr: name:sdk_gphone64_x86_64 profiles:[] descriptors:[]
+  mCommunicationStrategyId: 1
+  mAccessibilityStrategyId: 7
+
+  mAudioModeOwner: AudioDeviceBroker$AudioModeInfo[mMode=0, mPid=0, mUid=0, mToken=null]
+
+  mScoManagedByAudio: false
+
+  Bluetooth SCO on, requested: false, applied: false
+
+  Bluetooth A2DP suspended, requested ext: false, requested int: false, applied false
+
+  Bluetooth LE Audio suspended, requested ext: false, requested int: false, applied false
+
+  mBluetoothHeadset: android.bluetooth.BluetoothHeadset@329489
+  mBluetoothHeadsetDevice: null
+  mScoAudioState: SCO_STATE_INACTIVE
+
+  mHearingAid: android.bluetooth.BluetoothHearingAid@92fb4a8
+
+  mLeAudio: null
+  mA2dp: android.bluetooth.BluetoothA2dp@a7839a
+  mLeAudioPeripheral: null
+  mVolumeControl: null
+  mSupportsBleHearingAids: false
+  mAvrcpAbsVolSupported: false
+
+## Audio mode: 
+- Requested mode = MODE_NORMAL
+- Actual mode = MODE_NORMAL
+- Mode change count = 0
+- Mode owner: 
+   None
+- Mode owner stack: 
+   Empty
+
+## Routing events
+### Phone state changes
+
+### Device connections
+  12-29 19:49:18:376 setModeOwnerToken: null -> []
+  12-29 19:49:18:411 updateCommunicationRoute, preferredCommunicationDevice: null eventSource: resetBluetoothSco
+  12-29 19:49:19:525 getAvailableCommunicationDevices: no EARPIECE!
+  12-29 19:49:21:628 BT profile service: connecting HEARING_AID profile
+  12-29 19:49:21:632 BT profile HEARING_AID connected to proxy android.bluetooth.BluetoothHearingAid@92fb4a8
+  12-29 19:49:21:639 BT profile service: connecting A2DP profile
+  12-29 19:49:21:645 BT profile service: connecting HEADSET profile
+  12-29 19:49:21:646 BT profile A2DP connected to proxy android.bluetooth.BluetoothA2dp@a7839a
+  12-29 19:49:21:654 BT profile HEADSET connected to proxy android.bluetooth.BluetoothHeadset@329489
+
+### Force Uses
+  12-29 19:49:17:377 setForceUse(FOR_DOCK, FORCE_DIGITAL_DOCK) due to readDockAudioSettings
+  12-29 19:49:17:377 setForceUse(FOR_ENCODED_SURROUND, FORCE_NONE) due to readPersistedSettings
+  12-29 19:49:17:466 setForceUse(FOR_SYSTEM, FORCE_NONE) due to AudioService ctor
+  12-29 19:49:17:544 setForceUse(FOR_VIBRATE_RINGING, FORCE_NONE) due to updateStreamMuteFromRingerMode() from u/pid:1000/649
+  12-29 19:49:17:831 setForceUse(FOR_DOCK, FORCE_DIGITAL_DOCK) due to readDockAudioSettings
+  12-29 19:49:18:433 setForceUse(FOR_VIBRATE_RINGING, FORCE_NONE) due to updateStreamMuteFromRingerMode() from u/pid:1000/649
+  12-29 19:49:19:736 setForceUse(FOR_DOCK, FORCE_DIGITAL_DOCK) due to readDockAudioSettings
+  12-29 19:49:19:737 setForceUse(FOR_ENCODED_SURROUND, FORCE_NONE) due to readPersistedSettings
+  12-29 19:49:19:780 setForceUse(FOR_VIBRATE_RINGING, FORCE_NONE) due to updateStreamMuteFromRingerMode() from u/pid:1000/649
+  12-29 19:49:48:926 setForceUse(FOR_DOCK, FORCE_DIGITAL_DOCK) due to readDockAudioSettings
+  12-29 19:49:48:964 setForceUse(FOR_DOCK, FORCE_DIGITAL_DOCK) due to readDockAudioSettings
+  12-29 19:50:04:974 setForceUse(FOR_DOCK, FORCE_DIGITAL_DOCK) due to readDockAudioSettings
+  12-29 19:50:12:554 setForceUse(FOR_DOCK, FORCE_DIGITAL_DOCK) due to readDockAudioSettings
+  12-29 19:50:42:768 setForceUse(FOR_DOCK, FORCE_DIGITAL_DOCK) due to readDockAudioSettings
+  12-29 19:51:56:135 setForceUse(FOR_DOCK, FORCE_DIGITAL_DOCK) due to readDockAudioSettings
+  12-29 19:51:59:099 setForceUse(FOR_DOCK, FORCE_DIGITAL_DOCK) due to readDockAudioSettings
+  12-29 19:52:38:767 setForceUse(FOR_DOCK, FORCE_DIGITAL_DOCK) due to readDockAudioSettings
+
+
+# Volume state
+
+Stream volumes (device: index)
+- STREAM_VOICE_CALL:
+   Muted: false
+   Muted Internally: false
+   Min: 1
+   Max: 15
+   streamVolume:3
+   Current: 2 (speaker): 3, 40000000 (default): 3
+   Devices: speaker(2)
+   Volume Group: AUDIO_STREAM_VOICE_CALL
+
+
+- STREAM_SYSTEM (aliased to: STREAM_RING):
+   Muted: false
+   Muted Internally: false
+   Min: 0
+   Max: 7
+   streamVolume:5
+   Current: 2 (speaker): 5, 40000000 (default): 5
+   Devices: speaker(2)
+   Volume Group: AUDIO_STREAM_SYSTEM
+
+
+- STREAM_RING:
+   Muted: false
+   Muted Internally: false
+   Min: 0
+   Max: 7
+   streamVolume:5
+   Current: 2 (speaker): 5, 40000000 (default): 5
+   Devices: speaker(2)
+   Volume Group: AUDIO_STREAM_RING
+
+
+- STREAM_MUSIC:
+   Muted: false
+   Muted Internally: false
+   Min: 0
+   Max: 15
+   streamVolume:5
+   Current: 2 (speaker): 5, 40000000 (default): 5
+   Devices: speaker(2)
+   Volume Group: AUDIO_STREAM_MUSIC
+
+
+- STREAM_ALARM:
+   Muted: false
+   Muted Internally: false
+   Min: 1
+   Max: 7
+   streamVolume:6
+   Current: 2 (speaker): 6, 40000000 (default): 6
+   Devices: speaker(2)
+   Volume Group: AUDIO_STREAM_ALARM
+
+
+- STREAM_NOTIFICATION:
+   Muted: false
+   Muted Internally: false
+   Min: 0
+   Max: 7
+   streamVolume:5
+   Current: 2 (speaker): 5, 40000000 (default): 5
+   Devices: speaker(2)
+   Volume Group: AUDIO_STREAM_NOTIFICATION
+
+
+- STREAM_SYSTEM_ENFORCED (aliased to: STREAM_RING):
+   Muted: false
+   Muted Internally: false
+   Min: 0
+   Max: 7
+   streamVolume:5
+   Current: 2 (speaker): 5, 40000000 (default): 5
+   Devices: speaker(2)
+   Volume Group: AUDIO_STREAM_ENFORCED_AUDIBLE
+
+
+- STREAM_DTMF (aliased to: STREAM_RING):
+   Muted: false
+   Muted Internally: false
+   Min: 0
+   Max: 15
+   streamVolume:11
+   Current: 2 (speaker): 11, 40000000 (default): 11
+   Devices: speaker(2)
+   Volume Group: AUDIO_STREAM_DTMF
+
+
+- STREAM_TTS (aliased to: STREAM_MUSIC):
+   Muted: false
+   Muted Internally: false
+   Min: 0
+   Max: 15
+   streamVolume:5
+   Current: 2 (speaker): 5, 40000000 (default): 5
+   Devices: speaker(2)
+   Volume Group: AUDIO_STREAM_TTS
+
+
+- STREAM_ACCESSIBILITY (aliased to: STREAM_MUSIC):
+   Muted: false
+   Muted Internally: false
+   Min: 1
+   Max: 15
+   streamVolume:6
+   Current: 2 (speaker): 6, 40000000 (default): 6
+   Devices: speaker(2)
+   Volume Group: AUDIO_STREAM_ACCESSIBILITY
+
+
+- STREAM_ASSISTANT:
+   Muted: false
+   Muted Internally: false
+   Min: 0
+   Max: 15
+   streamVolume:5
+   Current: 2 (speaker): 5, 40000000 (default): 5
+   Devices: speaker(2)
+   Volume Group: AUDIO_STREAM_ASSISTANT
+
+
+
+- mute affected streams = 0x86f
+
+- user mutable streams = 0x82e
+
+Volume Groups (device: index)
+- VOLUME GROUP AUDIO_STREAM_ACCESSIBILITY:
+   Muted: false
+   Min: 1
+   Max: 15
+   Current: 2 (speaker): 6, 40000000 (default): 6
+   Devices: speaker
+   Streams: STREAM_ACCESSIBILITY 
+- VOLUME GROUP AUDIO_STREAM_ALARM:
+   Muted: false
+   Min: 1
+   Max: 7
+   Current: 40000000 (default): 6
+   Devices: speaker
+   Streams: STREAM_ALARM 
+- VOLUME GROUP AUDIO_STREAM_ASSISTANT:
+   Muted: false
+   Min: 0
+   Max: 15
+   Current: 40000000 (default): 5
+   Devices: speaker
+   Streams: STREAM_ASSISTANT 
+- VOLUME GROUP AUDIO_STREAM_DTMF:
+   Muted: false
+   Min: 0
+   Max: 15
+   Current: 2 (speaker): 11, 40000000 (default): 11
+   Devices: speaker
+   Streams: STREAM_DTMF 
+- VOLUME GROUP AUDIO_STREAM_ENFORCED_AUDIBLE:
+   Muted: false
+   Min: 0
+   Max: 7
+   Current: 40000000 (default): 5
+   Devices: speaker
+   Streams: STREAM_SYSTEM_ENFORCED 
+- VOLUME GROUP AUDIO_STREAM_MUSIC:
+   Muted: false
+   Min: 0
+   Max: 15
+   Current: 40000000 (default): 5
+   Devices: speaker
+   Streams: STREAM_MUSIC 
+- VOLUME GROUP AUDIO_STREAM_NOTIFICATION:
+   Muted: false
+   Min: 0
+   Max: 7
+   Current: 40000000 (default): 5
+   Devices: speaker
+   Streams: STREAM_NOTIFICATION 
+- VOLUME GROUP AUDIO_STREAM_RING:
+   Muted: false
+   Min: 0
+   Max: 7
+   Current: 40000000 (default): 5
+   Devices: speaker
+   Streams: STREAM_RING 
+- VOLUME GROUP AUDIO_STREAM_SYSTEM:
+   Muted: false
+   Min: 0
+   Max: 7
+   Current: 40000000 (default): 5
+   Devices: speaker
+   Streams: STREAM_SYSTEM 
+- VOLUME GROUP AUDIO_STREAM_TTS:
+   Muted: false
+   Min: 0
+   Max: 15
+   Current: 40000000 (default): 5
+   Devices: speaker
+   Streams: STREAM_TTS 
+- VOLUME GROUP AUDIO_STREAM_VOICE_CALL:
+   Muted: false
+   Min: 1
+   Max: 15
+   Current: 40000000 (default): 3
+   Devices: speaker
+   Streams: STREAM_VOICE_CALL 
+- VOLUME GROUP AUDIO_STREAM_CALL_ASSISTANT:
+   Muted: false
+   Min: 0
+   Max: 15
+   Current: 40000000 (default): 5
+   Devices: telephony_tx
+   Streams: UNKNOWN_STREAM_14 
+
+Ringer mode: 
+- mode (internal) = NORMAL
+- mode (external) = NORMAL
+- zen mode:ZEN_MODE_OFF
+- ringer mode affected streams = 0x1a6 (STREAM_SYSTEM,STREAM_RING,STREAM_NOTIFICATION,STREAM_SYSTEM_ENFORCED,STREAM_DTMF)
+- ringer mode muted streams = 0x0
+- delegate = ZenModeHelper
+
+## Volume events
+### Volume changes
+  12-29 19:49:17:387 updateIndexFactors() stream:0 index min/max:1/15 indexStepFactor:3.5
+  12-29 19:49:17:392 updateIndexFactors() stream:1 index min/max:0/7 indexStepFactor:1.0
+  12-29 19:49:17:392 updateIndexFactors() stream:2 index min/max:0/7 indexStepFactor:1.0
+  12-29 19:49:17:393 updateIndexFactors() stream:3 index min/max:0/15 indexStepFactor:1.0
+  12-29 19:49:17:395 updateIndexFactors() stream:4 index min/max:1/7 indexStepFactor:1.0
+  12-29 19:49:17:399 updateIndexFactors() stream:5 index min/max:0/7 indexStepFactor:1.0
+  12-29 19:49:17:401 updateIndexFactors() stream:7 index min/max:0/7 indexStepFactor:1.0
+  12-29 19:49:17:403 updateIndexFactors() stream:8 index min/max:0/15 indexStepFactor:1.0
+  12-29 19:49:17:407 updateIndexFactors() stream:9 index min/max:0/15 indexStepFactor:1.0
+  12-29 19:49:17:410 updateIndexFactors() stream:10 index min/max:1/15 indexStepFactor:1.0
+  12-29 19:49:17:414 updateIndexFactors() stream:11 index min/max:0/15 indexStepFactor:1.0
+  12-29 19:49:17:731 setRingerMode internal to 2, caller=AudioSvc.setRingerModeDelegate, delegateModified=2
+
+### Mute commands
+  12-29 19:49:17:450 RingerZenMutedStreams 0x0 from onInitStreamsAndVolumes
+  12-29 19:49:17:450 RingerZenMutedStreams 0x0 from updateStreamMuteFromRingerMode
+  12-29 19:49:18:417 RingerZenMutedStreams 0x0 from updateStreamMuteFromRingerMode
+  12-29 19:49:19:781 RingerZenMutedStreams 0x0 from updateStreamMuteFromRingerMode
+
+## Absolute Vol
+  absolute volume devices=
+  adjust-only absolute volume devices=
+Absolute volume devices with their volume driving streams:
+Device type: 0x10, driving stream 0
+Device type: 0x20000000, driving stream 3
+Device type: 0x20, driving stream 0
+Device type: 0x8000000, driving stream 3
+Device type: 0x20000001, driving stream 3
+Device type: 0x20000002, driving stream 3
+Device type: 0x20000004, driving stream 3
+  pre-scale for bluetooth absolute volume = disabled
+
+  AbsoluteVolumeRampHelperState:
+    mPositiveSlewRate: 20
+    mNegativeSlewRate: 1000
+    mRampFrequencyMs: 150
+    mLastSentAbsVolIndex: -1
+    mLastSentAbsVolStreamType: -1
+    mLastAbsVolumeDevice: null
+    Ramp Active: false
+## SoundDoseHelper
+  mEnableCsd=false
+  mSafeMediaVolumeState=SAFE_MEDIA_VOLUME_DISABLED
+  mSafeMediaVolumeIndex=100
+  mSafeMediaVolumeIndex[4]=100
+  mSafeMediaVolumeIndex[8]=100
+  mSafeMediaVolumeIndex[128]=-1
+  mSafeMediaVolumeIndex[256]=-1
+  mSafeMediaVolumeIndex[67108864]=30
+  mSafeMediaVolumeIndex[536870912]=-1
+  mSafeMediaVolumeIndex[536870914]=-1
+  mSafeMediaVolumeDbfs=-37.0
+  mMusicActiveMs=0
+  mMcc=310
+  mPendingVolumeCommand=null
+
+CSD updates
+
+## Loudness alignment
+
+Registered clients:
+
+
+Loudness updates
+  12-29 19:53:20:827 Loudness client with pid 3225 died
+
+
+# Misc state
+  mUseVolumeGroupAliases=false
+  mVolumeController=VolumeController(android.os.BinderProxy@d018313,mVisible=false)
+  sIndependentA11yVolume=false
+  mCameraSoundForced=false
+  mHasVibrator=true
+  mVolumePolicy=VolumePolicy[volumeDownToEnterSilent=false,volumeUpToExitSilent=false,doNotDisturbWhenSilent=false,vibrateToSilentDebounce=400]
+  mAvrcpAbsVolSupported=false
+  mBtScoOnByApp=false
+  mIsSingleVolume=false
+  mUseFixedVolume=false
+  mNotifAliasRing=false
+  mFixedVolumeDevices=0x800,0x200000
+  mFullVolumeDevices=0x40000,0x40001,0x80000
+  mMainType=0x0
+  mBluetoothName=null
+  mExtVolumeController=null
+  mHdmiAudioSystemClient=null
+  mHdmiPlaybackClient=null
+  mHdmiTvClient=null
+  mHdmiSystemAudioSupported=false
+  mHdmiCecVolumeControlEnabled=false
+  mIsCallScreeningModeSupported=false
+  mic mute FromSwitch=false FromRestrictions=false FromApi=false from system=false
+  mMasterMute=false
+  supportsBluetoothVariableLatency=false
+  isBluetoothVariableLatencyEnabled=true
+
+## Tracked uids
+  No accessibility service Uids.
+  Assistant service UIDs:
+  - 10152
+
+# Audio Policies
+Audio policies:
+android.media.audiopolicy.AudioPolicyConfig:
+0 AudioMix, reg:32:ap:0
+ Uid Device Affinities:
+ UserId Device Affinities:
+ Proxy:
+   is focus policy= false
+   media projection= null
+
+## Dynamic policy events
+  12-29 19:49:17:793 registerAudioPolicy for android.media.audiopolicy.AudioPolicy$1@db8925b u/pid:1000/649 with config:reg:32:ap:0 for virtual deviceId: 0 isFocusPolicy:false isTestFocusPolicy:false
+
+
+# SoundEffects
+  Message handler (watch for unhandled messages):
+  Handler (com.android.server.audio.SoundEffectsHelper$SfxHandler) {a29bbb2} @ 306644
+    Looper (AS.SfxWorker, tid 146) {8a15703}
+      (MessageQueue is using DeliQueue implementation)
+      (Total messages: 0, polling=true, quitting=false)
+  Default attenuation (dB): -6
+Sound Effects Loading
+  12-29 19:49:18:431 effects loading started
+  12-29 19:49:18:519 effect Effect_Tick.ogg loaded
+  12-29 19:49:18:558 effect KeypressStandard.ogg loaded
+  12-29 19:49:18:621 effect KeypressDelete.ogg loaded
+  12-29 19:49:18:638 effect KeypressSpacebar.ogg loaded
+  12-29 19:49:18:701 effect KeypressReturn.ogg loaded
+  12-29 19:49:18:718 effect KeypressInvalid.ogg loaded
+  12-29 19:49:18:718 effects loading completed
+
+
+# Spatial audio
+mHasSpatializerEffect:false (effect present)
+isSpatializerEnabled:false (routing dependent)
+SpatializerHelper:
+	mState:1
+	mSpatLevel:0
+	mCapableSpatLevel:0
+	spatialized speaker masks: none
+	mIsHeadTrackingSupported:false
+	supported head tracking modes:
+	mDesiredHeadTrackingMode:HEAD_TRACKING_MODE_RELATIVE_WORLD
+	mActualHeadTrackingMode:HEAD_TRACKING_MODE_UNSUPPORTED
+	headtracker available:false
+	supports binaural:false / transaural:false
+	mSpatOutput:0
+	has FEATURE_AUDIO_SPATIAL_HEADTRACKING_LOW_LATENCY:false
+	mBinauralEnabledDefault:true
+	mTransauralEnabledDefault:true
+	mDeviceToGroupId:{}
+	mGroupToConnectedDevices:{}
+
+## Spatial audio events
+  12-29 19:49:17:465 init effectExpected=false
+  12-29 19:49:17:465 init(): setting state to STATE_NOT_SUPPORTED due to effect not expected
+  12-29 19:49:17:465 setFeatureEnabled(false) was featureEnabled:false
+
+
+# Flags
+	android.media.audio.assistant_volume_control:true
+	android.media.audio.autoPublicVolumeApiHardening:true
+	android.media.audio.featureSpatialAudioHeadtrackingLowLatency:true
+	android.media.audio.focusFreezeTestApi:true
+	com.android.media.audio.disablePrescaleAbsoluteVolume:true
+	android.media.audio.ringtoneUserUriCheck:true
+	android.media.audio.roForegroundAudioControl:true
+	android.media.audio.scoManagedByAudio:true
+	com.android.media.audio.absVolumeStreamAlwaysMax - reverted
+	com.android.media.audio.audioServiceRoutingCacheSharedMemory:false
+	com.android.media.audio.audioStreamBtScoCleanup:true
+	com.android.media.audio.equalScoHaVcIndexRange:true
+	com.android.media.audio.persistModeAssistantVolumeCache - reverted
+	com.android.media.audio.muteNotAliasedPc:true
+	com.android.media.audio.stickyMuteOnPc:false
+	com.android.media.audio.ringMyCar:true
+	com.android.media.audio.streamAssistantNotAliasedToMusic:true
+	android.media.audio.manageAssistantAudioPermissionSpecial:true
+	android.media.audio.Flags.concurrentAudioRecordBypassPermission:true
+	com.android.media.audio.optimizeBtDeviceSwitch:true
+	android.media.audio.unifyAbsoluteVolumeManagement:true
+	android.media.audiopolicy.Flags.multi_zone_audio:true
+	android.media.audio.Flags.bleHearingAidDevice:true
+	android.media.audio.Flags.blePeripheralDevices:true
+	com.android.media.audio.Flags.bleHearingAidDeviceImpl:false
+	com.android.media.audio.Flags.dropExtVolumeOnModeSwitch:true
+	com.android.media.audio.Flags.absoluteVolumeRampOnStreamSwitch:true
+
+# Native state caching
+Supported System Usages
+	USAGE_CALL_ASSISTANT
+- AUDIO PRODUCT STRATEGIES:
+  
+    Name: STRATEGY_MEDIA Id: 0 ZoneId: 0
+    Legacy Stream Type: 3 Volume Group Id: 6
+    -AudioAttributes: usage=USAGE_MEDIA content=CONTENT_TYPE_UNKNOWN flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null
+    -AudioAttributes: usage=USAGE_GAME content=CONTENT_TYPE_UNKNOWN flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null
+    -AudioAttributes: usage=USAGE_ASSISTANCE_NAVIGATION_GUIDANCE content=CONTENT_TYPE_UNKNOWN flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null
+    -AudioAttributes: usage=USAGE_UNKNOWN content=CONTENT_TYPE_UNKNOWN flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null    
+    Legacy Stream Type: 1 Volume Group Id: 11
+    -AudioAttributes: usage=USAGE_ASSISTANCE_SONIFICATION content=CONTENT_TYPE_UNKNOWN flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null    
+  
+    Name: STRATEGY_PHONE Id: 1 ZoneId: 0
+    Legacy Stream Type: 0 Volume Group Id: 13
+    -AudioAttributes: usage=USAGE_VOICE_COMMUNICATION content=CONTENT_TYPE_UNKNOWN flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null    
+  
+    Name: STRATEGY_SONIFICATION Id: 2 ZoneId: 0
+    Legacy Stream Type: 2 Volume Group Id: 10
+    -AudioAttributes: usage=USAGE_NOTIFICATION_RINGTONE content=CONTENT_TYPE_UNKNOWN flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null    
+    Legacy Stream Type: 4 Volume Group Id: 2
+    -AudioAttributes: usage=USAGE_ALARM content=CONTENT_TYPE_UNKNOWN flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null    
+  
+    Name: STRATEGY_SONIFICATION_RESPECTFUL Id: 3 ZoneId: 0
+    Legacy Stream Type: 5 Volume Group Id: 7
+    -AudioAttributes: usage=USAGE_NOTIFICATION content=CONTENT_TYPE_UNKNOWN flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null
+    -AudioAttributes: usage=USAGE_NOTIFICATION_EVENT content=CONTENT_TYPE_UNKNOWN flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null    
+  
+    Name: STRATEGY_DTMF Id: 4 ZoneId: 0
+    Legacy Stream Type: 8 Volume Group Id: 4
+    -AudioAttributes: usage=USAGE_VOICE_COMMUNICATION_SIGNALLING content=CONTENT_TYPE_UNKNOWN flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null    
+  
+    Name: STRATEGY_ENFORCED_AUDIBLE Id: 5 ZoneId: 0
+    Legacy Stream Type: 7 Volume Group Id: 5
+    -AudioAttributes: usage=USAGE_UNKNOWN content=CONTENT_TYPE_UNKNOWN flags=0x801(FLAG_AUDIBILITY_ENFORCED+FLAG_MUTE_HAPTIC)  tags= bundle=null    
+  
+    Name: STRATEGY_TRANSMITTED_THROUGH_SPEAKER Id: 6 ZoneId: 0
+    Legacy Stream Type: 9 Volume Group Id: 12
+    -AudioAttributes: usage=USAGE_UNKNOWN content=CONTENT_TYPE_UNKNOWN flags=0x808(FLAG_BEACON+FLAG_MUTE_HAPTIC)  tags= bundle=null
+    -AudioAttributes: usage=USAGE_UNKNOWN content=CONTENT_TYPE_ULTRASOUND flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null
+    -AudioAttributes: usage=USAGE_SPEAKER_CLEANUP content=CONTENT_TYPE_UNKNOWN flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null    
+  
+    Name: STRATEGY_ACCESSIBILITY Id: 7 ZoneId: 0
+    Legacy Stream Type: 10 Volume Group Id: 1
+    -AudioAttributes: usage=USAGE_ASSISTANCE_ACCESSIBILITY content=CONTENT_TYPE_UNKNOWN flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null    
+  
+    Name: STRATEGY_REROUTING Id: 8 ZoneId: 0 (Internal)
+    Legacy Stream Type: 12 Volume Group Id: 9
+    -AudioAttributes: usage=unknown usage 15 content=CONTENT_TYPE_UNKNOWN flags=0x800(FLAG_MUTE_HAPTIC)  tags=reserved_internal_strategy bundle=null    
+  
+    Name: STRATEGY_CALL_ASSISTANT Id: 9 ZoneId: 0
+    Legacy Stream Type: 14 Volume Group Id: 14
+    -AudioAttributes: usage=USAGE_CALL_ASSISTANT content=CONTENT_TYPE_UNKNOWN flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null    
+  
+    Name: STRATEGY_PATCH Id: 10 ZoneId: 0 (Internal)
+    Legacy Stream Type: 13 Volume Group Id: 8
+    -AudioAttributes: usage=USAGE_UNKNOWN content=CONTENT_TYPE_UNKNOWN flags=0x800(FLAG_MUTE_HAPTIC)  tags=reserved_internal_strategy bundle=null    
+  
+    Name: STRATEGY_ASSISTANT Id: 11 ZoneId: 0
+    Legacy Stream Type: 11 Volume Group Id: 3
+    -AudioAttributes: usage=USAGE_ASSISTANT content=CONTENT_TYPE_UNKNOWN flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null    
+
+- AUDIO VOLUME GROUPS:
+  
+    Name: AUDIO_STREAM_ACCESSIBILITY Id: 1
+        Supported Audio Attributes:
+            -AudioAttributes: usage=USAGE_ASSISTANCE_ACCESSIBILITY content=CONTENT_TYPE_UNKNOWN flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null
+        Supported Legacy Stream Types: { 10 }
+  
+    Name: AUDIO_STREAM_ALARM Id: 2
+        Supported Audio Attributes:
+            -AudioAttributes: usage=USAGE_ALARM content=CONTENT_TYPE_UNKNOWN flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null
+        Supported Legacy Stream Types: { 4 }
+  
+    Name: AUDIO_STREAM_ASSISTANT Id: 3
+        Supported Audio Attributes:
+            -AudioAttributes: usage=USAGE_ASSISTANT content=CONTENT_TYPE_UNKNOWN flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null
+        Supported Legacy Stream Types: { 11 }
+  
+    Name: AUDIO_STREAM_DTMF Id: 4
+        Supported Audio Attributes:
+            -AudioAttributes: usage=USAGE_VOICE_COMMUNICATION_SIGNALLING content=CONTENT_TYPE_UNKNOWN flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null
+        Supported Legacy Stream Types: { 8 }
+  
+    Name: AUDIO_STREAM_ENFORCED_AUDIBLE Id: 5
+        Supported Audio Attributes:
+            -AudioAttributes: usage=USAGE_UNKNOWN content=CONTENT_TYPE_UNKNOWN flags=0x801(FLAG_AUDIBILITY_ENFORCED+FLAG_MUTE_HAPTIC)  tags= bundle=null
+        Supported Legacy Stream Types: { 7 }
+  
+    Name: AUDIO_STREAM_MUSIC Id: 6
+        Supported Audio Attributes:
+            -AudioAttributes: usage=USAGE_MEDIA content=CONTENT_TYPE_UNKNOWN flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null
+            -AudioAttributes: usage=USAGE_GAME content=CONTENT_TYPE_UNKNOWN flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null
+            -AudioAttributes: usage=USAGE_ASSISTANCE_NAVIGATION_GUIDANCE content=CONTENT_TYPE_UNKNOWN flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null
+            -AudioAttributes: usage=USAGE_UNKNOWN content=CONTENT_TYPE_UNKNOWN flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null
+        Supported Legacy Stream Types: { 3 }
+  
+    Name: AUDIO_STREAM_NOTIFICATION Id: 7
+        Supported Audio Attributes:
+            -AudioAttributes: usage=USAGE_NOTIFICATION content=CONTENT_TYPE_UNKNOWN flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null
+            -AudioAttributes: usage=USAGE_NOTIFICATION_EVENT content=CONTENT_TYPE_UNKNOWN flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null
+        Supported Legacy Stream Types: { 5 }
+  
+    Name: AUDIO_STREAM_RING Id: 10
+        Supported Audio Attributes:
+            -AudioAttributes: usage=USAGE_NOTIFICATION_RINGTONE content=CONTENT_TYPE_UNKNOWN flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null
+        Supported Legacy Stream Types: { 2 }
+  
+    Name: AUDIO_STREAM_SYSTEM Id: 11
+        Supported Audio Attributes:
+            -AudioAttributes: usage=USAGE_ASSISTANCE_SONIFICATION content=CONTENT_TYPE_UNKNOWN flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null
+        Supported Legacy Stream Types: { 1 }
+  
+    Name: AUDIO_STREAM_TTS Id: 12
+        Supported Audio Attributes:
+            -AudioAttributes: usage=USAGE_UNKNOWN content=CONTENT_TYPE_UNKNOWN flags=0x808(FLAG_BEACON+FLAG_MUTE_HAPTIC)  tags= bundle=null
+            -AudioAttributes: usage=USAGE_UNKNOWN content=CONTENT_TYPE_ULTRASOUND flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null
+            -AudioAttributes: usage=USAGE_SPEAKER_CLEANUP content=CONTENT_TYPE_UNKNOWN flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null
+        Supported Legacy Stream Types: { 9 }
+  
+    Name: AUDIO_STREAM_VOICE_CALL Id: 13
+        Supported Audio Attributes:
+            -AudioAttributes: usage=USAGE_VOICE_COMMUNICATION content=CONTENT_TYPE_UNKNOWN flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null
+        Supported Legacy Stream Types: { 0 }
+  
+    Name: AUDIO_STREAM_CALL_ASSISTANT Id: 14
+        Supported Audio Attributes:
+            -AudioAttributes: usage=USAGE_CALL_ASSISTANT content=CONTENT_TYPE_UNKNOWN flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null
+        Supported Legacy Stream Types: { 14 }
+
+
+
+
+mUserIdToZoneMap:
+
+AudioSystemAdapter:
+ last cache clear time: 12-29 19:52:38:767
+ mDevicesForAttrCache:
+	AudioAttributes: usage=USAGE_ASSISTANCE_SONIFICATION content=CONTENT_TYPE_UNKNOWN flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null forVolume: true stream: STREAM_SYSTEM(1)
+		AudioDeviceAttributes: role:output type:speaker addr: name: profiles:[] descriptors:[]
+	AudioAttributes: usage=USAGE_UNKNOWN content=CONTENT_TYPE_UNKNOWN flags=0x801(FLAG_AUDIBILITY_ENFORCED+FLAG_MUTE_HAPTIC)  tags= bundle=null forVolume: true stream: STREAM_SYSTEM(1)
+		AudioDeviceAttributes: role:output type:speaker addr: name: profiles:[] descriptors:[]
+	AudioAttributes: usage=USAGE_ASSISTANCE_ACCESSIBILITY content=CONTENT_TYPE_UNKNOWN flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null forVolume: true stream: STREAM_ACCESSIBILITY(10)
+		AudioDeviceAttributes: role:output type:speaker addr: name: profiles:[] descriptors:[]
+	AudioAttributes: usage=USAGE_NOTIFICATION_RINGTONE content=CONTENT_TYPE_UNKNOWN flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null forVolume: true stream: STREAM_RING(2)
+		AudioDeviceAttributes: role:output type:speaker addr: name: profiles:[] descriptors:[]
+	AudioAttributes: usage=USAGE_ALARM content=CONTENT_TYPE_UNKNOWN flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null forVolume: true stream: STREAM_ALARM(4)
+		AudioDeviceAttributes: role:output type:speaker addr: name: profiles:[] descriptors:[]
+	AudioAttributes: usage=USAGE_NOTIFICATION content=CONTENT_TYPE_UNKNOWN flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null forVolume: true stream: STREAM_NOTIFICATION(5)
+		AudioDeviceAttributes: role:output type:speaker addr: name: profiles:[] descriptors:[]
+	AudioAttributes: usage=USAGE_VOICE_COMMUNICATION content=CONTENT_TYPE_UNKNOWN flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null forVolume: true stream: STREAM_VOICE_CALL(0)
+		AudioDeviceAttributes: role:output type:speaker addr: name: profiles:[] descriptors:[]
+	AudioAttributes: usage=USAGE_VOICE_COMMUNICATION_SIGNALLING content=CONTENT_TYPE_UNKNOWN flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null forVolume: true stream: STREAM_DTMF(8)
+		AudioDeviceAttributes: role:output type:speaker addr: name: profiles:[] descriptors:[]
+	AudioAttributes: usage=USAGE_MEDIA content=CONTENT_TYPE_UNKNOWN flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null forVolume: true stream: STREAM_MUSIC(3)
+		AudioDeviceAttributes: role:output type:speaker addr: name: profiles:[] descriptors:[]
+	AudioAttributes: usage=USAGE_UNKNOWN content=CONTENT_TYPE_UNKNOWN flags=0x808(FLAG_BEACON+FLAG_MUTE_HAPTIC)  tags= bundle=null forVolume: true stream: STREAM_MUSIC(3)
+		AudioDeviceAttributes: role:output type:speaker addr: name: profiles:[] descriptors:[]
+	AudioAttributes: usage=USAGE_ASSISTANT content=CONTENT_TYPE_UNKNOWN flags=0x800(FLAG_MUTE_HAPTIC)  tags= bundle=null forVolume: true stream: STREAM_ASSISTANT(11)
+		AudioDeviceAttributes: role:output type:speaker addr: name: profiles:[] descriptors:[]
+##### blokady: dumpsys power | grep "'Audio"
+PARTIAL_WAKE_LOCK                 'AudioMix' ACQ=-19s363ms (uid=1041 isFrozen=false isAttributedUidCached=false ws=WorkSource{ chains=WorkChain{(10238), (1041)}} powerGroupId=-1)
+##### sesje: dumpsys media_session | grep -oE 'package=[A-Za-z0-9_.]+|PlaybackState .state=[A-Z_]*[(]?[0-9]+'
+package=com.android.server.telecom
+##### zadania: dumpsys jobscheduler pl.test.hog | head -150
+Settings:
+  min_ready_non_active_jobs_count=5 
+  max_non_active_job_batch_delay_ms=1860000 
+  wear_charging_job_batch_delay_ms=300000 
+  heavy_use_factor=0.9 
+  moderate_use_factor=0.5 
+  min_linear_backoff_time_ms=10000 
+  min_exp_backoff_time_ms=10000 
+  system_stop_to_failure_ratio=3 
+  abandoned_job_timeouts_before_aggressive_backoff=3 
+  conn_congestion_delay_frac=0.5 
+  conn_prefetch_relax_frac=0.5 
+  conn_use_cell_signal_strength=true 
+  conn_update_all_jobs_min_interval_ms=60000 
+  conn_low_signal_strength_relax_frac=0.5 
+  conn_transport_batch_threshold={0=3} 
+  conn_max_connectivity_job_batch_delay_ms=1860000 
+  prefetch_force_batch_relax_threshold_ms=3600000 
+  enable_api_quotas=true 
+  aq_schedule_count=250 
+  aq_schedule_window_ms=60000 
+  aq_schedule_throw_exception=true 
+  aq_schedule_return_failure=false 
+  enable_execution_safeguards_udc=true 
+  es_u_timeout_uij_count=2 
+  es_u_timeout_ej_count=5 
+  es_u_timeout_reg_count=3 
+  es_u_timeout_total_count=10 
+  es_u_timeout_window_ms=86400000 
+  es_u_anr_count=3 
+  es_u_anr_window_ms=21600000 
+  runtime_min_guarantee_ms=600000 
+  runtime_min_ej_guarantee_ms=180000 
+  runtime_free_quota_max_limit_ms=1800000 
+  runtime_min_ui_guarantee_ms=21600000 
+  runtime_ui_limit_ms=43200000 
+  runtime_min_ui_data_transfer_guarantee_buffer_factor=1.35 
+  runtime_min_ui_data_transfer_guarantee_ms=21600000 
+  runtime_cumulative_ui_limit_ms=86400000 
+  runtime_use_data_estimates_for_limits=false 
+  persist_in_split_files=true 
+  max_num_persisted_job_work_items=100000 
+  max_num_proxied_jobs_per_app=150 
+  
+  PrefetchController:
+    pc_launch_time_threshold_ms=3600000 
+    pc_launch_time_allowance_ms=1800000 
+  
+  FlexibilityController:
+    fc_applied_constraints=268435463 ( CHARGING BATTERY_NOT_LOW IDLE CONNECTIVITY [0x10000007])
+    fc_flexibility_deadline_proximity_limit_ms=900000 
+    fc_fallback_flexibility_deadline_ms=86400000 
+    fc_fallback_flexibility_deadlines={100=172800000, 200=86400000, 300=43200000, 400=21600000, 500=3600000} 
+    fc_fallback_flexibility_deadline_scores={100=1, 200=2, 300=3, 400=4, 500=5} 
+    fc_fallback_flexibility_deadline_additional_score_time_factors={100=60000, 200=60000, 300=120000, 400=180000, 500=0} 
+    fc_min_time_between_flexibility_alarms_ms=60000 
+    fc_percents_to_drop_flexible_constraints={100=[I@ca5e263, 200=[I@92dbe60, 300=[I@6bb7f19, 400=[I@4e4ebde, 500=[I@10a41bf} 
+    fc_rescheduled_job_deadline_ms=3600000 
+    fc_max_rescheduled_deadline_ms=86400000 
+    fc_unseen_constraint_grace_period_ms=259200000 
+  
+  ConnectivityController:
+    conn_avoid_undefined_transport_affinity=false 
+    conn_network_activation_expiration_ms=10000 
+    conn_network_activation_max_wait_time_ms=1860000 
+  
+  IdleController:
+    DeviceIdlenessTracker:
+      ic_dit_inactivity_idle_threshold_ms=1860000 
+      ic_dit_inactivity_idle_stable_power_threshold_ms=1860000 
+      ic_dit_idle_window_slop_ms=300000 
+  
+  DeviceIdleJobsController:
+    dijc_background_jobs_delay_ms=3000 
+  
+  QuotaController:
+    qc_allowed_time_per_period_exempted_ms=1200000 
+    qc_allowed_time_per_period_active_ms=1200000 
+    qc_allowed_time_per_period_working_ms=600000 
+    qc_allowed_time_per_period_frequent_ms=600000 
+    qc_allowed_time_per_period_rare_ms=600000 
+    qc_allowed_time_per_period_restricted_ms=600000 
+    qc_allowed_time_per_period_addition_installer_ms=1200000 
+    qc_in_quota_buffer_ms=30000 
+    qc_window_size_exempted_ms=2400000 
+    qc_window_size_active_ms=3600000 
+    qc_window_size_working_ms=14400000 
+    qc_window_size_frequent_ms=43200000 
+    qc_window_size_rare_ms=86400000 
+    qc_window_size_restricted_ms=86400000 
+    qc_max_execution_time_ms=14400000 
+    qc_max_job_count_exempted=75 
+    qc_max_job_count_active=75 
+    qc_max_job_count_working=240 
+    qc_max_job_count_frequent=300 
+    qc_max_job_count_rare=48 
+    qc_max_job_count_restricted=10 
+    qc_rate_limiting_window_ms=60000 
+    qc_max_job_count_per_rate_limiting_window=20 
+    qc_max_session_count_exempted=75 
+    qc_max_session_count_active=75 
+    qc_max_session_count_working=10 
+    qc_max_session_count_frequent=8 
+    qc_max_session_count_rare=3 
+    qc_max_session_count_restricted=1 
+    qc_max_session_count_per_rate_limiting_window=20 
+    qc_timing_session_coalescing_duration_ms=5000 
+    qc_min_quota_check_delay_ms=60000 
+    qc_ej_limit_exempted_ms=3600000 
+    qc_ej_limit_active_ms=1800000 
+    qc_ej_limit_working_ms=900000 
+    qc_ej_limit_frequent_ms=600000 
+    qc_ej_limit_rare_ms=600000 
+    qc_ej_limit_restricted_ms=300000 
+    qc_ej_limit_addition_installer_ms=1800000 
+    qc_ej_limit_addition_special_ms=900000 
+    qc_ej_window_size_ms=86400000 
+    qc_ej_top_app_time_chunk_size_ms=300000 
+    qc_ej_reward_top_app_ms=10000 
+    qc_ej_reward_interaction_ms=5000 
+    qc_ej_reward_notification_seen_ms=0 
+    qc_ej_grace_period_temp_allowlist_ms=180000 
+    qc_ej_grace_period_top_app_ms=60000 
+
+Aconfig flags:
+  com.android.server.job.batch_connectivity_jobs_per_network=false 
+  com.android.server.job.do_not_force_rush_execution_at_boot=false 
+
+Thermal status: 0
+
+CountQuotaTracker:
+  QuotaTracker:
+    Is enabled: true
+    Is global quota free: false
+    Current elapsed time: 306778
+    
+    
+    In quota alarms:
+      NOT WAITING
+    
+    Per-app free quota:
+  
+  Instantaneous events:
+    <0>com.google.android.ext.services::.schedulePersisted():
+      79926
+    <0>com.google.android.googlequicksearchbox::.schedulePersisted():
+      64700, 71136, 77924
+    <0>android::.schedulePersisted():
+      35690, 40414, 49836, 51593, 70587
+    <0>com.google.android.as::.schedulePersisted():
+Failed to write while dumping service jobscheduler: Broken pipe
+##### lru: dumpsys activity lru | head -80
+ACTIVITY MANAGER LRU PROCESSES (dumpsys activity lru)
+  Activities:
+  #61: fg       TOP  LCMNFUATI 1390:com.google.android.apps.nexuslauncher/u0a198 act:activities|recents
+  #60: prev     LAST --------I 9397:pl.test.hog/u0a238 act:activities|recents
+  Other:
+  #59: cch  + 5 CEM  --------- 3664:com.google.android.photopicker/u0a226
+  #58: cch  + 5 CEM  --------- 3906:com.google.android.dialer/u0a150
+  #57: vis      BFGS LCMNFUATI 8248:com.google.android.gms/u0a220
+  #56: cch  + 5 CEM  --------- 7956:com.google.android.apps.photos/u0a176
+  #55: cch  + 5 CEM  --------- 7616:com.google.android.gms.unstable/u0a220
+  #54: cch  + 5 CEM  --------- 6405:com.android.vending:background/u0a154
+  #53: cch  + 5 CEM  --------- 7524:com.android.vending/u0a154
+  #52: cch  + 5 CEM  --------- 1144:com.google.android.permissioncontroller/u0a215
+  #51: cch  +15 CEM  --------- 8785:com.google.android.settings.intelligence/u0a164
+  #50: cch  +15 CEM  --------- 2070:com.google.android.as.oss/u0a163
+  #49: psvc     PER  LCMNFUATI 1690:com.google.android.providers.media.module/u0a228
+  #48: psvc     PER  LCMNFUATI 1306:com.google.android.bluetooth/1002
+  #47: cch  +15 CEM  --------- 1424:com.android.settings/1000
+  #46: prcp + 1 IMPB -------TI 7669:com.google.android.inputmethod.latin/u0a177
+  #45: cch  +15 CEM  --------- 7846:com.google.android.apps.wellbeing/u0a166
+  #44: vis      BFGS LCMNFUATI 1695:com.google.android.as/u0a157
+  #43: cch  +25 CEM  --------- 2584:com.google.android.apps.restore/u0a151
+  #42: cch  +25 CEM  --------- 3241:com.google.android.cellbroadcastreceiver/u0a231
+  #41: cch  +25 CEM  --------- 5823:com.google.android.partnersetup/u0a165
+  #40: cch  +25 CEM  --------- 3917:com.android.chrome/u0a181
+  #39: cch  +25 CEM  --------- 2945:com.google.android.rkpdapp/u0a212
+  #38: cch  +35 CEM  --------- 6675:com.android.vending:quick_launch/u0a154
+  #37: vis      BFGS LCMNFUATI 4742:com.google.android.ext.services/u0a211
+  #36: vis      BFGS LCMNFUATI 1669:com.google.android.googlequicksearchbox:interactor/u0a152
+  #35: cch  +35 CEM  --------- 6427:com.android.keychain/1000
+  #34: cch  +35 CEM  --------- 2759:com.google.android.apps.wallpaper/u0a192
+  #33: cch  +45 CEM  --------- 3047:com.google.android.adservices.api/u0a234
+  #32: cch  +45 CEM  --------- 4448:com.google.android.configupdater/u0a155
+  #31: cch  +45 CEM  --------- 2942:android.process.media/u0a110
+  #30: cch  +45 CEM  --------- 4394:com.google.android.apps.pulse/u0a158
+  #29: cch  +45 CEM  --------- 3983:com.google.android.documentsui/u0a119
+  #28: cch  +55 CEM  --------- 3870:com.android.providers.calendar/u0a123
+  #27: cch  +55 CEM  --------- 4606:com.google.android.projection.gearhead:car/u0a160
+  #26: cch  +55 CEM  --------- 4559:com.google.android.ondevicepersonalization.services/u0a213
+  #25: cch  +55 CEM  --------- 4518:com.google.android.healthconnect.controller/u0a218
+  #24: cch  +55 CEM  --------- 4482:com.google.android.federatedcompute/u0a214
+  #23: cch  +65 CEM  --------- 3824:com.google.android.packageinstaller/u0a128
+  #22: cch  +65 CEM  --------- 4365:com.android.nfc/1027
+  #21: cch  +65 CEM  --------- 4356:com.android.dynsystem:dynsystem/1000
+  #20: cch  +65 CEM  --------- 4061:com.android.shell/2000
+  #19: cch  +65 CEM  --------- 4334:com.android.dynsystem/1000
+  #18: cch  +75 CEM  --------- 4292:com.android.devicediagnostics/u0a124
+  #17: cch  +75 CEM  --------- 4250:com.android.camera2/u0a180
+  #16: cch  +75 CEM  --------- 3475:com.android.managedprovisioning/u0a115
+  #15: cch  +75 CEM  --------- 3766:com.android.imsserviceentitlement/u0a161
+  #14: cch  +75 CEM  --------- 4215:com.android.traceur/u0a149
+  #13: cch  +85 CEM  --------- 3322:com.android.cellbroadcastreceiver/u0a127
+  #12: cch  +85 CEM  --------- 4076:com.android.carrierdefaultapp/u0a133
+  #11: cch  +85 CEM  --------- 3699:com.android.externalstorage/u0a116
+  #10: cch  +85 CEM  --------- 3589:com.android.carrierconfig/u0a204
+  # 9: cch  +85 CEM  --------- 2297:com.android.localtransport/1000
+  # 8: cch  +95 CEM  --------- 1750:com.android.printspooler/u0a135
+  # 7: pers     PER  LCMNFUATI 1765:com.android.emulator.multidisplay/1000
+  # 6: cch  +95 CEM  --------- 1308:com.google.android.googlesdksetup/u0a193
+  # 5: pers     PER  LCMNFUATI 1303:com.android.phone/1001
+  # 4: pers     PER  LCMNFUATI 9582:com.google.android.nfc/1027
+  # 3: pers     PER  LCMNFUATI 1284:com.android.se/1068
+  # 2: pers     PER  LCMNFUATI 1236:com.android.networkstack.process/1073
+  # 1: pers     PERU LCMNFUATI 1133:com.android.systemui/u0a202
+  # 0: sys      PER  LCMNFUATI 649:system/1000
+##### oom: dumpsys activity oom | head -60
+OOM levels:
+    -900: SYSTEM_ADJ (   73,728K)
+    -800: PERSISTENT_PROC_ADJ (   73,728K)
+    -700: PERSISTENT_SERVICE_ADJ (   73,728K)
+      0: FOREGROUND_APP_ADJ (   73,728K)
+     100: VISIBLE_APP_ADJ (   92,160K)
+     200: PERCEPTIBLE_APP_ADJ (  110,592K)
+     225: PERCEPTIBLE_MEDIUM_APP_ADJ (  129,024K)
+     250: PERCEPTIBLE_LOW_APP_ADJ (  129,024K)
+     300: BACKUP_APP_ADJ (  221,184K)
+     400: HEAVY_WEIGHT_APP_ADJ (  221,184K)
+     500: SERVICE_ADJ (  221,184K)
+     600: HOME_APP_ADJ (  221,184K)
+     700: PREVIOUS_APP_ADJ (  221,184K)
+     800: SERVICE_B_ADJ (  221,184K)
+     900: CACHED_APP_MIN_ADJ (  221,184K)
+     999: CACHED_APP_MAX_ADJ (  322,560K)
+  
+  Process OOM control (62 total, non-act at 2, non-svc at 2):
+    PERS #61: sys      F/ /PER  LCMNFUATI  t: 0 649:system/1000 (fixed)
+        oom: max=-900 curRaw=-900 setRaw=-900 cur=-900 set=-900 
+        state: cur=PER  set=PER   lastRss=0.00 lastCachedRss=0.00
+        cached=false empty=false hasAboveClient=false 
+    PERS #59: pers     F/ /PER  LCMNFUATI  t: 0 1236:com.android.networkstack.process/1073 (fixed)
+        oom: max=-800 curRaw=-800 setRaw=-800 cur=-800 set=-800 
+        state: cur=PER  set=PER   lastRss=0.00 lastCachedRss=0.00
+        cached=false empty=false hasAboveClient=false 
+    PERS #58: pers     F/ /PER  LCMNFUATI  t: 0 1284:com.android.se/1068 (fixed)
+        oom: max=-800 curRaw=-800 setRaw=-800 cur=-800 set=-800 
+        state: cur=PER  set=PER   lastRss=0.00 lastCachedRss=0.00
+        cached=false empty=false hasAboveClient=false 
+    PERS #57: pers     F/ /PER  LCMNFUATI  t: 0 9582:com.google.android.nfc/1027 (fixed)
+        oom: max=-800 curRaw=-800 setRaw=-800 cur=-800 set=-800 
+        state: cur=PER  set=PER   lastRss=0.00 lastCachedRss=0.00
+        cached=false empty=false hasAboveClient=false 
+    PERS #56: pers     F/ /PER  LCMNFUATI  t: 0 1303:com.android.phone/1001 (fixed)
+        oom: max=-800 curRaw=-800 setRaw=-800 cur=-800 set=-800 
+        state: cur=PER  set=PER   lastRss=0.00 lastCachedRss=0.00
+        cached=false empty=false hasAboveClient=false 
+    PERS #54: pers     F/ /PER  LCMNFUATI  t: 0 1765:com.android.emulator.multidisplay/1000 (fixed)
+        oom: max=-800 curRaw=-800 setRaw=-800 cur=-800 set=-800 
+        state: cur=PER  set=PER   lastRss=0.00 lastCachedRss=0.00
+        cached=false empty=false hasAboveClient=false 
+    PERS #60: pers     T/ /PERU LCMNFUATI  t: 0 1133:com.android.systemui/u0a202 (pers-top-ui)
+        oom: max=-800 curRaw=-800 setRaw=-800 cur=-800 set=-800 
+        state: cur=PERU set=PERU  lastRss=0.00 lastCachedRss=0.00
+        cached=false empty=false hasAboveClient=false 
+    Proc #13: psvc     F/ /PER  LCMNFUATI  t: 0 1306:com.google.android.bluetooth/1002 (service)
+        com.google.android.bluetooth/com.android.bluetooth.btservice.AdapterService<=Proc{649:system/1000}
+        oom: max=1001 curRaw=-700 setRaw=-700 cur=-700 set=-700 
+        state: cur=PER  set=PER   lastRss=0.00 lastCachedRss=0.00
+        cached=false empty=false hasAboveClient=false 
+    Proc #12: psvc     F/ /PER  LCMNFUATI  t: 0 1690:com.google.android.providers.media.module/u0a228 (service)
+        com.google.android.providers.media.module/com.android.providers.media.fuse.ExternalStorageServiceImpl<=Proc{649:system/1000}
+        oom: max=1001 curRaw=-700 setRaw=-700 cur=-700 set=-700 
+        state: cur=PER  set=PER   lastRss=0.00 lastCachedRss=0.00
+        cached=false empty=false hasAboveClient=false 
+    Proc # 0: fg       T/A/TOP  LCMNFUATI  t: 0 1390:com.google.android.apps.nexuslauncher/u0a198 (top-activity)
+        oom: max=1001 curRaw=0 setRaw=0 cur=0 set=0 
+        state: cur=TOP  set=TOP   lastRss=0.00 lastCachedRss=0.00
