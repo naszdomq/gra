@@ -1,0 +1,91 @@
++ export RUNNER_TEMP=/tmp/rt
++ RUNNER_TEMP=/tmp/rt
++ mkdir -p /tmp/rt wynik
++ python3 -
++ sed -i s/chlodnik_nic// /tmp/kroki.sh
++ export GITHUB_OUTPUT=/tmp/gho
++ GITHUB_OUTPUT=/tmp/gho
++ :
++ bash -e /tmp/kroki.sh
++ grep -vE '^> Task|^$'
++ tail -40
+   -1 Ruch w sieci: brak danych
+   1 Sieć: nie komórkowa
+   1 Ładowanie: nie
+   1 Ekran: 0 Hz
+   -1 Pobór prądu: brak danych
+   -1 Stan baterii: brak danych
+== test/ThermalT.java
+OK   skok 0.1: 10/10, najgorzej R 7%, tau 11%, otoczenie 0.5, blad 5 min 0.64
+OK   skok 0.5, wolny telefon: 10/10, najgorzej R 14%, tau 18%, otoczenie 1.1, blad 5 min 0.45
+OK   skok 1: 10/10, najgorzej R 10%, tau 11%, otoczenie 0.6, blad 5 min 0.74
+OK   z ladowaniem: 10/10, najgorzej R 6%, tau 4%, otoczenie 0.9, blad 5 min 0.67
+OK   za malo danych, punktow 78
+OK   stala moc odrzucona 10/10
+OK   samo ladowanie = brak modelu
+OK   losowe temperatury odrzucone
+OK   bledne odczyty nie psuja, R=2.9866302093008126
+OK   pusta lista
+OK   null
+OK   minutesTo zgodne z predict
+     Przy takim obciążeniu za około 30 min będzie 43°. | Telefon oddaje ciepło tak samo dobrze jak w poprzednich dniach. | W ostatniej dobie telefon był gorący przez 1 godz. 52 min, wcześniej średnio 19 min na dobę. To więcej niż zwykle.
+OK   prognoza progu
+OK   minuty goraca 112 / 19
+OK   prognoza spokojna: Przy takim obciążeniu temperatura ustali się koło 37°.
+OK   ladowanie = bez prognozy
+OK   brak mocy = bez prognozy
+OK   stare dane = bez prognozy
+OK   gorsze oddawanie wykryte 10/10
+OK   gorace otoczenie wykryte 10/10
+OK   falszywe alarmy 0/10
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.10.2/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+Unable to strip the following libraries, packaging them as they are: libconscrypt_jni.so, libspake2.so.
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+gradle/actions: Writing build results to /tmp/rt/.gradle-actions/build-results/__run_2-1798591555488.json
+BUILD SUCCESSFUL in 47s
+137 actionable tasks: 59 executed, 13 from cache, 65 up-to-date
+TestReceiver w wersji dla użytkownika: [] | w testowej: ['classes3.dex', 'AndroidManifest.xml']
+wersja dla użytkownika nie jest debug
+grupy=[{"nr": 1, "pliki": "sz_awarie.py"}, {"nr": 2, "pliki": "sz_zuzycie.py"}]
++ ls -R apki
++ tail -20
+app-release.apk
+
+apki/hog:
+build
+
+apki/hog/build:
+outputs
+
+apki/hog/build/outputs:
+apk
+
+apki/hog/build/outputs/apk:
+debug
+gra
+
+apki/hog/build/outputs/apk/debug:
+hog-debug.apk
+
+apki/hog/build/outputs/apk/gra:
+hog-gra.apk
++ cat /tmp/gho
+grupy=[{"nr": 1, "pliki": "sz_awarie.py"}, {"nr": 2, "pliki": "sz_zuzycie.py"}]
++ R=app/build/outputs/apk/release/app-release.apk
++ D=app/build/outputs/apk/debug/app-debug.apk
++ bash test/ci.sh sprawdz app/build/outputs/apk/debug/app-debug.apk app/build/outputs/apk/debug/app-debug.apk
+TestReceiver w wersji dla użytkownika: ['classes3.dex', 'AndroidManifest.xml'] | w testowej: ['classes3.dex', 'AndroidManifest.xml']
+::error::zła wersja apki do wydania
++ echo 'podmieniona apka wykryta: kod 1 (ma być 1)'
+podmieniona apka wykryta: kod 1 (ma być 1)
++ mkdir -p cz/wynik-build cz/wynik-lte cz/wynik-sz-37.2-1
++ cp app/build/outputs/apk/release/app-release.apk cz/wynik-build/Chlodnik.apk
++ echo a
++ echo b
++ bash test/ci.sh zloz cz nowy
++ find nowy -type f
+nowy/Chlodnik.apk
+nowy/sz-37.2-1-x.txt
+nowy/x.txt
