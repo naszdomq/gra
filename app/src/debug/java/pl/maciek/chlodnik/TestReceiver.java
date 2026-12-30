@@ -39,6 +39,7 @@ public class TestReceiver extends BroadcastReceiver {
                 Engine.prefs(c).edit().putBoolean("watch", true).commit();
                 WatchService.start(c);
                 return "ok";
+            case "paruj": PairService.start(c); return "ok";
             case "przebieg": return work(() -> { Prevent.now(); Prevent.watch(c); return "ok"; }); // jeden pełny obieg strażnika
             case "look": return work(() -> { u.look(c, i.getBooleanExtra("ekran", true), android.os.SystemClock.elapsedRealtime()); return "ok"; });
             case "screen": u.screen(c, i.getBooleanExtra("ekran", true)); return "ok";
