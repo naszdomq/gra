@@ -14,6 +14,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    outputs: { grupy: '${{ steps.grupy.outputs.grupy }}' }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
@@ -33,49 +34,71 @@ jobs:
       - name: Budowa
         run: |
           set -o pipefail
-          gradle --no-daemon --parallel --build-cache :app:assembleRelease :hog:assembleDebug :hog:assembleGra 2>&1 | tee -a wynik/budowa.txt
-          cp app/build/outputs/apk/release/app-release.apk wynik/Chlodnik.apk
+          gradle --no-daemon --parallel --build-cache :app:assembleRelease :app:assembleDebug :hog:assembleDebug :hog:assembleGra 2>&1 | tee -a wynik/budowa.txt
+          r=app/build/outputs/apk/release/app-release.apk d=app/build/outputs/apk/debug/app-debug.apk
+          bash test/ci.sh sprawdz $r $d 2>&1 | tee -a wynik/budowa.txt
+          cp $r wynik/Chlodnik.apk
           mkdir apki
-          cp --parents app/build/outputs/apk/release/app-release.apk hog/build/outputs/apk/debug/hog-debug.apk hog/build/outputs/apk/gra/hog-gra.apk apki/
+          cp --parents $r $d hog/build/outputs/apk/debug/hog-debug.apk hog/build/outputs/apk/gra/hog-gra.apk apki/
+      - id: grupy
+        name: Podział szybkich testów
+        run: echo "grupy=$(python3 test/zestaw.py)" | tee -a "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4
         with: { name: apki, path: apki, retention-days: 3, compression-level: 0, if-no-files-found: error }
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: wynik-build, path: wynik, retention-days: 3, if-no-files-found: ignore }
 
+  # Długie testy ścieżki użytkownika, z prawdziwym parowaniem.
   e2e:
     needs: build
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 40
     strategy:
       fail-fast: false
       matrix:
-        name: [lte, full, latka]
+        include:
+          - { name: lte, obraz: '35:google_apis' }
+          - { name: powrot, obraz: '36:google_apis' }
+          - { name: full, obraz: '37.2:google_apis_playstore' }
+          # Dokładnie ta apka, którą dostaje użytkownik, na takim Androidzie jak w jego telefonie.
+          - { name: latka, obraz: '37.2:google_apis_playstore', apk: app/build/outputs/apk/release/app-release.apk }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with: { name: apki, path: . }
-      - name: KVM
-        run: |
-          rm -rf wynik && mkdir wynik
-          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules
-          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
-      - name: Test na emulatorze
-        uses: reactivecircus/android-emulator-runner@v2
-        with:
-          api-level: ${{ matrix.name == 'latka' && 36 || 35 }}
-          target: google_apis
-          arch: x86_64
-          profile: pixel_6
-          cores: 4
-          ram-size: 4096M
-          script: bash -c 'set -o pipefail; timeout 30m python3 -u test/e2e_${{ matrix.name }}.py 2>&1 | tee wynik/test-${{ matrix.name }}.txt; r=$?; adb logcat -d | grep -iE "chlodnik|adbd|AndroidRuntime" | tail -500 > wynik/logcat-${{ matrix.name }}.txt; exit $r'
+      - uses: ./.github/actions/emulator
+        env: { APK: '${{ matrix.apk }}' }
+        with: { obraz: '${{ matrix.obraz }}', polecenie: 'bash test/ci.sh e2e ${{ matrix.name }}' }
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: 'wynik-${{ matrix.name }}', path: wynik, retention-days: 3, if-no-files-found: ignore }
 
+  # Wszystkie test/sz_*.py na Androidzie 17: „user" jak w telefonie i „userdebug". Nowe pliki wchodzą same.
+  szybkie:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        obraz: ['37.2:google_apis_playstore', '37.0:google_apis']
+        grupa: ${{ fromJSON(needs.build.outputs.grupy) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: apki, path: . }
+      - id: n
+        env: { OBRAZ: '${{ matrix.obraz }}' }
+        run: echo "api=${OBRAZ%%:*}" >> "$GITHUB_OUTPUT"
+      - uses: ./.github/actions/emulator
+        with: { obraz: '${{ matrix.obraz }}', polecenie: 'bash test/ci.sh szybkie ${{ steps.n.outputs.api }} ${{ matrix.grupa.pliki }}' }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: 'wynik-sz-${{ steps.n.outputs.api }}-${{ matrix.grupa.nr }}', path: wynik, retention-days: 3, if-no-files-found: ignore }
+
   zapis:
-    needs: [build, e2e]
+    needs: [build, e2e, szybkie]
     if: ${{ !cancelled() }}  # także po błędzie; nie, gdy przerwał to nowszy commit
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -89,21 +112,13 @@ jobs:
         env:
           BUILD: ${{ needs.build.result }}
           E2E: ${{ needs.e2e.result }}
+          SZYBKIE: ${{ needs.szybkie.result }}
           BRANCH: ${{ github.ref_name }}
           RUN: ${{ github.run_number }}
         run: |
           nowy="$RUNNER_TEMP/nowy"; mkdir -p "$nowy" "$RUNNER_TEMP/czesci"
-          for c in build lte full latka; do
-            d="$RUNNER_TEMP/czesci/wynik-$c"
-            [ -d "$d" ] || continue
-            (cd "$d" && find . -type f -printf '%P\n') | while IFS= read -r f; do
-              cel="$nowy/$f"
-              # ta sama nazwa w obu testach: drugi plik dostaje przedrostek
-              [ -e "$cel" ] && cel="$nowy/$(dirname "$f")/$c-$(basename "$f")"
-              mkdir -p "$(dirname "$cel")"; cp "$d/$f" "$cel"
-            done
-          done
-          if [ "$BUILD" = success ] && [ "$E2E" = success ]; then echo success; else echo failure; fi > "$nowy/status.txt"
+          bash test/ci.sh zloz "$RUNNER_TEMP/czesci" "$nowy"
+          if [ "$BUILD" = success ] && [ "$E2E" = success ] && [ "$SZYBKIE" = success ]; then echo success; else echo failure; fi > "$nowy/status.txt"
           echo "$GITHUB_SHA" > "$nowy/commit.txt"
           git config user.name github-actions
           git config user.email actions@users.noreply.github.com

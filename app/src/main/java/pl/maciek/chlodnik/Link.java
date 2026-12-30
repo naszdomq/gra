@@ -83,7 +83,7 @@ final class Link {
     }
 
     /** Apka zginęła w trakcie łączenia: debugowanie bezprzewodowe, które sama włączyła, nie może zostać. Tylko wątek WORK. */
-    private static void tidy(Context c) {
+    static void tidy(Context c) {
         if (!p(c).getBoolean("wlaczone", false) || !canSwitch(c)) return;
         Settings.Global.putInt(c.getContentResolver(), WIFI_ADB, 0);
         p(c).edit().remove("wlaczone").commit();
