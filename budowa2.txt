@@ -1,0 +1,101 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.10.2/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :app:preBuild UP-TO-DATE
+> Task :hog:preBuild UP-TO-DATE
+> Task :app:preReleaseBuild UP-TO-DATE
+> Task :hog:preGraBuild UP-TO-DATE
+> Task :hog:mergeGraNativeDebugMetadata NO-SOURCE
+> Task :hog:javaPreCompileGra FROM-CACHE
+> Task :hog:generateGraResValues FROM-CACHE
+> Task :hog:checkGraAarMetadata
+> Task :hog:mapGraSourceSetPaths
+> Task :app:mergeReleaseJniLibFolders
+> Task :hog:generateGraResources
+> Task :hog:packageGraResources
+> Task :hog:parseGraLocalResources FROM-CACHE
+> Task :app:mergeReleaseNativeLibs
+> Task :hog:createGraCompatibleScreenManifests
+> Task :hog:extractDeepLinksGra
+> Task :hog:mergeGraResources
+> Task :app:javaPreCompileRelease FROM-CACHE
+> Task :app:checkReleaseDuplicateClasses
+> Task :app:generateReleaseResValues FROM-CACHE
+> Task :app:checkReleaseAarMetadata
+
+> Task :app:stripReleaseDebugSymbols
+Unable to strip the following libraries, packaging them as they are: libconscrypt_jni.so, libspake2.so.
+
+> Task :app:mapReleaseSourceSetPaths
+> Task :app:generateReleaseResources
+> Task :app:extractReleaseNativeSymbolTables
+> Task :hog:processGraMainManifest
+> Task :app:mergeReleaseNativeDebugMetadata NO-SOURCE
+> Task :app:packageReleaseResources
+> Task :app:parseReleaseLocalResources FROM-CACHE
+> Task :app:createReleaseCompatibleScreenManifests
+> Task :app:extractDeepLinksRelease FROM-CACHE
+> Task :app:mergeReleaseResources
+> Task :app:processReleaseMainManifest
+> Task :hog:processGraManifest
+> Task :app:processReleaseManifest
+> Task :hog:mergeGraShaders
+> Task :app:desugarReleaseFileDependencies
+> Task :hog:compileGraShaders NO-SOURCE
+> Task :hog:generateGraAssets UP-TO-DATE
+> Task :app:mergeReleaseStartupProfile
+> Task :app:processReleaseManifestForPackage
+> Task :hog:mergeGraAssets
+> Task :hog:compressGraAssets FROM-CACHE
+> Task :hog:checkGraDuplicateClasses
+> Task :hog:desugarGraFileDependencies FROM-CACHE
+> Task :hog:mergeExtDexGra FROM-CACHE
+> Task :hog:processGraJavaRes NO-SOURCE
+> Task :hog:processGraManifestForPackage
+> Task :hog:mergeLibDexGra FROM-CACHE
+> Task :app:processReleaseResources
+> Task :hog:mergeGraJniLibFolders
+> Task :hog:mergeGraNativeLibs NO-SOURCE
+> Task :hog:stripGraDebugSymbols NO-SOURCE
+> Task :hog:validateSigningGra
+> Task :hog:writeGraAppMetadata
+> Task :hog:writeGraSigningConfigVersions
+> Task :hog:mergeGraJavaResource
+> Task :hog:processGraResources
+> Task :hog:compileGraJavaWithJavac FROM-CACHE
+> Task :hog:dexBuilderGra
+> Task :hog:mergeProjectDexGra FROM-CACHE
+> Task :hog:packageGra
+> Task :hog:createGraApkListingFileRedirect
+> Task :hog:assembleGra
+> Task :app:mergeExtDexRelease
+
+> Task :app:compileReleaseJavaWithJavac
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :app:dexBuilderRelease
+> Task :app:mergeReleaseArtProfile
+> Task :app:mergeReleaseGlobalSynthetics
+> Task :app:mergeReleaseShaders
+> Task :app:compileReleaseShaders NO-SOURCE
+> Task :app:generateReleaseAssets UP-TO-DATE
+> Task :app:mergeReleaseAssets
+> Task :app:compressReleaseAssets
+> Task :app:extractReleaseVersionControlInfo
+> Task :app:processReleaseJavaRes NO-SOURCE
+> Task :app:collectReleaseDependencies
+> Task :app:sdkReleaseDependencyData
+> Task :app:validateSigningRelease
+> Task :app:optimizeReleaseResources
+> Task :app:writeReleaseAppMetadata
+> Task :app:writeReleaseSigningConfigVersions
+> Task :app:mergeReleaseJavaResource
+> Task :app:mergeDexRelease
+> Task :app:compileReleaseArtProfile
+> Task :app:packageRelease
+> Task :app:createReleaseApkListingFileRedirect
+> Task :app:assembleRelease
+gradle/actions: Writing build results to /tmp/.gradle-actions/build-results/__reactivecircus_android-emulator-runner-1798593311777.json
+
+BUILD SUCCESSFUL in 1m 14s
+72 actionable tasks: 59 executed, 13 from cache
