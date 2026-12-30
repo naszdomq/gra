@@ -95,16 +95,35 @@ final class Ui {
         b.setBackground(ripple(shape(main ? PINK : RAISED, 14)));
     }
 
+    /** Tytuł i mniejszy opis w jednym tekście. */
+    private static CharSequence label(String s, String why) {
+        SpannableStringBuilder t = new SpannableStringBuilder(s);
+        if (why.isEmpty()) return t;
+        t.append("\n").append(why);
+        t.setSpan(new RelativeSizeSpan(0.84f), s.length(), t.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        t.setSpan(new ForegroundColorSpan(DIM), s.length(), t.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        return t;
+    }
+
+    /** Wiersz listy, który po stuknięciu coś otwiera. */
+    TextView row(String s, String why, View.OnClickListener l) {
+        TextView t = text("", 18, TEXT, false);
+        t.setText(label(s, why));
+        t.setMinHeight(dp(56));
+        t.setGravity(Gravity.CENTER_VERTICAL);
+        t.setPadding(0, dp(14), 0, dp(14));
+        t.setCompoundDrawablePadding(dp(16));
+        t.setCompoundDrawablesRelativeWithIntrinsicBounds(null, null, c.getDrawable(R.drawable.ic_next), null);
+        t.setCompoundDrawableTintList(ColorStateList.valueOf(DIM));
+        t.setBackground(ripple(null));
+        t.setOnClickListener(l);
+        return t;
+    }
+
     /** Przełącznik z opisem w jednym polu: większy cel dla palca i jedna wypowiedź TalkBacka. */
     Switch toggle(String s, String why, boolean on, OnSet l) {
         Switch w = new Switch(c);
-        SpannableStringBuilder t = new SpannableStringBuilder(s);
-        if (!why.isEmpty()) {
-            t.append("\n").append(why);
-            t.setSpan(new RelativeSizeSpan(0.84f), s.length(), t.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-            t.setSpan(new ForegroundColorSpan(DIM), s.length(), t.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-        }
-        w.setText(t);
+        w.setText(label(s, why));
         w.setTextSize(18);
         w.setTextColor(TEXT);
         w.setLineSpacing(0, 1.12f);

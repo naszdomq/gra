@@ -29,14 +29,20 @@ import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
+import pl.maciek.chlodnik.core.Days;
+import pl.maciek.chlodnik.core.Detective;
 import pl.maciek.chlodnik.core.Diagnoser;
+import pl.maciek.chlodnik.core.Diary;
+import pl.maciek.chlodnik.core.Now;
 
-/** Ekran główny: temperatura, jeden duży przycisk, lista spraw do załatwienia i raport. */
+/** Ekran główny: temperatura, co teraz grzeje, czy jest lepiej, sprawy do załatwienia i raport. */
 public class HomeActivity extends Activity {
     private static final int CHECK = 0, INTRO = 1, WIFI = 2, DEV = 3, NOTES = 4, PAIR = 5, LINKING = 6, START = 7, HEAL = 8, DONE = 9;
 
@@ -48,34 +54,51 @@ public class HomeActivity extends Activity {
     private static Reporter.Result fresh, latest;
     /** Życzenie z innego ekranu: 1 = włącz pełny dostęp, 2 = włącz i ulecz. Nie w intencji, bo ten ekran mogą otworzyć inne apki. */
     private static int wish;
+    /** Nazwa apki, którą właśnie zatrzymuję; ostatnio zatrzymany pakiet; wynik i do kiedy go pokazywać. */
+    private static String stopping, stopped, said;
+    private static long saidTill;
 
     /** Sprawa, którą może załatwić tylko użytkownik. */
     private static final class Todo {
         final String id, text, why, button;
         final Runnable go;
+        /** Praca w tle, a nie otwarcie ekranu: przycisk ma to pokazać. */
+        boolean slow;
         Todo(String i, String t, String w, String b, Runnable g) { id = i; text = t; why = w; button = b; go = g; }
     }
 
     private final Handler ui = new Handler(Looper.getMainLooper());
     private Ui k;
-    private TextView temp, state, step, title, text, again, sent;
+    private TextView temp, state, did, trend, step, title, text, again, sent;
     private ProgressBar spinner;
-    private Button main, second, report, resend;
+    private Button act, main, second, report, resend;
     private LinearLayout todo;
     private String todoShown;
     private List<Prevent.Rule> needs = new ArrayList<>();
     private List<Unit.Tip> tips = new ArrayList<>();
     private double degrees;
     /** go = użytkownik prosił o pełny dostęp, więc uruchamiam go bez kolejnego stukania; heal = potem leczę. */
-    private boolean wizard, repair, known, resumed, go, heal, copied, made, loud = true;
+    private boolean wizard, repair, known, resumed, go, heal, copied, made, charging;
     private int waited;
     /** Stan dostępu przy ostatnim pytaniu o zasady. */
     private boolean asked;
     /** Kiedy zainstalowano tę wersję apki. */
     private long updated;
 
+    /** Ostatni pomiar apek i apka, która mocno pracowała tuż przed otwarciem ekranu. */
+    private List<Diagnoser.App> live;
+    private Diagnoser.App before;
+    private boolean measuring, broken;
+    private int rounds;
+    private long next, liveAt;
+    /** Z czarnej skrzynki i dziennika, czytane raz na otwarcie ekranu. */
+    private List<Detective.Row> rows = new ArrayList<>();
+    private List<Days.Day> days = new ArrayList<>();
+    private double top = Double.NaN;
+
     private final BroadcastReceiver battery = new BroadcastReceiver() {
         @Override public void onReceive(Context c, Intent i) {
+            charging = i.getIntExtra(BatteryManager.EXTRA_PLUGGED, 0) != 0;
             showTemp(i.getIntExtra(BatteryManager.EXTRA_TEMPERATURE, 0) / 10.0);
         }
     };
@@ -87,6 +110,7 @@ public class HomeActivity extends Activity {
             Patch.renew(getApplicationContext());
             if (Link.ready != asked) loadNeeds(); // część zasad widać dopiero z pełnym dostępem
             update();
+            look();
         }
     };
 
@@ -115,9 +139,18 @@ public class HomeActivity extends Activity {
         temp.setGravity(Gravity.CENTER);
         temp.setSingleLine(true);
         page.addView(temp, k.gap(0));
-        state = k.text("", 19, Ui.TEXT, false);
+        state = k.text("", 22, Ui.TEXT, true);
         state.setGravity(Gravity.CENTER);
-        page.addView(state, k.gap(0));
+        state.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
+        page.addView(state, k.gap(4));
+        act = k.button("", true, null);
+        page.addView(act, k.gap(16));
+        did = k.text("", 17, Ui.COLD, false);
+        did.setGravity(Gravity.CENTER);
+        page.addView(did, k.gap(14));
+        trend = k.text("", 17, Ui.DIM, false);
+        trend.setGravity(Gravity.CENTER);
+        page.addView(trend, k.gap(10));
 
         page.addView(new View(this), new LinearLayout.LayoutParams(1, 0, 1));
 
@@ -244,6 +277,9 @@ public class HomeActivity extends Activity {
         });
         Link.auto(this, () -> { if (!isDestroyed()) update(); });
         loadNeeds();
+        loadDays();
+        next = rounds = 0;
+        if (SystemClock.elapsedRealtime() - liveAt > 20_000) live = null;
         update();
         ui.postDelayed(tick, 1000);
     }
@@ -273,9 +309,113 @@ public class HomeActivity extends Activity {
         set(temp, Ui.deg(t));
         temp.setTextColor(Ui.heat(t));
         temp.setContentDescription("Bateria ma " + Ui.deg(t));
-        set(state, t >= Diagnoser.HOT ? "Bateria jest gorąca" : t >= Diagnoser.WARM ? "Bateria jest za ciepła" : "Temperatura baterii w normie");
-        double skin = BlackBox.skin();
-        if (skin >= 38 && t < Diagnoser.WARM) set(state, "Bateria w normie, obudowa ma " + Math.round(skin) + "°");
+        scene(now(Link.ready ? "" : pairNote()));
+    }
+
+    // --- co teraz grzeje i czy jest lepiej ---
+
+    /** Góra ekranu. Gdy nie wszystko jeszcze działa, mówi tylko o temperaturze. */
+    private void scene(int s) {
+        boolean full = s == DONE && Link.ready && !Patch.running() && !broken;
+        Now n = full ? Now.of(degrees, charging, live, before == null || before.pkg.equals(stopped) ? null : before) : null;
+        String result = SystemClock.elapsedRealtime() < saidTill ? said : null;
+        set(state, stopping != null ? "Zatrzymuję: " + stopping + "…" : result != null ? result : n != null ? n.text
+                : degrees >= Diagnoser.HOT ? "Bateria jest gorąca" : degrees >= Diagnoser.WARM ? "Bateria jest za ciepła" : "Temperatura baterii w normie");
+        Now.Act a = n == null || stopping != null || result != null || coolBusy || n.act == Now.Act.COOL && Cool.active(this) ? Now.Act.NONE : n.act;
+        put(act, a == Now.Act.STOP ? "Zatrzymaj" : a == Now.Act.TABS ? "Sprawdź karty" : a == Now.Act.COOL ? "Schłodź teraz" : null, v -> {
+            if (a == Now.Act.STOP) stop(n.app); else if (a == Now.Act.TABS) Hints.openTabs(this); else cool(true);
+        });
+        if (a == Now.Act.STOP) act.setContentDescription("Zatrzymaj: " + n.app.label); else act.setContentDescription(null);
+        did.setVisibility(s == DONE && did.length() > 0 && result == null ? View.VISIBLE : View.GONE);
+        set(trend, Days.say(!(top >= degrees) ? degrees : top, days, LocalDate.now()));
+        trend.setVisibility(s == DONE && !rows.isEmpty() ? View.VISIBLE : View.GONE);
+    }
+
+    /** Pomiar apek, tylko gdy ekran jest widoczny: z początku co 10 sekund, potem co pół minuty. */
+    private void look() {
+        if (measuring || !resumed || !Link.ready || !Patch.applied(this) || Patch.running() || coolBusy || stopping != null || SystemClock.elapsedRealtime() < next) return;
+        measuring = true;
+        Context app = getApplicationContext();
+        List<Detective.Row> old = rows;
+        Link.POOL.execute(() -> {
+            List<Diagnoser.App> l = null;
+            try {
+                l = Engine.quick(app).apps;
+                Set<String> keep = Tweaks.keep(app);
+                for (Diagnoser.App a : l) a.guarded |= keep.contains(a.pkg);
+            } catch (Exception e) {
+                android.util.Log.w("Chlodnik", "pomiar: " + e);
+            }
+            List<Diagnoser.App> apps = l;
+            List<Detective.Row> recent = BlackBox.recent();
+            Diagnoser.App was = lately(app, recent.isEmpty() ? old : recent);
+            ui.post(() -> {
+                measuring = false;
+                live = apps;
+                broken = apps == null;
+                before = was;
+                liveAt = SystemClock.elapsedRealtime();
+                next = liveAt + (broken ? 60_000 : ++rounds < 6 ? 8000 : 28_000); // sam pomiar trwa 2 sekundy
+                if (!isDestroyed()) update();
+            });
+        });
+    }
+
+    private static Diagnoser.App lately(Context c, List<Detective.Row> rows) {
+        Days.Load l = Days.lately(rows, System.currentTimeMillis());
+        if (l == null || l.name.equals(c.getPackageName())) return null;
+        Diagnoser.App a = new Diagnoser.App();
+        a.pkg = l.name;
+        a.label = Engine.label(c, l.name);
+        a.cpu = l.cpu();
+        a.browser = Engine.browsers(c).contains(l.name);
+        return a;
+    }
+
+    private void loadDays() {
+        Context app = getApplicationContext();
+        Link.POOL.execute(() -> {
+            List<Detective.Row> r = BlackBox.rows(app);
+            List<Days.Day> d = Progress.days(app, r);
+            double max = Progress.today(r).max;
+            Diagnoser.App was = lately(app, r);
+            LocalDateTime now = LocalDateTime.now();
+            List<Diary.Deed> l = Diary.deeds(Engine.prefs(app).getString("log", ""), now);
+            String done = l.isEmpty() || l.get(0).at.isBefore(now.minusHours(3)) ? "" : l.get(0).text + " (" + Diary.when(l.get(0).at, now) + ")";
+            ui.post(() -> {
+                rows = r;
+                days = d;
+                top = max;
+                if (live == null) before = was;
+                set(did, done);
+                if (!isDestroyed()) update();
+            });
+        });
+    }
+
+    private void stop(Diagnoser.App a) {
+        if (stopping != null) return;
+        Context app = getApplicationContext();
+        stopping = a.label;
+        update();
+        Engine.stop(app, a.pkg, r -> {
+            stopping = null;
+            double left = 0;
+            for (Diagnoser.App x : r.apps) if (a.pkg.equals(x.pkg)) left = x.cpu;
+            said = r.note;
+            if (!r.apps.isEmpty() && left <= 5) {
+                stopped = a.pkg;
+                said = "Zatrzymałem na Twoją prośbę: " + a.label + ", " + Math.round(a.cpu) + "% → " + Math.round(left) + "%";
+                Engine.log(app, said);
+            }
+            saidTill = SystemClock.elapsedRealtime() + 15_000;
+            live = null;
+            next = saidTill - 4000;
+            if (!isDestroyed()) {
+                loadDays();
+                update();
+            }
+        });
     }
 
     /** Wstecz w trakcie łączenia wraca na ekran główny, zamiast zamykać apkę. */
@@ -326,6 +466,7 @@ public class HomeActivity extends Activity {
             wizard = go = heal = false; // tylko raz: powrót z naprawy nie może otworzyć jej ponownie
             if (now) open(new Intent(this, HealActivity.class));
         } else if (resumed && HealActivity.waiting(this)) open(new Intent(this, HealActivity.class).putExtra("show", true)); // skończyło się, gdy ekran był zamknięty
+        scene(s);
         draw(s, note);
         todo(s);
         drawReport();
@@ -335,12 +476,10 @@ public class HomeActivity extends Activity {
         if ((s == HEAL || s == DONE) && Patch.running()) { // ktoś wyszedł z ekranu leczenia, a praca trwa
             show("", "Leczę telefon", Patch.stage(), true);
             button("Pokaż postęp", v -> open(new Intent(this, HealActivity.class).putExtra("show", true)));
-            loud(true);
             side(null, null);
             again.setVisibility(View.GONE);
             return;
         }
-        loud(s != DONE || hot());
         boolean paired = Link.paired(this) && !repair, cooling = Cool.active(this), patched = Patch.applied(this);
         String of = paired ? "Krok 1 z 2" : "Krok 1 z 3";
         switch (s) {
@@ -394,7 +533,7 @@ public class HomeActivity extends Activity {
                 break;
             default:
                 show("", coolBusy ? "Chwila…" : cooling ? Cool.steps(this).isEmpty() ? "Chwila…" : Cool.changed(this) ? "Chłodzę telefon" : "Tylko mierzę" : "", coolBusy ? "" : cooling ? progress() : summary(), coolBusy);
-                button(coolBusy ? null : cooling ? "Zakończ chłodzenie" : "Schłodź teraz", v -> cool(!cooling));
+                button(cooling && !coolBusy ? "Zakończ chłodzenie" : null, v -> cool(false));
         }
         if (s == START && !startError.isEmpty() && !cooling) {
             side("Otwórz debugowanie", v -> { // błąd każe je włączyć, więc musi być jak tam wejść
@@ -416,15 +555,6 @@ public class HomeActivity extends Activity {
         text.setVisibility(body.isEmpty() ? View.GONE : View.VISIBLE);
         spinner.setVisibility(wait ? View.VISIBLE : View.GONE);
     }
-
-    /** Różowy jest najwyżej jeden przycisk: ten, który teraz warto stuknąć. */
-    private void loud(boolean on) {
-        if (loud == on) return;
-        loud = on;
-        k.style(main, on);
-    }
-
-    private boolean hot() { return degrees >= Diagnoser.WARM && !Cool.active(this); }
 
     private void button(String s, View.OnClickListener l) { put(main, s, l); }
 
@@ -582,7 +712,7 @@ public class HomeActivity extends Activity {
             todo.setVisibility(View.GONE);
             return;
         }
-        boolean watch = Engine.prefs(this).getBoolean("watch", false), pink = !loud;
+        boolean watch = Engine.prefs(this).getBoolean("watch", false), pink = act.getVisibility() == View.GONE && main.getVisibility() == View.GONE; // różowy jest najwyżej jeden przycisk
         if (Link.ready) skip("dostep", false);
         if (watch) skip("straznik", false);
         List<Todo> l = new ArrayList<>();
@@ -604,27 +734,30 @@ public class HomeActivity extends Activity {
             }));
         }
         for (Prevent.Rule r : needs) l.add(new Todo("z_" + r.id, r.title, r.detail, "Otwórz", r.open == null ? null : () -> open(r.open)));
-        for (Unit.Tip t : tips) l.add(new Todo(t.id, t.title, t.why, t.button, t.open != null ? () -> open(t.open) : t.act == null ? null : () -> {
+        for (Unit.Tip t : tips) l.add(t.id.equals("omijanie_kabel") ? 0 : l.size(), new Todo(t.id, t.title, t.why, t.button, t.open != null ? () -> open(t.open) : t.act == null ? null : () -> {
             Context app = getApplicationContext();
             Link.POOL.execute(() -> {
                 for (Unit u : Units.ALL) if (t.id.startsWith(u.id)) Units.act(app, u.id, t.act, null);
-                ui.post(this::loadNeeds);
+                ui.post(() -> {
+                    todoShown = null; // przycisk „Robię…” wraca do pracy, gdyby sprawa została
+                    loadNeeds();
+                });
             });
         }));
+        for (Todo t : l) for (Unit.Tip x : tips) t.slow |= x.id.equals(t.id) && x.open == null;
         Set<String> skip = skipped(this);
         l.removeIf(t -> skip.contains(t.id));
         // Leczenie i tak zaczyna od pełnego dostępu, więc nie proszę o to samo dwa razy.
-        if (l.size() > 1 && l.get(0).id.startsWith("leczenie") && l.get(1).id.equals("dostep")) l.remove(1);
+        if (l.stream().anyMatch(t -> t.id.startsWith("leczenie"))) l.removeIf(t -> t.id.equals("dostep"));
         if (l.size() > 3) l = l.subList(0, 3);
         StringBuilder key = new StringBuilder().append(known).append(Link.ready).append(patched).append(watch).append(pink);
         for (Todo t : l) key.append('|').append(t.id);
         if (key.toString().equals(todoShown)) return; // przebudowa co sekundę zabierałaby fokus TalkBackowi
         todoShown = key.toString();
         todo.removeAllViews();
-        todo.setVisibility(l.isEmpty() && (!patched || known && Link.ready && !watch) ? View.GONE : View.VISIBLE);
+        todo.setVisibility(l.isEmpty() && (!patched || !known || Link.ready) ? View.GONE : View.VISIBLE);
         if (l.isEmpty()) {
-            boolean fine = Link.ready && watch;
-            TextView t = k.text(fine ? "Pilnuję telefonu" : known ? "Pełny dostęp włączysz w Ustawieniach." : "Sprawdzam telefon…", 18, fine ? Ui.COLD : Ui.DIM, fine);
+            TextView t = k.text("Pełny dostęp włączysz w Ustawieniach.", 18, Ui.DIM, false);
             t.setGravity(Gravity.CENTER);
             todo.addView(t);
             return;
@@ -642,7 +775,13 @@ public class HomeActivity extends Activity {
             if (!t.why.isEmpty()) todo.addView(k.text(t.why, 16, Ui.DIM, false), k.gap(2));
             LinearLayout row = new LinearLayout(this);
             if (t.go != null) {
-                Button b = k.button(t.button, pink && i == 0, v -> t.go.run());
+                Button b = k.button(t.button, pink && i == 0, v -> {
+                    if (t.slow) {
+                        v.setEnabled(false);
+                        ((Button) v).setText("Robię…");
+                    }
+                    t.go.run();
+                });
                 b.setContentDescription(t.button + ": " + t.text);
                 row.addView(b, new LinearLayout.LayoutParams(0, -2, 1));
             }

@@ -77,8 +77,15 @@ def home():
     sh('shell', 'am', 'start', '-W', '-f', '0x14000000', '-n', P + '/.HomeActivity'); time.sleep(1.5)
 
 
-def heat(): home(); tap('^Co grzało$', tries=12, scroll=True); find('^Co pracuje teraz$', tries=12, scroll=True)
-def options(): home(); tap('^Ustawienia$', tries=12, scroll=True); find('^Pilnuj telefonu w tle', tries=12)
+def heat(): home(); tap('^Co grzało$', tries=12, scroll=True); find('^Co Chłodnik zrobił$', tries=12, scroll=True)
+def options(): home(); tap('^Ustawienia$', tries=12, scroll=True); find('^Apki, których nie ruszać', tries=12, scroll=True)
+
+
+def unfold():
+    """Rozwija w Ustawieniach listę tego, co działa samo."""
+    find('^Działa samo: ', tries=12, scroll=True)
+    if not any(t.startswith('Pilnuj telefonu w tle') for t in texts()): tap('^Działa samo: ')
+    find('^Pilnuj telefonu w tle', scroll=True)
 
 
 def top():

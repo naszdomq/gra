@@ -223,7 +223,8 @@ public class HealActivity extends Activity {
             if (Link.ready) root.addView(k.button("Spróbuj jeszcze raz", true, v -> again()), k.gap(16));
             else root.addView(k.button("Włącz pełny dostęp", true, v -> HomeActivity.connect(this, true)), k.gap(16)); // ponawianie bez dostępu nic nie da
         }
-        for (String x : r.info) root.addView(k.text(x, 17, Ui.DIM, false), k.gap(8));
+        // Pełna lista metod jest w raporcie i w Ustawieniach, tu wystarczy, że działają.
+        for (String x : r.info) root.addView(k.text(x.startsWith("Działa teraz: ") ? "Reszta działa sama w tle. Listę znajdziesz w Ustawieniach." : x, 17, Ui.DIM, false), k.gap(8));
         // Gdy niczego nie ograniczyłem, porównanie udawałoby mój wynik.
         if (r.limited > 0 && known(r.cpuBefore) && known(r.cpuAfter)) cpu(r);
         if (done > 0 && r.wattsSure && known(r.wattsBefore) && known(r.wattsAfter)) watts(r);
@@ -297,7 +298,7 @@ public class HealActivity extends Activity {
 
     private void brokenView() {
         clear(BROKEN, "Nie dokończyłem");
-        root.addView(k.text("Coś przerwało pracę. Spróbuj jeszcze raz i zostań na tym ekranie do końca.", 18, Ui.DIM, false), k.gap(8));
+        root.addView(k.text("Coś przerwało pracę. Spróbuj jeszcze raz.", 18, Ui.DIM, false), k.gap(8));
         root.addView(k.button("Spróbuj jeszcze raz", true, v -> again()), k.gap(20));
     }
 

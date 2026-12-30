@@ -9,16 +9,16 @@ sh('shell', 'svc', 'wifi', 'disable')
 home(); find('^Telefon się grzeje\\?$', tries=15); shot('1-start'); t = texts(); print('start:', t, flush=True)
 for x in ['Ulecz telefon', 'Wyślij raport', 'Co grzało', 'Ustawienia']: assert x in t, (x, t)
 assert 'Schłodź teraz' not in t and 'Co jest nie tak' not in t, t
-heat(); find('^Bez pełnego dostępu Android tego nie pokazuje', tries=12, scroll=True); find('^Włącz pełny dostęp$', scroll=True); shot('2-co-grzalo')
+heat(); top(); find('^Bez pełnego dostępu nie widzę', tries=12, scroll=True); find('^Włącz pełny dostęp$', scroll=True); shot('2-co-grzalo')
 back(); find('^Wyślij raport$')
-options(); shot('3-ustawienia'); find('^Apki, których nie ruszać$', tries=25, scroll=True); find('^Chłodnik \\d', scroll=True)
+options(); shot('3-ustawienia'); find('^Apki, których nie ruszać', tries=25, scroll=True); find('^Chłodnik \\d', scroll=True)
 assert 'Cofnij wszystkie zmiany' not in texts(), 'nie ma jeszcze czego cofać'
 no_crash()
 ready()
 
 # --- lista apek, których nie ruszać ---
-tap('^Wybierz apki$', scroll=True, after=2); tap('^Grzałka testowa$', scroll=True); tap('(?i)^Zapisz$')
-wait(lambda: re.search(r'<string>pl\.test\.hog', prefs()), 10, 'zapis wyjątku'); find('Grzałka testowa')
+tap('^Apki, których nie ruszać', scroll=True, after=2); tap('^Grzałka testowa$', scroll=True); tap('(?i)^Zapisz$')
+wait(lambda: re.search(r'<string>pl\.test\.hog', prefs()), 10, 'zapis wyjątku'); find('nie ruszać\\n.*Grzałka testowa|nie ruszać.*Grzałka testowa')
 
 # --- raport bez pełnego dostępu ---
 r = report(); assert 'access=1' not in r, r
@@ -37,8 +37,8 @@ no_crash()
 
 # --- zapis w tle: przełącznik, wykres i winowajcy z podstawionej doby ---
 Z = f'/data/data/{P}/files/zapis.csv'
-heat(); top(); find('^Winowajcy$'); find('^Nie wiem, bo nie pilnuję')
-options(); tap('^Pilnuj telefonu w tle'); assert 'name="watch" value="true"' in prefs(), prefs()
+heat(); top(); find('^Nie wiem, bo nie pilnuję')
+options(); unfold(); tap('^Pilnuj telefonu w tle'); assert 'name="watch" value="true"' in prefs(), prefs()
 wait(lambda: sh('shell', f'su 0 ls {Z}').strip() == Z, 30, 'pierwszy wpis'); wait(lambda: service('WatchService'), 20, 'strażnik')
 now, rows = int(sh('shell', 'date', '+%s').strip()), []
 for m in range(24 * 60, 5, -5):
@@ -49,7 +49,7 @@ for m in range(24 * 60, 5, -5):
 open('/tmp/zapis.csv', 'w').write('\n'.join(rows) + '\n')
 sh('push', '/tmp/zapis.csv', '/data/local/tmp/zapis.csv', check=True)
 sh('shell', f"su 0 sh -c 'cat /data/local/tmp/zapis.csv > {Z}'")
-heat(); top(); find('^Temperatura z 24 godzin$'); find('^Używanie: Grzałka testowa$', scroll=True); shot('6-wykres')
+heat(); top(); find('^Używanie: Grzałka testowa$'); find('^Bateria przez 24 godziny$', scroll=True); shot('6-wykres')
 
 # --- gra uruchomiona zwykłą ikoną: tryb gry rusza sam i niczego nie ściemnia ---
 sh('shell', 'input', 'keyevent', 'KEYCODE_HOME'); time.sleep(3)
@@ -62,7 +62,7 @@ sh('shell', 'cmd', 'statusbar', 'collapse'); time.sleep(1)
 sh('shell', 'su', '0', 'am', 'startservice', '-n', P + '/.RecordService', '--ez', 'stop', 'true')
 wait(lambda: 'name="session"' in prefs(), 30, 'wynik po grze'); wait(lambda: not service('RecordService'), 30, 'koniec trybu gry')
 sh('shell', 'am', 'force-stop', G); temp(250)
-options(); tap('^Pilnuj telefonu w tle'); assert 'name="watch" value="false"' in prefs(), prefs()
+options(); unfold(); tap('^Pilnuj telefonu w tle'); assert 'name="watch" value="false"' in prefs(), prefs()
 no_crash()
 
 # --- aktualizacja z wersji 7: ściemniony ekran wraca, stare opcje znikają ---
