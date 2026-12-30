@@ -1,0 +1,60 @@
+12-30 00:39:18.325   666   687 I ActivityManager: 	at pl.maciek.chlodnik.core.Wire.call(Wire.java:88)
+12-30 00:39:18.325   666   687 I ActivityManager: 	at pl.maciek.chlodnik.Link.call(Link.java:61)
+12-30 00:39:18.325   666   687 I ActivityManager: 	at pl.maciek.chlodnik.TestReceiver.run(TestReceiver.java:86)
+12-30 00:39:18.325   666   687 I ActivityManager: 	at pl.maciek.chlodnik.TestReceiver.lambda$onReceive$0(TestReceiver.java:23)
+12-30 00:39:18.325   666   687 I ActivityManager: 	at pl.maciek.chlodnik.TestReceiver$$ExternalSyntheticLambda0.run(D8$$SyntheticClass:0)
+12-30 00:39:18.347   530   530 I adbd    : adbd service requested 'shell,v2,raw:run-as pl.maciek.chlodnik rm -f files/rentgen.txt'
+12-30 00:39:18.401   530   530 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'wpis' --es app 'pl.test.hog' --es cpu 'pl.test.hog=170''
+12-30 00:39:18.425   666  2036 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
+12-30 00:39:18.438   666  2036 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
+12-30 00:39:18.457   530   530 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'look' --es id 'rentgen''
+12-30 00:39:18.492   666   759 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
+12-30 00:39:18.492   666   759 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
+12-30 00:39:21.012   530   530 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'report' --es id 'rentgen''
+12-30 00:39:21.054   666  1237 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
+12-30 00:39:21.055   666  1237 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
+12-30 00:39:21.132   530   530 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'look' --es id 'rentgen''
+12-30 00:39:21.162   666  1237 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
+12-30 00:39:21.177   666  1237 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
+12-30 00:39:21.220   530   530 I adbd    : adbd service requested 'shell,v2,raw:run-as pl.maciek.chlodnik cat files/rentgen.txt'
+12-30 00:39:24.315   530   530 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'wpis' --es app '' --es cpu 'pl.test.hog=60''
+12-30 00:39:24.346   666   759 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
+12-30 00:39:24.346   666   759 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
+12-30 00:39:24.400   530   530 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'look' --es id 'rentgen''
+12-30 00:39:24.489   666   759 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
+12-30 00:39:24.501   666   759 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
+12-30 00:39:24.569   530   530 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'report' --es id 'rentgen''
+12-30 00:39:24.612   666   759 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
+12-30 00:39:24.615   666   759 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
+12-30 00:39:24.749   530   530 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'wpis' --es app 'pl.test.hog' --es cpu 'pl.test.hog=30''
+12-30 00:39:24.843   666  1350 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
+12-30 00:39:24.844   666  1350 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
+12-30 00:39:24.912   530   530 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'look' --es id 'rentgen''
+12-30 00:39:24.943   666  2303 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
+12-30 00:39:24.943   666  2303 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
+12-30 00:39:24.966   530   530 I adbd    : adbd service requested 'shell,v2,raw:run-as pl.maciek.chlodnik cat files/rentgen.txt'
+12-30 00:41:05.068   530   530 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'report' --es id 'rentgen''
+12-30 00:41:05.084   666  2212 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
+12-30 00:41:05.085   666  2212 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
+12-30 00:41:28.274   530   530 I adbd    : adbd service requested 'shell,v2,raw:run-as pl.maciek.chlodnik rm -f files/rentgen.txt'
+12-30 00:41:28.357   530   530 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'wpis' --es app 'com.android.chrome' --es cpu 'com.android.chrome=170''
+12-30 00:41:28.395   666  1121 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
+12-30 00:41:28.396   666  1121 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
+12-30 00:41:28.447   530   530 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'look' --es id 'rentgen''
+12-30 00:41:28.494   666  1121 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
+12-30 00:41:28.494   666  1121 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
+12-30 00:41:31.071   530   530 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'report' --es id 'rentgen''
+12-30 00:41:31.120   666  1121 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
+12-30 00:41:31.122   666  1121 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
+12-30 00:41:31.199   530   530 I adbd    : adbd service requested 'shell,v2,raw:run-as pl.maciek.chlodnik rm -f files/raport.txt'
+12-30 00:41:31.305   530   530 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'raport''
+12-30 00:41:31.335   666  1121 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
+12-30 00:41:31.335   666  1121 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
+12-30 00:41:31.412  3361  3389 I chlodnik_modul: Background young concurrent mark compact GC freed 2920KB AllocSpace bytes, 0(0B) LOS objects, 40% free, 2440KB/4105KB, paused 74us,7.054ms total 15.057ms
+12-30 00:41:31.437  3361  3389 I chlodnik_modul: Background concurrent mark compact GC freed 2504KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 1800KB/3601KB, paused 93us,5.347ms total 19.888ms
+12-30 00:41:34.384   530   530 I adbd    : adbd service requested 'shell,v2,raw:run-as pl.maciek.chlodnik cat files/raport.txt'
+12-30 00:41:37.462   530   530 I adbd    : adbd service requested 'shell,v2,raw:run-as pl.maciek.chlodnik cat files/raport.txt'
+12-30 00:41:40.531   530   530 I adbd    : adbd service requested 'shell,v2,raw:run-as pl.maciek.chlodnik cat files/raport.txt'
+12-30 00:41:43.599   530   530 I adbd    : adbd service requested 'shell,v2,raw:run-as pl.maciek.chlodnik cat files/raport.txt'
+12-30 00:41:46.680   530   530 I adbd    : adbd service requested 'shell,v2,raw:run-as pl.maciek.chlodnik cat files/raport.txt'
+12-30 00:41:49.746   530   530 I adbd    : adbd service requested 'shell,v2,raw:run-as pl.maciek.chlodnik cat files/raport.txt'
