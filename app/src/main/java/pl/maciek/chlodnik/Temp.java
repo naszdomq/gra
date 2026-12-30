@@ -20,19 +20,23 @@ final class Temp {
 
     static boolean active(Context c, String key) { return p(c).contains(key); }
 
-    /** true, gdy telefon przyjął wartość. Pracuje w wątku roboczym, trwa ułamek sekundy. */
+    /**
+     * true, gdy telefon przyjął wartość. Pracuje w wątku roboczym, trwa ułamek sekundy.
+     * Zmiana wchodzi tylko wtedy, gdy umieją ją cofnąć obie strony: apka po restarcie telefonu (własna zgoda na ustawienia)
+     * i moduł po śmierci apki. Dlatego zmienia moduł, a gdy go nie ma albo nie ma zgody, nic się nie dzieje.
+     */
     static synchronized boolean set(Context c, String key, String value) {
-        if (!Fleeting.ok(key, value)) return false;
+        if (!Fleeting.ok(key, value) || !Link.canSwitch(c)) return false;
         String old = get(c, key);
         if (!p(c).contains(key) && !p(c).edit().putString(key, old == null ? "null" : old).commit()) return false;
         try {
-            // Moduł pierwszy, bo zapamięta starą wartość także na wypadek śmierci apki.
-            if (Link.ready) Link.call(c, 6000, "chwilowe", key, value, p(c).getString(key, "null"));
-        } catch (Exception ignored) { }
-        if (!value.equals(get(c, key)) && Link.canSwitch(c)) try { Settings.Global.putString(c.getContentResolver(), key, value); } catch (RuntimeException ignored) { }
-        boolean ok = value.equals(get(c, key));
-        if (!ok) back(c, key);
-        return ok;
+            Link.call(c, 6000, "chwilowe", key, value, p(c).getString(key, "null"));
+            if (value.equals(get(c, key))) return true;
+        } catch (Exception e) {
+            android.util.Log.w("Chlodnik", "zmiana na chwilę " + key + ": " + e);
+        }
+        back(c, key);
+        return false;
     }
 
     /** true, gdy wróciła stara wartość albo nie było czego cofać. */
