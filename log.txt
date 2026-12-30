@@ -1,0 +1,41 @@
+8123
+OK   jedna gorąca chwila to za mało
+OK   podpowiedź po dwóch gorących chwilach | chrome_goraco|Chrome mocno grzeje|W 2 dni najmocniej grzał telefon 2 razy. Mogę zatrzymać ruchome obrazki i ozdoby na stronach. Chrome raz uruchomi się od nowa: karty wrócą, ale karty incognito mogą zniknąć. Potem przy każdej nowej karcie przez kilkanaście sekund pokaże na dole ostrzeżenie o flagach. To skutek tej zmiany.|Włącz|wlacz
+OK   strona otwarta
+ZLE  strona testowa grzeje | 38
+ZLE  animacje wstrzymane
+ZLE  strona ucichła bez odświeżania i metoda to zmierzyła | 38 -> 37 | DANE lekka_ile=0
+DANE lekka_nie=0
+OK   po wyjściu z przeglądarki wraca | 1
+OK   animacje strony wróciły | 27
+OK   zgaszenie ekranu cofa od razu | 1
+OK   własna skala użytkownika zostaje | ON|Animacje w telefonie są już zmienione w ustawieniach, więc nic tu nie ruszam.||false
+ZLE  uparta strona: próba i od razu cofnięcie
+ZLE  porażka w raporcie | DANE lekka_ile=0
+DANE lekka_nie=0
+OK   po porażce przerwa
+OK   cudzy plik nietknięty | false Chrome ma już własne ustawienia od innego programu, więc ich nie ruszam.
+OK   nie zamyka Chrome z ekranu | false Chrome jest na ekranie, coś odtwarza albo pobiera. Włącz to, gdy skończy.
+OK   najpierw pyta o karty incognito | false Masz otwarte karty incognito i mogą zniknąć. Jeśli się zgadzasz, włącz jeszcze raz.
+ZLE  łatka założona | false Chrome nie przyjął tej zmiany, więc wszystko zostało po staremu. 10 s
+OK   Chrome wczytał plik, ustawienia wróciły | brak ? 0
+OFF|Chrome raz uruchomi się od nowa: karty wrócą, ale karty incognito mogą zniknąć. Potem przy każdej nowej karcie przez kilkanaście sekund pokaże na dole ostrzeżenie o flagach. To skutek tej zmiany.||false | NIE ZADZIAŁAŁO: nieczytany, Chrome 149.0.7827.5
+DANE chrome_wersja=149.0.7827.5
+DANE chrome_latka=0
+ZLE  działa po zwykłym starcie | brak nie 9752 | NIE ZADZIAŁAŁO: nieczytany, Chrome 149.0.7827.5
+DANE chrome_wersja=149.0.7827.5
+DANE chrome_latka=0
+ZLE  strona spokojna dzięki łatce | 67
+OK   przy łatce skala animacji zostaje
+ZLE  zniknięty plik wraca
+OK   cofnięcie kasuje plik | true Chrome nie przyjął tej zmiany, więc wszystko zostało po staremu.
+OK   po cofnięciu nie namawia
+Chrome, który zapomniał o pliku: nasz nie 10858
+OK   moduł widzi, że Chrome nie czyta pliku | nasz nie 10858
+OK   po śmierci modułu wszystko po staremu | pl.test.stara
+ls: /data/local/tmp/chrome-command-line: No such file or directory
+OK   apka nie zginęła
+TEST NIEZALICZONY: strona testowa grzeje; animacje wstrzymane; strona ucichła bez odświeżania i metoda to zmierzyła; uparta strona: próba i od razu cofnięcie; porażka w raporcie; łatka założona; działa po zwykłym starcie; strona spokojna dzięki łatce; zniknięty plik wraca
+=== adb_enabled=0
+adb: device 'emulator-5554' not found
+kod 0
