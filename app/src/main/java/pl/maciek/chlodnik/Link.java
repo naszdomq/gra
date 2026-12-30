@@ -34,10 +34,12 @@ import java.security.cert.CertificateFactory;
 import java.security.spec.PKCS8EncodedKeySpec;
 import java.util.Base64;
 import java.util.Date;
+import java.util.Map;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 import io.github.muntashirakon.adb.AbsAdbConnectionManager;
+import io.github.muntashirakon.adb.AdbConnection;
 import io.github.muntashirakon.adb.AdbStream;
 import pl.maciek.chlodnik.core.Daemon;
 import pl.maciek.chlodnik.core.Wire;
@@ -50,6 +52,8 @@ final class Link {
     private static final Handler UI = new Handler(Looper.getMainLooper());
     private static final String WIFI_ADB = "adb_wifi_enabled";
     static volatile boolean ready;
+    /** Jedno połączenie adb naraz: start modułu i sprawdzanie kart nie mogą sobie wyłączyć debugowania. */
+    private static final java.util.concurrent.locks.ReentrantLock ADB = new java.util.concurrent.locks.ReentrantLock();
     private static long lastAuto;
     private static int again;
 
@@ -82,11 +86,15 @@ final class Link {
         });
     }
 
-    /** Apka zginęła w trakcie łączenia: debugowanie bezprzewodowe, które sama włączyła, nie może zostać. Tylko wątek WORK. */
+    /** Apka zginęła w trakcie łączenia: debugowanie bezprzewodowe, które sama włączyła, nie może zostać. */
     private static void tidy(Context c) {
-        if (!p(c).getBoolean("wlaczone", false) || !canSwitch(c)) return;
-        Settings.Global.putInt(c.getContentResolver(), WIFI_ADB, 0);
-        p(c).edit().remove("wlaczone").commit();
+        if (!p(c).getBoolean("wlaczone", false) || !canSwitch(c) || !ADB.tryLock()) return; // zajęte = właśnie z niego korzystamy
+        try {
+            Settings.Global.putInt(c.getContentResolver(), WIFI_ADB, 0);
+            p(c).edit().remove("wlaczone").commit();
+        } finally {
+            ADB.unlock();
+        }
     }
 
     static void pair(Context c, String host, int port, String code) throws Exception {
@@ -100,6 +108,11 @@ final class Link {
 
     /** Łączy się z telefonem przez debugowanie bezprzewodowe, uruchamia moduł i rozłącza się. */
     static void startModule(Context c) throws Exception {
+        ADB.lock();
+        try { module(c); } finally { ADB.unlock(); }
+    }
+
+    private static void module(Context c) throws Exception {
         if (ping(c)) return;
         try { call(c, 2000, "quit"); } catch (Exception ignored) { }
         if (!onWifi(c)) throw new Exception("brak Wi-Fi");
@@ -170,6 +183,92 @@ final class Link {
             }
             if (after != null) UI.post(after);
         });
+    }
+
+    /** Sieć Wi-Fi, w której telefon był sparowany. Tylko w niej wolno samemu włączać debugowanie. */
+    static boolean known(Context c) { return !net(c).isEmpty() && net(c).equals(p(c).getString("net", "")); }
+
+    interface Work<T> { T run(Streams s) throws Exception; }
+
+    /** Strumienie na jednym połączeniu adb. Można otwierać z wielu wątków. */
+    static final class Streams {
+        private final AdbConnection link;
+        private Map<?, ?> open;
+
+        Streams(AdbConnection l) {
+            link = l;
+            try {
+                java.lang.reflect.Field f = AdbConnection.class.getDeclaredField("mOpenedStreams");
+                f.setAccessible(true);
+                open = (Map<?, ?>) f.get(l);
+            } catch (ReflectiveOperationException | RuntimeException ignored) { }
+        }
+
+        /** Biblioteka gubi czasem potwierdzenie otwarcia i czekałaby bez końca, więc po chwili ją budzimy. */
+        synchronized AdbStream open(String where) throws Exception {
+            java.util.concurrent.Future<?> wake = POOL.submit(() -> {
+                try {
+                    while (open != null) {
+                        Thread.sleep(200);
+                        for (Object s : open.values()) synchronized (s) { s.notifyAll(); }
+                    }
+                } catch (InterruptedException ignored) { }
+            });
+            try { return link.open(where); } finally { wake.cancel(true); }
+        }
+    }
+
+    /**
+     * Krótka praca na połączeniu adb: włącza debugowanie bezprzewodowe tylko w znanej sieci i tylko na ten czas.
+     * Po limicie zrywa połączenie, więc praca kończy się wyjątkiem. Nie wołać z wątku WORK. Wymaga działającego modułu.
+     */
+    static <T> T adb(Context c, int ms, Work<T> w) throws Exception {
+        if (!known(c)) throw new Exception("brak znanego Wi-Fi");
+        if (!paired(c) || !canSwitch(c)) throw new Exception("brak parowania");
+        if (!ADB.tryLock(20, java.util.concurrent.TimeUnit.SECONDS)) throw new Exception("połączenie zajęte");
+        Adb adb = new Adb(c);
+        boolean switched = false;
+        java.util.concurrent.Future<T> f = null;
+        try {
+            if (Settings.Global.getInt(c.getContentResolver(), WIFI_ADB, 0) == 0) {
+                String before = "\n" + call(c, 5000, "karty", "porty") + "\n";
+                p(c).edit().putBoolean("wlaczone", true).commit();
+                switched = true;
+                Settings.Global.putInt(c.getContentResolver(), WIFI_ADB, 1);
+                direct(c, adb, before);
+            }
+            // Debugowanie włączył wcześniej użytkownik albo portu nie widać: szukamy go w sieci.
+            if (!adb.isConnected() && !adb.connectTls(c, 8000)) throw new Exception("brak połączenia z debugowaniem");
+            Streams s = new Streams(adb.getAdbConnection());
+            f = POOL.submit(() -> w.run(s));
+            return f.get(ms, java.util.concurrent.TimeUnit.MILLISECONDS);
+        } catch (java.util.concurrent.ExecutionException e) {
+            throw e.getCause() instanceof Exception ? (Exception) e.getCause() : e;
+        } catch (java.util.concurrent.TimeoutException e) {
+            throw new Exception("za długo trwało");
+        } finally {
+            if (f != null) f.cancel(true);
+            try { adb.disconnect(); } catch (Exception ignored) { }
+            if (switched) {
+                Settings.Global.putInt(c.getContentResolver(), WIFI_ADB, 0);
+                p(c).edit().remove("wlaczone").commit();
+            }
+            ADB.unlock();
+        }
+    }
+
+    /** Nowy port widać od razu w telefonie, a ogłoszenie w sieci bywa nieaktualne do dwóch minut. */
+    private static void direct(Context c, Adb adb, String before) throws Exception {
+        long until = System.nanoTime() + 6_000_000_000L;
+        while (System.nanoTime() < until) {
+            for (String x : call(c, 5000, "karty", "porty").split("\n")) if (x.matches("\\d{4,5}") && !before.contains("\n" + x + "\n")) try {
+                if (adb.connect("127.0.0.1", Integer.parseInt(x))) return;
+            } catch (Exception e) {
+                android.util.Log.w("Chlodnik", "port debugowania: " + e);
+            }
+            try { adb.disconnect(); } catch (Exception ignored) { }
+            Thread.sleep(300);
+        }
     }
 
     static boolean onWifi(Context c) { return !net(c).isEmpty(); }
