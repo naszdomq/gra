@@ -25,7 +25,7 @@ def pid(): return sh('shell', 'pidof', H).strip()
 
 def ticks():
     p = pid()
-    f = sh('shell', 'su', '0', 'cat', f'/proc/{p}/stat').rpartition(')')[2].split() if p.isdigit() else []
+    f = sh('shell', 'cat', f'/proc/{p}/stat').rpartition(')')[2].split() if p.isdigit() else []
     return (p, int(f[11]) + int(f[12])) if len(f) > 12 else (p, 0)
 
 
