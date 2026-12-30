@@ -119,6 +119,7 @@ final class BlackBox {
             boolean fresh = !ticks.isEmpty() && sec < 1800;
             ticks = now;
             ticksT = r.t;
+            Feeds.load = fresh ? sum : new HashMap<>(); // pełna lista, bo wpis ma tylko sześć najcięższych
             if (fresh) sum.entrySet().stream().filter(x -> x.getValue() >= 5 && !x.getKey().equals(c.getPackageName()))
                     .sorted((a, b) -> Double.compare(b.getValue(), a.getValue())).limit(6).forEach(x -> r.cpu.put(x.getKey(), x.getValue()));
         } catch (Exception ex) {

@@ -33,4 +33,51 @@ public final class Frost {
         while (m.find()) b = m.group(1).equals("false");
         return b;
     }
+
+    public enum Act { FREEZE, KILL }
+
+    /**
+     * Kogo z pamięci ruszyć. Zamrożenie kosztuje 20-40 ms procesora i więcej u dużych apek, tyle co drobna pobudka,
+     * więc liczy się średnia z całej przerwy między spojrzeniami i to, czy apka robi to znowu.
+     */
+    public static final class Watch {
+        /** Średnio tyle procent rdzenia to już praca; od STRONG nie czekamy na powtórkę. */
+        public static final double WORK = 2, STRONG = 10;
+        private static final long HOUR = 3600_000L;
+        private Map<String, long[]> last = new HashMap<>();
+        private long at;
+        private final Map<String, List<Long>> hits = new HashMap<>();
+        /** Średnie z ostatniego spojrzenia. */
+        public final Map<String, Double> cpu = new HashMap<>();
+
+        /** Wiersze modułu: nazwa, proces, setne sekundy pracy. Zwraca {proces -> co zrobić}. */
+        public Map<String, Act> step(long now, String rows) {
+            Map<String, long[]> next = new HashMap<>();
+            Map<String, Act> out = new TreeMap<>();
+            double sec = (now - at) / 1000.0;
+            cpu.clear();
+            for (List<Long> l : hits.values()) l.removeIf(t -> now - t > HOUR || t > now);
+            hits.values().removeIf(List::isEmpty);
+            for (String r : rows.split("\n")) {
+                String[] f = r.split("\t");
+                if (f.length != 3 || !name(f[0])) continue;
+                long t = Long.parseLong(f[2]);
+                next.put(f[1], new long[]{t});
+                long[] old = last.get(f[1]);
+                if (old == null || sec < 60 || sec > 1800) continue; // w pamięci musi być na obu końcach
+                double c = (t - old[0]) / sec;
+                if (c < WORK) continue;
+                cpu.merge(f[0], c, Math::max);
+                List<Long> l = hits.computeIfAbsent(f[0], k -> new ArrayList<>());
+                if (l.isEmpty() || l.get(l.size() - 1) != now) l.add(now);
+                if (l.size() >= 4) out.put(f[0], Act.KILL);
+                else if (l.size() >= 2 || c >= STRONG) out.put(f[0], Act.FREEZE);
+            }
+            last = next;
+            at = now;
+            return out;
+        }
+
+        public void forget(String pkg) { hits.keySet().removeIf(n -> pkg(n).equals(pkg)); }
+    }
 }
