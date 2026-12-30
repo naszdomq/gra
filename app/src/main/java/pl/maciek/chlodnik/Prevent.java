@@ -44,6 +44,7 @@ import pl.maciek.chlodnik.core.Charge;
 import pl.maciek.chlodnik.core.Diagnoser;
 import pl.maciek.chlodnik.core.NetTypes;
 import pl.maciek.chlodnik.core.Frost;
+import pl.maciek.chlodnik.core.Leave;
 import pl.maciek.chlodnik.core.ProcSampler;
 import pl.maciek.chlodnik.core.Runaway;
 import pl.maciek.chlodnik.core.Silent;
@@ -624,7 +625,12 @@ final class Prevent {
     private static long offSince;
 
     /** Tylko do testów: następny przebieg strażnika nie czeka minuty. */
-    static void now() { watched = 0; }
+    static void now() {
+        watched = seen = 0;
+        frosted = -110_000L;
+        LAST.clear();
+        Feeds.now();
+    }
 
     /** Wątek Link.WORK. */
     static void watch(Context c) {
@@ -688,38 +694,40 @@ final class Prevent {
             if (no == null) stop.add(h); else note(c, h, no);
         }
         if (stop.isEmpty() || !Link.ping(c)) return;
-        // Świeży pomiar: może już się uspokoiła, wróciła na ekran, gra muzykę albo nawiguje.
-        Engine.Report r = Engine.quick(c);
-        List<Runaway.Hit> killed = new ArrayList<>();
+        boolean call = c.getSystemService(android.media.AudioManager.class).getMode() != android.media.AudioManager.MODE_NORMAL;
         for (Runaway.Hit h : stop) {
-            Diagnoser.App a = app(r, h.name);
-            if (a == null || a.cpu < 15) { LAST.put(h.name, now - 50 * 60_000L); continue; } // cisza, wrócimy za 10 minut
-            // Bez dostępu do użycia nie wiemy, czy nie była na ekranie przed chwilą (700 = poprzednia apka).
-            if (!a.idle() || a.adj == 700 && !Usage.able(c)) {
-                note(c, h, "robi coś dla Ciebie, nie ruszam");
+            if (h.name.equals(Feeds.hand)) continue;
+            // Świeży pomiar: może już się uspokoiła, wróciła na ekran, gra muzykę albo nawiguje.
+            Leave.Facts f = Feeds.facts(c, h.name);
+            if (f.cpu < 15) { LAST.put(h.name, now - 50 * 60_000L); continue; } // cisza, wrócimy za 10 minut
+            boolean feed = Feeds.feed(c, h.name);
+            String why = call ? "trwa rozmowa" : Leave.busy(f, feed);
+            if (why != null) {
+                note(c, h, why + ", nie ruszam (stopień " + f.adj + (f.type.isEmpty() ? "" : " " + f.type) + ")");
                 // TikTok potrafi dekodować wideo, którego nie widać. Decyzja należy do użytkownika, bo może właśnie słuchać.
-                if (a.adj >= 200 && Tweaks.feed(h.name) && c.getSystemService(android.os.PowerManager.class).isInteractive()) ask(c, h.name, a.cpu);
+                if (f.sound && feed && c.getSystemService(PowerManager.class).isInteractive()) ask(c, h.name, f.cpu);
                 continue;
             }
-            call(c, 15_000, "kill", h.name);
-            killed.add(h);
-        }
-        if (killed.isEmpty()) return;
-        Thread.sleep(5000);
-        r = Engine.quick(c);
-        for (Runaway.Hit h : killed) {
-            Diagnoser.App a = app(r, h.name);
-            double left = a == null ? 0 : a.cpu;
+            if (f.sleeping || !Leave.gone(f, false)) { LAST.put(h.name, now - 57 * 60_000L); continue; } // dopiero co z niej wyszedł, wrócimy za 3 minuty
+            // „am kill" zostawia zapisany ekran apki, więc jest pierwszy, ale działa dopiero od stopnia 500 i nie zdejmuje usług.
+            boolean soft = f.adj >= Leave.KILL;
+            double left = halt(c, h.name, soft);
+            if (soft && left >= h.cpu * 0.4) {
+                Leave.Facts g = Feeds.facts(c, h.name);
+                if (g.adj < Frost.CACHED && Leave.busy(g, feed) == null) left = halt(c, h.name, soft = false);
+            }
             boolean ok = left < h.cpu * 0.4;
-            note(c, h, (ok ? "zatrzymana" : "nie dała się zatrzymać") + ", teraz " + Math.round(left) + "%");
+            note(c, h, (ok ? "zatrzymana" : "nie dała się zatrzymać") + ", teraz " + Math.round(left) + "% (stopień " + f.adj + (soft ? "" : ", mocniej") + ")");
             Engine.log(c, String.format(new Locale("pl"), "%s: %s zajmowała %.0f%% rdzenia przez %.0f min, teraz %.0f%%. Bateria %.1f°",
-                    ok ? "Zatrzymałem zryw w tle" : "Zryw w tle nie ustąpił", Engine.label(c, h.name), h.cpu, h.minutes, left, r.env.temp));
+                    ok ? "Zatrzymałem zryw w tle" : "Zryw w tle nie ustąpił", Engine.label(c, h.name), h.cpu, h.minutes, left, Engine.temp(c)));
         }
     }
 
-    private static Diagnoser.App app(Engine.Report r, String pkg) {
-        for (Diagnoser.App a : r.apps) if (pkg.equals(a.pkg)) return a;
-        return null;
+    /** Zatrzymuje i po 5 sekundach mierzy, ile zostało. */
+    private static double halt(Context c, String pkg, boolean soft) throws Exception {
+        if (soft) call(c, 15_000, "kill", pkg); else Feeds.stop(c, pkg, false);
+        Thread.sleep(5000);
+        return Feeds.work(c, pkg).cpu;
     }
 
     /** Dlaczego nie wolno zatrzymać tej apki, null = wolno. */
@@ -758,46 +766,47 @@ final class Prevent {
         return true;
     }
 
-    private static final Map<String, Integer> MISS = new HashMap<>();
-    private static final Map<String, Long> COLD = new HashMap<>();
-    private static long frosted = -170_000L;
+    private static final Frost.Watch COLD = new Frost.Watch();
+    private static long frosted = -110_000L;
 
-    private static List<ProcSampler.Proc> awake(Context c, Set<String> need) throws Exception {
-        List<ProcSampler.Proc> l = Frost.awake(ProcSampler.decode(call(c, 8000, "sample", "2000")));
-        // Android sam zamraża odłożone apki, więc gra też może stać. Komunikatory, zegarki i wybrane przez użytkownika zostają.
-        l.removeIf(x -> { String no = spare(c, Frost.pkg(x.name), need); return no != null && !no.startsWith("gra"); });
-        return l;
-    }
-
+    /** Tylko apki, które w pamięci pracują długo albo raz za razem. Drobne pobudki zostawiamy Androidowi, bo zamrożenie też kosztuje. */
     private static void frost(Context c, long now) throws Exception {
         if (!Link.ready || !p(c).getBoolean("mroz", true) || p(c).getBoolean("nie_mroz", false) || !refusal(c, "mroz").isEmpty()) return;
         if (p(c).getBoolean("mroz_restart", false) && p(c).getInt("mroz_boot", -1) != Tweaks.boots(c)) p(c).edit().putBoolean("mroz_restart", false).commit();
-        // Samo zamrażanie też kosztuje, bo system pakuje wtedy pamięć apki. Drobne pobudki po 1-2% zostawiamy Androidowi.
-        if (now - frosted < 170_000L && now >= frosted) return;
+        if (now - frosted < 110_000L && now >= frosted) return;
         frosted = now;
-        Set<String> need = Tweaks.needed(c);
-        COLD.values().removeIf(t -> now - t > 10 * 60_000L || t > now);
-        List<ProcSampler.Proc> l = awake(c, need);
-        l.removeIf(x -> x.cpu < 3 || COLD.containsKey(x.name) || MISS.getOrDefault(x.name, 0) >= 3);
-        if (l.isEmpty()) return;
-        for (ProcSampler.Proc x : l) COLD.put(x.name, now);
-        String said = "";
-        for (ProcSampler.Proc x : l) said = call(c, 8000, "zamroz", x.name);
-        Thread.sleep(1500);
-        Map<String, Double> left = new HashMap<>();
-        for (ProcSampler.Proc x : awake(c, need)) left.put(x.name, x.cpu);
-        List<String> log = new ArrayList<>(Arrays.asList(p(c).getString("mroz_log", "").split("\n")));
+        Map<String, Frost.Act> todo = COLD.step(now, call(c, 8000, "tlo", "zimne"));
+        if (todo.isEmpty()) return;
+        Set<String> need = Tweaks.needed(c), stopped = new java.util.HashSet<>();
+        List<String> log = frozen(c);
         int n = 0;
-        for (ProcSampler.Proc x : l) {
-            boolean ok = !left.containsKey(x.name);
+        for (Map.Entry<String, Frost.Act> x : todo.entrySet()) {
+            String name = x.getKey(), pkg = Frost.pkg(name), no = spare(c, pkg, need);
+            // Android sam zamraża odłożone apki, więc gra też może stać. Komunikatory, zegarki i wybrane przez użytkownika zostają.
+            boolean game = no != null && no.startsWith("gra");
+            if (no != null && !game || pkg.equals(Feeds.hand) || stopped.contains(pkg)) continue;
+            double cpu = COLD.cpu.getOrDefault(name, 0.0);
+            // Cztery razy w godzinę: taniej ją zakończyć. Ale gdy i to nie pomaga, zostaje samo zamrażanie.
+            if (x.getValue() == Frost.Act.KILL && !game && kills(c, pkg, "w pamięci: ") < 2) {
+                stopped.add(pkg);
+                COLD.forget(pkg);
+                Runaway.Hit h = new Runaway.Hit();
+                h.name = pkg; h.cpu = cpu; h.minutes = 60;
+                call(c, 15_000, "kill", pkg);
+                note(c, h, "w pamięci: zatrzymana, bo budziła się cztery razy w godzinę");
+                continue;
+            }
+            p(c).edit().putString("mroz_said", cut(call(c, 8000, "zamroz", name))).commit();
+            Thread.sleep(1500);
+            double left = 0;
+            for (ProcSampler.Proc k : ProcSampler.decode(call(c, 8000, "sample", "2000"))) if (k.name.equals(name)) left += k.cpu;
+            boolean ok = left < 1;
             if (ok) n++;
-            MISS.merge(x.name, ok ? 0 : 1, (a, b) -> b == 0 ? 0 : a + b);
-            log.add(0, System.currentTimeMillis() + "|" + x.name + "|" + Math.round(x.cpu * 10) / 10.0 + "|" + (ok ? 0 : left.get(x.name)));
+            log.add(0, System.currentTimeMillis() + "|" + name + "|" + Math.round(cpu * 10) / 10.0 + "|" + (ok ? 0 : left));
         }
         int all = p(c).getInt("mroz_n", 0);
-        if (all == 0 && n > 0) Engine.log(c, "Zamrażarka działa: " + Engine.label(c, Frost.pkg(l.get(0).name)) + " stoi w pamięci i nie zużywa procesora");
-        log.removeIf(String::isEmpty);
-        p(c).edit().putInt("mroz_n", all + n).putString("mroz_log", String.join("\n", log.subList(0, Math.min(40, log.size())))).putString("mroz_said", cut(said)).commit();
+        if (all == 0 && n > 0) Engine.log(c, "Zamrażarka działa: " + Engine.label(c, Frost.pkg(log.get(0).split("\\|")[1])) + " stoi w pamięci i nie zużywa procesora");
+        p(c).edit().putInt("mroz_n", all + n).putString("mroz_log", String.join("\n", log.subList(0, Math.min(40, log.size())))).commit();
     }
 
     /** Ostatnie zamrożenia: czas|proces|% przed|% po. */
@@ -815,8 +824,7 @@ final class Prevent {
         String text = "Zajmuje teraz " + Math.round(cpu) + "% rdzenia, choć jej nie widać. Jeśli jej słuchasz, nic nie rób.";
         nm.notify(23, new android.app.Notification.Builder(c, "tlo").setSmallIcon(R.drawable.ic_stat).setGroup("tlo").setAutoCancel(true).setTimeoutAfter(20 * 60_000L)
                 .setContentTitle(Engine.label(c, pkg) + " grzeje telefon w tle").setContentText(text).setStyle(new android.app.Notification.BigTextStyle().bigText(text))
-                .addAction(new android.app.Notification.Action.Builder(null, "Zatrzymaj", android.app.PendingIntent.getService(c, 23, new Intent(c, WatchService.class).putExtra("stop", pkg),
-                        android.app.PendingIntent.FLAG_IMMUTABLE | android.app.PendingIntent.FLAG_UPDATE_CURRENT)).build()).build());
+                .addAction(new android.app.Notification.Action.Builder(null, "Zatrzymaj", WatchService.action(c, 23, "wyjscie", "stop", pkg)).build()).build());
     }
 
     // --- wyłącznik do snu ---
@@ -863,24 +871,29 @@ final class Prevent {
         hits.keySet().removeIf(TOLD::containsKey);
         if (hits.isEmpty()) return;
         Set<String> need = Tweaks.needed(c);
-        Engine.Report r = Engine.quick(c);
         for (Map.Entry<String, Long> x : hits.entrySet()) {
-            Diagnoser.App a = app(r, x.getKey());
-            if (x.getKey().equals(r.top)) continue; // gra na ekranie
+            if (x.getKey().equals(Feeds.hand)) continue;
+            Leave.Facts f = Feeds.facts(c, x.getKey());
             Runaway.Hit h = new Runaway.Hit();
             h.name = x.getKey();
-            h.cpu = a == null ? 0 : a.cpu;
+            h.cpu = f.cpu;
             h.minutes = x.getValue();
             String no = spare(c, h.name, need);
-            // Brak w pomiarze znaczy, że nie zużywa procesora. „am kill" i tak nie rusza apek widocznych ani odtwarzających.
-            if (no == null && a != null && !a.idle()) no = "robi coś dla Ciebie, nie ruszam";
+            // Od stopnia 500 jak dotąd. Bliżej ekranu ruszamy tylko apkę, która sama dała głośność zero i nic innego nie robi.
+            boolean soft = f.adj >= Leave.KILL;
+            String why = Leave.busy(f, Tweaks.feed(h.name));
+            if (no == null && !soft && why != null) {
+                if (why.startsWith("jest na")) continue;
+                no = why + ", nie ruszam";
+            }
+            if (no == null && !soft && !Leave.gone(f, false)) continue;
             if (no == null && kills(c, h.name, "cichy dźwięk: ") >= 6) no = "wraca mimo zatrzymania";
             if (no != null) {
                 TOLD.put(h.name, now);
                 note(c, h, "cichy dźwięk: " + no);
                 continue;
             }
-            call(c, 15_000, "kill", h.name);
+            if (soft) call(c, 15_000, "kill", h.name); else Feeds.stop(c, h.name, false);
             Thread.sleep(4000);
             boolean ok = !quiet(c, new java.util.HashSet<>()).contains(h.name);
             SILENT.forget(h.name);
@@ -900,7 +913,7 @@ final class Prevent {
         return n;
     }
 
-    private static void note(Context c, Runaway.Hit h, String what) {
+    static synchronized void note(Context c, Runaway.Hit h, String what) {
         LAST.put(h.name, SystemClock.elapsedRealtime());
         List<String> l = bursts(c);
         l.add(0, System.currentTimeMillis() + "|" + h.name + "|" + Math.round(h.cpu) + "|" + Math.round(h.minutes) + "|" + what);

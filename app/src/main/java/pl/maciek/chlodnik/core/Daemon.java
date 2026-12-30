@@ -302,7 +302,8 @@ public final class Daemon {
                 String p = pkg(c[1]);
                 String err = "";
                 if (c[2].matches("active|working_set|frequent|rare|restricted")) err += exec("am", "set-standby-bucket", p, c[2]);
-                if (c[3].matches("allow|ignore|default")) err += exec("cmd", "appops", "set", p, "RUN_ANY_IN_BACKGROUND", c[3]);
+                // Wpisane „default" Android liczy jak zakaz, więc stan sprzed zmiany (brak wpisu) przywraca „allow".
+                if (c[3].matches("allow|ignore|default")) err += exec("cmd", "appops", "set", p, "RUN_ANY_IN_BACKGROUND", c[3].equals("ignore") ? "ignore" : "allow");
                 err = err.trim().replaceAll("\\s+", " ");
                 // Druga linia: co odpowiedział telefon, gdy odmówił.
                 return bucket(p) + " " + mode(p) + "\n" + err.substring(0, Math.min(120, err.length()));

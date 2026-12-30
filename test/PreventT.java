@@ -44,7 +44,8 @@ public class PreventT {
     for (String[] c : new String[][]{{"sh", "id"}, {"start", "a.b/.C"}, {"killall"}, {"dump", "window"}, {"dump", "battery; id"}, {"raport", "x"}, {"tw", "x", "on"},
         {"kill", "a.b;id"}, {"stop", "-a"}, {"kill", "--user"}, {"compile", "a.b c.d"}, {"cisza", "1", "a.b", "$(id).x"}, {"patchread", "a"}, {"patchset", "a.b|id", "rare", "keep"}, {"gamereset", "`id`"},
         {"siec", "czytaj", "4"}, {"siec", "czytaj", "0;id"}, {"siec", "ustaw", "0", "1000000000000"}, {"siec", "kasuj", "0", w + ""},
-        {"dns", "mode", "on"}, {"dns", "specifier", "a.b;id"}, {"dns", "specifier", "-x"}, {"dns", "specifier", ""}, {"dns", "adb_enabled", "1"}}) ok(refused(c), "moduł odmawia: " + String.join(" ", c));
+        {"dns", "mode", "on"}, {"dns", "specifier", "a.b;id"}, {"dns", "specifier", "-x"}, {"dns", "specifier", ""}, {"dns", "adb_enabled", "1"},
+        {"tlo", "stan", "a.b;id"}, {"tlo", "stop", "--user"}, {"tlo", "praca", "3000", "$(id).x"}, {"tlo", "usun", "a.b"}}) ok(refused(c), "moduł odmawia: " + String.join(" ", c));
 
     // --- ładowanie ---
     ok(run(new Charge(false), 0, 30, 32, 0.4, 20, true) == 5, "szybkie ładowanie i 0,4° na minutę: ostrzeżenie w 5. minucie, przy 34°");

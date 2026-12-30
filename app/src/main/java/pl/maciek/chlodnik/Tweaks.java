@@ -160,7 +160,9 @@ final class Tweaks {
 
     /** Facebook umie dzwonić i otwierać linki, więc wyglądał na potrzebnego, a to on nie dawał telefonowi zasnąć. */
     private static final String[] FEED = {"com.facebook.katana", "com.facebook.lite", "com.instagram.", "com.zhiliaoapp.musically", "com.ss.android.ugc.trill",
-            "com.twitter.android", "com.pinterest", "com.reddit.frontpage", "com.linkedin.android", "com.tumblr", "pl.wykop"};
+            "com.tiktok.lite",
+            "com.twitter.android", "com.pinterest", "com.reddit.frontpage", "com.linkedin.android", "com.tumblr", "pl.wykop", "com.snapchat.android", "xyz.blueskyweb.app",
+            "com.ninegag.android.app", "com.quora.android", "com.zzkko", "com.einnovation.temu", "com.alibaba.aliexpresshd", "com.amazon.mShop.android.shopping"};
 
     static boolean feed(String pkg) {
         for (String t : FEED) if (pkg.startsWith(t)) return true;
