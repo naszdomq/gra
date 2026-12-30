@@ -46,7 +46,7 @@ public final class Daemon {
                         } catch (Exception ignored) { }
                     });
                 } catch (SocketTimeoutException ignored) { }
-                if (!apk.exists()) { undo(); System.exit(0); } // apkę odinstalowano lub zaktualizowano
+                if (!apk.exists()) { undo(); WebCmd.orphan(); System.exit(0); } // apkę odinstalowano lub zaktualizowano
             }
         }
     }
