@@ -90,6 +90,16 @@ public final class Daemon {
         write();
     }
 
+    static synchronized boolean promised(String id) { return promises.containsKey(id); }
+
+    /** Cofa jedną zmianę od razu. Bez obietnicy nic nie robi, więc nie ruszy ustawienia użytkownika. */
+    static synchronized void fulfil(String id) throws Exception {
+        String cmd = promises.get(id);
+        if (cmd == null) return;
+        exec("sh", "-c", cmd);
+        kept(id);
+    }
+
     static synchronized void kept(String id) throws Exception { if (promises.remove(id) != null) write(); }
 
     private static void write() throws Exception {

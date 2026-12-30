@@ -105,7 +105,7 @@ final class Engine {
             e.refresh = Math.round(c.getSystemService(android.hardware.display.DisplayManager.class).getDisplay(0).getRefreshRate());
         } catch (RuntimeException ignored) { }
         PowerManager pm = c.getSystemService(PowerManager.class);
-        e.thermal = Tweaks.active(c, "goraczka") ? 0 : pm.getCurrentThermalStatus(); // nasz wczesny alarm to nie prawdziwy stan
+        e.thermal = Tweaks.active(c, "goraczka") || Listen.fever(c) ? 0 : pm.getCurrentThermalStatus(); // nasz wczesny alarm to nie prawdziwy stan
         e.saver = Settings.Global.getInt(c.getContentResolver(), "low_power", 0) == 1;
         try {
             ConnectivityManager cm = c.getSystemService(ConnectivityManager.class);
