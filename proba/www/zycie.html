@@ -1,0 +1,15 @@
+<!doctype html><meta name=viewport content="width=device-width"><title>Zycie strony</title><style>p{font:14px monospace;margin:2px}@keyframes w{from{opacity:0}to{opacity:1}}</style><body>
+<button id=b onclick="window.klik=(window.klik||0)+1">klik</button> <button id=s onclick="siecF()">siec</button> <button id=z onclick="setTimeout(()=>window.pozniej=(window.pozniej||0)+1,200)">pozniej</button> <button id=r onclick="historia()">spa</button> <button id=a onclick="wejscie()">wejscie</button><input id=t><a id=ta href="nast.html">ta sama domena</a> <a id=inna href="#">inna domena</a><video id=v muted loop playsinline width=200></video><div id=d></div><div style="height:3000px"></div><div id=dol>dol</div><script>
+window.n=0;const L=[];for(let i=0;i<120;i++){const p=document.createElement('p');d.append(p);L.push(p)}
+function w(){for(const p of L)p.textContent=Math.random().toString(36).repeat(4);n++}
+(function f(){w();requestAnimationFrame(f)})();window.m=0;setInterval(()=>{m++},100);
+inna.href=location.href.replace('127.0.0.1','localhost').replace(/zycie.*/,'nast.html');
+t.addEventListener('input',()=>window.pisane=t.value);t.addEventListener('keydown',()=>window.klaw=(window.klaw||0)+1);
+async function siecF(){window.odp=(await(await fetch('ping.txt?'+Math.random())).text()).trim()}
+function historia(){history.pushState({},'','zycie.html?spa=1');d.textContent='podstrona'}
+function wejscie(){const e=document.createElement('div');e.id='nowy';e.textContent='nowy';e.style.animation='w .3s both';d.prepend(e)}
+new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting))window.widac=(window.widac||0)+1}).observe(dol);
+async function film(){const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d');let i=0;const h=setInterval(()=>{x.fillStyle=i++%2?'red':'blue';x.fillRect(0,0,64,64)},40);const s=c.captureStream(25),r=new MediaRecorder(s),k=[];r.ondataavailable=e=>k.push(e.data);r.onstop=()=>{clearInterval(h);v.src=URL.createObjectURL(new Blob(k,{type:r.mimeType}));v.play().then(()=>window.gra=1,e=>window.gra=''+e)};r.start();setTimeout(()=>r.stop(),1500)}
+if(location.search.includes('film'))film();window.czasF=0;v.addEventListener('timeupdate',()=>window.czasF++);
+window.stan=()=>JSON.stringify({n,m,klik:window.klik,odp:window.odp,pozniej:window.pozniej,pisane:window.pisane,klaw:window.klaw,widac:window.widac,gra:window.gra,film:+v.currentTime.toFixed(2),pauza:v.paused,czasF,t:Date.now()%1e7,adres:location.pathname+location.search,nowy:document.getElementById('nowy')?getComputedStyle(nowy).opacity:null})
+</script>

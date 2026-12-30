@@ -1,0 +1,29 @@
+<!doctype html><meta name=viewport content="width=device-width"><title>Petla</title><style>p{font:14px monospace;margin:2px}@keyframes a{to{transform:rotate(360deg);filter:blur(6px) hue-rotate(180deg)}}.k{width:60px;height:60px;float:left;margin:8px;background:linear-gradient(red,blue)}.css{animation:a 2s linear infinite}@keyframes w{from{opacity:0}to{opacity:1}}.wejscie{animation:w 1s both}</style>
+<body><button id=b onclick="window.klik=(window.klik||0)+1;this.textContent='klik '+window.klik">klik</button><input id=t oninput="window.pisane=this.value"><div id=d></div><script>
+const q=new URLSearchParams(location.search),k=q.get('k')||'raf';document.title='Strona '+k;window.n=0;
+const L=[],Z='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#$%&';
+if(!/css|waapi|gif|smil/.test(k))for(let i=0;i<120;i++){const p=document.createElement('p');d.append(p);L.push(p)}
+function w(){for(const p of L){let s='';for(let i=0;i<60;i++)s+=Z[Math.random()*40|0];p.textContent=s}window.n++}
+const spij=ms=>new Promise(r=>setTimeout(r,ms));
+({raf(){(function f(){w();requestAnimationFrame(f)})()},
+interval(){setInterval(w,16)},
+interval1s(){setInterval(()=>{for(let i=0;i<20;i++)w()},1000)},
+lancuch50(){(function f(){w();setTimeout(f,50)})()},
+lancuch1s(){(function f(){for(let i=0;i<20;i++)w();setTimeout(f,1000)})()},
+lancuch3s(){(function f(){for(let i=0;i<20;i++)w();setTimeout(f,3000)})()},
+async async(){for(;;){w();await spij(16)}},
+kanal(){const c=new MessageChannel;c.port1.onmessage=()=>{w();c.port2.postMessage(0)};c.port2.postMessage(0)},
+idle(){(function f(){w();requestIdleCallback(f)})()},
+async siec(){for(;;){await(await fetch('ping.txt?'+Math.random())).text();w()}},
+css(){for(let i=0;i<80;i++){const e=document.createElement('div');e.className='k css';d.append(e)}},
+waapi(){for(let i=0;i<80;i++){const e=document.createElement('div');e.className='k';d.append(e);e.animate([{transform:'none'},{transform:'rotate(360deg)',filter:'blur(6px)'}],{duration:2000,iterations:Infinity})}},
+przejscie(){for(let i=0;i<40;i++){const e=document.createElement('div');e.className='k';e.style.transition='transform 1s,filter 1s';d.append(e);let z=0;const f=()=>{window.n++;z^=1;e.style.transform=z?'rotate(180deg)':'none';e.style.filter=z?'blur(5px)':'none'};e.ontransitionend=x=>{if(x.propertyName=='transform')f()};requestAnimationFrame(()=>requestAnimationFrame(f))}},
+gif(){const g='R0lGODlhCgAKAIAAAP8AAAAA/yH/C05FVFNDQVBFMi4wAwEAAAAh+QQABAAAACwAAAAACgAKAAACCISPqcvtD2MrACH5BAAEAAAALAAAAAAKAAoAAAIIhI+py+0PYysAOw==';for(let i=0;i<60;i++){const m=new Image();m.src='data:image/gif;base64,'+g;m.width=90;d.append(m)}},
+smil(){let s='';for(let i=0;i<60;i++)s+='<svg width=60 height=60 style="filter:blur(2px)"><rect width=30 height=30 fill=red><animateTransform attributeName=transform type=rotate from="0 30 30" to="360 30 30" dur=2s repeatCount=indefinite /></rect></svg>';d.innerHTML=s},
+canvas(){d.innerHTML='<canvas width=900 height=900 style="width:340px"></canvas>';const x=d.firstChild.getContext('2d');(function f(){for(let i=0;i<400;i++){x.fillStyle='hsl('+Math.random()*360+',80%,50%)';x.fillRect(Math.random()*900,Math.random()*900,60,60)}window.n++;requestAnimationFrame(f)})()},
+watek(){const o=new Worker(URL.createObjectURL(new Blob(['setInterval(()=>postMessage(0),16)'])));o.onmessage=w},
+watekkreci(){new Worker(URL.createObjectURL(new Blob(['for(;;);'])))},
+kreci(){setInterval(()=>{const t=performance.now();while(performance.now()-t<40);window.n++},50)},
+zmieszane(){(function f(){w();requestAnimationFrame(f)})();setInterval(()=>{for(let i=0;i<30;i++)w()},400);for(let i=0;i<20;i++){const e=document.createElement('div');e.className='k css';document.body.append(e)}},
+spokoj(){d.textContent='Nic sie tu nie rusza'}})[k]()
+</script>

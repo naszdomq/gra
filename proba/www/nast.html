@@ -1,0 +1,7 @@
+<!doctype html><meta name=viewport content="width=device-width"><title>Nastepna</title><body><h1>Nastepna strona</h1><p id=o></p><a id=dalej href="petla.html?k=spokoj">dalej</a><div style="height:3000px"></div><div id=dol>dol</div><script>
+window.n=0;window.raf=0;window.zegar=0;window.siec=0;window.widac=0;window.start=Date.now();
+setInterval(()=>{n++;o.textContent='licznik '+n},100);setTimeout(()=>zegar=1,300);(function f(){raf++;requestAnimationFrame(f)})();
+fetch('ping.txt?'+Math.random()).then(r=>r.text()).then(()=>siec=1);
+new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting))widac++}).observe(o);
+window.stan=()=>JSON.stringify({n,raf,zegar,siec,widac,czas:Date.now()-start,gotowa:document.readyState,widoczna:document.visibilityState})
+</script>
