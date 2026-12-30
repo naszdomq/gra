@@ -1,0 +1,5 @@
+<!doctype html><title>praca</title><p id=p>0</p><script>
+const src='let n=0;setInterval(()=>{let t=Date.now();while(Date.now()-t<200)n++;postMessage(n)},1)';
+const w=new Worker(URL.createObjectURL(new Blob([src])));w.onmessage=e=>p.textContent=e.data;
+const c=new AudioContext();
+</script>
