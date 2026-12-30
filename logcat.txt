@@ -1,0 +1,150 @@
+12-30 00:47:34.811   666  1077 I AppWidgetServiceImpl: Updating package stopped masked state for uid 10234 package pl.maciek.chlodnik isStopped true
+12-30 00:47:34.811   666  1077 I AppWidgetServiceImpl: cancelBroadcastsLocked() for Provider{ProviderId{uid:10234, app:10234, cmp:ComponentInfo{pl.maciek.chlodnik/pl.maciek.chlodnik.CoolWidget}, profile:UserHandle{0}}}
+12-30 00:47:34.851   666   766 W UsageStatsService: Unexpected activity event reported! (pl.maciek.chlodnik/pl.maciek.chlodnik.HomeActivity event : 23 instanceId : 49578004)
+12-30 00:47:34.862   666  1226 V ActivityManager: Got obituary of 3448:pl.maciek.chlodnik
+12-30 00:47:36.266   666   687 V WindowManager:         {WCT{RemoteToken{8665460 Task{9aba65a #9 type=standard A=10234:pl.maciek.chlodnik}}} m=TO_BACK f=FLAG_CHANGED_INTERACTIVE leash=Surface(name=Task=9#107)/@0xac66eda sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) epz=Point(1080, 2400) d=0 taskParent=-1 winMode=1 userId=0},
+12-30 00:47:36.909   522   522 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'straznik''
+12-30 00:47:36.961   666  1226 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
+12-30 00:47:36.963   666  1226 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
+12-30 00:47:36.971   666   697 I ActivityManager: Start proc 5357:pl.maciek.chlodnik/u0a234 for broadcast {pl.maciek.chlodnik/pl.maciek.chlodnik.TestReceiver}
+12-30 00:47:36.996  5357  5357 I Zygote  : Process 5357 created for pl.maciek.chlodnik
+12-30 00:47:36.996  5357  5357 I maciek.chlodnik: Late-enabling -Xcheck:jni
+12-30 00:47:37.012  5357  5357 I maciek.chlodnik: Using generational CollectorTypeCMC GC.
+12-30 00:47:37.013  5357  5357 W maciek.chlodnik: Unexpected CPU variant for x86: x86_64.
+12-30 00:47:37.013  5357  5357 W maciek.chlodnik: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, alderlake, pantherlake, default
+12-30 00:47:37.200  5357  5357 D nativeloader: Configuring clns-9 for other apk /data/app/~~frjrZUyL7aUnyqALLOGhDQ==/pl.maciek.chlodnik-QAKFQfRxU1NjTxPTMq5Z1g==/base.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~frjrZUyL7aUnyqALLOGhDQ==/pl.maciek.chlodnik-QAKFQfRxU1NjTxPTMq5Z1g==/lib/x86_64:/data/app/~~frjrZUyL7aUnyqALLOGhDQ==/pl.maciek.chlodnik-QAKFQfRxU1NjTxPTMq5Z1g==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/pl.maciek.chlodnik
+12-30 00:47:37.214  5357  5357 V GraphicsEnvironment: pl.maciek.chlodnik is not listed in per-application setting
+12-30 00:47:37.220   666  2188 I AppsFilter: interaction: PackageSetting{ad7f551 com.android.microdroid.empty_payload/10220} -> PackageSetting{208d7a1 pl.maciek.chlodnik/10234} BLOCKED
+12-30 00:47:37.221   666  1077 I AppWidgetServiceImpl: Updating package stopped masked state for uid 10234 package pl.maciek.chlodnik isStopped false
+12-30 00:47:37.289   666  2188 I ActivityManager: Background started FGS: Allowed [callingPackage: pl.maciek.chlodnik; callingUid: 10234; uidState: RCVR; uidBFSL: n/a; BFGS denied: false; intent: Intent { xflg=0x4 cmp=pl.maciek.chlodnik/.WatchService }; code:ACTIVITY_STARTER; tempAllowListReason:<null>; allowWiu:52; targetSdkVersion:34; callerTargetSdkVersion:34; startForegroundCount:0; bindFromPackage:null; isBindService:false]
+12-30 00:47:37.348   666  2188 W ActivityManager: Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10234, TargetPkg: pl.maciek.chlodnik
+12-30 00:47:37.367   666  2188 D ConnectivityService: requestNetwork for uid/pid:10234/5357 activeRequest: null callbackRequest: 169 [NetworkRequest [ REQUEST id=170, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10234 RequestorUid: 10234 RequestorPkg: pl.maciek.chlodnik UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647 isUidTracked: false declaredMethods: AVAIL|LOST|NC
+12-30 00:47:37.376   666  1041 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=170, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10234 RequestorUid: 10234 RequestorPkg: pl.maciek.chlodnik UnderlyingNetworks: Null] ]
+12-30 00:47:37.376   666  1041 V WifiNetworkFactory: Accepted network request NetworkRequest [ REQUEST id=170, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10234 RequestorUid: 10234 RequestorPkg: pl.maciek.chlodnik UnderlyingNetworks: Null] ]
+12-30 00:47:37.376   666  1041 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=170, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10234 RequestorUid: 10234 RequestorPkg: pl.maciek.chlodnik UnderlyingNetworks: Null] ]
+12-30 00:47:37.376   666  1041 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=170, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10234 RequestorUid: 10234 RequestorPkg: pl.maciek.chlodnik UnderlyingNetworks: Null] ]
+12-30 00:47:37.376   666  1041 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=170, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10234 RequestorUid: 10234 RequestorPkg: pl.maciek.chlodnik UnderlyingNetworks: Null] ]
+12-30 00:47:37.398   666   680 W ActivityManager: Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10234, TargetPkg: pl.maciek.chlodnik
+12-30 00:47:41.338   522   522 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'modul' --es polecenie 'ping''
+12-30 00:47:41.365   666  1408 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
+12-30 00:47:41.365   666  1408 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
+12-30 00:47:41.375   522   522 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'modul' --es polecenie 'karty|gniazda''
+12-30 00:47:41.388   666  1408 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
+12-30 00:47:41.388   666  1408 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
+12-30 00:48:16.715   522   522 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'wpis' --es app 'com.android.chrome' --es cpu 'com.android.chrome=150' --ef temu 1.1'
+12-30 00:48:16.736   666  1697 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
+12-30 00:48:16.736   666  1697 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
+12-30 00:48:16.757   522   522 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'wpis' --es app 'com.android.chrome' --es cpu 'com.android.chrome=150' --ef temu 0.0'
+12-30 00:48:16.782   666  2435 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
+12-30 00:48:16.785   666  2435 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
+12-30 00:48:16.799   522   522 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'look' --es id 'karty''
+12-30 00:48:16.834   666  1697 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
+12-30 00:48:16.835   666  1697 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
+12-30 00:48:19.049   522   522 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'tips' --es id 'karty''
+12-30 00:48:19.081   666   753 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
+12-30 00:48:19.083   666   753 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
+12-30 00:48:19.155   522   522 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'pamiec' --es plik 'karty''
+12-30 00:48:19.207   666   753 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
+12-30 00:48:19.209   666   753 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
+12-30 00:48:19.386   522   522 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'wpis' --es app 'com.android.chrome' --es cpu 'com.android.chrome=150' --ef temu 1.1'
+12-30 00:48:19.429   666   753 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
+12-30 00:48:19.429   666   753 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
+12-30 00:48:19.472   522   522 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'wpis' --es app 'com.android.chrome' --es cpu 'com.android.chrome=150' --ef temu 0.0'
+12-30 00:48:19.512   666   753 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
+12-30 00:48:19.514   666   753 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
+12-30 00:48:19.538   522   522 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'act' --es id 'karty' --es akcja 'zgoda''
+12-30 00:48:19.583   666   753 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
+12-30 00:48:19.587   666   753 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
+12-30 00:48:20.204  5357  5968 I maciek.chlodnik: hiddenapi: Accessing hidden method Ljava/security/spec/ECParameterSpec;->getCurveName()Ljava/lang/String; (runtime_flags=0, domain=core-platform, api=unsupported) from Lorg/conscrypt/Platform; (domain=app, TargetSdkVersion=34) using reflection: allowed
+12-30 00:48:20.224  5357  5968 D nativeloader: Load /data/app/~~frjrZUyL7aUnyqALLOGhDQ==/pl.maciek.chlodnik-QAKFQfRxU1NjTxPTMq5Z1g==/base.apk!/lib/x86_64/libconscrypt_jni.so using class loader ns clns-9 (caller=/data/app/~~frjrZUyL7aUnyqALLOGhDQ==/pl.maciek.chlodnik-QAKFQfRxU1NjTxPTMq5Z1g==/base.apk): ok
+12-30 00:48:20.262  5357  5968 D AdbConnection: Handshake succeeded.
+12-30 00:48:23.409  5357  5968 W System.err: 	at io.github.muntashirakon.adb.AdbConnection.lambda$createConnectionThread$0$io-github-muntashirakon-adb-AdbConnection(AdbConnection.java:240)
+12-30 00:48:23.411  5357  5968 W System.err: 	at io.github.muntashirakon.adb.AdbConnection$$ExternalSyntheticLambda0.run(D8$$SyntheticClass:0)
+12-30 00:48:23.622   522   522 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'pamiec' --es plik 'link''
+12-30 00:48:23.670   666   680 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
+12-30 00:48:23.670   666   680 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
+12-30 00:48:26.691  6029  6029 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-30 00:48:26.698  6029  6029 I AndroidRuntime: Using default boot image
+12-30 00:48:26.698  6029  6029 I AndroidRuntime: Leaving lock profiling enabled
+12-30 00:48:26.890  6029  6029 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-30 00:48:28.978  6029  6029 D AndroidRuntime: Shutting down VM
+12-30 00:48:30.362  5357  6080 D AdbConnection: Handshake succeeded.
+12-30 00:48:34.191  1139  1139 W NotifRow: cancelAppearDrawing childKey: 0|pl.maciek.chlodnik|31|null|10234 wasDrawing:false
+12-30 00:48:34.192  1139  1139 W NotifRow: cancelAppearDrawing childKey: 0|pl.maciek.chlodnik|1|null|10234 wasDrawing:false
+12-30 00:48:34.834  5291  5296 I chlodnik_modul: Background concurrent mark compact GC freed 4344KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 1844KB/3688KB, paused 231us,237us total 166.678ms
+12-30 00:48:37.371   522   522 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'pamiec' --es plik 'link''
+12-30 00:48:37.384   666  2197 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
+12-30 00:48:37.385   666  2197 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
+12-30 00:48:39.923  1139  1139 W NotifRow: cancelAppearDrawing childKey: 0|pl.maciek.chlodnik|31|null|10234 wasDrawing:false
+12-30 00:48:39.924  1139  1139 W NotifRow: cancelAppearDrawing childKey: 0|pl.maciek.chlodnik|1|null|10234 wasDrawing:false
+12-30 00:48:53.611   522   522 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'wpis' --es app 'com.android.chrome' --es cpu 'com.android.chrome=150' --ef temu 1.1'
+12-30 00:48:53.632   666   680 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
+12-30 00:48:53.633   666   680 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
+12-30 00:48:53.672   522   522 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'wpis' --es app 'com.android.chrome' --es cpu 'com.android.chrome=150' --ef temu 0.0'
+12-30 00:48:53.723   666   680 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
+12-30 00:48:53.724   666   680 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
+12-30 00:48:53.745   522   522 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'act' --es id 'karty' --es akcja 'zgoda''
+12-30 00:48:53.765   666   680 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
+12-30 00:48:53.766   666   680 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
+12-30 00:48:54.134  5357  6409 D AdbConnection: Handshake succeeded.
+12-30 00:49:01.899   522   522 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'pamiec' --es plik 'chlodnik' --es klucz 'log''
+12-30 00:49:01.917   666   680 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
+12-30 00:49:01.918   666   680 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
+12-30 00:49:01.951   522   522 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'pamiec' --es plik 'chlodnik' --es klucz 'log''
+12-30 00:49:01.978   666  1697 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
+12-30 00:49:01.978   666  1697 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
+12-30 00:49:08.170   522   522 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'wpis' --es app 'com.android.chrome' --es cpu 'com.android.chrome=150' --ef temu 1.1'
+12-30 00:49:08.202   666  2456 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
+12-30 00:49:08.202   666  2456 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
+12-30 00:49:08.235   522   522 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'wpis' --es app 'com.android.chrome' --es cpu 'com.android.chrome=150' --ef temu 0.0'
+12-30 00:49:08.259   666  2456 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
+12-30 00:49:08.260   666  2456 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
+12-30 00:49:08.291   522   522 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'act' --es id 'karty' --es akcja 'zgoda''
+12-30 00:49:08.344   666  2456 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
+12-30 00:49:08.344   666  2456 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
+12-30 00:49:08.833  5357  6728 D AdbConnection: Handshake succeeded.
+12-30 00:49:12.163  5357  6728 W System.err: 	at io.github.muntashirakon.adb.AdbConnection.lambda$createConnectionThread$0$io-github-muntashirakon-adb-AdbConnection(AdbConnection.java:240)
+12-30 00:49:12.163  5357  6728 W System.err: 	at io.github.muntashirakon.adb.AdbConnection$$ExternalSyntheticLambda0.run(D8$$SyntheticClass:0)
+12-30 00:49:14.808  6785  6785 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-30 00:49:14.818  6785  6785 I AndroidRuntime: Using default boot image
+12-30 00:49:14.818  6785  6785 I AndroidRuntime: Leaving lock profiling enabled
+12-30 00:49:14.976  6785  6785 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-30 00:49:17.108  6785  6785 D AndroidRuntime: Shutting down VM
+12-30 00:49:18.241  5357  6815 D AdbConnection: Handshake succeeded.
+12-30 00:49:18.298  5357  5362 W maciek.chlodnik: Suspending all threads took: 9.406ms
+12-30 00:49:21.328  1139  1139 W NotifRow: cancelAppearDrawing childKey: 0|pl.maciek.chlodnik|31|null|10234 wasDrawing:false
+12-30 00:49:21.334  1139  1139 W NotifRow: cancelAppearDrawing childKey: 0|pl.maciek.chlodnik|1|null|10234 wasDrawing:false
+12-30 00:49:27.793  5357  6815 W System.err: 	at io.github.muntashirakon.adb.AdbConnection.lambda$createConnectionThread$0$io-github-muntashirakon-adb-AdbConnection(AdbConnection.java:240)
+12-30 00:49:27.793  5357  6815 W System.err: 	at io.github.muntashirakon.adb.AdbConnection$$ExternalSyntheticLambda0.run(D8$$SyntheticClass:0)
+12-30 00:49:30.520  6882  6882 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-30 00:49:30.524  6882  6882 I AndroidRuntime: Using default boot image
+12-30 00:49:30.524  6882  6882 I AndroidRuntime: Leaving lock profiling enabled
+12-30 00:49:30.694  6882  6882 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-30 00:49:32.582  6882  6882 D AndroidRuntime: Shutting down VM
+12-30 00:49:34.023  5357  6912 D AdbConnection: Handshake succeeded.
+12-30 00:49:34.505  5357  6912 W System.err: 	at io.github.muntashirakon.adb.AdbConnection.lambda$createConnectionThread$0$io-github-muntashirakon-adb-AdbConnection(AdbConnection.java:240)
+12-30 00:49:34.505  5357  6912 W System.err: 	at io.github.muntashirakon.adb.AdbConnection$$ExternalSyntheticLambda0.run(D8$$SyntheticClass:0)
+12-30 00:49:34.791   522   522 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'report' --es id 'karty''
+12-30 00:49:34.833   666  2245 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
+12-30 00:49:34.834   666  2245 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
+12-30 00:49:35.020   522   522 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'pamiec' --es plik 'chlodnik' --es klucz 'log''
+12-30 00:49:35.047   666  2457 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
+12-30 00:49:35.048   666  2457 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
+12-30 00:49:35.070   522   522 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'state' --es id 'karty''
+12-30 00:49:35.115   666  1221 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
+12-30 00:49:35.123   666  1221 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
+12-30 00:49:35.628   522   522 I adbd    : adbd service requested 'shell,v2,raw:logcat -d -s Chlodnik'
+12-30 00:49:36.882  1139  1139 W NotifRow: cancelAppearDrawing childKey: 0|pl.maciek.chlodnik|31|null|10234 wasDrawing:false
+12-30 00:49:36.885  1139  1139 W NotifRow: cancelAppearDrawing childKey: 0|pl.maciek.chlodnik|1|null|10234 wasDrawing:false
+12-30 00:49:41.572   522   522 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'state' --es id 'karty''
+12-30 00:49:41.584   666  2456 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
+12-30 00:49:41.584   666  2456 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
+12-30 00:49:42.040   522   522 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'state' --es id 'karty''
+12-30 00:49:42.053   666  2456 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
+12-30 00:49:42.053   666  2456 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
+12-30 00:49:42.519   522   522 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'undo' --es id 'karty''
+12-30 00:49:42.532   666  2477 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
+12-30 00:49:42.533   666  2477 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
+12-30 00:49:42.545   522   522 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'pamiec' --es plik 'karty''
+12-30 00:49:42.557   666  2477 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
+12-30 00:49:42.558   666  2477 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
