@@ -1,5 +1,6 @@
 """Test z pełnym dostępem: parowanie, leczenie, raport, winowajca, strażnik, chłodzenie, utrata i powrót dostępu."""
 import time
+import lib
 from lib import *
 
 
@@ -101,7 +102,7 @@ no_crash()
 
 # --- utrata dostępu, jak po ponownym uruchomieniu telefonu bez Wi-Fi ---
 sh('shell', 'svc', 'wifi', 'disable'); wait(lambda: 'Wifi is disabled' in sh('shell', 'cmd', 'wifi', 'status'), 30, 'wyłączenie Wi-Fi')
-sh('shell', 'su 0 pkill -f chlodnik_modul'); time.sleep(2)
+sh('shell', 'pkill -f chlodnik_modul'); time.sleep(2)
 assert not module(), 'moduł nadal działa'
 sh('shell', 'am', 'force-stop', P); home()
 find('^Pełny dostęp jest wyłączony$', tries=20); find('^Schłodź teraz$'); shot('10-bez-dostepu')
@@ -122,7 +123,7 @@ assert 'dostep' not in prefs(), prefs()  # pominięcie dotyczyło tylko tamtej u
 
 # --- po aktualizacji Chłodnika dostęp i leczenie wracają same ---
 def marks(k): return prefs().count(k)
-n = marks('Łatka założona'); print(sh('install', '-r', 'app/build/outputs/apk/release/app-release.apk', check=True), flush=True); t0 = time.time()
+n = marks('Łatka założona'); print(sh('install', '-r', lib.APK, check=True), flush=True); t0 = time.time()
 home(); wait(lambda: marks('powtarzam leczenie') >= 1, 330, 'samoczynny początek leczenia po aktualizacji')
 wait(lambda: marks('Łatka założona') > n, 120, 'koniec leczenia po aktualizacji'); print('leczenie po aktualizacji, sekund:', round(time.time() - t0), flush=True)
 home(); find('^(Schłodź teraz|Pokaż postęp)$'); time.sleep(70); assert marks('powtarzam leczenie') == 1, prefs()

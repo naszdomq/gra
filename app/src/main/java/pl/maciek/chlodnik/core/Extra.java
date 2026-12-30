@@ -8,11 +8,14 @@ final class Extra {
         switch (c[0]) {
             case "chwilowe": { // klucz, wartość, stara wartość albo "koniec"
                 String key = c[1], v = c[2], old = c[3];
-                if (!Fleeting.ok(key, v) || !old.equals("koniec") && !Fleeting.ok(key, old)) throw new Exception("niedozwolone");
-                if (!old.equals("koniec")) Daemon.promise(key, put(key, old));
-                String out = Daemon.exec("sh", "-c", put(key, v));
-                if (old.equals("koniec")) Daemon.kept(key);
-                return out;
+                boolean end = old.equals("koniec");
+                if (!Fleeting.ok(key, v) || !end && !Fleeting.ok(key, old)) throw new Exception("niedozwolone");
+                synchronized (Daemon.class) { // spóźniona zmiana nie może wejść po swoim cofnięciu
+                    if (!end) Daemon.promise(key, put(key, old));
+                    String out = Daemon.exec("sh", "-c", put(key, v));
+                    if (end && Daemon.exec("settings", "get", "global", key).trim().equals(v)) Daemon.kept(key);
+                    return out;
+                }
             }
             case "karty": return TabsCmd.run(c);
             case "web": return WebCmd.run(c);
