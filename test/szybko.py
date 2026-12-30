@@ -7,7 +7,7 @@
 """
 import re, secrets, subprocess, time
 P = 'pl.maciek.chlodnik'
-APK = 'app/build/outputs/apk/debug/app-debug.apk'
+APK = 'app/build/outputs/apk/debug/app-debug.apk'  # wersja dla użytkownika nie ma TestReceiver
 HOG = 'hog/build/outputs/apk/debug/hog-debug.apk'
 
 
@@ -56,6 +56,38 @@ def start(hog=False, animations=True):
     module()
     t('straznik')
     time.sleep(2)
+
+
+LIMIT = 'ingress_rate_limit_bytes_per_second'
+NORMAL = {'window_animation_scale': ['1', '1.0'], 'transition_animation_scale': ['1', '1.0'], 'animator_duration_scale': ['1', '1.0'], LIMIT: ['-1', 'null'],
+          'low_power': ['0', 'null'], 'low_power_sticky': ['0', 'null'], 'adb_wifi_enabled': ['0', 'null'],
+          'cieplo': ['false'], 'uspienie': ['false'], 'siec': ['chain:disabled'], 'synchronizacja': ['true']}
+READ = ('for k in ' + ' '.join(k for k in NORMAL if '_' in k) + '; do echo $k=$(settings get global $k); done;'
+        "echo cieplo=$(dumpsys thermalservice | grep IsStatusOverride | cut -d' ' -f2); echo uspienie=$(cmd deviceidle get force); echo siec=$(cmd connectivity get-chain3-enabled);"
+        "echo synchronizacja=$(dumpsys content | grep -m1 -o 'Auto sync: u0=[a-z]*' | cut -d= -f2)")
+
+
+def wrong():
+    """Co w telefonie nie jest takie jak zwykle."""
+    d = dict(l.split('=', 1) for l in sh(READ).splitlines() if '=' in l)
+    return {k: d.get(k, 'BRAK ODCZYTU') for k, ok in NORMAL.items() if d.get(k) not in ok}
+
+
+def clean():
+    """Siłą przywraca normę, żeby jedna luka nie zepsuła następnych prób."""
+    sh(f'settings put global animator_duration_scale 1; settings put global {LIMIT} -1; settings put global low_power 0; settings put global low_power_sticky 0; settings put global adb_wifi_enabled 0;'
+       'cmd thermalservice reset; cmd deviceidle unforce; cmd connectivity set-chain3-enabled false')
+
+
+def reboot(sec=240):
+    """Prawdziwy restart telefonu; wraca, gdy Android skończył się uruchamiać."""
+    old = sh('cat /proc/sys/kernel/random/boot_id'); t0 = time.time()
+    subprocess.run(['adb', 'reboot'], timeout=60)
+    while time.time() - t0 < sec:
+        time.sleep(3)
+        if sh('getprop sys.boot_completed', 10) == '1' and sh('cat /proc/sys/kernel/random/boot_id', 10) not in ('', old):
+            print(f'telefon wstał po {time.time() - t0:.0f} s', flush=True); return True
+    raise SystemExit('telefon nie wstał po restarcie')
 
 
 def file(name):
