@@ -56,7 +56,20 @@ public class WatchService extends Service {
 
     private final BroadcastReceiver battery = new BroadcastReceiver() {
         @Override public void onReceive(Context c, Intent i) {
+            ui.removeCallbacks(pulse);
+            ui.postDelayed(pulse, 60_000);
             onTemp(i.getIntExtra(BatteryManager.EXTRA_TEMPERATURE, 0) / 10.0);
+        }
+    };
+    /**
+     * Android 17 zgłasza temperaturę dopiero przy zmianie o cały stopień, więc strażnik potrafiłby milczeć przez pół godziny.
+     * Ten zegar stoi, gdy telefon śpi, i nigdy go nie budzi.
+     */
+    private final Runnable pulse = new Runnable() {
+        @Override public void run() {
+            ui.removeCallbacks(this);
+            ui.postDelayed(this, 60_000);
+            onTemp(Engine.temp(WatchService.this));
         }
     };
     private final PowerManager.OnThermalStatusChangedListener thermal = s -> {
@@ -287,6 +300,12 @@ public class WatchService extends Service {
         getSystemService(ConnectivityManager.class).unregisterNetworkCallback(wifi);
         getSystemService(ConnectivityManager.class).unregisterNetworkCallback(online);
         getSystemService(PowerManager.class).removeThermalStatusListener(thermal);
+        // Pilnowanie wyłączone w trakcie zmiany: nikt już nie zauważy zapalenia ekranu ani wyjścia z apki, więc wszystko wraca teraz.
+        Context app = getApplicationContext();
+        Link.WORK.execute(() -> {
+            Units.screen(app, true);
+            Temp.all(app);
+        });
     }
 
     @Override

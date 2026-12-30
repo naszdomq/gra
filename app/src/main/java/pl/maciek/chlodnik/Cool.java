@@ -1,6 +1,5 @@
 package pl.maciek.chlodnik;
 
-import android.content.ContentResolver;
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.os.Handler;
@@ -67,11 +66,7 @@ final class Cool {
         CoolWidget.refresh(c);
         // Od razu, póki apka jest na ekranie: to strażnik kończy chłodzenie i wszystko cofa.
         try { WatchService.start(c); } catch (RuntimeException ignored) { }
-        if (ContentResolver.getMasterSyncAutomatically()) {
-            Restore.p(c).edit().putBoolean("sync", true).commit();
-            ContentResolver.setMasterSyncAutomatically(false);
-            s.add("Wstrzymałem synchronizację kont");
-        }
+        // Synchronizacji kont nie wyłączamy: po odinstalowaniu apki w trakcie chłodzenia nikt by jej nie włączył. Wstrzymuje ją uśpienie poniżej.
         if (full) {
             try {
                 Engine.Report r = Engine.quick(c);

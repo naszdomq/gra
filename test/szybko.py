@@ -58,6 +58,17 @@ def start(hog=False, animations=True):
     time.sleep(2)
 
 
+def reboot(sec=240):
+    """Prawdziwy restart telefonu; wraca, gdy Android skończył się uruchamiać."""
+    old = sh('cat /proc/sys/kernel/random/boot_id'); t0 = time.time()
+    subprocess.run(['adb', 'reboot'], timeout=60)
+    while time.time() - t0 < sec:
+        time.sleep(3)
+        if sh('getprop sys.boot_completed', 10) == '1' and sh('cat /proc/sys/kernel/random/boot_id', 10) not in ('', old):
+            print(f'telefon wstał po {time.time() - t0:.0f} s', flush=True); return True
+    raise SystemExit('telefon nie wstał po restarcie')
+
+
 def file(name):
     """Plik apki (tylko wersja debug)."""
     return sh(f'run-as {P} cat files/{name}')
