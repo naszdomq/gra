@@ -1,0 +1,38 @@
+12-30 01:19:14.560  1879  1879 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'modul' --es polecenie 'web|stan''
+12-30 01:19:14.573   655  1179 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
+12-30 01:19:14.574   655  1179 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
+12-30 01:19:17.957  1879  1879 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'apply' --es id 'chrome''
+12-30 01:19:17.969   655  1213 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
+12-30 01:19:17.970   655  1213 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
+12-30 01:19:18.831  1879  1879 I adbd    : adbd service requested 'shell,v2,raw:pkill -9 -f chlodnik_modul'
+12-30 01:19:18.871  2861 10307 W Chlodnik: zapobieganie chrome
+12-30 01:19:18.871  2861 10307 W Chlodnik: java.io.EOFException
+12-30 01:19:18.871  2861 10307 W Chlodnik: 	at java.io.DataInputStream.readFully(DataInputStream.java:205)
+12-30 01:19:18.871  2861 10307 W Chlodnik: 	at java.io.DataInputStream.readInt(DataInputStream.java:394)
+12-30 01:19:18.871  2861 10307 W Chlodnik: 	at pl.maciek.chlodnik.core.Wire.get(Wire.java:34)
+12-30 01:19:18.871  2861 10307 W Chlodnik: 	at pl.maciek.chlodnik.core.Wire.call(Wire.java:85)
+12-30 01:19:18.871  2861 10307 W Chlodnik: 	at pl.maciek.chlodnik.Link.call(Link.java:61)
+12-30 01:19:18.871  2861 10307 W Chlodnik: 	at pl.maciek.chlodnik.Unit.call(Unit.java:72)
+12-30 01:19:18.871  2861 10307 W Chlodnik: 	at pl.maciek.chlodnik.Slim.apply(Slim.java:57)
+12-30 01:19:18.871  2861 10307 W Chlodnik: 	at pl.maciek.chlodnik.Prevent.apply(Prevent.java:274)
+12-30 01:19:18.871  2861 10307 W Chlodnik: 	at pl.maciek.chlodnik.TestReceiver.run(TestReceiver.java:45)
+12-30 01:19:18.871  2861 10307 W Chlodnik: 	at pl.maciek.chlodnik.TestReceiver.lambda$onReceive$0(TestReceiver.java:23)
+12-30 01:19:18.871  2861 10307 W Chlodnik: 	at pl.maciek.chlodnik.TestReceiver$$ExternalSyntheticLambda0.run(D8$$SyntheticClass:0)
+12-30 01:19:18.871  2861 10307 W Chlodnik: 	at java.lang.Thread.run(Thread.java:1571)
+12-30 01:19:37.703  1879  1879 I adbd    : adbd service requested 'shell,v2,raw:pm path pl.maciek.chlodnik'
+12-30 01:19:37.720  1879  1879 I adbd    : adbd service requested 'shell,v2,raw:pkill -f chlodnik_modul; sleep 1'
+12-30 01:19:37.738  1879  1879 I adbd    : adbd service requested 'shell,v2,raw:CHLODNIK_KEY=8cbbd9730ea98c514fdcc001a1c1486be48319140ccc4a97faf8130460b7185e CLASSPATH='/data/app/~~DBvbSIgzzjzo7vVDeNpMfw==/pl.maciek.chlodnik-_NsIDqFFoFBxLv-KUwrSOg==/base.apk' setsid app_process /system/bin --nice-name=chlodnik_modul pl.maciek.chlodnik.core.Daemon 39871 '/data/app/~~DBvbSIgzzjzo7vVDeNpMfw==/pl.maciek.chlodnik-_NsIDqFFoFBxLv-KUwrSOg==/base.apk' </dev/null >/dev/null 2>&1 & sleep 2'
+12-30 01:19:37.801 10732 10732 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-30 01:19:37.804 10732 10732 I AndroidRuntime: Using default boot image
+12-30 01:19:37.804 10732 10732 I AndroidRuntime: Leaving lock profiling enabled
+12-30 01:19:37.805 10732 10732 I chlodnik_modul: Core platform API enforcement disabled by runtime option
+12-30 01:19:37.806 10732 10732 I chlodnik_modul: Using generational CollectorTypeCMC GC.
+12-30 01:19:37.864 10732 10732 D chlodnik_modul: u_setTimeZoneFilesDirectory("/apex/com.android.tzdata/etc/tz/versioned/10/icu") succeeded. 
+12-30 01:19:37.864 10732 10732 D chlodnik_modul: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt78l.dat
+12-30 01:19:37.867 10732 10732 I chlodnik_modul: Priority-to-niceness mapping: 19, 16, 13, 10, 0, -2, -4, -5, -6, -8
+12-30 01:19:37.867 10732 10732 W chlodnik_modul: Unexpected CPU variant for x86: x86_64.
+12-30 01:19:37.867 10732 10732 W chlodnik_modul: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, alderlake, pantherlake, default
+12-30 01:19:37.903 10732 10732 D AndroidRuntime: Calling main entry pl.maciek.chlodnik.core.Daemon
+12-30 01:19:39.755  1879  1879 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'lacze' --ei port 39871 --es klucz '8cbbd9730ea98c514fdcc001a1c1486be48319140ccc4a97faf8130460b7185e''
+12-30 01:19:39.767   655  2074 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
+12-30 01:19:39.767   655  2074 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
