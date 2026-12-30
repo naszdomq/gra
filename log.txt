@@ -1,0 +1,40 @@
+8123
+ZLE  strona testowa grzeje | 0
+ZLE  animacje wstrzymane
+ZLE  strona ucichła bez odświeżania i metoda to zmierzyła | 0 -> 0 | DANE lekka_ile=0
+DANE lekka_nie=0
+OK   po wyjściu z przeglądarki wraca | 1
+OK   animacje strony wróciły | 5
+OK   zgaszenie ekranu cofa od razu | 1
+OK   własna skala użytkownika zostaje | ON|Animacje w telefonie są już zmienione w ustawieniach, więc nic tu nie ruszam.||false
+ZLE  uparta strona: próba i od razu cofnięcie
+ZLE  porażka w raporcie | DANE lekka_ile=0
+DANE lekka_nie=0
+OK   po porażce przerwa
+OK   jedna gorąca chwila to za mało
+OK   cudzy plik nietknięty | false Chrome ma już własne ustawienia od innego programu, więc ich nie ruszam.
+ZLE  podpowiedź po dwóch gorących chwilach
+OK   nie zamyka Chrome z ekranu | false Chrome jest na ekranie, coś odtwarza albo pobiera. Włącz to, gdy skończy.
+ZLE  najpierw pyta o karty incognito
+ZLE  łatka założona |  0 s
+ZLE  Chrome wczytał plik, ustawienia wróciły | nasz ? 6761
+ON|||true | Chrome 145.0.7632.218, łatka założona, po zwykłym starcie jeszcze niesprawdzona
+DANE chrome_wersja=145.0.7632.218
+DANE chrome_latka=1
+OK   działa po zwykłym starcie | nasz tak 6949 | Chrome 145.0.7632.218, łatka założona, potwierdzona po zwykłym starcie
+DANE chrome_wersja=145.0.7632.218
+DANE chrome_latka=1
+OK   strona spokojna dzięki łatce | 0
+OK   przy łatce skala animacji zostaje
+OK   zniknięty plik wraca
+OK   cofnięcie kasuje plik | true Nie udało się. Spróbuj jeszcze raz.
+OK   po cofnięciu nie namawia
+Chrome, który zapomniał o pliku: nasz tak 7339
+OK   moduł widzi, że Chrome nie czyta pliku | nasz tak 7339
+OK   po śmierci modułu wszystko po staremu | pl.test.stara
+ls: /data/local/tmp/chrome-command-line: No such file or directory
+OK   apka nie zginęła
+TEST NIEZALICZONY: strona testowa grzeje; animacje wstrzymane; strona ucichła bez odświeżania i metoda to zmierzyła; uparta strona: próba i od razu cofnięcie; porażka w raporcie; podpowiedź po dwóch gorących chwilach; najpierw pyta o karty incognito; łatka założona; Chrome wczytał plik, ustawienia wróciły
+=== adb_enabled=0
+adb: device 'emulator-5554' not found
+kod 0
