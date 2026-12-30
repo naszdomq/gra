@@ -1,0 +1,42 @@
+pl.test.hog
+OK   zostaje: dane | 1798592484230|pl.test.hog|19|50 fg-service-act|wysyła albo pobiera plik|1
+OK   zostaje: dzwiek | 1798592504027|pl.test.hog|40|50 fg-service-act|gra|1
+OK   zostaje: gra | 1798592522889|pl.test.hog|40|700 previous|gra|1
+OK   zostaje: okienko
+OK   świeżo opuszczona zostaje | 250
+OK   po dwóch minutach zatrzymana
+OK   nie oznaczona jako zatrzymana, powiadomienie zostaje
+pl.test.hog 40% → 0%, po minucie 0% (1 raz(y), stopień 250). Sama nie wróciła do pracy. Ostatnio po minucie: nie działa.
+DANE wyjscie_ile=1
+DANE wyjscie_przed=40
+DANE wyjscie_po=0
+DANE wyjscie_sama=0
+DANE wyjscie_szybki_powrot=0
+OK   raport: przed i po | 1798592692973|pl.test.hog|40|2|po wyjściu: zatrzymana, teraz 0%
+OK   sama wstała i została zatrzymana trzeci raz | 1798592768048|pl.test.hog|905|40|-1|-1||1|-1
+1798592145536|pl.test.hog|900|40|0|0|nie działa|1|-1
+1798591545536|pl.test.hog|900|40|0|0|nie działa|1|-1
+OK   po trzech powrotach pytamy | wyjscie_pl.test.hog|Grzałka testowa wraca mimo zatrzymania|Sama się włącza i pracuje w tle. Mogę jej tego zabronić, ale powiadomienia mogą się spóźniać.|Ogranicz|ogranicz pl.test.hog
+OK   ograniczona po zgodzie | RUN_ANY_IN_BACKGROUND: ignore
+OK   cofnięcie | trueRUN_ANY_IN_BACKGROUND: allow
+OK   zryw zatrzymany | 1798592991960|pl.test.hog|60|5|zatrzymana, teraz 0% (stopień 250, mocniej)
+1798592776779|pl.test.hog|40|2|po wyjściu: zatrzymana, teraz 0%
+1798592692973|pl.test.hog|40|2|po wyjściu: zatrzymana, teraz 0%
+OK   gra, więc działa dalej, stopień 200 | 200
+OK   powiadomienie z przyciskiem
+OK   „Zatrzymaj” działa
+OK   i nie wstaje sama
+OK   zamrożona, nie zabita | 1798593191250|pl.test.hog|59.7|0.0
+wyjscie: Nie ruszałem: pl.test.hog 46% (200 fg-service): gra x1; pl.test.hog 15% (905 cch-empty): wraca mimo zatrzymania, trzeba ją ograniczyć x1
+W PORZĄDKU | mroz | Zamrażarka | Zamrożeń: 1.
+W PORZĄDKU | wyjscie | Koniec pracy po wyjściu
+Zrywy w tle złapane przez strażnika: 30.12 01:11 pl.test.hog 60% przez 5 min: gra, nie ruszam (stopień 200 fg-service); 30.12 01:09 pl.test.hog 60% przez 5 min: zatrzymana, teraz 0% (stopień 250, mocniej); 30.12 01:06 pl.test.hog 40% przez 2 min: po wyjściu: zatrzymana, teraz 0%; 30.12 01:04 pl.test.hog 40% przez 2 min: po wyjściu: zatrzymana, teraz 0%
+Zamrażarka: 30.12 01:13 pl.test.hog 59.7% → 0.0%. Zamrażanie w samym Androidzie: włączone. Ostatnia odpowiedź telefonu: Freezing process pl.test.hog (7605) sticky=false
+30.12 01:13  Zamrażarka działa: Grzałka testowa stoi w pamięci i nie zużywa procesora
+rule_wyjscie=ON
+wyjscie_ile=0
+OK   raport działa
+OK   bez awarii
+TEST ZALICZONY
+KOD 0
+kod 0
