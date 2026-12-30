@@ -26,6 +26,7 @@ public class BootReceiver extends BroadcastReceiver {
         Link.WORK.execute(() -> {
             try {
                 Temp.all(app); // najpierw, bo nie czeka na moduł
+                Link.tidy(app); // telefon zgasł w trakcie łączenia, a Android pamięta włączone debugowanie bezprzewodowe
                 Cool.cancel(app);
                 Restore.guarded(app);
             } finally {

@@ -25,7 +25,7 @@ def pid(): return sh('shell', 'pidof', H).strip()
 
 def ticks():
     p = pid()
-    f = sh('shell', 'su', '0', 'cat', f'/proc/{p}/stat').rpartition(')')[2].split() if p.isdigit() else []
+    f = sh('shell', 'cat', f'/proc/{p}/stat').rpartition(')')[2].split() if p.isdigit() else []
     return (p, int(f[11]) + int(f[12])) if len(f) > 12 else (p, 0)
 
 
@@ -48,7 +48,7 @@ def patched(crit, when):
     assert s['ustawienia'] == ['0', '0', '0'], (when, s)
     assert s['zgody'] == ['allow'] * 2, (when, s)
     assert s['bateria'], (when, 'brak na liście wyjątków baterii')
-    assert s['autopilot'], (when, prefs())
+    assert s['autopilot'] or not inside() and 'zatrzymaniu' in when, (when, prefs())  # zatrzymana apka nie ma usługi, po której to poznajemy
     assert op(H, BG) == 'ignore', (when, op(H, BG))
     bad = [p for p in [P, *crit] if op(p, BG) == 'ignore']
     assert not bad, (when, 'ograniczone ważne apki', bad)

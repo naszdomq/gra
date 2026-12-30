@@ -1,0 +1,44 @@
+name: Test na emulatorze
+description: Uruchamia polecenie na emulatorze. Gdy emulator w ogóle nie wstał (zwykle przerwane pobieranie), próbuje jeszcze raz.
+inputs:
+  obraz: { description: 'Android i rodzaj obrazu, np. 37.2:google_apis_playstore', required: true }
+  polecenie: { description: 'Polecenie, które na początku tworzy plik $RUNNER_TEMP/ruszyl', required: true }
+runs:
+  using: composite
+  steps:
+    - id: o
+      shell: bash
+      env: { OBRAZ: '${{ inputs.obraz }}' }
+      run: |
+        echo "api=${OBRAZ%%:*}" >> "$GITHUB_OUTPUT"; echo "cel=${OBRAZ#*:}" >> "$GITHUB_OUTPUT"
+        rm -rf wynik "$RUNNER_TEMP/ruszyl"; mkdir wynik
+        echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules
+        sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+    - id: raz
+      continue-on-error: true
+      uses: reactivecircus/android-emulator-runner@v2
+      with:
+        api-level: ${{ steps.o.outputs.api }}
+        target: ${{ steps.o.outputs.cel }}
+        arch: x86_64
+        profile: pixel_6
+        cores: 4
+        ram-size: 4096M
+        script: ${{ inputs.polecenie }}
+    - id: czy
+      shell: bash
+      env: { WYNIK: '${{ steps.raz.outcome }}' }
+      run: |
+        if [ "$WYNIK" = success ]; then exit 0; fi
+        if [ -e "$RUNNER_TEMP/ruszyl" ]; then echo '::error::Test nie przeszedł'; exit 1; fi
+        echo '::warning::Emulator nie wstał, próbuję jeszcze raz'; echo jeszcze=1 >> "$GITHUB_OUTPUT"; sleep 15
+    - if: steps.czy.outputs.jeszcze == '1'
+      uses: reactivecircus/android-emulator-runner@v2
+      with:
+        api-level: ${{ steps.o.outputs.api }}
+        target: ${{ steps.o.outputs.cel }}
+        arch: x86_64
+        profile: pixel_6
+        cores: 4
+        ram-size: 4096M
+        script: ${{ inputs.polecenie }}
