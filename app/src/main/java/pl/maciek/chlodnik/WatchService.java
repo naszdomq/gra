@@ -60,7 +60,7 @@ public class WatchService extends Service {
         }
     };
     private final PowerManager.OnThermalStatusChangedListener thermal = s -> {
-        if (s >= PowerManager.THERMAL_STATUS_MODERATE) onTemp(Engine.temp(this));
+        if (s >= PowerManager.THERMAL_STATUS_MODERATE && !Listen.fever(this)) onTemp(Engine.temp(this));
     };
 
     private final ConnectivityManager.NetworkCallback wifi = new ConnectivityManager.NetworkCallback() {
@@ -214,7 +214,7 @@ public class WatchService extends Service {
             getSystemService(NotificationManager.class).notify(1, note("watch",
                     String.format(new Locale("pl"), "Bateria %.0f°", t), Link.ready ? "" : "Bez pełnego dostępu: widzę temperaturę, ale nie apki", null));
         }
-        boolean hot = t >= Diagnoser.WARM || getSystemService(PowerManager.class).getCurrentThermalStatus() >= PowerManager.THERMAL_STATUS_MODERATE;
+        boolean hot = t >= Diagnoser.WARM || !Listen.fever(this) && getSystemService(PowerManager.class).getCurrentThermalStatus() >= PowerManager.THERMAL_STATUS_MODERATE;
         if (!hot) {
             if (t < Diagnoser.WARM - 1.5) { // wahania wokół progu to nadal to samo grzanie
                 alerted.clear();
