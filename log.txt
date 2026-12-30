@@ -1,0 +1,72 @@
+pl.test.hog
+OK   zostaje: dane | 1798591138390|pl.test.hog|18|50 fg-service-act|wysyła albo pobiera plik|1
+OK   zostaje: dzwiek | 1798591157793|pl.test.hog|35|50 fg-service-act|gra|1
+OK   zostaje: gra | 1798591176564|pl.test.hog|40|700 previous|gra|1
+OK   zostaje: okienko
+OK   świeżo opuszczona zostaje | 250
+OK   po dwóch minutach zatrzymana
+OK   nie oznaczona jako zatrzymana, powiadomienie zostaje
+pl.test.hog 40% → 0%, po minucie 0% (1 raz(y), stopień 250). Sama nie wróciła do pracy. Ostatnio po minucie: nie działa.
+DANE wyjscie_ile=1
+DANE wyjscie_przed=40
+DANE wyjscie_po=0
+DANE wyjscie_sama=0
+DANE wyjscie_szybki_powrot=0
+OK   raport: przed i po | 1798591346916|pl.test.hog|40|2|po wyjściu: zatrzymana, teraz 0%
+OK   sama wstała i została zatrzymana trzeci raz | 1798591422524|pl.test.hog|905|40|-1|-1||1|-1
+1798590800595|pl.test.hog|900|40|0|0|nie działa|1|-1
+1798590200595|pl.test.hog|900|40|0|0|nie działa|1|-1
+OK   po trzech powrotach pytamy | wyjscie_pl.test.hog|Grzałka testowa wraca mimo zatrzymania|Sama się włącza i pracuje w tle. Mogę jej tego zabronić, ale powiadomienia mogą się spóźniać.|Ogranicz|ogranicz pl.test.hog
+OK   ograniczona po zgodzie | RUN_ANY_IN_BACKGROUND: ignore
+OK   cofnięcie | trueRUN_ANY_IN_BACKGROUND: default
+OK   zryw zatrzymany | 1798591646905|pl.test.hog|60|5|zatrzymana, teraz 0% (stopień 900)
+1798591431284|pl.test.hog|40|2|po wyjściu: zatrzymana, teraz 0%
+1798591346916|pl.test.hog|40|2|po wyjściu: zatrzymana, teraz 0%
+ZLE  gra, więc działa dalej, stopień 200 | 700
+OK   powiadomienie z przyciskiem
+OK   „Zatrzymaj” działa
+OK   i nie wstaje sama
+OK   zamrożona, nie zabita | 1798591848207|pl.test.hog|60.0|0.0
+wyjscie: Nie ruszałem: pl.test.hog 44% (700 previous): gra x1; pl.test.hog 13% (905 cch-empty): wraca mimo zatrzymania, trzeba ją ograniczyć x1
+W PORZĄDKU | mroz | Zamrażarka | Zamrożeń: 1.
+W PORZĄDKU | wyjscie | Koniec pracy po wyjściu
+Zrywy w tle złapane przez strażnika: 30.12 00:48 pl.test.hog 60% przez 5 min: gra, nie ruszam (stopień 700 previous); 30.12 00:47 pl.test.hog 60% przez 5 min: zatrzymana, teraz 0% (stopień 900); 30.12 00:43 pl.test.hog 40% przez 2 min: po wyjściu: zatrzymana, teraz 0%; 30.12 00:42 pl.test.hog 40% przez 2 min: po wyjściu: zatrzymana, teraz 0%
+Zamrażarka: 30.12 00:50 pl.test.hog 60.0% → 0.0%. Zamrażanie w samym Androidzie: włączone. Ostatnia odpowiedź telefonu: Freezing process pl.test.hog (7800) sticky=false
+30.12 00:50  Zamrażarka działa: Grzałka testowa stoi w pamięci i nie zużywa procesora
+rule_wyjscie=ON
+wyjscie_ile=0
+OK   raport działa
+OK   bez awarii
+TEST NIEZALICZONY: gra, więc działa dalej, stopień 200
+KOD 1
+Starting: Intent { cmp=pl.test.hog/.Tlo (has extras) }
+Status: ok
+LaunchState: COLD
+Activity: pl.test.hog/.Tlo
+TotalTime: 1286
+WaitTime: 1294
+Complete
+RssAnon:	   36364 kB
+VmSwap:	  138388 kB
+spokoj
+3 27 3546 1889 
+3 27 3561 1898 
+zamrozenie i odmrozenie x10
+3 27 3561 1898 
+3 27 3580 1943 
+RssAnon:	   68096 kB
+VmSwap:	  106692 kB
+start i zabicie x10
+3 27 3580 1943 
+636 164
+61 8
+59 8
+57 11
+60 9
+57 11
+60 8
+61 8
+57 11
+59 7
+3 27 3599 1954 
+kod 0
