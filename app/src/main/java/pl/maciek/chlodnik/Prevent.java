@@ -85,7 +85,6 @@ final class Prevent {
     private static List<Rule> all() {
         List<Rule> l = new ArrayList<>(Arrays.asList(
                 new Rule("skany", "Koniec ukrytego skanowania", "Wyłączone Wi-Fi i Bluetooth nie szukają sieci, ale lokalizacja w budynkach może być mniej dokładna.", true),
-                new Rule("kompilacja", "Porządek po aktualizacji", "Po aktualizacji systemu przygotowuję apki przy zgaszonym ekranie, a nie wtedy, gdy ich używasz.", true),
                 new Rule("zryw", "Zatrzymywanie zrywów w tle", "Zatrzymuję apkę, która w tle mocno pracuje albo po cichu trzyma włączony dźwięk.", true),
                 new Rule("mroz", "Zamrażarka", "Apki zostawione w pamięci, które po cichu pracują, zatrzymuję w miejscu, a otwarcie od razu je budzi.", true),
                 new Rule("ladowanie", "Ostrzeżenie przy ładowaniu", "Dam cichy znak, gdy używanie telefonu na kablu ma go zagrzać powyżej 38°.", true),
@@ -131,14 +130,6 @@ final class Prevent {
                 boolean back = "1".equals(get(c, "wifi_scan_always_enabled"));
                 r.state = r.ours && !back ? State.ON : refused ? State.UNSUPPORTED : State.OFF;
                 r.detail = r.ours && back ? "Skanowanie wróciło, włącz jeszcze raz." : r.state == State.UNSUPPORTED ? "Telefon nie przyjął tej zmiany." : r.ours ? "" : need;
-                return;
-            }
-            case "kompilacja": {
-                boolean fresh = build().equals(p(c).getString("komp_build", ""));
-                int ok = p(c).getInt("komp_ok", 0);
-                r.state = p(c).getBoolean("komp_off", false) ? State.OFF : fresh ? ok > 0 ? State.ON : State.UNSUPPORTED : State.OFF;
-                r.detail = p(c).getBoolean("komp_off", false) ? "" : !fresh ? "Czeka na zgaszony ekran i chłodną baterię." + (ready ? "" : " Potrzebny jest też pełny dostęp.")
-                        : ok > 0 ? "Gotowe dla tej wersji systemu, apek: " + ok + "." : "Telefon nie pozwolił przygotować apek.";
                 return;
             }
             case "zryw": {
@@ -213,8 +204,6 @@ final class Prevent {
     static List<String> report(Context c) {
         List<String> l = new ArrayList<>();
         for (Rule r : rules(c)) l.add(r.id + "|" + r.state + (r.ours ? " (Chłodnik)" : "") + "|" + r.detail + "|" + r.refusal.replace('\n', ' '));
-        String bad = p(c).getString("komp_fail", "");
-        if (!bad.isEmpty()) l.add("kompilacja_odmowy|" + bad.replace('\n', ' '));
         return l;
     }
 
@@ -242,7 +231,7 @@ final class Prevent {
         return l;
     }
 
-    static boolean compiling(Context c) { return !p(c).getBoolean("komp_off", false) && !build().equals(p(c).getString("komp_build", "")); }
+    static boolean compiling(Context c) { return Dex.waiting(c); }
 
     static String refusal(Context c, String id) {
         String[] s = p(c).getString("odm_" + id, "").split("\n", 2);
@@ -277,7 +266,6 @@ final class Prevent {
             }
             switch (id) {
                 case "skany": ok = scanOn(c); break;
-                case "kompilacja": p(c).edit().remove("komp_off").commit(); ok = true; break;
                 case "zryw": Engine.prefs(c).edit().putBoolean("autofix", true).commit(); ok = guard(c); break;
                 case "ladowanie": p(c).edit().putBoolean("ladowanie", true).commit(); ok = guard(c); break;
                 case "mroz": ok = frostOn(c); break;
@@ -313,7 +301,6 @@ final class Prevent {
                 case "skany":
                     Engine.prefs(c).edit().putBoolean("keep_skany", false).commit();
                     return Tweaks.off(c, "skany") || fail(c, id, "Nie udało się przywrócić skanowania. Sprawdź, czy pełny dostęp działa.");
-                case "kompilacja": p(c).edit().putBoolean("komp_off", true).commit(); return true; // przygotowanym kodem i tak zarządza Android
                 case "zryw": Engine.prefs(c).edit().putBoolean("autofix", false).commit(); return true;
                 case "ladowanie": p(c).edit().putBoolean("ladowanie", false).commit(); return true;
                 case "mroz": return frostOff(c);
@@ -621,7 +608,6 @@ final class Prevent {
 
     private static long watched;
     private static Charge charge;
-    private static long offSince;
 
     /** Tylko do testów: następny przebieg strażnika nie czeka minuty. */
     static void now() { watched = 0; }
@@ -642,9 +628,6 @@ final class Prevent {
         try { doze(c, screen, now); } catch (Exception x) { android.util.Log.w("Chlodnik", "wyłącznik do snu: " + x); }
         try { frost(c, now); } catch (Exception x) { android.util.Log.w("Chlodnik", "zamrażarka: " + x); }
         try { hush(c, now); } catch (Exception x) { android.util.Log.w("Chlodnik", "ciche granie: " + x); }
-        if (screen) offSince = 0;
-        else if (offSince == 0) offSince = now;
-        else if (now - offSince > 120_000) Link.POOL.execute(() -> compile(c));
         Units.look(c, screen, now);
         Patch.renew(c);
         Patch.later(c, e);
@@ -905,62 +888,5 @@ final class Prevent {
         List<String> l = bursts(c);
         l.add(0, System.currentTimeMillis() + "|" + h.name + "|" + Math.round(h.cpu) + "|" + Math.round(h.minutes) + "|" + what);
         p(c).edit().putString("zrywy", String.join("\n", l.subList(0, Math.min(30, l.size())))).apply();
-    }
-
-    private static final AtomicBoolean COMPILING = new AtomicBoolean();
-
-    /** Raz na wersję systemu. Każda apka osobno, więc przerwane dokończy się przy następnym zgaszeniu ekranu. */
-    private static void compile(Context c) {
-        if (!compiling(c) || !calmPhone(c)) return;
-        if (!COMPILING.compareAndSet(false, true)) return;
-        try {
-            if (!Link.ping(c)) return;
-            if (!build().equals(p(c).getString("komp_dla", ""))) {
-                List<String> l = popular(c);
-                if (l.isEmpty()) return; // bez dostępu do użycia i przeglądarki nie wiadomo, co przygotować
-                p(c).edit().putString("komp_dla", build()).putString("komp_lista", String.join(",", l)).putInt("komp_ok", 0).remove("komp_fail").commit();
-            }
-            List<String> todo = new ArrayList<>(Arrays.asList(p(c).getString("komp_lista", "").split(",")));
-            while (!todo.isEmpty() && !todo.get(0).isEmpty()) {
-                if (!calmPhone(c)) return;
-                String pkg = todo.remove(0), out;
-                // Skreślona przed próbą: apka, na której coś się wiesza, nie zablokuje reszty.
-                p(c).edit().putString("komp_lista", String.join(",", todo)).commit();
-                try {
-                    out = call(c, 300_000, "compile", pkg);
-                } catch (Exception e) {
-                    if (!Link.ping(c)) { // to moduł zniknął, a nie apka zawiniła
-                        todo.add(0, pkg);
-                        p(c).edit().putString("komp_lista", String.join(",", todo)).commit();
-                        return;
-                    }
-                    out = "brak odpowiedzi: " + e.getMessage();
-                }
-                if (out.contains("Success")) p(c).edit().putInt("komp_ok", p(c).getInt("komp_ok", 0) + 1).commit();
-                else p(c).edit().putString("komp_fail", p(c).getString("komp_fail", "") + pkg + ": " + cut(out) + "\n").commit();
-            }
-            p(c).edit().putString("komp_build", build()).commit();
-            int ok = p(c).getInt("komp_ok", 0);
-            Engine.log(c, ok > 0 ? "Po aktualizacji systemu przygotowałem apki: " + ok : "Telefon nie pozwolił przygotować apek po aktualizacji");
-        } finally {
-            COMPILING.set(false);
-        }
-    }
-
-    private static boolean calmPhone(Context c) {
-        return !c.getSystemService(PowerManager.class).isInteractive() && !RecordService.running && !Cool.active(c) && Engine.temp(c) < 33
-                && c.getSystemService(BatteryManager.class).getIntProperty(BatteryManager.BATTERY_PROPERTY_CAPACITY) > 40;
-    }
-
-    /** Domyślna przeglądarka i pięć najczęściej używanych apek, bez gier: ich praca i tak idzie poza tym kodem. */
-    private static List<String> popular(Context c) {
-        PackageManager pm = c.getPackageManager();
-        List<String> l = new ArrayList<>();
-        ResolveInfo web = pm.resolveActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("https://example.com")).addCategory(Intent.CATEGORY_BROWSABLE), PackageManager.MATCH_DEFAULT_ONLY);
-        if (web != null && Engine.browsers(c).contains(web.activityInfo.packageName) && pm.getLaunchIntentForPackage(web.activityInfo.packageName) != null) l.add(web.activityInfo.packageName);
-        for (String x : Tweaks.favourites(c)) try {
-            if (l.size() < 6 && !l.contains(x) && !x.startsWith("com.riotgames.") && pm.getApplicationInfo(x, 0).category != ApplicationInfo.CATEGORY_GAME) l.add(x);
-        } catch (PackageManager.NameNotFoundException ignored) { }
-        return l;
     }
 }
