@@ -38,6 +38,15 @@ public final class Heat {
         return best;
     }
 
+    /** Dawkować wolno tylko apkę, która liczy na kilku rdzeniach naraz; przeglądarka czy mapy tyle nie biorą. */
+    public static final double DOSE = 38, FREE = 36.5, MANY = 250;
+
+    /** Ile ms odpoczynku po każdej sekundzie pracy; 0 = pełna szybkość. */
+    public static int rest(boolean on, double temp) {
+        if (temp < (on ? FREE : DOSE)) return 0;
+        return temp >= 40 ? 1500 : temp >= 39 ? 1000 : 500;
+    }
+
     /** Wynik próby taktu: 1 pomaga, 2 telefon tego nie obsługuje, 0 nie widać różnicy. */
     public static int effect(String out) {
         String[] p = (out == null ? "" : out.trim()).split(" ");

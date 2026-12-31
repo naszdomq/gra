@@ -10,6 +10,7 @@ public class HeatT {
         ok("winna apka, nie system", "ai.app".equals(Heat.winner(l, n))); ok("krótki skok nie jest winny", Heat.winner(Arrays.asList(r(n - 70_000, "c.d", 10), r(n - 9000, "c.d", 600)), n) == null);
         ok("gra bez zmian", !Heat.pace(true, 44, true, true)); ok("histereza", Heat.pace(true, 36, false, false) && !Heat.pace(false, 36, false, false) && !Heat.pace(true, 34.9, false, false)); ok("praca przed ciepłem", Heat.pace(false, 30, true, false));
         ok("wynik próby", Heat.effect("true 100 80 90 70") == 1 && Heat.effect("true 100 100 90 88") == 0 && Heat.effect("false 100 100 90 88") == 2 && Heat.effect("") == 2 && Heat.effect("true 0 0 0 0") == 0);
+        ok("dawka rośnie z ciepłem", Heat.rest(false, 37.9) == 0 && Heat.rest(false, 38) == 500 && Heat.rest(true, 37) == 500 && Heat.rest(true, 36.4) == 0 && Heat.rest(true, 39.5) == 1000 && Heat.rest(true, 42) == 1500);
         if (bad > 0) System.exit(1);
     }
 }

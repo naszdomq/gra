@@ -21,6 +21,7 @@ final class Extra {
             case "watki": return ThreadsCmd.run(c);
             case "producent": return VendorCmd.run(c);
             case "noc": return NightCmd.run(c);
+            case "dawka": return DoseCmd.run(c);
             case "takt": return PaceCmd.run(c);
             case "puls": return PulseCmd.run(c);
             case "gra": return GameCmd.run(c);
