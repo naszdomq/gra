@@ -1,0 +1,243 @@
+Success
+/home/runner/work/gra/gra/proba/t.sh: 1 file pushed, 0 skipped. 20.5 MB/s (1783 bytes in 0.000s)
+/home/runner/work/gra/gra/proba/k/classes.dex: 1 file pushed, 0 skipped. 24.8 MB/s (3400 bytes in 0.000s)
+google/sdk_gphone64_x86_64/emu64xa:17/CE4A.260930.018/17096306:user/release-keys
+37
+Complete
+=== 1 gole prawa
+wierzch: adj=0 cpuset=/top-app cgroup=3:cpuset:/top-app 2:cpu:/top-app 1:blkio:/ 0::/apps/uid_10238/pid_3192  nice=-10 maska=Cpus_allowed_list:	0-3
+  CPU wierzch: 25/100... 324 taktow na 727 ms
+uid=2000(shell) gid=2000(shell) groups=2000(shell),1004(input),1007(log),1011(adb),1015(sdcard_rw),1028(sdcard_r),1078(ext_data_rw),1079(ext_obb_rw),3001(net_bt_admin),3002(net_bt),3003(inet),3006(net_bw_stats),3009(readproc),3011(uhid),3012(readtracefs) context=u:r:shell:s0
+dr-xr-xr-x 12 system system u:object_r:cgroup:s0     0 2026-12-31 20:15 /dev/cpuctl
+dr-xr-xr-x  9 system system u:object_r:cgroup:s0     0 2026-12-31 20:15 /dev/cpuset
+drwxrwxr-x  4 system system u:object_r:cgroup_v2:s0  0 2026-12-31 20:15 /sys/fs/cgroup
+cpuset/ cpus=0-3
+cpuset/top-app cpus=0-3
+cpuset/foreground cpus=0-3
+cpuset/background cpus=0-3
+cpuset/system-background cpus=0-3
+cpuset/restricted cpus=0-3
+uclamp top-app min=0.00 max=max
+uclamp foreground min=0.00 max=max
+uclamp background min=0.00 max=max
+> taskset -p 1 3192
+taskset: failed to get pid 3192's affinity: Permission denied
+  kod 1
+> renice -n 19 -p 3192
+renice: setpriority 3192: Operation not permitted
+  kod 1
+> chrt -i -p 0 3192
+chrt: 3192 > 0
+  kod 1
+> kill -STOP 3192
+/data/local/tmp/t.sh[16]: kill: 3192: Operation not permitted
+  kod 1
+> cgroup.procs
+/data/local/tmp/t.sh[16]: can't create /dev/cpuset/background/cgroup.procs: Permission denied
+/data/local/tmp/t.sh[16]: can't create /dev/cpuset/background/tasks: Permission denied
+/data/local/tmp/t.sh[16]: can't create /dev/cpuctl/background/cgroup.procs: Permission denied
+/data/local/tmp/t.sh[16]: can't create /sys/fs/cgroup/uid_10238/cgroup.procs: No such file or directory
+/data/local/tmp/t.sh[16]: can't create /sys/fs/cgroup/apps/uid_10238/cgroup.procs: Permission denied
+> uclamp/cpu.max/cpufreq
+/data/local/tmp/t.sh[16]: can't create /dev/cpuctl/top-app/cpu.uclamp.max: Permission denied
+/data/local/tmp/t.sh[16]: can't create /dev/cpuset/top-app/cpus: Permission denied
+-rw-r--r-- 1 root root 4096 2026-12-31 20:16 /sys/devices/system/cpu/cpufreq/policy0/scaling_max_freq
+/data/local/tmp/t.sh[16]: can't create /sys/devices/system/cpu/cpufreq/policy0/scaling_max_freq: Permission denied
+> setprop dalvik.vm.background-dex2oat-cpu-set 0
+Failed to set property 'dalvik.vm.background-dex2oat-cpu-set' to '0'.
+See dmesg for error reason.
+  kod 1
+> setprop ro.vendor.x 1
+Failed to set property 'ro.vendor.x' to '1'.
+See dmesg for error reason.
+  kod 1
+> setprop debug.hwui.use_hint_manager true
+  kod 0
+po-probach: adj=0 cpuset=/top-app cgroup=3:cpuset:/top-app 2:cpu:/top-app 1:blkio:/ 0::/apps/uid_10238/pid_3192  nice=-10 maska=Cpus_allowed_list:	0-3
+  CPU po-probach: -3/100... 339 taktow na 781 ms
+=== 2 am
+Idle=false
+inactive: adj=0 cpuset=/top-app cgroup=3:cpuset:/top-app 2:cpu:/top-app 1:blkio:/ 0::/apps/uid_10238/pid_3192  nice=-10 maska=Cpus_allowed_list:	0-3
+  CPU inactive: -16/100... 235 taktow na 732 ms
+45
+restricted: adj=0 cpuset=/top-app cgroup=3:cpuset:/top-app 2:cpu:/top-app 1:blkio:/ 0::/apps/uid_10238/pid_3192  nice=-10 maska=Cpus_allowed_list:	0-3
+  CPU restricted: -26/100... 333 taktow na 758 ms
+Error: userId:-2 package:pl.test.hog is not found
+bgrestr: adj=0 cpuset=/top-app cgroup=3:cpuset:/top-app 2:cpu:/top-app 1:blkio:/ 0::/apps/uid_10238/pid_3192  nice=-10 maska=Cpus_allowed_list:	0-3
+  CPU bgrestr: 3/100... 288 taktow na 741 ms
+Error: userId:-2 package:pl.test.hog is not found
+=== 3 game
+Package pl.test.hog is not of game type, to use the game mode commands, it must specify game category in the manifest as android:appCategory="game"
+Package pl.test.hog is not of game type, to use the game mode commands, it must specify game category in the manifest as android:appCategory="game"
+game-battery: adj=0 cpuset=/top-app cgroup=3:cpuset:/top-app 2:cpu:/top-app 1:blkio:/ 0::/apps/uid_10238/pid_3192  nice=-10 maska=Cpus_allowed_list:	0-3
+  CPU game-battery: 3/100... 215 taktow na 746 ms
+=== 4 tlo
+pulpit: adj=700 cpuset=/background cgroup=3:cpuset:/background 2:cpu:/background 1:blkio:/background 0::/apps/uid_10238/pid_3192  nice=0 maska=Cpus_allowed_list:	0-3
+  CPU pulpit: -10/100... 244 taktow na 745 ms
+Warning: Activity not started, its current task has been brought to the front
+powrot: adj=0 cpuset=/top-app cgroup=3:cpuset:/top-app 2:cpu:/top-app 1:blkio:/ 0::/apps/uid_10238/pid_3192  nice=-10 maska=Cpus_allowed_list:	0-3
+  CPU powrot: -15/100... 321 taktow na 737 ms
+=== 5 podzial
+Starting: Intent { cmp=com.android.settings/.Settings }
+Warning: Activity not started, intent has been delivered to currently running top-most instance.
+okno-bez-skupienia: adj=102 cpuset=/foreground cgroup=3:cpuset:/foreground 2:cpu:/foreground 1:blkio:/ 0::/apps/uid_10238/pid_3192  nice=0 maska=Cpus_allowed_list:	0-3
+  CPU okno-bez-skupienia: 28/100... 423 taktow na 727 ms
+=== 6 hint
+No shell command implementation.
+HintSessionPreferredRate: 1000000
+MaxGraphicsPipelineThreadsCount: 5
+Hint Session Support: true
+Active Sessions:
+Uid 10198:
+  Session:
+    PID: 1406
+    UID: 10198
+    TIDs: [1499, 1500, 1462, 1459]
+    Tag: 5
+    TargetDurationNanos: 11666666
+    AllowedByProcState: true
+    ForcePaused: false
+    PowerEfficient: false
+    GraphicsPipeline: false
+  Session:
+    PID: 1406
+    UID: 10198
+    TIDs: [1499, 1500, 1406, 1459]
+    Tag: 5
+    TargetDurationNanos: 11666666
+    AllowedByProcState: true
+    ForcePaused: false
+    PowerEfficient: false
+    GraphicsPipeline: false
+Uid 10202:
+  Session:
+    PID: 1130
+    UID: 10202
+    TIDs: [1176]
+    Tag: 5
+    TargetDurationNanos: 1000000000
+    AllowedByProcState: true
+    ForcePaused: false
+    PowerEfficient: false
+    GraphicsPipeline: false
+CPU Headroom Supported: false
+GPU Headroom Supported: false
+=== 7 device_config
+adservices/ppapi_app_allow_list=android.platform.test.scenario,android.adservices.crystalball,android.adservices.cts,android.adservices.debuggablects,com.android.adservices.endtoendtest,com.android.adservices.servicecoretest,com.android.adservices.tests.permissions.appoptout,com.android.adservices.tests.permissions.valid,com.android.sdksandboxclient,com.android.tests.sandbox.adid,com.android.tests.sandbox.appsetid,com.android.adservices.tests.adid,com.android.adservices.tests.appsetid,com.android.tests.sandbox.fledge,com.android.tests.sandbox.measurement,com.example.adservices.samples.adid.app,com.example.adservices.samples.appsetid.app,com.example.adservices.samples.fledge.sampleapp,com.example.adservices.samples.fledge.sampleapp1,com.example.adservices.samples.fledge.sampleapp2,com.example.adservices.samples.fledge.sampleapp3,com.example.adservices.samples.fledge.sampleapp4,com.example.measurement.sampleapp,com.example.measurement.sampleapp2,com.android.adservices.tests.cts.endtoendtest.measurement,com.google.android.apps.search.googleapp.dev,com.google.android.apps.internal.admobsdk.mediumtest.genericapp,com.google.android.googlequicksearchbox,com.google.android.youtube,com.google.corp.bizapps.rews.food.android,com.google.corp.moma.android,com.android.chrome,com.chrome.beta,com.chrome.dev,com.chrome.canary,com.android.vending,com.google.android.play.games,com.google.android.apps.maps,com.google.android.gm,de.cellular.ottohybrid,com.bach.video.ts.apk,net.singular.deviceassist,net.singular.deviceassist2,net.singular.deviceassistpublisher,com.startapp.quicksearchbox,com.scrybe.android,com.casual.apps.leftright,com.facebook.katana,com.nhnace.adlibsdk,com.labpixies.flood,org.superfine.trackingdemo,com.game.jam.dj.marshmello.music.dance,com.game.jam.hyper.pin,com.is.privacysandbox.app,com.callapp.contacts,games.spearmint.triplecrush,com.mast.status.video.edit,com.sofascore.results,jp.ne.ibis.ibispaintx.app,com.pujiagames.deeeersimulator,com.dencreak.dlcalculator,com.wildspike.wormszone,com.superbinogo.jungleboyadventure,com.vyroai.photoeditorone,com.ebay.kleinanzeigen,de.wetteronline.wetterapp,com.jura.coloring.page,com.trustedapp.pdfreaderpdfviewer,me.pou.app,com.game.shape.shift,com.games.bus.arrival,com.artimind.aiart.artgenerator.artavatar,com.basic.videodownloader.allmovie,freevideodownloader.allvideodownloader.hdvideodownloaderapp,com.block.juggle,io.supercent.linkedcubic,com.cdtg.gunsound,com.corestudios.storemanagementidle,com.cdgames.fidget3d,io.supercent.burgeridle,io.supercent.pizzaidle,com.champion.cubes,bubbleshooter.orig,com.wolt.android,com.huuuge.casino.slots,com.master.hotelmaster,com.games.bus.arrival,com.playstrom.dop2,com.ludo.king,com.meesho.supply,com.crazy.block.robo.monster.cliffs.craft,pdf.pdfreader.viewer.editor.free,com.dino.race.master,com.ig.moto.racing,ai.photo.enhancer.photoclear,com.duolingo,com.candle.magic_piano,com.free.vpn.super.hotspot.open,sg.bigo.live,com.cdg.tictactoe,com.ig.spider.fighting,com.fugo.wow,com.zhiliaoapp.musically.go,com.brandio.ads,com.adswizz.adxp,com.linkedin.android,com.pinterest,com.pinterest.ota,com.adjust.examples,com.adjust.insights,com.adjust.sdk,com.zeptolab.cats.google,in.crossy.daily_crossword
+art_performance/com.android.art.flags.always_enable_profile_code=false
+art_performance/com.android.art.flags.fast_baseline_compiler=false
+art_performance/com.android.art.flags.load_string_img_rel_ro=true
+art_performance/com.android.art.flags.reg_alloc_loops=false
+art_performance/com.android.art.flags.reg_alloc_no_output_overlap=true
+art_performance/com.android.art.flags.weak_const_string=true
+art_performance/com.android.art.rw.flags.clear_softrefs_early=false
+art_performance/com.android.art.rw.flags.compact_object_header=false
+art_performance/com.android.art.rw.flags.enable_inliner_weights=false
+art_performance/com.android.art.rw.flags.enable_profile_code_rw=false
+art_performance/com.android.art.rw.flags.jfield_id_change=true
+art_performance/com.android.art.rw.flags.packed_switch_simplification=true
+art_performance/com.android.art.rw.flags.reduce_immune_space_zram_reads=true
+backstage_power/com.android.server.am.explicit_cpu_capability_for_top_processes=true
+backstage_power/com.android.server.job.intern_job_names_in_perfetto=true
+backstage_power/com.android.server.power.optimization.x86_cpu_energy_attribution=true
+connectivity_thermal_power_manager/apply_action_time_seconds=10
+connectivity_thermal_power_manager/criteria_1_enabled=true
+connectivity_thermal_power_manager/criteria_4_lte_pref_mode=2
+connectivity_thermal_power_manager/wifi_disconnected_time_seconds=180
+connectivity_thermal_power_manager/wifi_internet_driven_endc_product_carrier_id_set=panther,panther_beta,cheetah,cheetah_beta,lynx,lynx_beta,felix,felix_beta,shiba,shiba_beta,husky,husky_beta,akita,akita_beta,komodo,komodo_beta,tokay,tokay_beta,caiman,caiman_beta,comet,comet_beta,tegu,tegu_beta,frankel,frankel_beta,blazer,blazer_beta,mustang,mustang_beta,rango,rango_beta,stallion,stallion_beta@1,1989,2023,2576,2067,2071,2073,2577,2522,2075,2578,2083,2433,1949,2018
+core_graphics/com.android.graphics.surfaceflinger.flags.disable_synthetic_vsync_for_performance=true
+display_manager/com.android.server.display.feature.flags.display_listener_performance_improvements=true
+documentsui/com.android.internal.content.storage.flags.esp_performance_optimizations=true
+game/android.adpf.adpf_viewrootimpl_action_down_boost=true
+game/android.os.adpf_gpu_report_actual_work_duration=true
+game/android.os.adpf_measure_during_input_event_boost=true
+game/android.os.adpf_prefer_power_efficiency=true
+game/android.os.allow_thermal_hal_skin_forecast=true
+game/android.os.allow_thermal_headroom_thresholds=true
+game/android.os.allow_thermal_thresholds_callback=true
+on_device_personalization/training_thermal_to_throttle=2
+perfetto/android.os.async_trace_for_track=true
+perfetto/com.android.art.rw.flags.bitmap_metadata_values=true
+perfetto/com.android.art.rw.flags.hprof_copy_prefork_smaps=true
+perfetto/com.android.art.rw.flags.hprof_process_metadata=true
+perfetto/perfetto.flags.buffer_clone_preserve_read_iter=true
+perfetto/perfetto.flags.save_all_traces_in_bugreport=true
+perfetto/perfetto.flags.sys_stats_large_read=true
+perfetto/perfetto.flags.use_lockfree_taskrunner=true
+perfetto/perfetto.flags.use_pcre2=true
+perfetto/perfetto.flags.use_unix_socket_inotify=true
+performance/com.android.server.deviceconfig.read_only_flag_for_test=false
+performance/com.android.server.deviceconfig.read_write_flag_for_test=false
+runtime_native_boot/iorap_perfetto_enable=false
+statsd/com.android.os.statsd.flags.trigger_perfetto=true
+system_performance/android.app.app_start_info=true
+system_performance/android.app.app_start_info_26q4=true
+system_performance/android.app.app_start_info_component=true
+system_performance/android.app.app_start_info_isolated_process=true
+system_performance/android.app.app_start_info_source_timestamp=true
+system_performance/android.app.app_start_info_timestamp_npe_fix=true
+system_performance/android.app.app_start_info_truncate_after_read=true
+system_performance/android.app.enable_anr_warning_callback=true
+system_performance/android.app.enforce_pic_testmode_protocol=true
+system_performance/android.app.include_anr_info=true
+system_performance/android.app.include_anr_subreason=true
+system_performance/android.app.jank.detailed_app_jank_metrics_api=true
+system_performance/android.app.jank.detailed_app_jank_metrics_logging_enabled=true
+=== 8 power
+  android.hardware.power.IPower/default
+  android.hardware.power.stats.IPowerStats/default
+  power
+  powerstats
+40	android.hardware.power.IPower/default: []
+41	android.hardware.power.stats.IPowerStats/default: []
+59	android.hardware.thermal.IThermal/default: []
+302	thermalservice: [android.os.IThermalService]
+kod 0
+kod 0
+METODA public void android.os.IPowerManager$Stub$Proxy.boostScreenBrightness(long) throws android.os.RemoteException
+METODA public boolean android.os.IPowerManager$Stub$Proxy.isScreenBrightnessBoosted() throws android.os.RemoteException
+METODA public void android.os.IPowerManager$Stub$Proxy.setPowerBoost(int,int) throws android.os.RemoteException
+METODA public void android.os.IPowerManager$Stub$Proxy.setPowerMode(int,boolean) throws android.os.RemoteException
+METODA public boolean android.os.IPowerManager$Stub$Proxy.setPowerModeChecked(int,boolean) throws android.os.RemoteException
+LOW_POWER true -> true
+LOW_POWER false -> true
+SUSTAINED true -> true
+SUSTAINED false -> true
+FIXED true -> true
+FIXED false -> true
+  mLowPowerStandbyActive=false
+    Times adaptive enabled: 0
+  Policy 'default adaptive'
+  Policy 'current adaptive'
+    adaptive=false
+  mLastAdaptiveBatterySaverChangedExternallyElapsed=0
+Low Power Standby Controller:
+METODA public void android.os.IPowerManager$Stub$Proxy.boostScreenBrightness(long) throws android.os.RemoteException
+METODA public boolean android.os.IPowerManager$Stub$Proxy.isScreenBrightnessBoosted() throws android.os.RemoteException
+METODA public void android.os.IPowerManager$Stub$Proxy.setPowerBoost(int,int) throws android.os.RemoteException
+METODA public void android.os.IPowerManager$Stub$Proxy.setPowerMode(int,boolean) throws android.os.RemoteException
+METODA public boolean android.os.IPowerManager$Stub$Proxy.setPowerModeChecked(int,boolean) throws android.os.RemoteException
+SUSTAINED true -> true
+Warning: Activity not started, its current task has been brought to the front
+sustained-wlaczony: adj=0 cpuset=/top-app cgroup=3:cpuset:/top-app 2:cpu:/top-app 1:blkio:/ 0::/apps/uid_10238/pid_3192  nice=-10 maska=Cpus_allowed_list:	0-3
+  CPU sustained-wlaczony: 0/100... 451 taktow na 741 ms
+METODA public void android.os.IPowerManager$Stub$Proxy.boostScreenBrightness(long) throws android.os.RemoteException
+METODA public boolean android.os.IPowerManager$Stub$Proxy.isScreenBrightnessBoosted() throws android.os.RemoteException
+METODA public void android.os.IPowerManager$Stub$Proxy.setPowerBoost(int,int) throws android.os.RemoteException
+METODA public void android.os.IPowerManager$Stub$Proxy.setPowerMode(int,boolean) throws android.os.RemoteException
+METODA public boolean android.os.IPowerManager$Stub$Proxy.setPowerModeChecked(int,boolean) throws android.os.RemoteException
+SUSTAINED false -> true
+0
+  Battery Saver is currently: ADAPTIVE
+    Last ADAPTIVE ON time: 2026-12-31 20:17:30.799 -2s96ms
+    Times adaptive enabled: 1
+  Policy 'default adaptive'
+  Policy 'current adaptive'
+    adaptive=true (advertise=false)
+  mLastAdaptiveBatterySaverChangedExternallyElapsed=117306
+  mIsEnabled=false
+12-31 20:17:17.640   502   502 I android.hardware.power-service.example: Power isModeSupported: 3
+12-31 20:17:18.450   502   502 I android.hardware.power-service.example: Power isModeSupported: 1
+12-31 20:17:18.450   502   502 I android.hardware.power-service.example: Power isModeSupported: 2
+false
+kod 0
