@@ -5,6 +5,7 @@
 #   ci.sh szybkie ETYKIETA PLIKI…      kilka testów sz_*.py w jednym emulatorze
 #   ci.sh zloz CZESCI CEL              składa pliki wszystkich zadań w jeden katalog wynik
 set -uo pipefail
+pip install -q websocket-client >/dev/null 2>&1 || true
 mkdir -p wynik
 ruszyl() { touch "${RUNNER_TEMP:-/tmp}/ruszyl"; adb wait-for-device; }  # znak, że emulator wstał i nie ma czego ponawiać
 case "$1" in

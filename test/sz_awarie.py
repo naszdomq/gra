@@ -58,6 +58,7 @@ print('przed:', wrong(), 'prędkość MB/s', speed(), flush=True)
 s.check('na początku telefon jest w normie', not wrong(), wrong())
 
 # --- zwykłe cofnięcie, a przy okazji: czy limit naprawdę zwalnia i naprawdę znika ---
+time.sleep(8)  # start strażnika sam cofa zmiany na chwilę
 change(); slow = speed()
 s.check('apka cofa sama', s.t('cofnij') == 'true')
 for x in ('tw|goraczka|off', 'idle|0', f'cisza|0|{H}'): s.t('modul', polecenie=x)
