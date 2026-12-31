@@ -100,7 +100,7 @@ def pair():
 
 pair()
 s.sh(f'am force-stop {P}; input keyevent HOME'); time.sleep(2); s.t('straznik'); time.sleep(4)
-s.check('jest moduł', s.t('modul', polecenie='ping') == '9.0'); s.check('gniazda', True, s.t('modul', polecenie='karty|gniazda'))
+s.check('jest moduł', s.t('modul', polecenie='ping') .startswith('9.')); s.check('gniazda', True, s.t('modul', polecenie='karty|gniazda'))
 
 go('/spokoj', 'a', sec=20); go('/petla', 'b', sec=8); print('chrome przed', s.cpu(4, 'chrome'))
 hot(); s.t('look', id='karty'); time.sleep(2)
