@@ -38,7 +38,10 @@ for d in ['thermalservice', 'power', 'location', 'jobscheduler', 'media.camera',
     with open('wynik/dump-' + d.split()[0] + '.txt', 'w') as f: f.write(sh('shell', 'dumpsys', *d.split())[:150000])
 while time.time() < t0 + 190: print('grzałka: takty', sh('shell', f'cat /proc/{alive()}/stat').split(')')[-1].split()[11:12], 'adj', sh('shell', f'cat /proc/{alive()}/oom_score_adj').strip(), flush=True); time.sleep(25)
 temp(425)
-wait(lambda: 'Uspoko' in prefs() or 'Zatrzymałem zryw' in prefs() or 'Zamrażarka działa' in prefs(), 60, 'uspokojenie grzałki przez strażnika')
+def ticks(): return sh('shell', f'cat /proc/{alive()}/stat').split(')')[-1].split()[11:12]
+def still():  # Android 17 potrafi sam zamrozić apkę w pamięci, wtedy strażnik nie ma czego zatrzymywać
+    a = ticks(); time.sleep(6); return a == ticks()
+wait(lambda: 'Uspoko' in prefs() or 'Zatrzymałem zryw' in prefs() or 'Zamrażarka działa' in prefs() or still(), 60, 'uspokojenie grzałki przez strażnika')
 print(prefs(), 'grzałka pid:', alive(), flush=True)
 # Android 17 po dwóch minutach sam odkłada opuszczoną apkę do pamięci, więc zamiast ją zamykać, strażnik ją tam zamraża.
 frozen = bool(alive()) and 'Zamrażarka działa' in prefs()
