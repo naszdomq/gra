@@ -29,7 +29,7 @@ public class SecretActivity extends Activity {
         page.setPadding(k.dp(24), k.dp(20), k.dp(24), k.dp(32));
         page.addView(k.header(this, "Tajne menu"));
 
-        for (String id : new String[]{"calosc", "puls"}) {
+        for (String id : new String[]{"calosc", "puls", "samouk"}) {
         Unit w = Units.get(id);
         page.addView(k.toggle(w.title, w.why, Unit.p(this).getBoolean(w.id, false), on -> {
             Context app = getApplicationContext();
@@ -39,6 +39,7 @@ public class SecretActivity extends Activity {
             });
         }), k.gap(20));
         }
+        for (String s : Learner.result(this)) page.addView(k.text(s, 17, Ui.DIM, false), k.gap(6));
         page.addView(k.heading("Graj na czysto"), k.gap(36));
         page.addView(k.text("Zatrzymam apki do przewijania i uruchomię grę. W trakcie gry niczego nie zmieniam.", 17, Ui.DIM, false), k.gap(4));
         page.addView(k.toggle("Mierz klatki", "Raz na minutę. Po grze powiem, ile ich było i skąd spadek.", Game.measure(this), on -> Unit.p(this).edit().putBoolean("gra_mierz", on).commit()), k.gap(8));
