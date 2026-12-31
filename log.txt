@@ -1,0 +1,149 @@
+adbd not running as root
+o/l.jar: 1 file pushed, 0 skipped. 26.6 MB/s (3602 bytes in 0.000s)
+== id
+2000
+user
+0
+== limit bez portu
+uid=2000 typ=user
+M public abstract void android.hardware.usb.IUsbManager.enableLimitPowerTransfer(java.lang.String,boolean,int,android.hardware.usb.IUsbOperationInternal) throws android.os.RemoteException
+M public abstract android.hardware.usb.UsbPortStatus android.hardware.usb.IUsbManager.getPortStatus(java.lang.String) throws android.os.RemoteException
+M public abstract java.util.List android.hardware.usb.IUsbManager.getPorts() throws android.os.RemoteException
+M public abstract boolean android.hardware.usb.IUsbManager.isModeChangeSupported(java.lang.String) throws android.os.RemoteException
+M public abstract boolean android.hardware.usb.IUsbManager.isUvcGadgetSupportEnabled() throws android.os.RemoteException
+M public abstract boolean android.hardware.usb.IUsbManager.registerForDisplayPortEvents(android.hardware.usb.IDisplayPortAltModeInfoListener) throws android.os.RemoteException
+M public abstract void android.hardware.usb.IUsbManager.resetUsbPort(java.lang.String,int,android.hardware.usb.IUsbOperationInternal) throws android.os.RemoteException
+M public abstract void android.hardware.usb.IUsbManager.setPortRoles(java.lang.String,int,int) throws android.os.RemoteException
+M public abstract void android.hardware.usb.IUsbManager.unregisterForDisplayPortEvents(android.hardware.usb.IDisplayPortAltModeInfoListener) throws android.os.RemoteException
+porty=0
+  WYNIK_HAL=3 (0 ok, 1 blad, 2 nieobslugiwane)
+limit=true port0 przyjete, bez SecurityException
+  WYNIK_HAL=3 (0 ok, 1 blad, 2 nieobslugiwane)
+limit=false port0 przyjete, bez SecurityException
+== port na niby
+Adding simulated port: portId=matrix, supportedModes=dual
+USB port added: port=UsbPort{id=matrix, supportedModes=dual, supportedContaminantProtectionModes=0, supportsEnableContaminantPresenceProtection=false, supportsEnableContaminantPresenceDetection=false, supportsComplianceWarnings=true, supportsPartnerBc12Type=false, supportsPowerProfiles=false, status=UsbPortStatus{connected=false, currentMode=none, currentPowerRole=no-power, currentDataRole=no-data, supportedRoleCombinations=[no-power:no-data], contaminantDetectionStatus=0, contaminantProtectionStatus=0, usbDataStatus=unknown, isPowerTransferLimited=false, powerBrickConnectionStatus=unknown, complianceWarnings=[], plugState=0, displayPortAltModeInfo=null, bc12Type=Unknown,  mPortSinkPowerProfiles={} , mPortSourcePowerProfiles={} , mPartnerSinkPowerProfiles={} , mPartnerSourcePowerProfiles={} , mPortSinkPowerProfileMatches={} , mPortSourcePowerProfileMatches={}, canChangeMode=false, canChangePowerRole=false, canChangeDataRole=false, connectedAtMillis=0, lastConnectDurationMillis=0
+
+Port with same name already exists.  Please remove it first.
+
+Connecting simulated port: portId=matrix, mode=ufp, canChangeMode=false, powerRole=sink, canChangePowerRole=false, dataRole=device, canChangeDataRole=false
+USB port changed: port=UsbPort{id=matrix, supportedModes=dual, supportedContaminantProtectionModes=0, supportsEnableContaminantPresenceProtection=false, supportsEnableContaminantPresenceDetection=false, supportsComplianceWarnings=true, supportsPartnerBc12Type=false, supportsPowerProfiles=false, status=UsbPortStatus{connected=true, currentMode=ufp, currentPowerRole=sink, currentDataRole=device, supportedRoleCombinations=[sink:device], contaminantDetectionStatus=0, contaminantProtectionStatus=0, usbDataStatus=unknown, isPowerTransferLimited=false, powerBrickConnectionStatus=unknown, complianceWarnings=[], plugState=0, displayPortAltModeInfo=null, bc12Type=Unknown,  mPortSinkPowerProfiles={} , mPortSourcePowerProfiles={} , mPartnerSinkPowerProfiles={} , mPartnerSourcePowerProfiles={} , mPortSinkPowerProfileMatches={} , mPortSourcePowerProfileMatches={}, canChangeMode=false, canChangePowerRole=false, canChangeDataRole=false, connectedAtMillis=57631, lastConnectDurationMillis=0
+
+uid=2000 typ=user
+M public abstract void android.hardware.usb.IUsbManager.enableLimitPowerTransfer(java.lang.String,boolean,int,android.hardware.usb.IUsbOperationInternal) throws android.os.RemoteException
+M public abstract android.hardware.usb.UsbPortStatus android.hardware.usb.IUsbManager.getPortStatus(java.lang.String) throws android.os.RemoteException
+M public abstract java.util.List android.hardware.usb.IUsbManager.getPorts() throws android.os.RemoteException
+M public abstract boolean android.hardware.usb.IUsbManager.isModeChangeSupported(java.lang.String) throws android.os.RemoteException
+M public abstract boolean android.hardware.usb.IUsbManager.isUvcGadgetSupportEnabled() throws android.os.RemoteException
+M public abstract boolean android.hardware.usb.IUsbManager.registerForDisplayPortEvents(android.hardware.usb.IDisplayPortAltModeInfoListener) throws android.os.RemoteException
+M public abstract void android.hardware.usb.IUsbManager.resetUsbPort(java.lang.String,int,android.hardware.usb.IUsbOperationInternal) throws android.os.RemoteException
+M public abstract void android.hardware.usb.IUsbManager.setPortRoles(java.lang.String,int,int) throws android.os.RemoteException
+M public abstract void android.hardware.usb.IUsbManager.unregisterForDisplayPortEvents(android.hardware.usb.IDisplayPortAltModeInfoListener) throws android.os.RemoteException
+porty=1
+  mId=matrix
+  mSupportedAltModesMask=0
+  mSupportedContaminantProtectionModes=0
+  mSupportedModes=3
+  mSupportsComplianceWarnings=true
+  mSupportsEnableContaminantPresenceDetection=false
+  mSupportsEnableContaminantPresenceProtection=false
+  mSupportsPartnerBc12Type=false
+  mSupportsPowerProfiles=false
+limit=true matrix przyjete, bez SecurityException
+  WYNIK_HAL=2 (0 ok, 1 blad, 2 nieobslugiwane)
+  WYNIK_HAL=2 (0 ok, 1 blad, 2 nieobslugiwane)
+limit=false matrix przyjete, bez SecurityException
+== usb
+  port_manager={
+    is_simulation_active=true
+    usb_ports={
+      port={
+        id=matrix
+        supported_modes=dual
+        supports_compliance_warnings=true
+        supports_power_profiles=false
+      }
+      status={
+        connected=true
+        current_mode=ufp
+        power_role=sink
+        data_role=device
+        role_combinations={
+          power_role=sink
+          data_role=device
+        }
+        contaminant_presence_status=not-supported
+        usb_data_status=unknown
+        is_power_transfer_limited=false
+        usb_power_brick_status=unknown
+        compliance_warning_status=[]
+        power_profile_status= mPortSinkPowerProfiles={} , mPortSourcePowerProfiles={} , mPartnerSinkPowerProfiles={} , mPartnerSourcePowerProfiles={} , mPortSinkPowerProfileMatches={} , mPortSourcePowerProfileMatches={}
+      }
+      can_change_mode=false
+      can_change_power_role=false
+      can_change_data_role=false
+      connected_at_millis=57631
+      last_connect_duration_millis=0
+    }
+    usb_hal_version=20
+  }
+  alsa_manager={
+    cards_parser=-1
+  }
+  settings_manager={
+    user_settings={
+      user_id=0
+      device_attached_activities=[
+        {
+          activity={
+            package_name=com.android.mtp
+            class_name=com.android.mtp.ReceiverActivity
+          }
+          filters=[
+== logcat
+12-31 20:17:51.637   652   709 D UsbPortManager: Querying USB Gadget HAL version
+12-31 20:17:51.648   652   709 E UsbPortManager: USB Gadget HAL AIDL/HIDL not present
+12-31 20:17:51.652   652   709 D UsbPortManager: Querying USB HAL version
+12-31 20:17:51.656   652   709 I UsbPortManager: USB HAL AIDL present
+12-31 20:17:51.657   652   709 D UsbPortManager: getInstance done
+12-31 20:17:51.658   652   736 I UsbPortManager: all: opID:1 successful
+12-31 20:17:52.277   652   738 I UsbPortManager: all: opID:1 successful
+12-31 20:18:12.208   652  2351 E UsbPortManager: enableLimitPowerTransfer: No such port: port0 opId:1
+12-31 20:18:15.235   652  1341 E UsbPortManager: enableLimitPowerTransfer: No such port: port0 opId:2
+12-31 20:18:18.380   652  1331 I UsbPortManager: USB port added: port=UsbPort{id=matrix, supportedModes=dual, supportedContaminantProtectionModes=0, supportsEnableContaminantPresenceProtection=false, supportsEnableContaminantPresenceDetection=false, supportsComplianceWarnings=true, supportsPartnerBc12Type=false, supportsPowerProfiles=false, status=UsbPortStatus{connected=false, currentMode=none, currentPowerRole=no-power, currentDataRole=no-data, supportedRoleCombinations=[no-power:no-data], contaminantDetectionStatus=0, contaminantProtectionStatus=0, usbDataStatus=unknown, isPowerTransferLimited=false, powerBrickConnectionStatus=unknown, complianceWarnings=[], plugState=0, displayPortAltModeInfo=null, bc12Type=Unknown,  mPortSinkPowerProfiles={} , mPortSourcePowerProfiles={} , mPartnerSinkPowerProfiles={} , mPartnerSourcePowerProfiles={} , mPortSinkPowerProfileMatches={} , mPortSourcePowerProfileMatches={}, canChangeMode=false, canChangePowerRole=false, canChangeDataRole=false, connectedAtMillis=0, lastConnectDurationMillis=0
+12-31 20:18:18.509   652   672 W Looper  : Slow dispatch took 107ms android.fg app=system_server main=false group=FOREGROUND h=com.android.server.usb.UsbPortManager$1 c=com.android.server.usb.UsbPortManager$$ExternalSyntheticLambda1@fe30afd m=0
+12-31 20:18:18.642   652  1331 I UsbPortManager: USB HAL AIDL version: USB_HAL_V2_0
+12-31 20:18:18.764   652  1008 I UsbPortManager: USB HAL AIDL version: USB_HAL_V2_0
+12-31 20:18:18.806   652  1521 I UsbPortManager: USB port changed: port=UsbPort{id=matrix, supportedModes=dual, supportedContaminantProtectionModes=0, supportsEnableContaminantPresenceProtection=false, supportsEnableContaminantPresenceDetection=false, supportsComplianceWarnings=true, supportsPartnerBc12Type=false, supportsPowerProfiles=false, status=UsbPortStatus{connected=true, currentMode=ufp, currentPowerRole=sink, currentDataRole=device, supportedRoleCombinations=[sink:device], contaminantDetectionStatus=0, contaminantProtectionStatus=0, usbDataStatus=unknown, isPowerTransferLimited=false, powerBrickConnectionStatus=unknown, complianceWarnings=[], plugState=0, displayPortAltModeInfo=null, bc12Type=Unknown,  mPortSinkPowerProfiles={} , mPortSourcePowerProfiles={} , mPartnerSinkPowerProfiles={} , mPartnerSourcePowerProfiles={} , mPortSinkPowerProfileMatches={} , mPortSourcePowerProfileMatches={}, canChangeMode=false, canChangePowerRole=false, canChangeDataRole=false, connectedAtMillis=57631, lastConnectDurationMillis=0
+12-31 20:18:18.816   652  1521 I UsbPortManager: USB HAL AIDL version: USB_HAL_V2_0
+12-31 20:18:19.149   652   667 E UsbPortManager: matrixnotifyLimitPowerTransferStatus: opID:1 failed. err:4
+12-31 20:18:22.139   652  1341 E UsbPortManager: matrixnotifyLimitPowerTransferStatus: opID:2 failed. err:4
+12-31 20:18:25.229  1907  1907 I adbd    : adbd service requested 'shell,v2,raw:dumpsys usb | grep -iE -A25 "port_manager|limit|power_transfer" | head -60'
+12-31 20:18:25.327   652  2460 I UsbPortManager: USB HAL AIDL version: USB_HAL_V2_0
+== suspend
+Removing all simulated ports and ending simulation.
+
+Exception occurred while dumping:
+java.lang.NullPointerException: Attempt to invoke virtual method 'int java.util.ArrayList.size()' on a null object reference
+	at com.android.server.usb.UsbPortManager.updatePortsLocked(UsbPortManager.java:1152)
+	at com.android.server.usb.UsbPortManager.resetSimulation(UsbPortManager.java:1084)
+	at com.android.server.usb.UsbService.dump(UsbService.java:1880)
+	at android.os.Binder.doDump(Binder.java:983)
+	at android.os.Binder.dump(Binder.java:973)
+	at android.os.Binder.onTransact(Binder.java:900)
+	at android.hardware.usb.IUsbManager$Stub.onTransact(IUsbManager.java:1302)
+	at android.os.Binder.execTransactInternal(Binder.java:1347)
+	at android.os.Binder.execTransact(Binder.java:1301)
+
+Exception occurred while executing 'suspend_input':
+java.lang.SecurityException: battery suspend_input is only supported on debuggable builds
+	at com.android.server.wm.Session$$ExternalSyntheticBUOutline1.m(R8$$SyntheticClass:0)
+== shell perm
+      android.permission.DEVICE_POWER
+      android.permission.MANAGE_USB
+      android.permission.DEVICE_POWER: granted=true
+      android.permission.MANAGE_USB: granted=true
+      android.permission.DEVICE_POWER: granted=true
+      android.permission.MANAGE_USB: granted=true
+== koniec
+kod 0
