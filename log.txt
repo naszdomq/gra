@@ -1,0 +1,64 @@
+== build user 37
+== suspend_input
+	at android.os.Binder.onTransact(Binder.java:921)
+	at android.os.Binder.execTransactInternal(Binder.java:1347)
+	at android.os.Binder.execTransact(Binder.java:1301)
+== odczyt licznika
+10000
+900000
+  AC powered: true
+  USB powered: false
+  Wireless powered: false
+  Dock powered: false
+  Charge counter: 10000
+  level: 100
+  Capacity level: -1
+== historia
+Battery stats reset.
+5
+6
+7
+8
+9
+  12-31 16:33:32.966 100 status=charging health=good plug=none temp=250 volt=5000 charge=10 modemRailChargemAh=0 wifiRailChargemAh=0 +running +wake_lock +wifi_radio data_conn=nr phone_signal_strength=
+  12-31 16:33:33.059 100 charge=4590 -job=u0a165:"com.google.android.partnersetup/.AppHidingJobService"
+  12-31 16:33:45.119 100 charge=4587
+  12-31 16:33:57.182 100 charge=4583
+  12-31 16:34:09.276 100 charge=4580
+  12-31 16:34:21.328 100 charge=4570
+    0m00.05s real     0m00.00s user     0m00.00s system
+26610
+== format -c
+9,h,0,Bl=100,Bs=c,Bh=g,Bp=n,Bt=250,Bv=5000,Bcc=10,Mrc=0,Wrc=0,+r,+w,+Wr,Pcn=nr,Pss=2,Sb=2,+W,Wss=4,Wsp=compl
+9,h,35,Bcc=4590,-Ejb=6
+9,h,181,Bcc=4587
+9,h,392,Bcc=4583
+9,h,9,Bcc=4580
+9,h,2497,Bcc=4570
+== sen: elapsed vs uptime
+148.36 66.28
+  nowRTC=1798734873559=2026-12-31 16:34:33.559 nowELAPSED=148374
+cat: /sys/power/state: Permission denied
+cat: /sys/power/wake_lock: Permission denied
+Can't find service: suspend_control_internal
+cat: /sys/power/suspend_stats/success: Permission denied
+== czas snu z batterystats
+9,0,l,bt,0,60766,60766,60766,60766,1798734812909,60766,60766,3000,3000000,3000000,0
+9,0,l,m,0,0,0,60764,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+    0m00.04s real     0m00.00s user     0m00.00s system
+== dzwignie, czas i odczyt
+pid 6249
+Freezing process com.google.android.youtube (6249) sticky=false
+    0m00.01s real     0m00.00s user     0m00.00s system
+37
+0
+Unfreezing process com.google.android.youtube (6249) sticky=false
+    0m00.01s real     0m00.00s user     0m00.00s system
+mdao 1
+    0m00.01s real     0m00.00s user     0m00.00s system
+0
+GPRS|EDGE|UMTS|CDMA|CDMA - EvDo rev. 0|CDMA - EvDo rev. A|CDMA - 1xRTT|HSDPA|HSUPA|HSPA|CDMA - EvDo rev. B|LTE|CDMA - eHRPD|HSPA+|GSM|TD_SCDMA|LTE_CA|NR
+162.35 182.37
+182.39 202.41
+202.42 222.44
+kod 0
