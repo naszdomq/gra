@@ -1,0 +1,94 @@
+OK   chłodny telefon: nic
+wprost true
+OK   cofnięcie zapisane | e=0
+{ service call power 7 i32 2 i32 0 >/dev/null; } || e=1
+exit $e
+OK   polecenie cofnięcia działa
+OK   koniec
+próba true 100 100 50 50
+OK   look przechodzi
+chłodny takt: działa teraz; próba (dozwolony bez/z, prawdziwy bez/z, %): true 100 100 50 50
+dawkowanie: nie działa, razy: 0
+bezpiecznik zadziałał razy: 0
+OK   zmierzył albo odrzucił | chłodny takt: działa teraz; próba (dozwolony bez/z, prawdziwy bez/z, %): true 100 100 50 50
+dawkowanie: nie działa, razy: 0
+bezpiecznik zadziałał razy: 0
+OK   hamuje od 38 stopni | trwa
+OK   mówi o tym
+praca {'pl.test.hog': 75} {'pl.test.hog': 49}
+OK   praca spadła o jedną trzecią | ({'pl.test.hog': 75}, {'pl.test.hog': 49})
+ZLE  apka na ekranie przeżyła dotykanie | ('4815', '4815', 'koniec przerwane')
+OK   bez zawieszki
+OK   nadal ta sama
+OK   po ostygnięciu pełna szybkość | koniec przerwane
+OK   ostrzega przy 42
+OK   jeszcze działa
+OK   daje minutę
+OK   przy 43 zatrzymana
+OK   w raporcie | chłodny takt: wyłączony, trzy próby bez różnicy; próba (dozwolony bez/z, prawdziwy bez/z, %): true 100 100 50 50
+dawkowanie: nie działa, razy: 3
+bezpiecznik zadziałał razy: 1
+OK   „Nie zatrzymuj" szanowane
+OK   wyłączanie
+TEST NIEZALICZONY: apka na ekranie przeżyła dotykanie
+12-31 21:09:31.610   651   651 I NotifAttentionHelper: onNotificationPosted time delta: 1798751371610 vol state: 0 key: 0:pl.maciek.chlodnik: numposted 5
+12-31 21:09:31.618   651   651 I NotifAttentionHelper: getSoundVolume state: 0 vol: 1.0 key: 0:pl.maciek.chlodnik:
+12-31 21:09:31.873   651   651 D NotifAttentionHelper: buzzBeepBlinkLocked NotificationRecord(0x0a238e69: pkg=pl.maciek.chlodnik user=UserHandle{0} id=0 tag=0|pl.maciek.chlodnik|g:Aggregate_AlertingSection importance=3 key=0|pl.maciek.chlodnik|0|0|pl.maciek.chlodnik|g:Aggregate_AlertingSection|10238|0|pl.maciek.chlodnik|g:Aggregate_AlertingSection: Notification(channel=bezpiecznik shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=AUTO_CANCEL|LOCAL_ONLY|GROUP_SUMMARY|AUTOGROUP_SUMMARY|SILENT color=0x00000000 groupKey=0|pl.maciek.chlodnik|g:Aggregate_AlertingSection vis=PRIVATE template=null))
+12-31 21:09:33.490  2052  2052 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'report' --es id 'termostat''
+12-31 21:09:33.531   651  1940 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
+12-31 21:09:33.532   651  1940 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
+12-31 21:09:33.551  2052  2052 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'report' --es id 'termostat''
+12-31 21:09:33.578   651  1940 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
+12-31 21:09:33.579   651  1940 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
+12-31 21:09:33.622   651  2783 D DifferentDisplayCheck: Focus lost for Task Task{c4b4c0c #8 type=standard A=10238:pl.maciek.chlodnik} on display 0
+12-31 21:09:33.812   651   672 V WindowManager:         {WCT{RemoteToken{d3e23a6 Task{c4b4c0c #8 type=standard A=10238:pl.maciek.chlodnik}}} m=TO_BACK f=FLAG_CHANGED_INTERACTIVE leash=Surface(name=Task=8#104)/@0x2b0e2b0 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) epz=Point(1080, 2400) d=0 taskParent=-1 winMode=1 userId=0}
+12-31 21:09:34.891   651   651 D NotifAttentionHelper: buzzBeepBlinkLocked NotificationRecord(0x0a238e69: pkg=pl.maciek.chlodnik user=UserHandle{0} id=0 tag=0|pl.maciek.chlodnik|g:Aggregate_AlertingSection importance=4 key=0|pl.maciek.chlodnik|0|0|pl.maciek.chlodnik|g:Aggregate_AlertingSection|10238|0|pl.maciek.chlodnik|g:Aggregate_AlertingSection: Notification(channel=bezpiecznik shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=AUTO_CANCEL|LOCAL_ONLY|GROUP_SUMMARY|AUTOGROUP_SUMMARY|SILENT color=0x00000000 groupKey=0|pl.maciek.chlodnik|g:Aggregate_AlertingSection vis=PRIVATE template=null))
+12-31 21:09:35.381  2052  2052 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'wpis' --es app 'pl.test.hog' --es cpu 'pl.test.hog=560' --ef temu 1.2 --ef temp 40.0'
+12-31 21:09:35.423   651  1412 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
+12-31 21:09:35.430   651  1412 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
+12-31 21:09:35.607  2052  2052 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'wpis' --es app 'pl.test.hog' --es cpu 'pl.test.hog=560' --ef temu 0.1 --ef temp 40.0'
+12-31 21:09:35.644   651  1412 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
+12-31 21:09:35.645   651  1412 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
+12-31 21:09:35.689  2052  2052 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'look' --es id 'termostat' --ez ekran true'
+12-31 21:09:35.750   651  1412 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
+12-31 21:09:35.751   651  1412 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
+12-31 21:09:37.603   651   651 D NotifAttentionHelper: buzzBeepBlinkLocked NotificationRecord(0x09d49b67: pkg=pl.maciek.chlodnik user=UserHandle{0} id=28 tag=null importance=4 key=0|pl.maciek.chlodnik|28|null|10238: Notification(channel=bezpiecznik shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=AUTO_CANCEL color=0x00000000 groupKey=bezpiecznik actions=1 vis=PRIVATE template=android.app.Notification$BigTextStyle))
+12-31 21:09:37.603   651   651 I NotifAttentionHelper: onNotificationPosted time delta: 5985 vol state: 1 key: 0:pl.maciek.chlodnik: numposted 6
+12-31 21:09:37.603   651   651 I NotifAttentionHelper: getSoundVolume state: 1 vol: 0.3 key: 0:pl.maciek.chlodnik:
+12-31 21:09:37.634   651   651 D NotifAttentionHelper: buzzBeepBlinkLocked NotificationRecord(0x0dc0abb2: pkg=pl.maciek.chlodnik user=UserHandle{0} id=27 tag=null importance=4 key=0|pl.maciek.chlodnik|27|null|10238: Notification(channel=bezpiecznik shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=AUTO_CANCEL color=0x00000000 groupKey=bezpiecznik actions=1 vis=PRIVATE template=android.app.Notification$BigTextStyle))
+12-31 21:09:37.634   651   651 E NotifAttentionHelper: Muting recently noisy 0|pl.maciek.chlodnik|27|null|10238
+12-31 21:09:37.643  2052  2052 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'pamiec' --es plik 'metody' --es klucz 'bezp_nie_pl.test.hog' --es typ 'l' --es wartosc '1798751378082''
+12-31 21:09:37.692   651  1940 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
+12-31 21:09:37.693   651  1940 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
+12-31 21:09:37.889   651   651 D NotifAttentionHelper: buzzBeepBlinkLocked NotificationRecord(0x0a238e69: pkg=pl.maciek.chlodnik user=UserHandle{0} id=0 tag=0|pl.maciek.chlodnik|g:Aggregate_AlertingSection importance=3 key=0|pl.maciek.chlodnik|0|0|pl.maciek.chlodnik|g:Aggregate_AlertingSection|10238|0|pl.maciek.chlodnik|g:Aggregate_AlertingSection: Notification(channel=bezpiecznik shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=AUTO_CANCEL|LOCAL_ONLY|GROUP_SUMMARY|AUTOGROUP_SUMMARY|SILENT color=0x00000000 groupKey=0|pl.maciek.chlodnik|g:Aggregate_AlertingSection vis=PRIVATE template=null))
+12-31 21:09:37.906  1130  1130 W NotifRow: cancelAppearDrawing childKey: 0|pl.maciek.chlodnik|27|null|10238 wasDrawing:false
+12-31 21:09:37.907  1130  1130 W NotifRow: cancelAppearDrawing childKey: 0|pl.maciek.chlodnik|2|null|10238 wasDrawing:false
+12-31 21:09:40.680   651   651 D NotifAttentionHelper: buzzBeepBlinkLocked NotificationRecord(0x0a26630e: pkg=pl.maciek.chlodnik user=UserHandle{0} id=2 tag=null importance=3 key=0|pl.maciek.chlodnik|2|null|10238: Notification(channel=alert shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=AUTO_CANCEL color=0x00000000 groupKey=straznik-alert actions=1 vis=PRIVATE template=android.app.Notification$BigTextStyle))
+12-31 21:09:40.680   651   651 I NotifAttentionHelper: onNotificationPosted time delta: 3076 vol state: 2 key: 0:pl.maciek.chlodnik: numposted 7
+12-31 21:09:40.943   651   651 I NotificationService: Cannot find enqueued record for key: 0|pl.maciek.chlodnik|0|0|pl.maciek.chlodnik|g:Aggregate_AlertingSection|10238|0|pl.maciek.chlodnik|g:Aggregate_AlertingSection
+12-31 21:10:29.732  2052  2052 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'wpis' --es app 'pl.test.hog' --es cpu 'pl.test.hog=560' --ef temu 1.2 --ef temp 40.0'
+12-31 21:10:29.744   651  1947 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
+12-31 21:10:29.745   651  1947 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
+12-31 21:10:29.750  2052  2052 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'wpis' --es app 'pl.test.hog' --es cpu 'pl.test.hog=560' --ef temu 0.1 --ef temp 40.0'
+12-31 21:10:29.761   651  1947 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
+12-31 21:10:29.761   651  1947 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
+12-31 21:10:29.766  2052  2052 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'look' --es id 'termostat' --ez ekran true'
+12-31 21:10:29.775   651  1947 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
+12-31 21:10:29.776   651  1947 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
+12-31 21:10:31.835  2052  2052 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'undo' --es id 'termostat''
+12-31 21:10:31.847   651  2783 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
+12-31 21:10:31.847   651  2783 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
+12-31 21:10:31.857  2052  2052 I adbd    : adbd service requested 'shell,v2,raw:cat /data/local/tmp/chlodnik_cofnij'
+12-31 21:10:31.900  1420  1420 D TopTaskTracker: handleTaskMovedToFront: TaskInfo{userId=0 taskId=8 effectiveUid=10238 seqId=0 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=pl.maciek.chlodnik/.HomeActivity } baseActivity=ComponentInfo{pl.maciek.chlodnik/pl.maciek.chlodnik.HomeActivity} topActivity=ComponentInfo{pl.maciek.chlodnik/pl.maciek.chlodnik.HomeActivity} origActivity=null realActivity=ComponentInfo{pl.maciek.chlodnik/pl.maciek.chlodnik.HomeActivity} realActivityIsAppLockEnabled=false numActivities=1 lastActiveTime=200174 supportsMultiWindow=true supportsMultiWindowWithoutConstraints=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.os.BinderProxy@500d50} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 128 - 0, 0) topActivityInfo=ActivityInfo{62d98a pl.maciek.chlodnik.HomeActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isInteractive=false isVisible=false isVisibleRequested=false isTopActivityNoDisplay=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false isActivityStackTransparent=false lastNonFullscreenBounds=null leafTaskBoundsFromOptions= false capturedLink=null capturedLinkTimestamp=0 requestedVisibleTypes=503 topActivityRequestOpenInBrowserEducationTimestamp=0 appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false isLeafTask= true eligibleForLetterboxEducation= false isLetterboxEducationEnabled= true isLetterboxDoubleTapEnabled= false eligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=1080 topActivityLetterboxHeight=2272 topActivityAppBounds=Rect(0, 128 - 1080, 2337) isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false hasMinAspectRatioOverride=false topActivityLetterboxBounds=Rect(0, 128 - 1080, 2400) topNonResizableActivityAspectRatio=-1.0 idealTaskOrientation=-1} topActivityMainWindowFrame=null}
+12-31 21:10:31.900   651  2783 D DifferentDisplayCheck: Focus gained for Task Task{c4b4c0c #8 type=standard A=10238:pl.maciek.chlodnik} on display 0
+12-31 21:10:31.904   651  1940 W ActivityManager: Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10238, TargetPkg: pl.maciek.chlodnik
+12-31 21:10:31.915   651   681 W ActivityManager: Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10238, TargetPkg: pl.maciek.chlodnik
+12-31 21:10:31.925   651  2779 D WindowManager: setClientSurface Surface(name=VRI-pl.maciek.chlodnik/pl.maciek.chlodnik.HomeActivity#171)/@0xa4bfff1 for 4df184d pl.maciek.chlodnik/pl.maciek.chlodnik.HomeActivity
+12-31 21:10:31.985  1420  1420 D TopTaskTracker: handleTaskMovedToFront: TaskInfo{userId=0 taskId=8 effectiveUid=10238 seqId=0 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=pl.maciek.chlodnik/.HomeActivity } baseActivity=ComponentInfo{pl.maciek.chlodnik/pl.maciek.chlodnik.HomeActivity} topActivity=ComponentInfo{pl.maciek.chlodnik/pl.maciek.chlodnik.HomeActivity} origActivity=null realActivity=ComponentInfo{pl.maciek.chlodnik/pl.maciek.chlodnik.HomeActivity} realActivityIsAppLockEnabled=false numActivities=1 lastActiveTime=258459 supportsMultiWindow=true supportsMultiWindowWithoutConstraints=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.os.BinderProxy@500d50} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 128 - 0, 0) topActivityInfo=ActivityInfo{31adbfb pl.maciek.chlodnik.HomeActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isInteractive=true isVisible=true isVisibleRequested=true isTopActivityNoDisplay=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false isActivityStackTransparent=false lastNonFullscreenBounds=null leafTaskBoundsFromOptions= false capturedLink=null capturedLinkTimestamp=0 requestedVisibleTypes=503 topActivityRequestOpenInBrowserEducationTimestamp=0 appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false isLeafTask= true eligibleForLetterboxEducation= false isLetterboxEducationEnabled= true isLetterboxDoubleTapEnabled= false eligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=1080 topActivityLetterboxHeight=2272 topActivityAppBounds=Rect(0, 128 - 1080, 2337) isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false hasMinAspectRatioOverride=false topActivityLetterboxBounds=Rect(0, 128 - 1080, 2400) topNonResizableActivityAspectRatio=-1.0 idealTaskOrientation=-1} topActivityMainWindowFrame=null}
+12-31 21:10:31.994   651   672 V WindowManager:         {WCT{RemoteToken{d3e23a6 Task{c4b4c0c #8 type=standard A=10238:pl.maciek.chlodnik}}} m=TO_FRONT f=MOVE_TO_TOP|FLAG_CHANGED_INTERACTIVE leash=Surface(name=Task=8#104)/@0x2b0e2b0 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) epz=Point(1080, 2400) d=0 taskParent=-1 winMode=1 userId=0},
+12-31 21:10:32.053   651   772 I ImeTracker: pl.maciek.chlodnik:d6b01b2e: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false userId 0 displayId 0
+12-31 21:10:32.054  3098  3098 I ImeTracker: pl.maciek.chlodnik:d6b01b2e: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+12-31 21:10:32.062  1722  1722 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1532 onStartInput(EditorInfo{EditorInfo{packageName=pl.maciek.chlodnik, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=0, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, false)
+12-31 21:10:32.068   651  1940 W PackageConfigPersister: App-specific configuration not found for packageName: pl.maciek.chlodnik and userId: 0
+12-31 21:10:32.257   651   651 D NotifAttentionHelper: buzzBeepBlinkLocked NotificationRecord(0x0cc44ad1: pkg=pl.maciek.chlodnik user=UserHandle{0} id=1 tag=null importance=2 key=0|pl.maciek.chlodnik|1|null|10238: Notification(channel=watch shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|NO_CLEAR|FOREGROUND_SERVICE color=0x00000000 groupKey=straznik-watch vis=PRIVATE template=android.app.Notification$BigTextStyle))
+kod 1
