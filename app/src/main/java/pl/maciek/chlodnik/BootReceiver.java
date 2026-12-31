@@ -14,6 +14,7 @@ public class BootReceiver extends BroadcastReceiver {
         // Odbiornik jest dostępny z zewnątrz, więc obcej apce nie wolno nim przerwać chłodzenia.
         if (!Intent.ACTION_BOOT_COMPLETED.equals(i.getAction()) && !Intent.ACTION_MY_PACKAGE_REPLACED.equals(i.getAction())) return;
         Context app = c.getApplicationContext();
+        if (Off.on(app)) return; // użytkownik wyłączył Chłodnika, więc nic nie rusza samo
         Restore.upgrade(app);
         // Prawdziwy restart zdejmuje te zmiany sam. Android 15 wysyła ten sygnał także po wymuszonym zatrzymaniu apki.
         if (Intent.ACTION_BOOT_COMPLETED.equals(i.getAction()) && Restore.p(app).getInt("boot", -1) != Tweaks.boots(app))

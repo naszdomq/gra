@@ -20,7 +20,7 @@ import java.util.regex.Pattern;
  * Przyjmuje wyłącznie polecenia z listy poniżej, nie dowolne komendy.
  */
 public final class Daemon {
-    public static final String VERSION = "9.4";
+    public static final String VERSION = "9.5";
     private static final Pattern PKG = Pattern.compile("[A-Za-z]\\w*(\\.\\w+)+");
     private static final Set<String> DUMPS = new HashSet<>(Arrays.asList(
             "activity activities", "thermalservice", "power", "location", "jobscheduler", "media.camera",
@@ -344,6 +344,16 @@ public final class Daemon {
                 exec("am", "set-standby-bucket", pkg(c[1]), "active");
                 exec("cmd", "appops", "set", c[1], "RUN_ANY_IN_BACKGROUND", "allow");
                 return exec("cmd", "appops", "get", pkg(c[1]), "RUN_ANY_IN_BACKGROUND");
+            case "zamknij": // użytkownik wyłącza Chłodnika
+                new Thread(() -> {
+                    try {
+                        Thread.sleep(700);
+                        undo();
+                        exec("am", "force-stop", ME);
+                    } catch (Exception ignored) { }
+                    System.exit(0);
+                }).start();
+                return "ok";
             case "quit":
                 new Thread(() -> {
                     try { Thread.sleep(300); } catch (InterruptedException ignored) { }

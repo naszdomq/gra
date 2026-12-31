@@ -603,6 +603,15 @@ final class Prevent {
         return true;
     }
 
+    /** Bez strażnika nikt nie zauważy, że serwer DNS zamilkł, więc na czas wyłączenia apki wraca zwykły. */
+    static void dnsPause(Context c) { if (p(c).contains("dns") && dnsOff(c)) p(c).edit().putBoolean("dns_wroc", true).commit(); }
+
+    static void dnsResume(Context c) {
+        if (!p(c).getBoolean("dns_wroc", false)) return;
+        p(c).edit().remove("dns_wroc").commit();
+        apply(c, "dns");
+    }
+
     // --- praca w tle: woła strażnik przy zmianie stanu baterii, więc nic tu nie budzi telefonu ---
 
     private static long watched;

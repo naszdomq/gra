@@ -173,6 +173,7 @@ public class HomeActivity extends Activity {
         links.addView(link("Co grzało", v -> open(new Intent(this, HeatActivity.class))), side ? new LinearLayout.LayoutParams(0, -2, 1) : k.gap(0));
         links.addView(link("Ustawienia", v -> open(new Intent(this, SettingsActivity.class))), side ? new LinearLayout.LayoutParams(0, -2, 1) : k.gap(0));
         page.addView(links, k.gap(12));
+        page.addView(link("Wyłącz Chłodnika", v -> Off.ask(this)), k.gap(0));
         ScrollView scroll = k.page(page);
         setContentView(scroll);
     }
@@ -220,6 +221,7 @@ public class HomeActivity extends Activity {
     @Override
     protected void onStart() {
         super.onStart();
+        Off.wake(this);
         registerReceiver(battery, new IntentFilter(Intent.ACTION_BATTERY_CHANGED));
         Context app = getApplicationContext();
         boolean cooling = Cool.active(this);

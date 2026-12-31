@@ -45,6 +45,7 @@ public class TestReceiver extends BroadcastReceiver {
             case "screen": u.screen(c, i.getBooleanExtra("ekran", true)); return "ok";
             case "apply": return "" + Prevent.apply(c, id) + " " + Prevent.message(c, id);
             case "undo": return "" + Prevent.undo(c, id) + " " + Prevent.message(c, id);
+            case "wylacz": Off.run(c); return "ok";
             case "restore": return "" + u.restore(c);
             case "state": {
                 for (Prevent.Rule r : Prevent.rules(c)) if (r.id.equals(id)) return r.state + "|" + r.detail + "|" + r.refusal + "|" + r.ours;

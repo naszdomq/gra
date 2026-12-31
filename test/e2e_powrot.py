@@ -49,4 +49,12 @@ wait(lambda: marks('Łatka założona') > n, 120, 'koniec leczenia po aktualizac
 home(); find('^(Schłodź teraz|Pokaż postęp)$'); time.sleep(70); assert marks('powtarzam leczenie') == 1, prefs()
 options(); find('^Ulecz jeszcze raz$', tries=25, scroll=True); shot('12-ustawienia')
 no_crash()
+
+# --- całkowite wyłączenie z ekranu głównego i powrót po otwarciu ---
+home(); tap('^Wyłącz Chłodnika$', tries=12, scroll=True); shot('13-wylacz'); tap('^Wyłącz$')
+wait(lambda: not module() and not sh('shell', 'pidof', P).strip(), 40, 'koniec apki i modułu')
+for i in range(3): time.sleep(20); assert not module() and not sh('shell', 'pidof', P).strip(), 'apka wróciła sama'
+assert 'stopped=true' in sh('shell', 'dumpsys', 'package', P), 'telefon może ją jeszcze obudzić'; print('wyłączona całkiem', flush=True)
+home(); find('^Schłodź teraz$', tries=20); wait(module, 150, 'powrót modułu po otwarciu'); home(); find('^Pilnuję telefonu$', tries=20, scroll=True); shot('14-wrocil')
+no_crash()
 print('TEST ZALICZONY')

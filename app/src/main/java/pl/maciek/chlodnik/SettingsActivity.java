@@ -252,9 +252,10 @@ public class SettingsActivity extends Activity {
 
     private void showEnd(List<Prevent.Rule> l) {
         end.removeAllViews();
+        end.addView(k.button("Wyłącz Chłodnika całkiem", false, v -> Off.ask(this)));
         boolean any = Patch.applied(this) || !Engine.prefs(this).getStringSet("restricted", new HashSet<>()).isEmpty();
         for (Prevent.Rule r : l) any |= r.ours;
-        if (Patch.applied(this)) end.addView(k.button("Ulecz jeszcze raz", false, v -> HomeActivity.connect(this, true)), k.gap(0));
+        if (Patch.applied(this)) end.addView(k.button("Ulecz jeszcze raz", false, v -> HomeActivity.connect(this, true)), k.gap(12));
         if (any) end.addView(k.button("Cofnij wszystkie zmiany", false, v -> open(new Intent(this, HealActivity.class).putExtra("undo", true))), k.gap(12));
     }
 

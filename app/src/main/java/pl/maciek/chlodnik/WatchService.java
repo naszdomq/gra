@@ -185,6 +185,7 @@ public class WatchService extends Service {
     @Override
     public int onStartCommand(Intent i, int flags, int id) {
         started = true;
+        if (Off.on(this) && !Cool.active(this) && (i == null || !i.getBooleanExtra("cool", false))) { stopSelf(); return START_NOT_STICKY; }
         ui.removeCallbacks(tick);
         ui.post(play);
         ui.post(tick);
