@@ -142,7 +142,7 @@ OK   blok danych: śmieci
 OK   porównanie [bateria teraz 33,1° → 28,4°; procesor poza ekranem 121% → brak, Nowe uwagi: radio:ZLE, Zniknęły uwagi: bgcpu:ZLE]
 OK   pierwszy raport i liczby surowe
 OK   4000 uszkodzonych zrzutów bez wyjątku
-OK   3 MB w 240 ms
+OK   3 MB w 280 ms
 WSZYSTKO OK
 == test/LeaveT.java
 OK   stopień 430 bez usługi: 123.0 previous
@@ -433,11 +433,11 @@ OK   nic z: 9,5,l,nt,0x1p3,1
 OK   gra na wierzchu przy zgaszonym ekranie nie jest na ekranie = 308.0 (ma być 308.0)
 OK   uciety w kazdym miejscu, z obu stron
 OK   20000 uszkodzonych zrzutow
-OK   3 MB w 10 ms
-OK   3 MB w jednej linii w 11 ms
+OK   3 MB w 16 ms
+OK   3 MB w jednej linii w 18 ms
 WSZYSTKO OK
 == test/T.java
-OK   pomiar petli 1 rdzen = 101.9%
+OK   pomiar petli 1 rdzen = 102.2%
 OK   winny w tle przed przegladarka
 OK   ciezka strona, bez auto
 OK   muzyki nie zamyka sam
@@ -634,17 +634,17 @@ To honour the JVM settings for this build a single-use Daemon process will be fo
 Daemon will be stopped at the end of the build 
 > Task :app:preBuild UP-TO-DATE
 > Task :hog:preBuild UP-TO-DATE
-> Task :hog:preDebugBuild UP-TO-DATE
 > Task :app:preReleaseBuild UP-TO-DATE
+> Task :hog:preDebugBuild UP-TO-DATE
 > Task :hog:mergeDebugNativeDebugMetadata NO-SOURCE
 > Task :hog:javaPreCompileDebug FROM-CACHE
-> Task :hog:checkDebugAarMetadata
 > Task :hog:generateDebugResValues FROM-CACHE
+> Task :hog:checkDebugAarMetadata
+> Task :app:mergeReleaseJniLibFolders
 > Task :hog:mapDebugSourceSetPaths
 > Task :hog:generateDebugResources FROM-CACHE
 > Task :hog:mergeDebugResources FROM-CACHE
 > Task :hog:packageDebugResources FROM-CACHE
-> Task :app:mergeReleaseJniLibFolders
 > Task :app:mergeReleaseNativeLibs
 > Task :hog:parseDebugLocalResources FROM-CACHE
 > Task :hog:createDebugCompatibleScreenManifests
@@ -652,9 +652,9 @@ Daemon will be stopped at the end of the build
 > Task :hog:processDebugMainManifest FROM-CACHE
 > Task :hog:processDebugManifest FROM-CACHE
 > Task :hog:processDebugManifestForPackage FROM-CACHE
-> Task :app:checkReleaseDuplicateClasses
-> Task :app:javaPreCompileRelease FROM-CACHE
 > Task :hog:processDebugResources FROM-CACHE
+> Task :app:javaPreCompileRelease FROM-CACHE
+> Task :app:checkReleaseDuplicateClasses
 > Task :app:generateReleaseResValues FROM-CACHE
 > Task :app:checkReleaseAarMetadata
 
@@ -691,15 +691,62 @@ Unable to strip the following libraries, packaging them as they are: libconscryp
 > Task :hog:mergeDebugNativeLibs NO-SOURCE
 > Task :hog:stripDebugDebugSymbols NO-SOURCE
 > Task :hog:mergeDebugJavaResource
-> Task :app:compileReleaseJavaWithJavac FROM-CACHE
-> Task :app:dexBuilderRelease FROM-CACHE
+> Task :hog:validateSigningDebug
+> Task :hog:writeDebugAppMetadata
+> Task :hog:writeDebugSigningConfigVersions
+> Task :hog:preGraBuild UP-TO-DATE
+> Task :hog:mergeGraNativeDebugMetadata NO-SOURCE
+> Task :hog:javaPreCompileGra FROM-CACHE
+> Task :hog:checkGraAarMetadata
+> Task :hog:generateGraResValues FROM-CACHE
+> Task :hog:mapGraSourceSetPaths
+> Task :hog:generateGraResources FROM-CACHE
+> Task :hog:mergeGraResources FROM-CACHE
+> Task :hog:packageGraResources FROM-CACHE
+> Task :hog:parseGraLocalResources FROM-CACHE
+> Task :hog:createGraCompatibleScreenManifests
+> Task :hog:extractDeepLinksGra FROM-CACHE
+> Task :hog:processGraMainManifest FROM-CACHE
+> Task :hog:processGraManifest FROM-CACHE
+> Task :hog:processGraManifestForPackage FROM-CACHE
+> Task :hog:processGraResources FROM-CACHE
+> Task :hog:compileGraJavaWithJavac FROM-CACHE
+> Task :hog:mergeGraShaders
+> Task :hog:compileGraShaders NO-SOURCE
+> Task :hog:generateGraAssets UP-TO-DATE
+> Task :hog:mergeGraAssets
+> Task :hog:compressGraAssets FROM-CACHE
+> Task :hog:checkGraDuplicateClasses
+> Task :hog:desugarGraFileDependencies FROM-CACHE
+> Task :hog:mergeExtDexGra FROM-CACHE
+> Task :hog:processGraJavaRes NO-SOURCE
+> Task :hog:mergeGraJavaResource
+> Task :hog:packageDebug
+> Task :hog:createDebugApkListingFileRedirect
+> Task :hog:assembleDebug
+> Task :hog:mergeLibDexGra FROM-CACHE
+> Task :hog:dexBuilderGra FROM-CACHE
+> Task :hog:mergeProjectDexGra FROM-CACHE
+> Task :hog:mergeGraJniLibFolders
+> Task :hog:mergeGraNativeLibs NO-SOURCE
+> Task :hog:stripGraDebugSymbols NO-SOURCE
+> Task :hog:validateSigningGra
+> Task :hog:writeGraAppMetadata
+> Task :hog:writeGraSigningConfigVersions
+> Task :hog:packageGra
+> Task :hog:createGraApkListingFileRedirect
+> Task :hog:assembleGra
+
+> Task :app:compileReleaseJavaWithJavac
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :app:dexBuilderRelease
 > Task :app:desugarReleaseFileDependencies FROM-CACHE
 > Task :app:mergeReleaseStartupProfile
 > Task :app:mergeExtDexRelease FROM-CACHE
-> Task :app:mergeDexRelease FROM-CACHE
 > Task :app:mergeReleaseArtProfile
 > Task :app:mergeReleaseGlobalSynthetics FROM-CACHE
-> Task :app:compileReleaseArtProfile FROM-CACHE
 > Task :app:mergeReleaseShaders
 > Task :app:compileReleaseShaders NO-SOURCE
 > Task :app:generateReleaseAssets UP-TO-DATE
@@ -710,104 +757,65 @@ Unable to strip the following libraries, packaging them as they are: libconscryp
 > Task :app:optimizeReleaseResources FROM-CACHE
 > Task :app:collectReleaseDependencies
 > Task :app:sdkReleaseDependencyData
-> Task :app:mergeReleaseJavaResource
 > Task :app:validateSigningRelease
-> Task :hog:validateSigningDebug
-> Task :hog:writeDebugAppMetadata
 > Task :app:writeReleaseAppMetadata
-> Task :hog:writeDebugSigningConfigVersions
 > Task :app:writeReleaseSigningConfigVersions
-> Task :hog:preGraBuild UP-TO-DATE
 > Task :app:preDebugBuild UP-TO-DATE
 > Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
-> Task :hog:mergeGraNativeDebugMetadata NO-SOURCE
 > Task :app:javaPreCompileDebug FROM-CACHE
-> Task :hog:javaPreCompileGra FROM-CACHE
-> Task :hog:checkGraAarMetadata
-> Task :hog:generateGraResValues FROM-CACHE
 > Task :app:checkDebugAarMetadata
 > Task :app:generateDebugResValues FROM-CACHE
-> Task :hog:mapGraSourceSetPaths
 > Task :app:mapDebugSourceSetPaths
-> Task :hog:generateGraResources FROM-CACHE
 > Task :app:generateDebugResources FROM-CACHE
-> Task :hog:mergeGraResources FROM-CACHE
-> Task :hog:packageGraResources FROM-CACHE
 > Task :app:mergeDebugResources FROM-CACHE
-> Task :hog:parseGraLocalResources FROM-CACHE
 > Task :app:packageDebugResources FROM-CACHE
-> Task :hog:createGraCompatibleScreenManifests
 > Task :app:parseDebugLocalResources FROM-CACHE
-> Task :hog:extractDeepLinksGra FROM-CACHE
 > Task :app:createDebugCompatibleScreenManifests
 > Task :app:extractDeepLinksDebug FROM-CACHE
-> Task :hog:processGraMainManifest FROM-CACHE
-> Task :hog:processGraManifest FROM-CACHE
 > Task :app:processDebugMainManifest FROM-CACHE
 > Task :app:processDebugManifest FROM-CACHE
-> Task :hog:processGraManifestForPackage FROM-CACHE
 > Task :app:processDebugManifestForPackage FROM-CACHE
-> Task :hog:processGraResources FROM-CACHE
 > Task :app:processDebugResources FROM-CACHE
-> Task :hog:compileGraJavaWithJavac FROM-CACHE
-> Task :hog:mergeGraShaders
-> Task :hog:packageDebug
-> Task :hog:createDebugApkListingFileRedirect
-> Task :hog:assembleDebug
-> Task :hog:compileGraShaders NO-SOURCE
-> Task :hog:generateGraAssets UP-TO-DATE
-> Task :hog:mergeGraAssets
-> Task :app:compileDebugJavaWithJavac FROM-CACHE
-> Task :hog:compressGraAssets FROM-CACHE
-> Task :hog:checkGraDuplicateClasses
+> Task :app:mergeReleaseJavaResource
+
+> Task :app:compileDebugJavaWithJavac
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
 > Task :app:mergeDebugShaders
-> Task :hog:desugarGraFileDependencies FROM-CACHE
 > Task :app:compileDebugShaders NO-SOURCE
 > Task :app:generateDebugAssets UP-TO-DATE
-> Task :hog:mergeExtDexGra FROM-CACHE
-> Task :hog:processGraJavaRes NO-SOURCE
 > Task :app:mergeDebugAssets
-> Task :hog:mergeGraJavaResource
 > Task :app:compressDebugAssets FROM-CACHE
-> Task :hog:mergeLibDexGra FROM-CACHE
 > Task :app:desugarDebugFileDependencies FROM-CACHE
-> Task :hog:dexBuilderGra FROM-CACHE
-> Task :hog:mergeProjectDexGra FROM-CACHE
-> Task :hog:mergeGraJniLibFolders
-> Task :hog:mergeGraNativeLibs NO-SOURCE
-> Task :hog:stripGraDebugSymbols NO-SOURCE
-> Task :hog:validateSigningGra
-> Task :hog:writeGraAppMetadata
-> Task :app:dexBuilderDebug FROM-CACHE
-> Task :hog:writeGraSigningConfigVersions
-> Task :app:packageRelease
-> Task :app:createReleaseApkListingFileRedirect
-> Task :app:assembleRelease
-> Task :hog:packageGra
-> Task :hog:createGraApkListingFileRedirect
-> Task :hog:assembleGra
+> Task :app:mergeDexRelease
+> Task :app:dexBuilderDebug
+> Task :app:compileReleaseArtProfile
 > Task :app:mergeDebugGlobalSynthetics FROM-CACHE
 > Task :app:processDebugJavaRes NO-SOURCE
 > Task :app:checkDebugDuplicateClasses
 > Task :app:mergeDebugJniLibFolders
 > Task :app:mergeExtDexDebug FROM-CACHE
+> Task :app:packageRelease
+> Task :app:createReleaseApkListingFileRedirect
+> Task :app:assembleRelease
 > Task :app:mergeLibDexDebug FROM-CACHE
-> Task :app:mergeProjectDexDebug FROM-CACHE
 > Task :app:validateSigningDebug
 > Task :app:writeDebugAppMetadata
 > Task :app:writeDebugSigningConfigVersions
 > Task :app:mergeDebugNativeLibs
+> Task :app:mergeDebugJavaResource
 
 > Task :app:stripDebugDebugSymbols
 Unable to strip the following libraries, packaging them as they are: libconscrypt_jni.so, libspake2.so.
 
-> Task :app:mergeDebugJavaResource
+> Task :app:mergeProjectDexDebug
 > Task :app:packageDebug
 > Task :app:createDebugApkListingFileRedirect
 > Task :app:assembleDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798740731526.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798744037447.json
 
-BUILD SUCCESSFUL in 11s
-137 actionable tasks: 61 executed, 76 from cache
+BUILD SUCCESSFUL in 24s
+137 actionable tasks: 68 executed, 69 from cache
 TestReceiver w wersji dla użytkownika: [] | w testowej: ['classes3.dex', 'AndroidManifest.xml']
 wersja dla użytkownika nie jest debug
