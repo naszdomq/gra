@@ -1,0 +1,110 @@
+L.java:6: error: reference to Process is ambiguous
+    System.out.println("uid="+Process.myUid()+" typ="+Build.TYPE);
+                              ^
+  both class android.os.Process in android.os and class java.lang.Process in java.lang match
+1 error
+Error in o/*.class:
+java.nio.file.NoSuchFileException: o/*.class
+Compilation failed with an internal error.
+Exception in thread "main" java.lang.RuntimeException: com.android.tools.r8.CompilationFailedException: Compilation failed to complete, origin: o/*.class
+	at com.android.tools.r8.internal.vs0.a(R8_9.2.4-dev_ca5b565a5c7da61f18c57930a2823deaa7db40f41bc4509a15d64fc6a8b340be:127)
+	at com.android.tools.r8.D8.main(R8_9.2.4-dev_ca5b565a5c7da61f18c57930a2823deaa7db40f41bc4509a15d64fc6a8b340be:5)
+Caused by: com.android.tools.r8.CompilationFailedException: Compilation failed to complete, origin: o/*.class
+	at Version.fakeStackEntry(Version_9.2.4-dev.java:0)
+	at com.android.tools.r8.r0.a(R8_9.2.4-dev_ca5b565a5c7da61f18c57930a2823deaa7db40f41bc4509a15d64fc6a8b340be:1)
+	at com.android.tools.r8.internal.vs0.a(R8_9.2.4-dev_ca5b565a5c7da61f18c57930a2823deaa7db40f41bc4509a15d64fc6a8b340be:81)
+	at com.android.tools.r8.internal.vs0.a(R8_9.2.4-dev_ca5b565a5c7da61f18c57930a2823deaa7db40f41bc4509a15d64fc6a8b340be:32)
+	at com.android.tools.r8.internal.vs0.a(R8_9.2.4-dev_ca5b565a5c7da61f18c57930a2823deaa7db40f41bc4509a15d64fc6a8b340be:31)
+	at com.android.tools.r8.BaseCommand$Builder.build(R8_9.2.4-dev_ca5b565a5c7da61f18c57930a2823deaa7db40f41bc4509a15d64fc6a8b340be:2)
+	at com.android.tools.r8.D8.b(R8_9.2.4-dev_ca5b565a5c7da61f18c57930a2823deaa7db40f41bc4509a15d64fc6a8b340be:2)
+	at com.android.tools.r8.D8.a(R8_9.2.4-dev_ca5b565a5c7da61f18c57930a2823deaa7db40f41bc4509a15d64fc6a8b340be:25)
+	at com.android.tools.r8.internal.vs0.a(R8_9.2.4-dev_ca5b565a5c7da61f18c57930a2823deaa7db40f41bc4509a15d64fc6a8b340be:114)
+	... 1 more
+Caused by: java.nio.file.NoSuchFileException: o/*.class
+	at com.android.tools.r8.utils.i$a.a(R8_9.2.4-dev_ca5b565a5c7da61f18c57930a2823deaa7db40f41bc4509a15d64fc6a8b340be:122)
+	at com.android.tools.r8.utils.i$a.c(R8_9.2.4-dev_ca5b565a5c7da61f18c57930a2823deaa7db40f41bc4509a15d64fc6a8b340be:21)
+	at com.android.tools.r8.BaseCommand$Builder.e(R8_9.2.4-dev_ca5b565a5c7da61f18c57930a2823deaa7db40f41bc4509a15d64fc6a8b340be:3)
+	at com.android.tools.r8.BaseCommand$Builder.a(R8_9.2.4-dev_ca5b565a5c7da61f18c57930a2823deaa7db40f41bc4509a15d64fc6a8b340be:16)
+	at com.android.tools.r8.BaseCommand$Builder.addProgramFiles(R8_9.2.4-dev_ca5b565a5c7da61f18c57930a2823deaa7db40f41bc4509a15d64fc6a8b340be:3)
+	at com.android.tools.r8.BaseCommand$Builder.addProgramFiles(R8_9.2.4-dev_ca5b565a5c7da61f18c57930a2823deaa7db40f41bc4509a15d64fc6a8b340be:1)
+	at com.android.tools.r8.q.a(R8_9.2.4-dev_ca5b565a5c7da61f18c57930a2823deaa7db40f41bc4509a15d64fc6a8b340be:274)
+	at com.android.tools.r8.D8Command.parse(R8_9.2.4-dev_ca5b565a5c7da61f18c57930a2823deaa7db40f41bc4509a15d64fc6a8b340be:1)
+	... 4 more
+	Suppressed: java.lang.RuntimeException: com.android.tools.r8.internal.j: java.nio.file.NoSuchFileException: o/*.class
+		at com.android.tools.r8.internal.fk3.a(R8_9.2.4-dev_ca5b565a5c7da61f18c57930a2823deaa7db40f41bc4509a15d64fc6a8b340be:27)
+		at com.android.tools.r8.BaseCommand$Builder.a(R8_9.2.4-dev_ca5b565a5c7da61f18c57930a2823deaa7db40f41bc4509a15d64fc6a8b340be:3)
+		at com.android.tools.r8.internal.vs0.a(R8_9.2.4-dev_ca5b565a5c7da61f18c57930a2823deaa7db40f41bc4509a15d64fc6a8b340be:28)
+		at com.android.tools.r8.BaseCommand$Builder.build(R8_9.2.4-dev_ca5b565a5c7da61f18c57930a2823deaa7db40f41bc4509a15d64fc6a8b340be:2)
+		... 4 more
+	Caused by: com.android.tools.r8.internal.j: java.nio.file.NoSuchFileException: o/*.class
+		at com.android.tools.r8.internal.fk3.a(R8_9.2.4-dev_ca5b565a5c7da61f18c57930a2823deaa7db40f41bc4509a15d64fc6a8b340be:21)
+		at com.android.tools.r8.internal.fk3.error(R8_9.2.4-dev_ca5b565a5c7da61f18c57930a2823deaa7db40f41bc4509a15d64fc6a8b340be:1)
+		at com.android.tools.r8.utils.i$a.a(R8_9.2.4-dev_ca5b565a5c7da61f18c57930a2823deaa7db40f41bc4509a15d64fc6a8b340be:123)
+		at com.android.tools.r8.utils.i$a.c(R8_9.2.4-dev_ca5b565a5c7da61f18c57930a2823deaa7db40f41bc4509a15d64fc6a8b340be:21)
+		at com.android.tools.r8.BaseCommand$Builder.e(R8_9.2.4-dev_ca5b565a5c7da61f18c57930a2823deaa7db40f41bc4509a15d64fc6a8b340be:3)
+		at com.android.tools.r8.BaseCommand$Builder.a(R8_9.2.4-dev_ca5b565a5c7da61f18c57930a2823deaa7db40f41bc4509a15d64fc6a8b340be:16)
+		at com.android.tools.r8.BaseCommand$Builder.addProgramFiles(R8_9.2.4-dev_ca5b565a5c7da61f18c57930a2823deaa7db40f41bc4509a15d64fc6a8b340be:3)
+		at com.android.tools.r8.BaseCommand$Builder.addProgramFiles(R8_9.2.4-dev_ca5b565a5c7da61f18c57930a2823deaa7db40f41bc4509a15d64fc6a8b340be:1)
+		at com.android.tools.r8.q.a(R8_9.2.4-dev_ca5b565a5c7da61f18c57930a2823deaa7db40f41bc4509a15d64fc6a8b340be:274)
+		at com.android.tools.r8.D8Command.parse(R8_9.2.4-dev_ca5b565a5c7da61f18c57930a2823deaa7db40f41bc4509a15d64fc6a8b340be:1)
+		... 4 more
+	Caused by: [CIRCULAR REFERENCE: java.nio.file.NoSuchFileException: o/*.class]
+adbd not running as root
+adb: error: cannot stat 'o/l.jar': No such file or directory
+== id
+2000
+user
+0
+== limit
+Aborted 
+== usb
+  port_manager={
+    is_simulation_active=false
+    usb_hal_version=20
+  }
+  alsa_manager={
+    cards_parser=-1
+  }
+  settings_manager={
+    user_settings={
+      user_id=0
+      device_attached_activities=[
+        {
+          activity={
+            package_name=com.android.mtp
+            class_name=com.android.mtp.ReceiverActivity
+          }
+          filters=[
+            {
+              vendor_id=-1
+              product_id=-1
+              class=255
+              subclass=255
+              protocol=0
+              manufacturer_name=null
+              product_name=null
+              serial_number=null
+== logcat
+12-31 20:14:55.029   648   705 D UsbPortManager: Querying USB Gadget HAL version
+12-31 20:14:55.040   648   705 E UsbPortManager: USB Gadget HAL AIDL/HIDL not present
+12-31 20:14:55.044   648   705 D UsbPortManager: Querying USB HAL version
+12-31 20:14:55.047   648   705 I UsbPortManager: USB HAL AIDL present
+12-31 20:14:55.049   648   705 D UsbPortManager: getInstance done
+12-31 20:14:55.049   648   664 I UsbPortManager: all: opID:1 successful
+12-31 20:14:55.544   648   664 I UsbPortManager: all: opID:1 successful
+12-31 20:15:12.651  1949  1949 I adbd    : adbd service requested 'shell,v2,raw:dumpsys usb | grep -iE -A25 "port_manager|limit|power_transfer" | head -60'
+12-31 20:15:12.691   648  2596 I UsbPortManager: USB HAL AIDL version: USB_HAL_V2_0
+== suspend
+
+Exception occurred while executing 'suspend_input':
+java.lang.SecurityException: battery suspend_input is only supported on debuggable builds
+	at com.android.server.wm.Session$$ExternalSyntheticBUOutline1.m(R8$$SyntheticClass:0)
+== shell perm
+      android.permission.DEVICE_POWER
+      android.permission.MANAGE_USB
+      android.permission.DEVICE_POWER: granted=true
+      android.permission.MANAGE_USB: granted=true
+      android.permission.DEVICE_POWER: granted=true
+      android.permission.MANAGE_USB: granted=true
+== koniec
+kod 0
