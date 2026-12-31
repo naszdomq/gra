@@ -1,0 +1,28 @@
+ZLE sz_rentgen-37.2 kod 1, 167 s
+    31.12 22:14 pl.test.hog, niewidoczna: 31% w 421 wątkach, bateria 25°. Główna przyczyna: obraz wideo (zatrzymać film albo przełączyć na sam dźwięk). bytevc1_dec_0 16% [dekoder wideo ByteDance na procesorze, rdzeń 2]; polowa (a) b 5% [nieznany, rdzeń 1]; pushowy 3% [nieznany, rdzeń 0]; (adres) 3% [połączenie z serwerem, adres ukryty, rdzeń 2]
+    DANE rentgen_ile=4
+    DANE rentgen_koszt_ms=48.45
+    DANE rentgen_top=pl.test.hog/ekran zgaszony/166/VIDEO
+    OK   zdjęcie 90 s po zgaszeniu ekranu
+    OK   raport bez adresów i krótki
+    top -H: {'bytevc1_dec_0': 65.0, 'polowa (a) b': 28.6, 'www.sekret.com': 8.3} | rentgen: {'bytevc1_dec_0': 68.03, 'polowa (a) b': 29.39, '(adres)': 8.92}
+    ZLE  wątek na pełnych obrotach | {'proc': 'pl.test.hog', 'cpu': 68.03, 'core': 3, 'waits': 0}
+    OK   zgodność z top -H: bytevc1_dec_0 | 68.03 i 65.0
+    OK   zgodność z top -H: polowa (a) b | 29.39 i 28.6
+    TEST NIEZALICZONY: wątek na pełnych obrotach
+    w /data/local/tmp: []
+
+ZLE sz_wyjscie-37.2 kod za długo, 603 s
+    OK   sama wstała i została zatrzymana trzeci raz | 1798755665148|pl.test.hog|905|40|-1|-1||1|-1
+    1798755042262|pl.test.hog|900|40|0|0|nie działa|1|-1
+    1798754442262|pl.test.hog|900|40|0|0|nie działa|1|-1
+    ZLE  po trzech powrotach pytamy
+    ZLE  ograniczona po zgodzie | No operations.
+    Default mode: allow
+    OK   cofnięcie | trueNo operations.
+    Default mode: allow
+    OK   zryw zatrzymany | 1798755888794|pl.test.hog|60|5|zatrzymana, teraz 0% (stopień 250, mocniej)
+    1798755673976|pl.test.hog|40|2|po wyjściu: zatrzymana, teraz 0%
+    1798755588893|pl.test.hog|40|2|po wyjściu: zatrzymana, teraz 0%
+    w /data/local/tmp: []
+
