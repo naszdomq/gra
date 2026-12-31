@@ -21,11 +21,11 @@ import java.util.Locale;
 import pl.maciek.chlodnik.core.Diagnoser;
 import pl.maciek.chlodnik.core.Lab;
 
-/** Rusza sam, gdy wykryjemy grę: odcina internet zbędnym apkom, ostrzega przed upałem i mówi po grze, co grzało. */
+/** Rusza sam, gdy wykryjemy grę, i trzyma Chłodnika z dala od niej: czyta tylko temperaturę, niczego nie zmienia. */
 public class RecordService extends Service {
     static volatile boolean running;
     static volatile String game;
-    private static final long STEP = 5000;
+    private static final long STEP = 15_000;
 
     private HandlerThread thread;
     private Handler h;
@@ -33,10 +33,10 @@ public class RecordService extends Service {
     private final Lab.Ladder ladder = new Lab.Ladder();
     private String label = "Gra";
     private int tick, level;
-    private long away = -1, tried;
-    private final long began = SystemClock.elapsedRealtime();
+    private long away = -1, minute;
+    private boolean gone, measuring;
+    private final java.util.List<pl.maciek.chlodnik.core.Fps.Min> fps = new java.util.ArrayList<>();
     private volatile boolean done;
-    private boolean front;
     /** Gra, przy której użytkownik sam zakończył pilnowanie. Nie zaczynamy od nowa, dopóki z niej nie wyjdzie. */
     static volatile String skip;
 
@@ -93,9 +93,36 @@ public class RecordService extends Service {
         });
     }
 
-    /** Gra uruchamia się tu tylko przy dostępie do użycia, więc zawsze wiem, kiedy z niej wychodzisz. */
     private void prepare() {
-        if (Link.ping(this)) for (String id : new String[]{"cisza", "skany"}) if (Tweaks.useful(this, id)) Tweaks.on(this, id);
+        Game.release(this);
+        if (!Game.measure(this) || !Link.ping(this)) return;
+        try {
+            Link.call(this, 6000, "gra", "start");
+            minute = SystemClock.elapsedRealtime();
+            measuring = true;
+        } catch (Exception ignored) { }
+    }
+
+    /** Czy gra zeszła z ekranu. Pytanie do modułu to odczyt jednego małego pliku, najwyżej raz na minutę. */
+    private boolean left() {
+        if (Usage.granted(this)) {
+            String pkg = Usage.foreground(this);
+            return pkg != null && !pkg.equals(game);
+        }
+        if (tick % 4 == 1 && Link.ready) try { gone = !Link.call(this, 4000, "gra", "wierzch", game).trim().equals("0"); } catch (Exception ignored) { }
+        return gone;
+    }
+
+    private void frames(Diagnoser.Env e, long now) {
+        if (!measuring || now - minute < 59_000) return;
+        try {
+            String[] r = Link.call(this, 8000, "gra", "minuta", game).trim().split(";");
+            double sec = (now - minute) / 1000.0;
+            minute = now;
+            if (!r[0].equals("-1") && away < 0) fps.add(new pl.maciek.chlodnik.core.Fps.Min(Integer.parseInt(r[0]) / sec, e.temp, Integer.parseInt(r[1]), e.thermal));
+        } catch (Exception x) {
+            minute = now;
+        }
     }
 
     private final Runnable loop = new Runnable() {
@@ -104,31 +131,21 @@ public class RecordService extends Service {
             h.postDelayed(this, STEP);
             boolean on = getSystemService(PowerManager.class).isInteractive();
             long now = SystemClock.elapsedRealtime();
-            String pkg = Usage.foreground(RecordService.this);
-            boolean gone = !on || pkg != null && !pkg.equals(game);
-            if (!gone) away = -1; else if (away < 0) away = now;
-            if (!gone && pkg != null) front = true;
-            boolean quiet = Tweaks.active(RecordService.this, "cisza");
-            // Wyjście z gry choć na chwilę, np. do banku: internet dla wszystkich wraca od razu.
-            if (gone && quiet && (front || now - began > 20_000)) Tweaks.off(RecordService.this, "cisza");
-            else if (!gone && pkg != null && Link.ready && tick > 3 && !quiet && now - tried > 60_000 && Tweaks.useful(RecordService.this, "cisza")) {
-                tried = now;
-                Tweaks.on(RecordService.this, "cisza");
-            }
-            if (gone && now - away > 180_000 || now - rec.start > 3 * 3600_000L && rec.samples > 0) {
+            tick++;
+            boolean out = !on || left();
+            if (!out) away = -1; else if (away < 0) away = now;
+            if (out && now - away > 180_000 || now - rec.start > 3 * 3600_000L && rec.samples > 0) {
                 finish();
                 return;
             }
             if (!on) return;
             Diagnoser.Env e = Engine.env(RecordService.this);
-            if (!gone) {
+            if (!out) {
                 rec.add(now, e.temp, e.watts, label, e.charging, e.mobile, e.signal, e.brightness);
                 rec.status = Math.max(rec.status, e.thermal);
-                if (tick % 12 == 6 && Link.ready || tick % 24 == 3 && Tweaks.active(RecordService.this, "cisza") && Link.ping(RecordService.this)) Engine.sampleInto(RecordService.this, rec);
             }
-            tick++;
+            frames(e, now);
             warn(e, now);
-            if (tick % 6 == 1) nm().notify(5, note("rec", String.format(new Locale("pl"), "%s: %.0f°", label, e.temp), level == 0 ? "Temperatura w normie." : "Telefon się nagrzewa. Po meczu zrób przerwę."));
         }
     };
 
@@ -139,8 +156,6 @@ public class RecordService extends Service {
         if (!up) return;
         String plug = e.charging ? "Odłącz ładowarkę. " : "";
         if (l == 4) nm().notify(6, note("hot", "Przerwij grę, bateria ma " + Math.round(e.temp) + "°", plug + "Odłóż telefon w cień i zdejmij etui."));
-        else if (l == 3) nm().notify(6, note("hot", "Bateria ma " + Math.round(e.temp) + "°", plug + "Dokończ mecz i zrób 10 minut przerwy."));
-        else if (l == 2 || e.charging) nm().notify(6, note("hot", "Telefon się nagrzewa", plug + "Po meczu zrób przerwę i zdejmij etui."));
     }
 
     private void finish() {
@@ -148,13 +163,15 @@ public class RecordService extends Service {
         done = true;
         h.removeCallbacksAndMessages(null);
         clean();
+        if (measuring) try { Link.call(this, 6000, "gra", "koniec"); } catch (Exception ignored) { }
+        if (!fps.isEmpty()) Game.save(this, label, fps);
         List<String> v = rec.verdict(label);
         String when = new SimpleDateFormat("d.MM HH:mm", Locale.ROOT).format(new Date());
         boolean enough = rec.samples >= 12; // gra otwarta na chwilę nie zasługuje na wynik ani powiadomienie
         if (enough || !Engine.prefs(this).contains("session")) Engine.prefs(this).edit().putString("session", when + "  " + label + "\n" + String.join("\n", v)).apply();
         if (enough) Engine.log(this, String.format(new Locale("pl"), "%s %.0f min, najwyżej %.1f°", label, rec.minutes(), rec.peak));
         StringBuilder text = new StringBuilder();
-        for (String s : v) if (s.startsWith("!")) text.append(text.length() > 0 ? "\n" : "").append(s.substring(1));
+        for (String s : fps.size() < 4 ? v : Game.result(this)) if (s.startsWith("!") || fps.size() >= 4) text.append(text.length() > 0 ? "\n" : "").append(s.startsWith("!") ? s.substring(1) : s);
         if (enough) nm().notify(7, note("hot", "Po grze: " + label, text.length() > 0 ? text.toString() : v.get(0).substring(1)));
         stopSelf();
     }

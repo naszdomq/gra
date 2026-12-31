@@ -114,6 +114,7 @@ public class HomeActivity extends Activity {
         temp.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 92 * Math.min(1.2f, getResources().getConfiguration().fontScale));
         temp.setGravity(Gravity.CENTER);
         temp.setSingleLine(true);
+        temp.setOnLongClickListener(v -> { open(new Intent(this, SecretActivity.class)); return true; });
         page.addView(temp, k.gap(0));
         state = k.text("", 19, Ui.TEXT, false);
         state.setGravity(Gravity.CENTER);
