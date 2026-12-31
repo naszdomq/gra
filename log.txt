@@ -1,0 +1,149 @@
+k0 cpu  3780 759 5309 4199 781 228 65 2503 0 0 | ready=0 thermal=0 all=24
+k1 cpu  12070 9506 16687 10649 1655 1114 714 13986 0 0 | ready=0 thermal=0 all=170
+IsStatusOverride: false
+ThermalEventListeners:
+	callbacks: 5
+	killed: false
+	broadcasts count: -1
+== OVERRIDE 2
+b0 cpu  12085 10365 16759 11013 1661 1122 715 14030 0 0 | ready=0 thermal=169 all=168
+Performing idle maintenance...
+b1 cpu  12855 11328 18048 32981 1760 1229 759 14845 0 0 | ready=0 thermal=177 all=177
+Performing idle maintenance...
+b2 cpu  12946 11340 18427 56610 1764 1278 767 14852 0 0 | ready=0 thermal=177 all=177
+b3 cpu  13219 11650 19167 102834 1775 1396 794 15093 0 0 | ready=0 thermal=177 all=177
+== RESET
+Performing idle maintenance...
+c0 cpu  14262 12981 20581 103030 1852 1496 857 16183 0 0 | ready=3 thermal=0 all=176
+== w trakcie pracy: override
+d1 cpu  14424 13187 20934 103674 1864 1544 922 16567 0 0 | ready=0 thermal=184 all=177
+Performing idle maintenance...
+c1 cpu  15829 22852 25827 105528 2439 2058 1329 21836 0 0 | ready=0 thermal=1 all=185
+c2 cpu  17410 29484 30603 109756 2899 2664 1747 28142 0 0 | ready=1 thermal=1 all=190
+c3 cpu  18692 34451 35235 116585 3188 3301 2211 34556 0 0 | ready=0 thermal=1 all=197
+c4 cpu  19956 41906 39373 122335 3566 3785 2542 39674 0 0 | ready=0 thermal=1 all=215
+c5 cpu  20244 41982 40040 144933 3578 3861 2598 40180 0 0 | ready=1 thermal=1 all=213
+c6 cpu  20307 41992 40204 168670 3581 3888 2609 40185 0 0 | ready=0 thermal=1 all=213
+== dexopt pod override
+e0 cpu  20313 41992 40212 168706 3581 3889 2609 40186 0 0 | ready=0 thermal=214 all=213
+Job running...  To cancel it, run 'pm bg-dexopt-job --cancel'. in a separate shell.
+Job finished. See logs for details
+
+real	0m16.911s
+user	0m0.004s
+sys	0m0.005s
+e1 cpu  20483 45548 40635 171175 3635 3925 2617 40247 0 0 | ready=0 thermal=214 all=213
+== device_config
+
+Exception occurred while executing 'put':
+java.lang.SecurityException: Permission denial for flag 'jobscheduler/concurrency_max_total_screen_on_normal'; allowlist permission granted, but must add flag to the allowlist
+	at com.android.providers.settings.SettingsProvider.enforceDeviceConfigWritePermission(SettingsProvider.java:2764)
+	at com.android.providers.settings.SettingsProvider.mutateConfigSetting(SettingsProvider.java:1460)
+	at com.android.providers.settings.SettingsProvider.insertConfigSetting(SettingsProvider.java:1312)
+	at com.android.providers.settings.SettingsProvider.call(SettingsProvider.java:512)
+	at android.content.ContentProvider.call(ContentProvider.java:2754)
+	at android.content.ContentProvider$Transport.call(ContentProvider.java:647)
+	at android.provider.Settings$NameValueCache.putStringForUser(Settings.java:3845)
+	at android.provider.Settings$Config.putString(Settings.java:22214)
+	at android.provider.SettingsConfigDataStore.setProperty(SettingsConfigDataStore.java:61)
+	at android.provider.DeviceConfig.setProperty(DeviceConfig.java:1223)
+	at com.android.providers.settings.DeviceConfigService$MyShellCommand.onCommand(DeviceConfigService.java:509)
+	at com.android.modules.utils.BasicShellCommandHandler.exec(BasicShellCommandHandler.java:97)
+	at android.os.ShellCommand.exec(ShellCommand.java:40)
+	at com.android.providers.settings.DeviceConfigService.onShellCommand(DeviceConfigService.java:101)
+	at android.os.Binder.shellCommand(Binder.java:1061)
+	at android.os.Binder.onTransact(Binder.java:921)
+	at android.os.Binder.execTransactInternal(Binder.java:1347)
+	at android.os.Binder.execTransact(Binder.java:1301)
+kod 255
+null
+
+Exception occurred while executing 'put':
+java.lang.SecurityException: Permission denial for flag 'jobscheduler/concurrency_limit'; allowlist permission granted, but must add flag to the allowlist
+	at com.android.providers.settings.SettingsProvider.enforceDeviceConfigWritePermission(SettingsProvider.java:2764)
+	at com.android.providers.settings.SettingsProvider.mutateConfigSetting(SettingsProvider.java:1460)
+	at com.android.providers.settings.SettingsProvider.insertConfigSetting(SettingsProvider.java:1312)
+	at com.android.providers.settings.SettingsProvider.call(SettingsProvider.java:512)
+	at android.content.ContentProvider.call(ContentProvider.java:2754)
+	at android.content.ContentProvider$Transport.call(ContentProvider.java:647)
+	at android.provider.Settings$NameValueCache.putStringForUser(Settings.java:3845)
+	at android.provider.Settings$Config.putString(Settings.java:22214)
+	at android.provider.SettingsConfigDataStore.setProperty(SettingsConfigDataStore.java:61)
+	at android.provider.DeviceConfig.setProperty(DeviceConfig.java:1223)
+	at com.android.providers.settings.DeviceConfigService$MyShellCommand.onCommand(DeviceConfigService.java:509)
+	at com.android.modules.utils.BasicShellCommandHandler.exec(BasicShellCommandHandler.java:97)
+	at android.os.ShellCommand.exec(ShellCommand.java:40)
+	at com.android.providers.settings.DeviceConfigService.onShellCommand(DeviceConfigService.java:101)
+	at android.os.Binder.shellCommand(Binder.java:1061)
+	at android.os.Binder.onTransact(Binder.java:921)
+	at android.os.Binder.execTransactInternal(Binder.java:1347)
+	at android.os.Binder.execTransact(Binder.java:1301)
+kod 255
+null
+  Max concurrency: 15 total, 0 foreground
+Concurrency:
+    concurrency_limit=16 
+    concurrency_screen_off_adjustment_delay_ms=30000 
+    concurrency_pkg_concurrency_limit_ej=3 
+    concurrency_pkg_concurrency_limit_regular=8 
+    concurrency_enable_max_wait_time_bypass=true 
+    concurrency_max_wait_ui_ms=300000 
+    concurrency_max_wait_ej_ms=300000 
+    concurrency_max_wait_regular_ms=1800000 
+    concurrency_max_total_screen_on_normal=12 
+    concurrency_min_ratio_top_screen_on_normal=4 
+    concurrency_max_ratio_top_screen_on_normal=12 
+    concurrency_min_ratio_fgs_screen_on_normal=2 
+    concurrency_max_ratio_fgs_screen_on_normal=12 
+    concurrency_min_ratio_ui_screen_on_normal=1 
+    concurrency_max_ratio_ui_screen_on_normal=12 
+    concurrency_min_ratio_ej_screen_on_normal=1 
+    concurrency_max_ratio_ej_screen_on_normal=12 
+    concurrency_min_ratio_bg_screen_on_normal=0 
+    concurrency_max_ratio_bg_screen_on_normal=6 
+    concurrency_min_ratio_bguser_screen_on_normal=0 
+    concurrency_max_ratio_bguser_screen_on_normal=3 
+    concurrency_min_ratio_bguser_screen_on_normal=0 
+    concurrency_max_ratio_bguser_screen_on_normal=2 
+    concurrency_max_total_screen_on_moderate=8 
+    concurrency_min_ratio_top_screen_on_moderate=3 
+    concurrency_max_ratio_top_screen_on_moderate=8 
+    concurrency_min_ratio_fgs_screen_on_moderate=0 
+    concurrency_max_ratio_fgs_screen_on_moderate=8 
+
+Exception occurred while executing 'delete':
+java.lang.SecurityException: Permission denial for flag 'jobscheduler/concurrency_limit'; allowlist permission granted, but must add flag to the allowlist
+	at com.android.providers.settings.SettingsProvider.enforceDeviceConfigWritePermission(SettingsProvider.java:2764)
+	at com.android.providers.settings.SettingsProvider.mutateConfigSetting(SettingsProvider.java:1467)
+	at com.android.providers.settings.SettingsProvider.deleteConfigSetting(SettingsProvider.java:1438)
+	at com.android.providers.settings.SettingsProvider.call(SettingsProvider.java:574)
+	at android.content.ContentProvider.call(ContentProvider.java:2754)
+	at android.content.ContentProvider$Transport.call(ContentProvider.java:647)
+	at com.android.providers.settings.DeviceConfigService$MyShellCommand.delete(DeviceConfigService.java:698)
+	at com.android.providers.settings.DeviceConfigService$MyShellCommand.onCommand(DeviceConfigService.java:560)
+	at com.android.modules.utils.BasicShellCommandHandler.exec(BasicShellCommandHandler.java:97)
+	at android.os.ShellCommand.exec(ShellCommand.java:40)
+	at com.android.providers.settings.DeviceConfigService.onShellCommand(DeviceConfigService.java:101)
+	at android.os.Binder.shellCommand(Binder.java:1061)
+	at android.os.Binder.onTransact(Binder.java:921)
+	at android.os.Binder.execTransactInternal(Binder.java:1347)
+	at android.os.Binder.execTransact(Binder.java:1301)
+
+Exception occurred while executing 'delete':
+java.lang.SecurityException: Permission denial for flag 'jobscheduler/concurrency_max_total_screen_on_normal'; allowlist permission granted, but must add flag to the allowlist
+	at com.android.providers.settings.SettingsProvider.enforceDeviceConfigWritePermission(SettingsProvider.java:2764)
+	at com.android.providers.settings.SettingsProvider.mutateConfigSetting(SettingsProvider.java:1467)
+	at com.android.providers.settings.SettingsProvider.deleteConfigSetting(SettingsProvider.java:1438)
+	at com.android.providers.settings.SettingsProvider.call(SettingsProvider.java:574)
+	at android.content.ContentProvider.call(ContentProvider.java:2754)
+	at android.content.ContentProvider$Transport.call(ContentProvider.java:647)
+	at com.android.providers.settings.DeviceConfigService$MyShellCommand.delete(DeviceConfigService.java:698)
+	at com.android.providers.settings.DeviceConfigService$MyShellCommand.onCommand(DeviceConfigService.java:560)
+	at com.android.modules.utils.BasicShellCommandHandler.exec(BasicShellCommandHandler.java:97)
+	at android.os.ShellCommand.exec(ShellCommand.java:40)
+	at com.android.providers.settings.DeviceConfigService.onShellCommand(DeviceConfigService.java:101)
+	at android.os.Binder.shellCommand(Binder.java:1061)
+	at android.os.Binder.onTransact(Binder.java:921)
+	at android.os.Binder.execTransactInternal(Binder.java:1347)
+	at android.os.Binder.execTransact(Binder.java:1301)
+kod 0
