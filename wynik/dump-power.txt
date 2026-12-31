@@ -20,27 +20,27 @@ Power Manager State:
   mHalAutoSuspendModeEnabled=false
   mHalInteractiveModeEnabled=true
   mWakeLockSummary=0x0
-  mNotifyLongScheduled=+40s422ms
-  mNotifyLongDispatched=-13s540ms
-  mNotifyLongNextCheck=+40s422ms
-  mUserActivityTimeoutTime=+29m25s884ms
-  mMessageScheduledTime=+25m54s899ms
+  mNotifyLongScheduled=+39s343ms
+  mNotifyLongDispatched=-9s927ms
+  mNotifyLongNextCheck=+39s343ms
+  mUserActivityTimeoutTime=+29m25s908ms
+  mMessageScheduledTime=+25m46s634ms
   mRequestWaitForNegativeProximity=false
   mInterceptedPowerKeyForProximity=false
   mSandmanScheduled=false
   mBatteryLevelLow=false
   mLightDeviceIdleMode=false
   mDeviceIdleMode=true
-  mDeviceIdleWhitelist=[2000, 10110, 10123, 10127, 10159, 10205, 10217, 10226, 10229, 10237, 10238]
+  mDeviceIdleWhitelist=[2000, 10110, 10123, 10127, 10159, 10205, 10210, 10216, 10222, 10230, 10238]
   mDeviceIdleTempWhitelist=[]
   mLowPowerStandbyActive=false
-  mLastWakeTime=0 (272925 ms ago)
-  mLastSleepTime=0 (272925 ms ago)
+  mLastWakeTime=0 (277331 ms ago)
+  mLastSleepTime=0 (277331 ms ago)
   mLastSleepReason=application
-  mLastGlobalWakeTimeRealtime=0 (272925 ms ago)
-  mLastGlobalSleepTimeRealtime=0 (272925 ms ago)
-  mLastInteractivePowerHintTime=245809 (27116 ms ago)
-  mLastScreenBrightnessBoostTime=0 (272925 ms ago)
+  mLastGlobalWakeTimeRealtime=0 (277331 ms ago)
+  mLastGlobalSleepTimeRealtime=0 (277331 ms ago)
+  mLastInteractivePowerHintTime=250239 (27092 ms ago)
+  mLastScreenBrightnessBoostTime=0 (277331 ms ago)
   mScreenBrightnessBoostInProgress=false
   mHoldingWakeLockSuspendBlocker=false
   mHoldingDisplaySuspendBlocker=true
@@ -108,7 +108,7 @@ UID states (changing=false changed=false):
   UID u0a158: INACTIVE  count=0 state=19
   UID u0a160: INACTIVE  count=0 state=19
   UID u0a161: INACTIVE  count=0 state=19
-  UID u0a163:   ACTIVE  count=0 state=5
+  UID u0a163:   ACTIVE  count=0 state=19
   UID u0a164: INACTIVE  count=0 state=19
   UID u0a165: INACTIVE  count=0 state=19
   UID u0a166: INACTIVE  count=0 state=19
@@ -116,29 +116,29 @@ UID states (changing=false changed=false):
   UID u0a177:   ACTIVE  count=0 state=7
   UID u0a180: INACTIVE  count=0 state=19
   UID u0a181: INACTIVE  count=0 state=19
-  UID u0a186: INACTIVE  count=0 state=19
   UID u0a192: INACTIVE  count=0 state=19
   UID u0a198:   ACTIVE  count=0 state=2
-  UID u0a202:   ACTIVE  count=0 state=0
-  UID u0a210: INACTIVE  count=0 state=19
-  UID u0a212: INACTIVE  count=0 state=19
-  UID u0a226: INACTIVE  count=0 state=19
-  UID u0a227: INACTIVE  count=0 state=19
-  UID u0a228: INACTIVE  count=0 state=19
-  UID u0a229: INACTIVE  count=0 state=19
+  UID u0a202:   ACTIVE  count=0 state=1
+  UID u0a204: INACTIVE  count=0 state=19
+  UID u0a207: INACTIVE  count=0 state=19
+  UID u0a208: INACTIVE  count=0 state=19
+  UID u0a211: INACTIVE  count=0 state=19
+  UID u0a213:   ACTIVE  count=0 state=0
+  UID u0a214:   ACTIVE  count=0 state=5
+  UID u0a216:   ACTIVE  count=0 state=5
+  UID u0a222: INACTIVE  count=0 state=19
+  UID u0a223: INACTIVE  count=0 state=19
+  UID u0a225: INACTIVE  count=0 state=19
   UID u0a230: INACTIVE  count=0 state=19
-  UID u0a232:   ACTIVE  count=0 state=0
-  UID u0a233:   ACTIVE  count=0 state=5
-  UID u0a234: INACTIVE  count=0 state=19
-  UID u0a237:   ACTIVE  count=0 state=5
+  UID u0a232: INACTIVE  count=0 state=19
   UID u0a238:   ACTIVE  count=0 state=4
   UID u0a239:   ACTIVE  count=0 state=10
 
 Looper state:
-  Looper (PowerManagerService, tid 53) {77b1b9d}
+  Looper (PowerManagerService, tid 55) {93391f}
     (MessageQueue is using DeliQueue implementation)
-    Message 0: { when=+40s422ms what=4 target=android.os.Handler async=true heapIndex=0 }
-    Message 1: { when=+25m54s899ms what=1 target=android.os.Handler async=true heapIndex=1 }
+    Message 0: { when=+39s342ms what=4 target=android.os.Handler async=true heapIndex=0 }
+    Message 1: { when=+25m46s633ms what=1 target=android.os.Handler async=true heapIndex=1 }
     (Total messages: 2, polling=true, quitting=false)
 
 Wake Locks: size=0
@@ -146,11 +146,11 @@ Wake Locks: size=0
 Suspend Blockers: size=5
   PowerManagerService.Booting: ref count=0 []
   PowerManagerService.WakeLocks: ref count=0 []
-  PowerManagerService.Display: ref count=1 [holding display: (12-31 17:43:22.878)]
+  PowerManagerService.Display: ref count=1 [holding display: (12-31 18:14:14.916)]
   PowerManagerService.Broadcasts: ref count=0 []
   PowerManagerService.WirelessChargerDetector: ref count=0 []
 
-Display Power: com.android.server.power.PowerManagerService$2@23fc42e
+Display Power: com.android.server.power.PowerManagerService$2@9fe9cbd
 
 ScreenTimeoutConstants: 
   mAttentiveTimeoutConfig=-1
@@ -317,7 +317,7 @@ AttentionDetector:
  mMaxExtensionMillis=900000
  mPreDimCheckDurationMillis=2000
  mEffectivePostDimTimeout=0
- mLastUserActivityTime(excludingAttention)=245809
+ mLastUserActivityTime(excludingAttention)=250239
  mAttentionServiceSupported=true
  mRequested=false
 
@@ -326,8 +326,8 @@ Power Group User Activity:
 groupId: 0
 userActivitySummary=0x1
 mWakeLockSummary=0x0
-lastUserActivityTime=245809 (27117 ms ago)
-lastUserActivityTimeNoChangeLights=177176 (95750 ms ago)
+lastUserActivityTime=250239 (27093 ms ago)
+lastUserActivityTimeNoChangeLights=179793 (97539 ms ago)
 mLastWakeReason=0
 mLastSleepReason=14
 mDimDuration=-1
@@ -358,8 +358,8 @@ Global Wakefulness Log:
 
 Full Wakelock Log:
 Wake Lock Log
-  12-31 17:45:56.412 - 10238 (pl.maciek.chlodnik) - ACQ WindowManager/displayId:0 (screen-bright,on-after-release)
-  12-31 17:46:09.350 - 10238 (pl.maciek.chlodnik) - REL WindowManager/displayId:0
+  12-31 18:16:52.725 - 10238 (pl.maciek.chlodnik) - ACQ WindowManager/displayId:0 (screen-bright,on-after-release)
+  12-31 18:17:05.191 - 10238 (pl.maciek.chlodnik) - REL WindowManager/displayId:0
   -
   Events: 2, Time-Resets: 1
   Buffer, Bytes used: 14
@@ -367,879 +367,946 @@ Wake Lock Log
 
 Partial Wakelock Log:
 Wake Lock Log
-  12-31 17:43:39.768 - 10193 (com.google.android.googlesdksetup) - ACQ *launch* (partial)
-  12-31 17:43:58.885 - 10237 (com.google.android.gms) - ACQ *launch* (partial)
-  12-31 17:44:29.326 - 10237 (com.google.android.gms) - ACQ IntentOp:.c.c.InitConfigOperation (partial)
-  12-31 17:44:29.324 - 10237 (com.google.android.gms) - ACQ IntentOp:.c.c.z.WaitDownloadCompleteOperation (partial)
-  12-31 17:44:29.427 - 10237 (com.google.android.gms) - ACQ *gms_scheduler*/c.g.a.g/.p.g.PayGcmTaskService (partial)
-  12-31 17:44:28.211 - 10237 (com.google.android.gms) - ACQ CollectionLib-SigCollector (partial)
-  12-31 17:44:07.057 - 10202 (com.android.systemui) - ACQ SysUI:BroadcastSender (partial)
-  12-31 17:44:07.482 - 1001 (com.android.ons,...) - ACQ *telephony-radio* (partial)
-  12-31 17:44:20.644 - 10237 (com.google.android.gms) - ACQ CallbackRunner (partial)
-  12-31 17:44:20.938 - 1000 (System) - ACQ *alarm* (partial)
-  12-31 17:44:14.895 - 10237 (com.google.android.gms) - ACQ IntentOp:.c.b.BackgroundBroadcastReceiverSupport$PersistentReceiverIntentOperation (partial)
-  12-31 17:44:29.831 - 10237 (com.google.android.gms) - ACQ IntentOp:.c.c.z.WaitDownloadCompleteOperation (partial)
-  12-31 17:44:29.851 - 10237 (com.google.android.gms) - ACQ IntentOp:.c.c.InitConfigOperation (partial)
-  12-31 17:44:29.854 - 10237 (com.google.android.gms) - REL *gms_scheduler*/c.g.a.g/.p.g.PayGcmTaskService
-  12-31 17:44:29.859 - 10237 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
-  12-31 17:44:29.886 - 10237 (com.google.android.gms) - REL *gms_scheduler*:internal
-  12-31 17:44:29.891 - 10237 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
-  12-31 17:44:29.925 - 10237 (com.google.android.gms) - ACQ *gms_scheduler*/c.g.a.g/.p.g.PayGcmTaskService (partial)
-  12-31 17:44:29.931 - 10237 (com.google.android.gms) - REL *gms_scheduler*:internal
-  12-31 17:44:29.938 - 10237 (com.google.android.gms) - REL *gms_scheduler*/c.g.a.g/.p.g.PayGcmTaskService
-  12-31 17:44:29.944 - 10237 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
-  12-31 17:44:29.969 - 10237 (com.google.android.gms) - REL *gms_scheduler*:internal
-  12-31 17:44:29.971 - 10237 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
-  12-31 17:44:30.033 - 10237 (com.google.android.gms) - ACQ *gms_scheduler*/c.g.a.g/.p.g.PayGcmTaskService (partial)
-  12-31 17:44:30.053 - 10237 (com.google.android.gms) - REL *gms_scheduler*:internal
-  12-31 17:44:30.055 - 10237 (com.google.android.gms) - ACQ CMWakeLock (partial)
-  12-31 17:44:30.056 - 10237 (com.google.android.gms) - REL CMWakeLock
-  12-31 17:44:30.060 - 10237 (com.google.android.gms) - REL *gms_scheduler*/c.g.a.g/.p.g.PayGcmTaskService
-  12-31 17:44:30.060 - 10237 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
-  12-31 17:44:30.068 - 10237 (com.google.android.gms) - REL *gms_scheduler*:internal
-  12-31 17:44:30.070 - 10237 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
-  12-31 17:44:30.088 - 10237 (com.google.android.gms) - ACQ *gms_scheduler*/c.g.a.g/.p.g.PayGcmTaskService (partial)
-  12-31 17:44:30.127 - 10237 (com.google.android.gms) - REL *gms_scheduler*:internal
-  12-31 17:44:30.146 - 10237 (com.google.android.gms) - REL *gms_scheduler*/c.g.a.g/.p.g.PayGcmTaskService
-  12-31 17:44:30.147 - 10237 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
-  12-31 17:44:30.177 - 10237 (com.google.android.gms) - REL *gms_scheduler*:internal
-  12-31 17:44:30.180 - 10237 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
-  12-31 17:44:30.197 - 10237 (com.google.android.gms) - ACQ *gms_scheduler*/c.g.a.g/.u.s.UdcContextInitService (partial)
-  12-31 17:44:30.222 - 10237 (com.google.android.gms) - REL *gms_scheduler*:internal
-  12-31 17:44:30.309 - 10237 (com.google.android.gms) - REL *gms_scheduler*/c.g.a.g/.u.s.UdcContextInitService
-  12-31 17:44:30.312 - 10237 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
-  12-31 17:44:30.318 - 10237 (com.google.android.gms) - REL *gms_scheduler*:internal
-  12-31 17:44:30.322 - 10237 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
-  12-31 17:44:30.328 - 10237 (com.google.android.gms) - ACQ *gms_scheduler*/c.g.a.g/.p.g.PayGcmTaskService (partial)
-  12-31 17:44:30.346 - 10237 (com.google.android.gms) - REL *gms_scheduler*:internal
-  12-31 17:44:30.350 - 10237 (com.google.android.gms) - REL IntentOp:.c.c.InitConfigOperation
-  12-31 17:44:30.424 - 10237 (com.google.android.gms) - ACQ Icing (partial)
-  12-31 17:44:30.438 - 10237 (com.google.android.gms) - REL *gms_scheduler*/c.g.a.g/.p.g.PayGcmTaskService
-  12-31 17:44:30.442 - 10237 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
-  12-31 17:44:30.457 - 10237 (com.google.android.gms) - REL *gms_scheduler*:internal
-  12-31 17:44:30.458 - 10237 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
-  12-31 17:44:30.471 - 10237 (com.google.android.gms) - ACQ *gms_scheduler*/c.g.a.g/.i.p.IcingInternalCorporaUpdateService (partial)
-  12-31 17:44:30.476 - 10237 (com.google.android.gms) - REL *gms_scheduler*:internal
-  12-31 17:44:30.502 - 10237 (com.google.android.gms) - REL IntentOp:.c.c.InitConfigOperation
-  12-31 17:44:30.513 - 10237 (com.google.android.gms) - REL *gms_scheduler*/c.g.a.g/.i.p.IcingInternalCorporaUpdateService
-  12-31 17:44:30.518 - 10237 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
-  12-31 17:44:30.534 - 10237 (com.google.android.gms) - REL *gms_scheduler*:internal
-  12-31 17:44:30.534 - 10237 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
-  12-31 17:44:30.561 - 10237 (com.google.android.gms) - ACQ *gms_scheduler*/c.g.a.g/.e.c.EsimBackupTaskService (partial)
-  12-31 17:44:30.562 - 10237 (com.google.android.gms) - REL *gms_scheduler*:internal
-  12-31 17:44:30.628 - 10237 (com.google.android.gms) - REL *gms_scheduler*/c.g.a.g/.e.c.EsimBackupTaskService
-  12-31 17:44:30.629 - 10237 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
-  12-31 17:44:30.631 - 10237 (com.google.android.gms) - REL *gms_scheduler*:internal
-  12-31 17:44:30.632 - 10237 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
-  12-31 17:44:30.637 - 10237 (com.google.android.gms) - ACQ *gms_scheduler*/c.g.a.g/.g.g.GcmInGmsTaskService (partial)
-  12-31 17:44:30.650 - 10237 (com.google.android.gms) - REL *gms_scheduler*:internal
-  12-31 17:44:30.770 - 10237 (com.google.android.gms) - REL Icing
-  12-31 17:44:30.779 - 10237 (com.google.android.gms) - ACQ CMWakeLock (partial)
-  12-31 17:44:30.781 - 10237 (com.google.android.gms) - REL CMWakeLock
-  12-31 17:44:30.793 - 1000 (System) - ACQ NetworkStats (partial)
-  12-31 17:44:30.806 - 1000 (System) - REL NetworkStats
-  12-31 17:44:30.931 - 10237 (com.google.android.gms) - REL *gms_scheduler*/c.g.a.g/.g.g.GcmInGmsTaskService
-  12-31 17:44:30.935 - 10237 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
-  12-31 17:44:30.941 - 10237 (com.google.android.gms) - REL *gms_scheduler*:internal
-  12-31 17:44:30.942 - 10237 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
-  12-31 17:44:30.955 - 10157 (com.google.android.as) - ACQ *job*r/com.google.android.as/com.google.android.apps.miphone.aiai.common.superpacks.impl.AiAiPersistentDownloadJobService (partial)
-  12-31 17:44:30.955 - 10157 (com.google.android.as) - ACQ *job*r/com.google.android.as/com.google.android.apps.miphone.aiai.common.superpacks.impl.AiAiPersistentDownloadJobService (partial)
-  12-31 17:44:30.956 - 10157 (com.google.android.as) - REL *job*r/com.google.android.as/com.google.android.apps.miphone.aiai.common.superpacks.impl.AiAiPersistentDownloadJobService
-  12-31 17:44:30.964 - 10237 (com.google.android.gms) - REL IntentOp:.c.c.z.WaitDownloadCompleteOperation
-  12-31 17:44:30.967 - 10237 (com.google.android.gms) - REL IntentOp:.c.c.z.WaitDownloadCompleteOperation
-  12-31 17:44:30.979 - 10237 (com.google.android.gms) - ACQ *gms_scheduler*/c.g.a.g/.g.g.GcmInGmsTaskService (partial)
-  12-31 17:44:30.987 - 10237 (com.google.android.gms) - REL *gms_scheduler*:internal
-  12-31 17:44:31.016 - 10157 (com.google.android.as) - REL *job*r/com.google.android.as/com.google.android.apps.miphone.aiai.common.superpacks.impl.AiAiPersistentDownloadJobService
-  12-31 17:44:31.115 - 10237 (com.google.android.gms) - ACQ CMWakeLock (partial)
-  12-31 17:44:31.123 - 10237 (com.google.android.gms) - REL CMWakeLock
-  12-31 17:44:31.194 - 10157 (com.google.android.as) - ACQ *job*r/com.google.android.as/com.google.android.apps.miphone.aiai.common.superpacks.impl.AiAiPersistentDownloadJobService (partial)
-  12-31 17:44:31.194 - 10157 (com.google.android.as) - ACQ *job*r/com.google.android.as/com.google.android.apps.miphone.aiai.common.superpacks.impl.AiAiPersistentDownloadJobService (partial)
-  12-31 17:44:31.195 - 10237 (com.google.android.gms) - ACQ IntentOp:.u.e.InstallationIntentOperation (partial)
-  12-31 17:44:31.196 - 10157 (com.google.android.as) - REL *job*r/com.google.android.as/com.google.android.apps.miphone.aiai.common.superpacks.impl.AiAiPersistentDownloadJobService
-  12-31 17:44:31.199 - 10237 (com.google.android.gms) - REL IntentOp:.u.e.InstallationIntentOperation
-  12-31 17:44:31.225 - 10157 (com.google.android.as) - ACQ *job*r/com.google.android.as/com.google.android.apps.miphone.aiai.common.superpacks.impl.AiAiPersistentDownloadJobService (partial)
-  12-31 17:44:31.225 - 10157 (com.google.android.as) - ACQ *job*r/com.google.android.as/com.google.android.apps.miphone.aiai.common.superpacks.impl.AiAiPersistentDownloadJobService (partial)
-  12-31 17:44:31.226 - 10157 (com.google.android.as) - REL *job*r/com.google.android.as/com.google.android.apps.miphone.aiai.common.superpacks.impl.AiAiPersistentDownloadJobService
-  12-31 17:44:31.254 - 10157 (com.google.android.as) - REL *job*r/com.google.android.as/com.google.android.apps.miphone.aiai.common.superpacks.impl.AiAiPersistentDownloadJobService
-  12-31 17:44:31.297 - 10237 (com.google.android.gms) - ACQ CMWakeLock (partial)
-  12-31 17:44:31.303 - 10237 (com.google.android.gms) - REL CMWakeLock
-  12-31 17:44:31.341 - 10237 (com.google.android.gms) - ACQ CMWakeLock (partial)
-  12-31 17:44:31.349 - 10237 (com.google.android.gms) - REL CMWakeLock
-  12-31 17:44:31.402 - 10237 (com.google.android.gms) - REL *gms_scheduler*/c.g.a.g/.g.g.GcmInGmsTaskService
-  12-31 17:44:31.403 - 10237 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
-  12-31 17:44:31.410 - 10237 (com.google.android.gms) - ACQ CMWakeLock (partial)
-  12-31 17:44:31.411 - 10237 (com.google.android.gms) - REL *gms_scheduler*:internal
-  12-31 17:44:31.412 - 10237 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
-  12-31 17:44:31.413 - 10237 (com.google.android.gms) - ACQ IntentOp:c.g.a.g/.c.GmsIntentOperationService (partial)
-  12-31 17:44:31.413 - 10237 (com.google.android.gms) - REL CMWakeLock
-  12-31 17:44:31.417 - 10237 (com.google.android.gms) - ACQ IntentOp:.m.r.GmsRegisteredChimeraReceiver (partial)
-  12-31 17:44:31.418 - 10237 (com.google.android.gms) - ACQ IntentOp:c.g.a.g/.c.PersistentIntentOperationService (partial)
-  12-31 17:44:31.426 - 10237 (com.google.android.gms) - ACQ UlrDispSvcFastWL (partial)
-  12-31 17:44:31.426 - 10237 (com.google.android.gms) - REL UlrDispSvcFastWL
-  12-31 17:44:31.426 - 10237 (com.google.android.gms) - ACQ UlrDispSvcFastWL (partial)
-  12-31 17:44:31.427 - 10237 (com.google.android.gms) - REL UlrDispSvcFastWL
-  12-31 17:44:31.428 - 10237 (com.google.android.gms) - ACQ IntentOp:.n.m.GcmRegistrationChimeraReceiver (partial)
-  12-31 17:44:31.429 - 10237 (com.google.android.gms) - REL IntentOp:c.g.a.g/.c.PersistentIntentOperationService
-  12-31 17:44:31.432 - 10237 (com.google.android.gms) - REL IntentOp:.m.r.GmsRegisteredChimeraReceiver
-  12-31 17:44:31.437 - 10237 (com.google.android.gms) - REL IntentOp:.n.m.GcmRegistrationChimeraReceiver
-  12-31 17:44:31.438 - 10237 (com.google.android.gms) - REL IntentOp:c.g.a.g/.c.GmsIntentOperationService
-  12-31 17:44:31.439 - 10237 (com.google.android.gms) - ACQ *gms_scheduler*/c.g.a.g/.t.g.TapAndPayGcmTaskService (partial)
-  12-31 17:44:31.442 - 10237 (com.google.android.gms) - ACQ CallbackRunner (partial)
-  12-31 17:44:31.445 - 10237 (com.google.android.gms) - REL CallbackRunner
-  12-31 17:44:31.446 - 10237 (com.google.android.gms) - REL *gms_scheduler*:internal
-  12-31 17:44:31.462 - 10237 (com.google.android.gms) - REL *gms_scheduler*/c.g.a.g/.t.g.TapAndPayGcmTaskService
-  12-31 17:44:31.471 - 10237 (com.google.android.gms) - ACQ CMWakeLock (partial)
-  12-31 17:44:31.474 - 10237 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
-  12-31 17:44:31.474 - 10237 (com.google.android.gms) - REL CMWakeLock
-  12-31 17:44:31.492 - 10237 (com.google.android.gms) - ACQ *gms_scheduler*/c.g.a.g/.t.g.TapAndPayGcmTaskService (partial)
-  12-31 17:44:31.497 - 10237 (com.google.android.gms) - REL *gms_scheduler*:internal
-  12-31 17:44:31.501 - 10237 (com.google.android.gms) - REL *gms_scheduler*/c.g.a.g/.t.g.TapAndPayGcmTaskService
-  12-31 17:44:31.502 - 10237 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
-  12-31 17:44:31.533 - 10237 (com.google.android.gms) - REL *gms_scheduler*:internal
-  12-31 17:44:31.534 - 10237 (com.google.android.gms) - ACQ CMWakeLock (partial)
-  12-31 17:44:31.535 - 10237 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
-  12-31 17:44:31.556 - 10237 (com.google.android.gms) - REL CMWakeLock
-  12-31 17:44:31.563 - 10237 (com.google.android.gms) - ACQ *gms_scheduler*/c.g.a.g/.g.g.GcmInGmsTaskService (partial)
-  12-31 17:44:31.567 - 10237 (com.google.android.gms) - REL *gms_scheduler*:internal
-  12-31 17:44:31.572 - 10237 (com.google.android.gms) - ACQ CMWakeLock (partial)
-  12-31 17:44:31.575 - 10237 (com.google.android.gms) - REL CMWakeLock
-  12-31 17:44:31.604 - 10237 (com.google.android.gms) - ACQ CMWakeLock (partial)
-  12-31 17:44:31.611 - 10237 (com.google.android.gms) - REL CMWakeLock
-  12-31 17:44:31.634 - 10237 (com.google.android.gms) - REL CollectionLib-SigCollector
-  12-31 17:44:31.640 - 10237 (com.google.android.gms) - ACQ CallbackRunner (partial)
-  12-31 17:44:31.644 - 10237 (com.google.android.gms) - REL CallbackRunner
-  12-31 17:44:31.659 - 10237 (com.google.android.gms) - REL *gms_scheduler*/c.g.a.g/.g.g.GcmInGmsTaskService
-  12-31 17:44:31.667 - 10237 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
-  12-31 17:44:31.687 - 10237 (com.google.android.gms) - ACQ IntentOp:.c.a.AppDoctorConfigChangedIntentOperation (partial)
-  12-31 17:44:31.707 - 10237 (com.google.android.gms) - REL *gms_scheduler*:internal
-  12-31 17:44:31.710 - 10237 (com.google.android.gms) - REL IntentOp:.c.a.AppDoctorConfigChangedIntentOperation
-  12-31 17:44:31.710 - 10237 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
-  12-31 17:44:31.741 - 10237 (com.google.android.gms) - ACQ *gms_scheduler*/c.g.a.g/.u.s.UdcContextInitService (partial)
-  12-31 17:44:31.795 - 10237 (com.google.android.gms) - REL *gms_scheduler*:internal
-  12-31 17:44:31.863 - 10237 (com.google.android.gms) - REL *gms_scheduler*/c.g.a.g/.u.s.UdcContextInitService
-  12-31 17:44:31.866 - 10237 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
-  12-31 17:44:31.879 - 10237 (com.google.android.gms) - REL *gms_scheduler*:internal
-  12-31 17:44:31.879 - 10237 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
-  12-31 17:44:31.890 - 10237 (com.google.android.gms) - REL *gms_scheduler*:internal
-  12-31 17:44:31.968 - 10237 (com.google.android.gms) - ACQ CMWakeLock (partial)
-  12-31 17:44:31.969 - 10237 (com.google.android.gms) - REL CMWakeLock
-  12-31 17:44:32.191 - 10237 (com.google.android.gms) - ACQ CMWakeLock (partial)
-  12-31 17:44:32.196 - 10237 (com.google.android.gms) - REL CMWakeLock
-  12-31 17:44:32.314 - 1000 (System) - ACQ NetworkStats (partial)
-  12-31 17:44:32.358 - 1000 (System) - REL NetworkStats
-  12-31 17:44:32.617 - 10237 (com.google.android.gms) - ACQ CMWakeLock (partial)
-  12-31 17:44:32.623 - 10237 (com.google.android.gms) - REL CMWakeLock
-  12-31 17:44:32.643 - 10237 (com.google.android.gms) - ACQ CMWakeLock (partial)
-  12-31 17:44:32.648 - 10237 (com.google.android.gms) - REL CMWakeLock
-  12-31 17:44:32.893 - 10237 (com.google.android.gms) - ACQ CMWakeLock (partial)
-  12-31 17:44:32.895 - 10237 (com.google.android.gms) - REL CMWakeLock
-  12-31 17:44:32.967 - 10237 (com.google.android.gms) - ACQ Icing (partial)
-  12-31 17:44:32.971 - 10237 (com.google.android.gms) - REL Icing
-  12-31 17:44:33.194 - 10237 (com.google.android.gms) - ACQ CMWakeLock (partial)
-  12-31 17:44:33.208 - 10237 (com.google.android.gms) - REL CMWakeLock
-  12-31 17:44:33.211 - 10237 (com.google.android.gms) - ACQ IntentOp:.a.a.AuthInitIntentOperation (partial)
-  12-31 17:44:33.224 - 10237 (com.google.android.gms) - REL IntentOp:.a.a.AuthInitIntentOperation
-  12-31 17:44:33.229 - 10237 (com.google.android.gms) - ACQ IntentOp:.a.f.FrpUpdateIntentOperation (partial)
-  12-31 17:44:33.230 - 10237 (com.google.android.gms) - REL IntentOp:.a.f.FrpUpdateIntentOperation
-  12-31 17:44:33.254 - 10237 (com.google.android.gms) - ACQ CMWakeLock (partial)
-  12-31 17:44:33.261 - 10237 (com.google.android.gms) - REL CMWakeLock
-  12-31 17:44:33.356 - 10237 (com.google.android.gms) - ACQ IntentOp:.s.c.ControlledEventsPhenotypeUpdateOperation (partial)
-  12-31 17:44:33.357 - 10237 (com.google.android.gms) - REL IntentOp:.s.c.ControlledEventsPhenotypeUpdateOperation
-  12-31 17:44:33.494 - 1000 (System) - ACQ NetworkStats (partial)
-  12-31 17:44:33.510 - 1000 (System) - REL NetworkStats
-  12-31 17:44:33.535 - 10237 (com.google.android.gms) - ACQ Icing (partial)
-  12-31 17:44:33.608 - 10237 (com.google.android.gms) - ACQ CMWakeLock (partial)
-  12-31 17:44:33.611 - 10237 (com.google.android.gms) - REL CMWakeLock
-  12-31 17:44:33.632 - 10237 (com.google.android.gms) - REL Icing
-  12-31 17:44:33.663 - 10237 (com.google.android.gms) - ACQ CMWakeLock (partial)
-  12-31 17:44:33.667 - 10237 (com.google.android.gms) - REL CMWakeLock
-  12-31 17:44:33.718 - 10237 (com.google.android.gms) - ACQ CMWakeLock (partial)
-  12-31 17:44:33.720 - 10237 (com.google.android.gms) - REL CMWakeLock
-  12-31 17:44:33.840 - 10237 (com.google.android.gms) - ACQ CMWakeLock (partial)
-  12-31 17:44:33.846 - 10237 (com.google.android.gms) - REL CMWakeLock
-  12-31 17:44:34.064 - 10237 (com.google.android.gms) - ACQ CMWakeLock (partial)
-  12-31 17:44:34.069 - 10237 (com.google.android.gms) - REL CMWakeLock
-  12-31 17:44:34.095 - 10237 (com.google.android.gms) - ACQ CMWakeLock (partial)
-  12-31 17:44:34.103 - 10237 (com.google.android.gms) - REL CMWakeLock
-  12-31 17:44:34.164 - 10237 (com.google.android.gms) - ACQ UlrDispSvcFastWL (partial)
-  12-31 17:44:34.172 - 10237 (com.google.android.gms) - REL UlrDispSvcFastWL
-  12-31 17:44:34.172 - 10237 (com.google.android.gms) - ACQ UlrDispSvcFastWL (partial)
-  12-31 17:44:34.177 - 10237 (com.google.android.gms) - ACQ Icing (partial)
-  12-31 17:44:34.179 - 10237 (com.google.android.gms) - REL Icing
-  12-31 17:44:34.186 - 10237 (com.google.android.gms) - REL UlrDispSvcFastWL
-  12-31 17:44:34.193 - 10237 (com.google.android.gms) - ACQ CMWakeLock (partial)
-  12-31 17:44:34.197 - 10237 (com.google.android.gms) - REL CMWakeLock
-  12-31 17:44:34.204 - 10237 (com.google.android.gms) - ACQ CallbackRunner (partial)
-  12-31 17:44:34.205 - 10237 (com.google.android.gms) - REL CallbackRunner
-  12-31 17:44:34.217 - 10237 (com.google.android.gms) - ACQ CallbackRunner (partial)
-  12-31 17:44:34.224 - 10237 (com.google.android.gms) - REL CallbackRunner
-  12-31 17:44:34.343 - 10237 (com.google.android.gms) - ACQ CMWakeLock (partial)
-  12-31 17:44:34.344 - 10237 (com.google.android.gms) - REL CMWakeLock
-  12-31 17:44:34.411 - 10237 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
-  12-31 17:44:34.425 - 10237 (com.google.android.gms) - ACQ *gms_scheduler*/c.g.a.g/.p.g.PayGcmTaskService (partial)
-  12-31 17:44:34.432 - 10237 (com.google.android.gms) - REL *gms_scheduler*:internal
-  12-31 17:44:34.447 - 10237 (com.google.android.gms) - REL *gms_scheduler*/c.g.a.g/.p.g.PayGcmTaskService
-  12-31 17:44:34.447 - 10237 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
-  12-31 17:44:34.460 - 10237 (com.google.android.gms) - REL *gms_scheduler*:internal
-  12-31 17:44:34.461 - 10237 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
-  12-31 17:44:34.463 - 10237 (com.google.android.gms) - REL *gms_scheduler*:internal
-  12-31 17:44:34.492 - 10237 (com.google.android.gms) - ACQ CMWakeLock (partial)
-  12-31 17:44:34.494 - 10237 (com.google.android.gms) - REL CMWakeLock
-  12-31 17:44:34.551 - 10237 (com.google.android.gms) - ACQ CMWakeLock (partial)
-  12-31 17:44:34.570 - 10237 (com.google.android.gms) - REL CMWakeLock
-  12-31 17:44:34.608 - 10237 (com.google.android.gms) - ACQ CMWakeLock (partial)
-  12-31 17:44:34.613 - 10237 (com.google.android.gms) - REL CMWakeLock
-  12-31 17:44:34.623 - 1000 (System) - ACQ NetworkStats (partial)
-  12-31 17:44:34.641 - 1000 (System) - REL NetworkStats
-  12-31 17:44:34.699 - 10237 (com.google.android.gms) - ACQ CMWakeLock (partial)
-  12-31 17:44:34.719 - 10237 (com.google.android.gms) - REL CMWakeLock
-  12-31 17:44:34.767 - 10237 (com.google.android.gms) - ACQ CMWakeLock (partial)
-  12-31 17:44:34.768 - 10237 (com.google.android.gms) - REL CMWakeLock
-  12-31 17:44:34.798 - 10237 (com.google.android.gms) - ACQ CMWakeLock (partial)
-  12-31 17:44:34.803 - 10237 (com.google.android.gms) - REL CMWakeLock
-  12-31 17:44:34.826 - 10237 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
-  12-31 17:44:34.853 - 10237 (com.google.android.gms) - ACQ *gms_scheduler*/c.g.a.g/.t.g.TapAndPayGcmTaskService (partial)
-  12-31 17:44:34.861 - 10237 (com.google.android.gms) - REL *gms_scheduler*:internal
-  12-31 17:44:34.863 - 10237 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
-  12-31 17:44:34.867 - 10237 (com.google.android.gms) - REL *gms_scheduler*:internal
-  12-31 17:44:34.876 - 10237 (com.google.android.gms) - REL *gms_scheduler*/c.g.a.g/.t.g.TapAndPayGcmTaskService
-  12-31 17:44:34.882 - 10237 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
-  12-31 17:44:34.902 - 10237 (com.google.android.gms) - REL *gms_scheduler*:internal
-  12-31 17:44:34.903 - 10237 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
-  12-31 17:44:34.919 - 10237 (com.google.android.gms) - ACQ *gms_scheduler*/c.g.a.g/.t.g.TapAndPayGcmTaskService (partial)
-  12-31 17:44:34.923 - 10237 (com.google.android.gms) - REL *gms_scheduler*:internal
-  12-31 17:44:34.927 - 10237 (com.google.android.gms) - REL *gms_scheduler*/c.g.a.g/.t.g.TapAndPayGcmTaskService
-  12-31 17:44:34.927 - 10237 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
-  12-31 17:44:34.949 - 10237 (com.google.android.gms) - REL *gms_scheduler*:internal
-  12-31 17:44:34.950 - 10237 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
-  12-31 17:44:34.955 - 10237 (com.google.android.gms) - ACQ CMWakeLock (partial)
-  12-31 17:44:34.956 - 10237 (com.google.android.gms) - REL CMWakeLock
-  12-31 17:44:34.957 - 10237 (com.google.android.gms) - REL *gms_scheduler*:internal
-  12-31 17:44:35.031 - 10237 (com.google.android.gms) - ACQ CMWakeLock (partial)
-  12-31 17:44:35.033 - 10237 (com.google.android.gms) - REL CMWakeLock
-  12-31 17:44:35.223 - 10237 (com.google.android.gms) - ACQ CMWakeLock (partial)
-  12-31 17:44:35.225 - 10237 (com.google.android.gms) - REL CMWakeLock
-  12-31 17:44:35.321 - 10237 (com.google.android.gms) - ACQ CMWakeLock (partial)
-  12-31 17:44:35.327 - 10237 (com.google.android.gms) - REL CMWakeLock
-  12-31 17:44:35.352 - 10237 (com.google.android.gms) - ACQ CMWakeLock (partial)
-  12-31 17:44:35.353 - 10237 (com.google.android.gms) - REL CMWakeLock
-  12-31 17:44:35.529 - 10237 (com.google.android.gms) - ACQ CMWakeLock (partial)
-  12-31 17:44:35.548 - 10237 (com.google.android.gms) - REL CMWakeLock
-  12-31 17:44:35.585 - 10237 (com.google.android.gms) - ACQ CMWakeLock (partial)
-  12-31 17:44:35.587 - 10237 (com.google.android.gms) - REL CMWakeLock
-  12-31 17:44:35.692 - 10237 (com.google.android.gms) - ACQ CMWakeLock (partial)
-  12-31 17:44:35.693 - 10237 (com.google.android.gms) - REL CMWakeLock
-  12-31 17:44:35.774 - 1000 (System) - ACQ NetworkStats (partial)
-  12-31 17:44:35.796 - 1000 (System) - REL NetworkStats
-  12-31 17:44:35.944 - 10237 (com.google.android.gms) - ACQ Icing (partial)
-  12-31 17:44:35.959 - 10237 (com.google.android.gms) - REL Icing
-  12-31 17:44:36.050 - 10237 (com.google.android.gms) - ACQ CMWakeLock (partial)
-  12-31 17:44:36.051 - 10237 (com.google.android.gms) - REL CMWakeLock
-  12-31 17:44:36.088 - 10154 (com.android.vending) - ACQ *job*r/com.android.vending/com.google.android.finsky.scheduler.process.mainimpl.PhoneskyJobServiceMain (partial)
-  12-31 17:44:36.089 - 10154 (com.android.vending) - ACQ *job*r/com.android.vending/com.google.android.finsky.scheduler.process.mainimpl.PhoneskyJobServiceMain (partial)
-  12-31 17:44:36.092 - 10154 (com.android.vending) - REL *job*r/com.android.vending/com.google.android.finsky.scheduler.process.mainimpl.PhoneskyJobServiceMain
-  12-31 17:44:36.278 - 10154 (com.android.vending) - REL *job*r/com.android.vending/com.google.android.finsky.scheduler.process.mainimpl.PhoneskyJobServiceMain
-  12-31 17:44:36.331 - 10237 (com.google.android.gms) - ACQ IntentOp:.c.b.BackgroundBroadcastReceiverSupport$PersistentReceiverIntentOperation (partial)
-  12-31 17:44:36.332 - 10237 (com.google.android.gms) - ACQ IntentOp:.c.b.BackgroundBroadcastReceiverSupport$PersistentReceiverIntentOperation (partial)
-  12-31 17:44:36.334 - 10237 (com.google.android.gms) - ACQ IntentOp:.c.b.BackgroundBroadcastReceiverSupport$PersistentReceiverIntentOperation (partial)
-  12-31 17:44:36.342 - 10237 (com.google.android.gms) - REL IntentOp:.c.b.BackgroundBroadcastReceiverSupport$PersistentReceiverIntentOperation
-  12-31 17:44:36.344 - 10237 (com.google.android.gms) - REL IntentOp:.c.b.BackgroundBroadcastReceiverSupport$PersistentReceiverIntentOperation
-  12-31 17:44:36.345 - 10237 (com.google.android.gms) - REL IntentOp:.c.b.BackgroundBroadcastReceiverSupport$PersistentReceiverIntentOperation
-  12-31 17:44:36.442 - 10237 (com.google.android.gms) - ACQ CMWakeLock (partial)
-  12-31 17:44:36.447 - 10237 (com.google.android.gms) - REL CMWakeLock
-  12-31 17:44:36.491 - 10152 (com.google.android.googlequicksearchbox) - REL *job*r/#TikTokWorker#com.google.android.libraries.mdi.download.workmanager.tiktok.TikTokPeriodicWorker#@androidx.work.systemjobscheduler@com.google.android.googlequicksearchbox/androidx.work.impl.background.systemjob.SystemJobService
-  12-31 17:44:36.494 - 10152 (com.google.android.googlequicksearchbox) - REL *job*r/#TikTokWorker#com.google.android.libraries.mdi.download.workmanager.tiktok.TikTokPeriodicWorker#@androidx.work.systemjobscheduler@com.google.android.googlequicksearchbox/androidx.work.impl.background.systemjob.SystemJobService
-  12-31 17:44:36.541 - 10237 (com.google.android.gms) - ACQ IntentOp:.u.e.InstallationIntentOperation (partial)
-  12-31 17:44:36.542 - 10237 (com.google.android.gms) - REL IntentOp:.u.e.InstallationIntentOperation
-  12-31 17:44:36.577 - 10237 (com.google.android.gms) - ACQ CMWakeLock (partial)
-  12-31 17:44:36.579 - 10237 (com.google.android.gms) - REL CMWakeLock
-  12-31 17:44:36.597 - 10237 (com.google.android.gms) - ACQ CMWakeLock (partial)
-  12-31 17:44:36.607 - 10237 (com.google.android.gms) - REL CMWakeLock
-  12-31 17:44:36.637 - 10237 (com.google.android.gms) - ACQ *alarm* (partial)
-  12-31 17:44:36.639 - 10237 (com.google.android.gms) - ACQ CallbackRunner (partial)
-  12-31 17:44:36.644 - 10237 (com.google.android.gms) - REL *alarm*
-  12-31 17:44:36.646 - 10237 (com.google.android.gms) - ACQ CollectionLib-SigCollector (partial)
-  12-31 17:44:36.649 - 10237 (com.google.android.gms) - REL CallbackRunner
-  12-31 17:44:36.653 - 10237 (com.google.android.gms) - ACQ IntentOp:.c.b.BackgroundBroadcastReceiverSupport$PersistentReceiverIntentOperation (partial)
-  12-31 17:44:36.655 - 10237 (com.google.android.gms) - REL IntentOp:.c.b.BackgroundBroadcastReceiverSupport$PersistentReceiverIntentOperation
-  12-31 17:44:36.665 - 10237 (com.google.android.gms) - ACQ CMWakeLock (partial)
-  12-31 17:44:36.672 - 10237 (com.google.android.gms) - REL CMWakeLock
-  12-31 17:44:36.702 - 10237 (com.google.android.gms) - ACQ CMWakeLock (partial)
-  12-31 17:44:36.710 - 10237 (com.google.android.gms) - REL CMWakeLock
-  12-31 17:44:36.728 - 10237 (com.google.android.gms) - ACQ CMWakeLock (partial)
-  12-31 17:44:36.729 - 10237 (com.google.android.gms) - REL CMWakeLock
-  12-31 17:44:36.738 - 10237 (com.google.android.gms) - ACQ CMWakeLock (partial)
-  12-31 17:44:36.739 - 10237 (com.google.android.gms) - REL CMWakeLock
-  12-31 17:44:36.773 - 10237 (com.google.android.gms) - ACQ IntentOp:.c.a.AppDoctorConfigChangedIntentOperation (partial)
-  12-31 17:44:36.778 - 10237 (com.google.android.gms) - REL IntentOp:.c.a.AppDoctorConfigChangedIntentOperation
-  12-31 17:44:36.903 - 10237 (com.google.android.gms) - ACQ CMWakeLock (partial)
-  12-31 17:44:36.909 - 10237 (com.google.android.gms) - REL CMWakeLock
-  12-31 17:44:36.965 - 1000 (System) - ACQ NetworkStats (partial)
-  12-31 17:44:36.975 - 1000 (System) - REL NetworkStats
-  12-31 17:44:37.036 - 10237 (com.google.android.gms) - ACQ CMWakeLock (partial)
-  12-31 17:44:37.037 - 10237 (com.google.android.gms) - REL CMWakeLock
-  12-31 17:44:37.265 - 10237 (com.google.android.gms) - ACQ CMWakeLock (partial)
-  12-31 17:44:37.265 - 10237 (com.google.android.gms) - REL CMWakeLock
-  12-31 17:44:37.287 - 10237 (com.google.android.gms) - ACQ CMWakeLock (partial)
-  12-31 17:44:37.289 - 10237 (com.google.android.gms) - REL CMWakeLock
-  12-31 17:44:37.412 - 10237 (com.google.android.gms) - ACQ CMWakeLock (partial)
-  12-31 17:44:37.416 - 10237 (com.google.android.gms) - REL CMWakeLock
-  12-31 17:44:37.560 - 10237 (com.google.android.gms) - ACQ CMWakeLock (partial)
-  12-31 17:44:37.571 - 10237 (com.google.android.gms) - REL CMWakeLock
-  12-31 17:44:37.589 - 10237 (com.google.android.gms) - ACQ IntentOp:.a.a.AuthInitIntentOperation (partial)
-  12-31 17:44:37.591 - 10237 (com.google.android.gms) - REL IntentOp:.a.a.AuthInitIntentOperation
-  12-31 17:44:37.593 - 10237 (com.google.android.gms) - ACQ IntentOp:.a.f.FrpUpdateIntentOperation (partial)
-  12-31 17:44:37.595 - 10237 (com.google.android.gms) - REL IntentOp:.a.f.FrpUpdateIntentOperation
-  12-31 17:44:37.625 - 10237 (com.google.android.gms) - ACQ CMWakeLock (partial)
-  12-31 17:44:37.627 - 10237 (com.google.android.gms) - REL CMWakeLock
-  12-31 17:44:37.666 - 10237 (com.google.android.gms) - ACQ IntentOp:.s.c.ControlledEventsPhenotypeUpdateOperation (partial)
-  12-31 17:44:37.667 - 10237 (com.google.android.gms) - REL IntentOp:.s.c.ControlledEventsPhenotypeUpdateOperation
-  12-31 17:44:37.773 - 10237 (com.google.android.gms) - ACQ CMWakeLock (partial)
-  12-31 17:44:37.775 - 10237 (com.google.android.gms) - REL CMWakeLock
-  12-31 17:44:37.794 - 10237 (com.google.android.gms) - ACQ CMWakeLock (partial)
-  12-31 17:44:37.798 - 10237 (com.google.android.gms) - REL CMWakeLock
-  12-31 17:44:37.839 - 10237 (com.google.android.gms) - ACQ CMWakeLock (partial)
-  12-31 17:44:37.843 - 10237 (com.google.android.gms) - REL CMWakeLock
-  12-31 17:44:37.928 - 10237 (com.google.android.gms) - ACQ CMWakeLock (partial)
-  12-31 17:44:37.931 - 10237 (com.google.android.gms) - REL CMWakeLock
-  12-31 17:44:37.968 - 10237 (com.google.android.gms) - ACQ *alarm* (partial)
-  12-31 17:44:37.980 - 10237 (com.google.android.gms) - REL *alarm*
-  12-31 17:44:38.072 - 10237 (com.google.android.gms) - ACQ CMWakeLock (partial)
-  12-31 17:44:38.072 - 10237 (com.google.android.gms) - REL CMWakeLock
-  12-31 17:44:38.093 - 1000 (System) - ACQ NetworkStats (partial)
-  12-31 17:44:38.107 - 1000 (System) - REL NetworkStats
-  12-31 17:44:38.452 - 10157 (com.google.android.as) - REL *job*r/com.google.android.as/com.google.android.apps.miphone.aiai.common.superpacks.impl.AiAiPersistentDownloadJobService
-  12-31 17:44:39.205 - 1000 (System) - ACQ NetworkStats (partial)
-  12-31 17:44:39.230 - 1000 (System) - REL NetworkStats
-  12-31 17:44:40.051 - 10237 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
-  12-31 17:44:40.052 - 10237 (com.google.android.gms) - REL CollectionLib-SigCollector
-  12-31 17:44:40.055 - 10237 (com.google.android.gms) - ACQ CallbackRunner (partial)
-  12-31 17:44:40.055 - 10237 (com.google.android.gms) - ACQ *gms_scheduler*/c.g.a.g/.i.p.IcingInternalCorporaUpdateService (partial)
-  12-31 17:44:40.059 - 10237 (com.google.android.gms) - ACQ GCoreFlp (partial)
-  12-31 17:44:40.061 - 10237 (com.google.android.gms) - REL GCoreFlp
-  12-31 17:44:40.061 - 10237 (com.google.android.gms) - REL *gms_scheduler*:internal
-  12-31 17:44:40.061 - 10237 (com.google.android.gms) - ACQ PendingIntentClient (partial)
-  12-31 17:44:40.069 - 10237 (com.google.android.gms) - REL CallbackRunner
-  12-31 17:44:40.071 - 10237 (com.google.android.gms) - REL PendingIntentClient
-  12-31 17:44:40.072 - 10237 (com.google.android.gms) - REL *gms_scheduler*/c.g.a.g/.i.p.IcingInternalCorporaUpdateService
-  12-31 17:44:40.073 - 10237 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
-  12-31 17:44:40.079 - 10237 (com.google.android.gms) - REL *gms_scheduler*:internal
-  12-31 17:44:40.080 - 10237 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
-  12-31 17:44:40.082 - 10237 (com.google.android.gms) - REL *gms_scheduler*:internal
-  12-31 17:44:42.519 - 10237 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
-  12-31 17:44:42.522 - 10237 (com.google.android.gms) - ACQ *gms_scheduler*/c.g.a.g/.c.CheckinService (partial)
-  12-31 17:44:42.526 - 10237 (com.google.android.gms) - REL *gms_scheduler*:internal
-  12-31 17:44:42.529 - 10237 (com.google.android.gms) - REL *gms_scheduler*/c.g.a.g/.c.CheckinService
-  12-31 17:44:42.529 - 10237 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
-  12-31 17:44:42.533 - 10237 (com.google.android.gms) - REL *gms_scheduler*:internal
-  12-31 17:44:42.533 - 10237 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
-  12-31 17:44:42.538 - 10237 (com.google.android.gms) - ACQ *gms_scheduler*/c.g.a.g/.n.r.s.NotificationsRegistrationTaskBoundService (partial)
-  12-31 17:44:42.538 - 10237 (com.google.android.gms) - REL *gms_scheduler*:internal
-  12-31 17:44:43.098 - 1073 (com.google.android.networkstack,...) - ACQ IpReachabilityMonitor.wlan0 (partial)
-  12-31 17:44:43.162 - 10237 (com.google.android.gms) - REL *gms_scheduler*/c.g.a.g/.n.r.s.NotificationsRegistrationTaskBoundService
-  12-31 17:44:43.162 - 10237 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
-  12-31 17:44:43.164 - 10237 (com.google.android.gms) - REL *gms_scheduler*:internal
-  12-31 17:44:43.165 - 10237 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
-  12-31 17:44:43.166 - 10237 (com.google.android.gms) - REL *gms_scheduler*:internal
-  12-31 17:44:45.055 - 1000 (System) - ACQ installer:packages (partial)
-  12-31 17:44:45.131 - 1000 (System) - REL installer:packages
-  12-31 17:44:45.232 - 1000 (System) - ACQ installer:packages (partial)
-  12-31 17:44:45.241 - 10150 (com.google.android.dialer) - ACQ *job*r/#TikTokWorker#com.android.dialer.voicemail.service.impl.VvmTaskWorker#@androidx.work.systemjobscheduler@com.google.android.dialer/androidx.work.impl.background.systemjob.SystemJobService (partial)
-  12-31 17:44:45.243 - 10150 (com.google.android.dialer) - ACQ *job*r/#TikTokWorker#com.android.dialer.voicemail.service.impl.VvmTaskWorker#@androidx.work.systemjobscheduler@com.google.android.dialer/androidx.work.impl.background.systemjob.SystemJobService (partial)
-  12-31 17:44:45.277 - 10150 (com.google.android.dialer) - REL *job*r/#TikTokWorker#com.android.dialer.voicemail.service.impl.VvmTaskWorker#@androidx.work.systemjobscheduler@com.google.android.dialer/androidx.work.impl.background.systemjob.SystemJobService
-  12-31 17:44:45.316 - 10237 (com.google.android.gms) - ACQ IntentOp:.c.b.BackgroundBroadcastReceiverSupport$GmsReceiverIntentOperation (partial)
-  12-31 17:44:45.358 - 10237 (com.google.android.gms) - ACQ IntentOp:.c.b.BackgroundBroadcastReceiverSupport$PersistentReceiverIntentOperation (partial)
-  12-31 17:44:45.359 - 10237 (com.google.android.gms) - ACQ IntentOp:.c.b.BackgroundBroadcastReceiverSupport$PersistentReceiverIntentOperation (partial)
-  12-31 17:44:45.382 - 10237 (com.google.android.gms) - REL IntentOp:.c.b.BackgroundBroadcastReceiverSupport$GmsReceiverIntentOperation
-  12-31 17:44:45.388 - 10237 (com.google.android.gms) - REL IntentOp:.c.b.BackgroundBroadcastReceiverSupport$PersistentReceiverIntentOperation
-  12-31 17:44:45.563 - 1000 (System) - REL installer:packages
-  12-31 17:44:45.578 - 10237 (com.google.android.gms) - REL IntentOp:.c.b.BackgroundBroadcastReceiverSupport$PersistentReceiverIntentOperation
-  12-31 17:44:45.583 - 10237 (com.google.android.gms) - ACQ Icing (partial)
-  12-31 17:44:45.587 - 10154 (com.android.vending) - ACQ *job*e/com.android.vending/com.google.android.finsky.scheduler.process.mainimpl.PhoneskyJobServiceMain (partial)
-  12-31 17:44:45.587 - 10154 (com.android.vending) - ACQ *job*e/com.android.vending/com.google.android.finsky.scheduler.process.mainimpl.PhoneskyJobServiceMain (partial)
-  12-31 17:44:45.607 - 10154 (com.android.vending) - REL *job*e/com.android.vending/com.google.android.finsky.scheduler.process.mainimpl.PhoneskyJobServiceMain
-  12-31 17:44:45.628 - 10237 (com.google.android.gms) - REL Icing
-  12-31 17:44:45.694 - 10150 (com.google.android.dialer) - REL *job*r/#TikTokWorker#com.android.dialer.voicemail.service.impl.VvmTaskWorker#@androidx.work.systemjobscheduler@com.google.android.dialer/androidx.work.impl.background.systemjob.SystemJobService
-  12-31 17:44:45.743 - 10237 (com.google.android.gms) - ACQ Icing (partial)
-  12-31 17:44:45.746 - 1000 (System) - ACQ installer:packages (partial)
-  12-31 17:44:45.867 - 10237 (com.google.android.gms) - REL Icing
-  12-31 17:44:45.884 - 1000 (System) - REL installer:packages
-  12-31 17:44:45.887 - 10237 (com.google.android.gms) - ACQ IntentOp:.c.b.BackgroundBroadcastReceiverSupport$GmsReceiverIntentOperation (partial)
-  12-31 17:44:45.890 - 10237 (com.google.android.gms) - REL IntentOp:.c.b.BackgroundBroadcastReceiverSupport$GmsReceiverIntentOperation
-  12-31 17:44:45.956 - 10237 (com.google.android.gms) - ACQ IntentOp:.c.b.BackgroundBroadcastReceiverSupport$PersistentReceiverIntentOperation (partial)
-  12-31 17:44:45.965 - 10237 (com.google.android.gms) - ACQ Icing (partial)
-  12-31 17:44:45.986 - 10237 (com.google.android.gms) - ACQ IntentOp:.c.b.BackgroundBroadcastReceiverSupport$PersistentReceiverIntentOperation (partial)
-  12-31 17:44:46.015 - 10237 (com.google.android.gms) - REL IntentOp:.c.b.BackgroundBroadcastReceiverSupport$PersistentReceiverIntentOperation
-  12-31 17:44:46.024 - 10154 (com.android.vending) - REL *job*e/com.android.vending/com.google.android.finsky.scheduler.process.mainimpl.PhoneskyJobServiceMain
-  12-31 17:44:46.029 - 10237 (com.google.android.gms) - ACQ IntentOp:.c.b.BackgroundBroadcastReceiverSupport$GmsReceiverIntentOperation (partial)
-  12-31 17:44:46.062 - 10237 (com.google.android.gms) - REL IntentOp:.c.b.BackgroundBroadcastReceiverSupport$GmsReceiverIntentOperation
-  12-31 17:44:46.072 - 10237 (com.google.android.gms) - REL IntentOp:.c.b.BackgroundBroadcastReceiverSupport$PersistentReceiverIntentOperation
-  12-31 17:44:46.093 - 10237 (com.google.android.gms) - ACQ IntentOp:.c.b.BackgroundBroadcastReceiverSupport$PersistentReceiverIntentOperation (partial)
-  12-31 17:44:46.116 - 10237 (com.google.android.gms) - REL IntentOp:.a.f.FrpUpdateIntentOperation
-  12-31 17:44:46.211 - 10237 (com.google.android.gms) - ACQ Icing (partial)
-  12-31 17:44:46.257 - 10237 (com.google.android.gms) - ACQ IntentOp:.c.b.BackgroundBroadcastReceiverSupport$PersistentReceiverIntentOperation (partial)
-  12-31 17:44:46.279 - 10237 (com.google.android.gms) - REL IntentOp:.c.b.BackgroundBroadcastReceiverSupport$PersistentReceiverIntentOperation
-  12-31 17:44:46.296 - 10237 (com.google.android.gms) - REL IntentOp:.c.b.BackgroundBroadcastReceiverSupport$PersistentReceiverIntentOperation
-  12-31 17:44:46.303 - 10154 (com.android.vending) - ACQ *job*e/com.android.vending/com.google.android.finsky.scheduler.process.mainimpl.PhoneskyJobServiceMain (partial)
-  12-31 17:44:46.306 - 10154 (com.android.vending) - ACQ *job*e/com.android.vending/com.google.android.finsky.scheduler.process.mainimpl.PhoneskyJobServiceMain (partial)
-  12-31 17:44:46.307 - 10202 (com.android.systemui) - ACQ SysUI:BroadcastSender (partial)
-  12-31 17:44:46.320 - 10154 (com.android.vending) - REL *job*e/com.android.vending/com.google.android.finsky.scheduler.process.mainimpl.PhoneskyJobServiceMain
-  12-31 17:44:46.364 - 10202 (com.android.systemui) - REL SysUI:BroadcastSender
-  12-31 17:44:46.383 - 1001 (com.android.ons,...) - ACQ *telephony-radio* (partial)
-  12-31 17:44:46.383 - 1001 (com.android.ons,...) - REL *telephony-radio*
-  12-31 17:44:46.383 - 1001 (com.android.ons,...) - ACQ *telephony-radio* (partial)
-  12-31 17:44:46.399 - 10237 (com.google.android.gms) - REL Icing
-  12-31 17:44:46.399 - 1001 (com.android.ons,...) - REL *telephony-radio*
-  12-31 17:44:46.399 - 1001 (com.android.ons,...) - ACQ *telephony-radio* (partial)
-  12-31 17:44:46.400 - 1001 (com.android.ons,...) - REL *telephony-radio*
-  12-31 17:44:46.430 - 10237 (com.google.android.gms) - ACQ Icing (partial)
-  12-31 17:44:46.434 - 10154 (com.android.vending) - REL *job*e/com.android.vending/com.google.android.finsky.scheduler.process.mainimpl.PhoneskyJobServiceMain
-  12-31 17:44:46.488 - 10164 (com.google.android.settings.intelligence) - ACQ *job*r/com.google.android.settings.intelligence/.modules.routines.impl.worker.RoutinesJobIntentService (partial)
-  12-31 17:44:46.488 - 10164 (com.google.android.settings.intelligence) - ACQ *job*r/com.google.android.settings.intelligence/.modules.routines.impl.worker.RoutinesJobIntentService (partial)
-  12-31 17:44:46.497 - 10164 (com.google.android.settings.intelligence) - REL *job*r/com.google.android.settings.intelligence/.modules.routines.impl.worker.RoutinesJobIntentService
-  12-31 17:44:46.506 - 1001 (com.android.ons,...) - ACQ *telephony-radio* (partial)
-  12-31 17:44:46.507 - 1001 (com.android.ons,...) - REL *telephony-radio*
-  12-31 17:44:46.507 - 1000 (System) - ACQ *telephony-radio* (partial)
-  12-31 17:44:46.512 - 1000 (System) - REL *telephony-radio*
-  12-31 17:44:46.512 - 1001 (com.android.ons,...) - ACQ *telephony-radio* (partial)
-  12-31 17:44:46.512 - 1001 (com.android.ons,...) - REL *telephony-radio*
-  12-31 17:44:46.661 - 10237 (com.google.android.gms) - REL Icing
-  12-31 17:44:46.673 - 10237 (com.google.android.gms) - ACQ CallbackRunner (partial)
-  12-31 17:44:46.680 - 10237 (com.google.android.gms) - REL CallbackRunner
-  12-31 17:44:46.695 - 10237 (com.google.android.gms) - ACQ Wakeful StateMachine: GeofencerStateMachine (partial)
-  12-31 17:44:46.695 - 10237 (com.google.android.gms) - REL Wakeful StateMachine: GeofencerStateMachine
-  12-31 17:44:46.720 - 10237 (com.google.android.gms) - ACQ IntentOp:.c.b.BackgroundBroadcastReceiverSupport$PersistentReceiverIntentOperation (partial)
-  12-31 17:44:46.721 - 10237 (com.google.android.gms) - ACQ IntentOp:.c.b.BackgroundBroadcastReceiverSupport$PersistentReceiverIntentOperation (partial)
-  12-31 17:44:46.725 - 10237 (com.google.android.gms) - REL IntentOp:.c.b.BackgroundBroadcastReceiverSupport$PersistentReceiverIntentOperation
-  12-31 17:44:46.727 - 10237 (com.google.android.gms) - REL IntentOp:.c.b.BackgroundBroadcastReceiverSupport$PersistentReceiverIntentOperation
-  12-31 17:44:46.728 - 10164 (com.google.android.settings.intelligence) - REL *job*r/com.google.android.settings.intelligence/.modules.routines.impl.worker.RoutinesJobIntentService
-  12-31 17:44:46.787 - 10166 (com.google.android.apps.wellbeing) - ACQ NotificationManagerService:post:com.google.android.apps.wellbeing (partial)
-  12-31 17:44:47.044 - 10166 (com.google.android.apps.wellbeing) - REL NotificationManagerService:post:com.google.android.apps.wellbeing
-  12-31 17:44:47.562 - 10238 (pl.maciek.chlodnik) - ACQ *launch* (partial)
-  12-31 17:44:48.539 - 10238 (pl.maciek.chlodnik) - REL *launch*
-  12-31 17:44:49.606 - 1073 (com.google.android.networkstack,...) - REL IpReachabilityMonitor.wlan0
-  12-31 17:44:51.502 - 10237 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
-  12-31 17:44:51.510 - 10237 (com.google.android.gms) - ACQ *gms_scheduler*/c.g.a.g/.i.b.IpaGcmTaskService (partial)
-  12-31 17:44:51.515 - 10237 (com.google.android.gms) - REL *gms_scheduler*:internal
-  12-31 17:44:51.527 - 10237 (com.google.android.gms) - REL *gms_scheduler*/c.g.a.g/.i.b.IpaGcmTaskService
-  12-31 17:44:51.533 - 10237 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
-  12-31 17:44:51.543 - 10237 (com.google.android.gms) - REL *gms_scheduler*:internal
-  12-31 17:44:51.544 - 10237 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
-  12-31 17:44:51.546 - 10237 (com.google.android.gms) - REL *gms_scheduler*:internal
-  12-31 17:44:52.995 - 10237 (com.google.android.gms) - ACQ *alarm* (partial)
-  12-31 17:44:52.996 - 10237 (com.google.android.gms) - ACQ GCM_WORK (partial)
-  12-31 17:44:52.997 - 10237 (com.google.android.gms) - REL *alarm*
-  12-31 17:44:52.997 - 10237 (com.google.android.gms) - REL GCM_WORK
-  12-31 17:44:56.424 - 1041 (com.google.android.gms) - ACQ AudioMix (partial)
-  12-31 17:44:56.432 - 1041 (com.google.android.gms) - REL AudioMix
-  12-31 17:44:56.432 - 1000 (System) - ACQ AudioMix (partial)
-  12-31 17:44:56.621 - 1000 (System) - REL AudioMix
-  12-31 17:44:56.621 - 1041 (System) - ACQ AudioMix (partial)
-  12-31 17:44:56.973 - 1000 (System) - ACQ *alarm* (partial)
-  12-31 17:44:56.983 - 10237 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
-  12-31 17:44:56.986 - 1000 (System) - REL *alarm*
-  12-31 17:44:56.992 - 10237 (com.google.android.gms) - ACQ *gms_scheduler*/c.g.a.g/.t.g.TapAndPayGcmTaskService (partial)
-  12-31 17:44:56.996 - 10237 (com.google.android.gms) - REL *gms_scheduler*:internal
-  12-31 17:44:57.000 - 10237 (com.google.android.gms) - REL *gms_scheduler*/c.g.a.g/.t.g.TapAndPayGcmTaskService
-  12-31 17:44:57.000 - 10237 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
-  12-31 17:44:57.005 - 10237 (com.google.android.gms) - REL *gms_scheduler*:internal
-  12-31 17:44:57.005 - 10237 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
-  12-31 17:44:57.009 - 10237 (com.google.android.gms) - ACQ *gms_scheduler*/c.g.a.g/.a.a.b.l.AuthCronService (partial)
-  12-31 17:44:57.011 - 10237 (com.google.android.gms) - REL *gms_scheduler*:internal
-  12-31 17:44:57.015 - 10237 (com.google.android.gms) - REL *gms_scheduler*/c.g.a.g/.a.a.b.l.AuthCronService
-  12-31 17:44:57.015 - 10237 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
-  12-31 17:44:57.022 - 10237 (com.google.android.gms) - REL *gms_scheduler*:internal
-  12-31 17:44:57.025 - 10237 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
-  12-31 17:44:57.028 - 10237 (com.google.android.gms) - ACQ *gms_scheduler*/c.g.a.g/.c.u.QosUploaderService (partial)
-  12-31 17:44:57.031 - 10237 (com.google.android.gms) - REL *gms_scheduler*:internal
-  12-31 17:44:57.037 - 10237 (com.google.android.gms) - REL *gms_scheduler*/c.g.a.g/.c.u.QosUploaderService
-  12-31 17:44:57.037 - 10237 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
-  12-31 17:44:57.040 - 10237 (com.google.android.gms) - REL *gms_scheduler*:internal
-  12-31 17:44:57.040 - 10237 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
-  12-31 17:44:57.043 - 10237 (com.google.android.gms) - ACQ *gms_scheduler*/c.g.a.g/.c.u.QosUploaderService (partial)
-  12-31 17:44:57.052 - 10237 (com.google.android.gms) - REL *gms_scheduler*:internal
-  12-31 17:44:57.589 - 10237 (com.google.android.gms) - REL *gms_scheduler*/c.g.a.g/.c.u.QosUploaderService
-  12-31 17:44:57.589 - 10237 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
-  12-31 17:44:57.592 - 10237 (com.google.android.gms) - REL *gms_scheduler*:internal
-  12-31 17:44:57.592 - 10237 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
-  12-31 17:44:57.596 - 10237 (com.google.android.gms) - ACQ *gms_scheduler*/c.g.a.g/.t.g.TapAndPayGcmTaskService (partial)
-  12-31 17:44:57.599 - 10237 (com.google.android.gms) - REL *gms_scheduler*:internal
-  12-31 17:44:57.607 - 10237 (com.google.android.gms) - REL *gms_scheduler*/c.g.a.g/.t.g.TapAndPayGcmTaskService
-  12-31 17:44:57.607 - 10237 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
-  12-31 17:44:57.609 - 10237 (com.google.android.gms) - REL *gms_scheduler*:internal
-  12-31 17:44:57.610 - 10237 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
-  12-31 17:44:57.611 - 10237 (com.google.android.gms) - REL *gms_scheduler*:internal
-  12-31 17:44:59.495 - 1041 (com.google.android.gms) - REL AudioMix
-  12-31 17:45:00.001 - 1000 (System) - ACQ *alarm* (partial)
-  12-31 17:45:00.001 - 1000 (System) - REL *alarm*
-  12-31 17:45:01.402 - 1041 (System) - ACQ AudioMix (partial)
-  12-31 17:45:01.402 - 1041 (System) - REL AudioMix
-  12-31 17:45:01.402 - 1000 (System) - ACQ AudioMix (partial)
-  12-31 17:45:01.562 - 1000 (System) - REL AudioMix
-  12-31 17:45:01.562 - 1041 (System) - ACQ AudioMix (partial)
-  12-31 17:45:04.335 - 1041 (System) - REL AudioMix
-  12-31 17:45:04.335 - 1000 (System) - ACQ AudioMix (partial)
-  12-31 17:45:04.357 - 1000 (System) - ACQ *launch* (partial)
-  12-31 17:45:04.375 - 10238 (pl.maciek.chlodnik) - ACQ NotificationManagerService:post:pl.maciek.chlodnik (partial)
-  12-31 17:45:04.375 - 10238 (pl.maciek.chlodnik) - REL NotificationManagerService:post:pl.maciek.chlodnik
-  12-31 17:45:04.555 - 1000 (System) - REL AudioMix
-  12-31 17:45:04.555 - 1041 (System) - ACQ AudioMix (partial)
-  12-31 17:45:04.830 - 10154 (com.android.vending) - ACQ *alarm* (partial)
-  12-31 17:45:04.838 - 10154 (com.android.vending) - ACQ *job*r/com.android.vending/com.google.android.finsky.scheduler.process.mainimpl.PhoneskyJobServiceMain (partial)
-  12-31 17:45:04.838 - 10154 (com.android.vending) - ACQ *job*r/com.android.vending/com.google.android.finsky.scheduler.process.mainimpl.PhoneskyJobServiceMain (partial)
-  12-31 17:45:04.846 - 10154 (com.android.vending) - REL *job*r/com.android.vending/com.google.android.finsky.scheduler.process.mainimpl.PhoneskyJobServiceMain
-  12-31 17:45:04.878 - 10237 (com.google.android.gms) - REL *alarm*
-  12-31 17:45:04.886 - 10237 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
-  12-31 17:45:04.900 - 10237 (com.google.android.gms) - ACQ *gms_scheduler*/c.g.a.g/.n.r.s.NotificationsRegistrationTaskBoundService (partial)
-  12-31 17:45:04.900 - 10237 (com.google.android.gms) - REL *gms_scheduler*:internal
-  12-31 17:45:04.915 - 10237 (com.google.android.gms) - REL *gms_scheduler*/c.g.a.g/.n.r.s.NotificationsRegistrationTaskBoundService
-  12-31 17:45:04.915 - 10237 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
-  12-31 17:45:04.926 - 10237 (com.google.android.gms) - REL *gms_scheduler*:internal
-  12-31 17:45:04.926 - 10237 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
-  12-31 17:45:04.928 - 10237 (com.google.android.gms) - REL *gms_scheduler*:internal
-  12-31 17:45:06.284 - 10237 (com.google.android.gms) - ACQ IntentOp:.c.b.BackgroundBroadcastReceiverSupport$PersistentReceiverIntentOperation (partial)
-  12-31 17:45:06.287 - 10237 (com.google.android.gms) - REL IntentOp:.c.b.BackgroundBroadcastReceiverSupport$PersistentReceiverIntentOperation
-  12-31 17:45:06.302 - 1000 (System) - REL *launch*
-  12-31 17:45:07.398 - 10154 (com.android.vending) - REL *job*r/com.android.vending/com.google.android.finsky.scheduler.process.mainimpl.PhoneskyJobServiceMain
-  12-31 17:45:07.420 - 1041 (com.android.vending) - REL AudioMix
-  12-31 17:45:09.376 - 1041 (com.android.vending) - ACQ AudioMix (partial)
-  12-31 17:45:09.378 - 1041 (com.android.vending) - REL AudioMix
-  12-31 17:45:09.378 - 1000 (System) - ACQ AudioMix (partial)
-  12-31 17:45:09.381 - 1000 (System) - ACQ *launch* (partial)
-  12-31 17:45:09.539 - 1000 (System) - REL AudioMix
-  12-31 17:45:09.539 - 1041 (System) - ACQ AudioMix (partial)
-  12-31 17:45:10.529 - 1000 (System) - REL *launch*
-  12-31 17:45:11.551 - 10237 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
-  12-31 17:45:11.571 - 10237 (com.google.android.gms) - ACQ *gms_scheduler*/c.g.a.g/.i.b.IpaGcmTaskService (partial)
-  12-31 17:45:11.577 - 10237 (com.google.android.gms) - REL *gms_scheduler*:internal
-  12-31 17:45:11.592 - 10237 (com.google.android.gms) - REL *gms_scheduler*/c.g.a.g/.i.b.IpaGcmTaskService
-  12-31 17:45:11.593 - 10237 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
-  12-31 17:45:11.625 - 10237 (com.google.android.gms) - REL *gms_scheduler*:internal
-  12-31 17:45:11.643 - 10237 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
-  12-31 17:45:11.644 - 10237 (com.google.android.gms) - REL *gms_scheduler*:internal
-  12-31 17:45:12.428 - 1041 (com.google.android.gms) - REL AudioMix
-  12-31 17:45:14.375 - 10238 (pl.maciek.chlodnik) - ACQ NotificationManagerService:post:pl.maciek.chlodnik (partial)
-  12-31 17:45:14.630 - 10238 (pl.maciek.chlodnik) - REL NotificationManagerService:post:pl.maciek.chlodnik
-  12-31 17:45:16.494 - 1041 (pl.maciek.chlodnik) - ACQ AudioMix (partial)
-  12-31 17:45:16.495 - 1041 (pl.maciek.chlodnik) - REL AudioMix
-  12-31 17:45:16.495 - 1000 (System) - ACQ AudioMix (partial)
-  12-31 17:45:16.676 - 1000 (System) - REL AudioMix
-  12-31 17:45:16.676 - 1041 (System) - ACQ AudioMix (partial)
-  12-31 17:45:19.532 - 1041 (System) - REL AudioMix
-  12-31 17:45:22.668 - 1041 (System) - ACQ AudioMix (partial)
-  12-31 17:45:22.668 - 1041 (System) - REL AudioMix
-  12-31 17:45:22.668 - 1000 (System) - ACQ AudioMix (partial)
-  12-31 17:45:22.822 - 10202 (com.android.systemui) - ACQ *launch* (partial)
-  12-31 17:45:22.840 - 1000 (System) - REL AudioMix
-  12-31 17:45:22.840 - 1041 (System) - ACQ AudioMix (partial)
-  12-31 17:45:23.186 - 10202 (com.android.systemui) - REL *launch*
-  12-31 17:45:25.718 - 1041 (com.android.systemui) - REL AudioMix
-  12-31 17:45:29.025 - 1041 (com.android.systemui) - ACQ AudioMix (partial)
-  12-31 17:45:29.027 - 1041 (com.android.systemui) - REL AudioMix
-  12-31 17:45:29.027 - 1000 (System) - ACQ AudioMix (partial)
-  12-31 17:45:29.100 - 10150 (com.google.android.dialer) - ACQ *job*r/#TikTokWorker#com.android.dialer.voicemail.service.impl.VvmTaskWorker#@androidx.work.systemjobscheduler@com.google.android.dialer/androidx.work.impl.background.systemjob.SystemJobService (partial)
-  12-31 17:45:29.101 - 10150 (com.google.android.dialer) - ACQ *job*r/#TikTokWorker#com.android.dialer.voicemail.service.impl.VvmTaskWorker#@androidx.work.systemjobscheduler@com.google.android.dialer/androidx.work.impl.background.systemjob.SystemJobService (partial)
-  12-31 17:45:29.124 - 10150 (com.google.android.dialer) - REL *job*r/#TikTokWorker#com.android.dialer.voicemail.service.impl.VvmTaskWorker#@androidx.work.systemjobscheduler@com.google.android.dialer/androidx.work.impl.background.systemjob.SystemJobService
-  12-31 17:45:29.189 - 1000 (System) - REL AudioMix
-  12-31 17:45:29.191 - 1041 (System) - ACQ AudioMix (partial)
-  12-31 17:45:29.334 - 10150 (com.google.android.dialer) - REL *job*r/#TikTokWorker#com.android.dialer.voicemail.service.impl.VvmTaskWorker#@androidx.work.systemjobscheduler@com.google.android.dialer/androidx.work.impl.background.systemjob.SystemJobService
-  12-31 17:45:29.337 - 10164 (com.google.android.settings.intelligence) - ACQ *job*r/com.google.android.settings.intelligence/.modules.sliceindexing.impl.SliceIndexUpdateJobService (partial)
-  12-31 17:45:29.337 - 10164 (com.google.android.settings.intelligence) - ACQ *job*r/com.google.android.settings.intelligence/.modules.sliceindexing.impl.SliceIndexUpdateJobService (partial)
-  12-31 17:45:29.338 - 10164 (com.google.android.settings.intelligence) - REL *job*r/com.google.android.settings.intelligence/.modules.sliceindexing.impl.SliceIndexUpdateJobService
-  12-31 17:45:29.338 - 10154 (com.android.vending) - ACQ *job*r/com.android.vending/com.google.android.finsky.scheduler.process.mainimpl.PhoneskyJobServiceMain (partial)
-  12-31 17:45:29.338 - 10154 (com.android.vending) - ACQ *job*r/com.android.vending/com.google.android.finsky.scheduler.process.mainimpl.PhoneskyJobServiceMain (partial)
-  12-31 17:45:29.346 - 10154 (com.android.vending) - REL *job*r/com.android.vending/com.google.android.finsky.scheduler.process.mainimpl.PhoneskyJobServiceMain
-  12-31 17:45:29.620 - 10164 (com.google.android.settings.intelligence) - ACQ Icing (partial)
-  12-31 17:45:29.625 - 10237 (com.google.android.gms) - REL Icing
-  12-31 17:45:29.644 - 10164 (com.google.android.settings.intelligence) - REL *job*r/com.google.android.settings.intelligence/.modules.sliceindexing.impl.SliceIndexUpdateJobService
-  12-31 17:45:29.841 - 10154 (com.android.vending) - REL *job*r/com.android.vending/com.google.android.finsky.scheduler.process.mainimpl.PhoneskyJobServiceMain
-  12-31 17:45:31.259 - 1073 (com.google.android.networkstack,...) - ACQ IpReachabilityMonitor.wlan0 (partial)
-  12-31 17:45:31.494 - 10237 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
-  12-31 17:45:31.498 - 10237 (com.google.android.gms) - ACQ *gms_scheduler*/c.g.a.g/.i.b.IpaGcmTaskService (partial)
-  12-31 17:45:31.502 - 10237 (com.google.android.gms) - REL *gms_scheduler*:internal
-  12-31 17:45:31.504 - 10237 (com.google.android.gms) - REL *gms_scheduler*/c.g.a.g/.i.b.IpaGcmTaskService
-  12-31 17:45:31.504 - 10237 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
-  12-31 17:45:31.508 - 10237 (com.google.android.gms) - REL *gms_scheduler*:internal
-  12-31 17:45:31.508 - 10237 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
-  12-31 17:45:31.513 - 10237 (com.google.android.gms) - ACQ *gms_scheduler*/c.g.a.g/.i.i.OneoffRebuildIndexService (partial)
-  12-31 17:45:31.516 - 10237 (com.google.android.gms) - REL *gms_scheduler*:internal
-  12-31 17:45:31.518 - 10237 (com.google.android.gms) - REL *gms_scheduler*/c.g.a.g/.i.i.OneoffRebuildIndexService
-  12-31 17:45:31.518 - 10237 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
-  12-31 17:45:31.528 - 10237 (com.google.android.gms) - REL *gms_scheduler*:internal
-  12-31 17:45:31.528 - 10237 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
-  12-31 17:45:31.532 - 10237 (com.google.android.gms) - ACQ *gms_scheduler*/c.g.a.g/.c.c.ConfigService (partial)
-  12-31 17:45:31.536 - 10237 (com.google.android.gms) - REL *gms_scheduler*:internal
-  12-31 17:45:31.770 - 1041 (com.google.android.gms) - REL AudioMix
-  12-31 17:45:31.770 - 1000 (System) - ACQ AudioMix (partial)
-  12-31 17:45:31.894 - 10202 (com.android.systemui) - ACQ *launch* (partial)
-  12-31 17:45:31.991 - 1000 (System) - REL AudioMix
-  12-31 17:45:31.991 - 1041 (System) - ACQ AudioMix (partial)
-  12-31 17:45:32.256 - 10237 (com.google.android.gms) - REL *gms_scheduler*/c.g.a.g/.c.c.ConfigService
-  12-31 17:45:32.287 - 10237 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
-  12-31 17:45:32.332 - 1000 (System) - REL *launch*
-  12-31 17:45:32.346 - 10237 (com.google.android.gms) - ACQ *gms_scheduler*/c.g.a.g/.t.s.SpamListSyncTaskService (partial)
-  12-31 17:45:32.359 - 10237 (com.google.android.gms) - REL *gms_scheduler*:internal
-  12-31 17:45:32.401 - 10237 (com.google.android.gms) - REL *gms_scheduler*/c.g.a.g/.t.s.SpamListSyncTaskService
-  12-31 17:45:32.407 - 10237 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
-  12-31 17:45:32.492 - 10237 (com.google.android.gms) - REL *gms_scheduler*:internal
-  12-31 17:45:32.492 - 10237 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
-  12-31 17:45:32.495 - 10237 (com.google.android.gms) - REL *gms_scheduler*:internal
-  12-31 17:45:34.865 - 1041 (com.google.android.gms) - REL AudioMix
-  12-31 17:45:36.018 - 1041 (com.google.android.gms) - ACQ AudioMix (partial)
-  12-31 17:45:36.019 - 1041 (com.google.android.gms) - REL AudioMix
-  12-31 17:45:36.019 - 1000 (System) - ACQ AudioMix (partial)
-  12-31 17:45:36.209 - 1000 (System) - REL AudioMix
-  12-31 17:45:36.209 - 1041 (System) - ACQ AudioMix (partial)
-  12-31 17:45:37.371 - 10238 (pl.maciek.chlodnik) - ACQ NotificationManagerService:post:pl.maciek.chlodnik (partial)
-  12-31 17:45:37.637 - 10238 (pl.maciek.chlodnik) - REL NotificationManagerService:post:pl.maciek.chlodnik
-  12-31 17:45:39.066 - 1041 (pl.maciek.chlodnik) - REL AudioMix
-  12-31 17:45:41.847 - 1000 (System) - ACQ *alarm* (partial)
-  12-31 17:45:41.848 - 1000 (System) - REL *alarm*
-  12-31 17:45:45.753 - 1041 (System) - ACQ AudioMix (partial)
-  12-31 17:45:45.753 - 1041 (System) - REL AudioMix
-  12-31 17:45:45.753 - 1000 (System) - ACQ AudioMix (partial)
-  12-31 17:45:45.974 - 1000 (System) - REL AudioMix
-  12-31 17:45:45.974 - 1041 (System) - ACQ AudioMix (partial)
-  12-31 17:45:46.847 - 10177 (com.google.android.inputmethod.latin) - ACQ *job*r/com.google.android.inputmethod.latin/com.google.android.apps.inputmethod.libs.dataservice.superpacks.SuperpacksBackgroundJobService (partial)
-  12-31 17:45:46.847 - 10177 (com.google.android.inputmethod.latin) - ACQ *job*r/com.google.android.inputmethod.latin/com.google.android.apps.inputmethod.libs.dataservice.superpacks.SuperpacksBackgroundJobService (partial)
-  12-31 17:45:46.848 - 10177 (com.google.android.inputmethod.latin) - REL *job*r/com.google.android.inputmethod.latin/com.google.android.apps.inputmethod.libs.dataservice.superpacks.SuperpacksBackgroundJobService
-  12-31 17:45:46.979 - 10150 (com.google.android.dialer) - ACQ *job*r/#TikTokWorker#com.android.dialer.voicemail.service.impl.VvmTaskWorker#@androidx.work.systemjobscheduler@com.google.android.dialer/androidx.work.impl.background.systemjob.SystemJobService (partial)
-  12-31 17:45:46.979 - 10150 (com.google.android.dialer) - ACQ *job*r/#TikTokWorker#com.android.dialer.voicemail.service.impl.VvmTaskWorker#@androidx.work.systemjobscheduler@com.google.android.dialer/androidx.work.impl.background.systemjob.SystemJobService (partial)
-  12-31 17:45:46.991 - 10150 (com.google.android.dialer) - REL *job*r/#TikTokWorker#com.android.dialer.voicemail.service.impl.VvmTaskWorker#@androidx.work.systemjobscheduler@com.google.android.dialer/androidx.work.impl.background.systemjob.SystemJobService
-  12-31 17:45:47.310 - 10150 (com.google.android.dialer) - REL *job*r/#TikTokWorker#com.android.dialer.voicemail.service.impl.VvmTaskWorker#@androidx.work.systemjobscheduler@com.google.android.dialer/androidx.work.impl.background.systemjob.SystemJobService
-  12-31 17:45:47.805 - 10177 (com.google.android.inputmethod.latin) - ACQ *job*r/#daily_ping_work#@androidx.work.systemjobscheduler@com.google.android.inputmethod.latin/androidx.work.impl.background.systemjob.SystemJobService (partial)
-  12-31 17:45:47.805 - 10177 (com.google.android.inputmethod.latin) - ACQ *job*r/#daily_ping_work#@androidx.work.systemjobscheduler@com.google.android.inputmethod.latin/androidx.work.impl.background.systemjob.SystemJobService (partial)
-  12-31 17:45:47.806 - 10177 (com.google.android.inputmethod.latin) - REL *job*r/#daily_ping_work#@androidx.work.systemjobscheduler@com.google.android.inputmethod.latin/androidx.work.impl.background.systemjob.SystemJobService
-  12-31 17:45:47.893 - 1000 (System) - ACQ NetworkStats (partial)
-  12-31 17:45:48.003 - 1000 (System) - REL NetworkStats
-  12-31 17:45:48.129 - 10177 (com.google.android.inputmethod.latin) - REL *job*r/#daily_ping_work#@androidx.work.systemjobscheduler@com.google.android.inputmethod.latin/androidx.work.impl.background.systemjob.SystemJobService
-  12-31 17:45:48.768 - 10177 (com.google.android.inputmethod.latin) - REL *job*r/com.google.android.inputmethod.latin/com.google.android.apps.inputmethod.libs.dataservice.superpacks.SuperpacksBackgroundJobService
-  12-31 17:45:48.793 - 1041 (com.google.android.inputmethod.latin) - REL AudioMix
-  12-31 17:45:49.766 - 1000 (System) - ACQ NetworkStats (partial)
-  12-31 17:45:49.793 - 1000 (System) - REL NetworkStats
-  12-31 17:45:50.027 - 10238 (pl.maciek.chlodnik) - ACQ NotificationManagerService:post:pl.maciek.chlodnik (partial)
-  12-31 17:45:50.288 - 10238 (pl.maciek.chlodnik) - REL NotificationManagerService:post:pl.maciek.chlodnik
-  12-31 17:45:51.574 - 1000 (System) - ACQ NotificationManagerService:post:android (partial)
-  12-31 17:45:51.590 - 10237 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
-  12-31 17:45:51.620 - 10237 (com.google.android.gms) - ACQ *gms_scheduler*/c.g.a.g/.i.b.IpaGcmTaskService (partial)
-  12-31 17:45:51.639 - 10237 (com.google.android.gms) - REL *gms_scheduler*:internal
-  12-31 17:45:51.723 - 10237 (com.google.android.gms) - REL *gms_scheduler*/c.g.a.g/.i.b.IpaGcmTaskService
-  12-31 17:45:51.735 - 10237 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
-  12-31 17:45:51.792 - 10237 (com.google.android.gms) - REL *gms_scheduler*:internal
-  12-31 17:45:51.795 - 10237 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
-  12-31 17:45:51.801 - 10237 (com.google.android.gms) - REL *gms_scheduler*:internal
-  12-31 17:45:51.849 - 1000 (System) - REL NotificationManagerService:post:android
-  12-31 17:45:52.954 - 10238 (pl.maciek.chlodnik) - ACQ NotificationManagerService:post:pl.maciek.chlodnik (partial)
-  12-31 17:45:53.219 - 10238 (pl.maciek.chlodnik) - REL NotificationManagerService:post:pl.maciek.chlodnik
-  12-31 17:45:53.224 - 10192 (com.google.android.apps.wallpaper) - ACQ *alarm* (partial)
-  12-31 17:45:53.774 - 10192 (com.google.android.apps.wallpaper) - REL *alarm*
-  12-31 17:45:54.710 - 10198 (com.google.android.apps.nexuslauncher) - ACQ *launch* (partial)
-  12-31 17:45:54.714 - 10176 (com.google.android.apps.photos) - ACQ *job*r/com.google.android.apps.photos/com.google.android.libraries.social.mediamonitor.MediaMonitorJobSchedulerService (partial)
-  12-31 17:45:54.714 - 10176 (com.google.android.apps.photos) - ACQ *job*r/com.google.android.apps.photos/com.google.android.libraries.social.mediamonitor.MediaMonitorJobSchedulerService (partial)
-  12-31 17:45:54.722 - 10176 (com.google.android.apps.photos) - REL *job*r/com.google.android.apps.photos/com.google.android.libraries.social.mediamonitor.MediaMonitorJobSchedulerService
-  12-31 17:45:55.451 - 10198 (com.google.android.apps.nexuslauncher) - REL *launch*
-  12-31 17:45:55.616 - 10176 (com.google.android.apps.photos) - REL *job*r/com.google.android.apps.photos/com.google.android.libraries.social.mediamonitor.MediaMonitorJobSchedulerService
-  12-31 17:45:55.810 - 10238 (pl.maciek.chlodnik) - ACQ *launch* (partial)
-  12-31 17:45:56.416 - 10238 (pl.maciek.chlodnik) - REL *launch*
-  12-31 17:45:56.930 - 10238 (pl.maciek.chlodnik) - ACQ NotificationManagerService:post:pl.maciek.chlodnik (partial)
-  12-31 17:45:56.935 - 10238 (pl.maciek.chlodnik) - ACQ NotificationManagerService:post:pl.maciek.chlodnik (partial)
-  12-31 17:45:57.183 - 10238 (pl.maciek.chlodnik) - REL NotificationManagerService:post:pl.maciek.chlodnik
-  12-31 17:45:57.188 - 10238 (pl.maciek.chlodnik) - REL NotificationManagerService:post:pl.maciek.chlodnik
-  12-31 17:45:58.007 - 10237 (com.google.android.gms) - ACQ *alarm* (partial)
-  12-31 17:45:58.013 - 10237 (com.google.android.gms) - REL *alarm*
-  12-31 17:45:58.015 - 10237 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
-  12-31 17:45:58.019 - 10237 (com.google.android.gms) - ACQ *gms_scheduler*/c.g.a.g/.t.g.TapAndPayGcmTaskService (partial)
-  12-31 17:45:58.022 - 10237 (com.google.android.gms) - REL *gms_scheduler*:internal
-  12-31 17:45:58.091 - 10237 (com.google.android.gms) - REL *gms_scheduler*/c.g.a.g/.t.g.TapAndPayGcmTaskService
-  12-31 17:45:58.092 - 10237 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
-  12-31 17:45:58.142 - 10237 (com.google.android.gms) - REL *gms_scheduler*:internal
-  12-31 17:45:58.144 - 10237 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
-  12-31 17:45:58.154 - 10237 (com.google.android.gms) - ACQ *gms_scheduler*/c.g.a.g/.a.a.b.l.AuthCronService (partial)
-  12-31 17:45:58.167 - 10237 (com.google.android.gms) - REL *gms_scheduler*:internal
-  12-31 17:45:58.345 - 10237 (com.google.android.gms) - REL *gms_scheduler*/c.g.a.g/.a.a.b.l.AuthCronService
-  12-31 17:45:58.350 - 10237 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
-  12-31 17:45:58.357 - 10237 (com.google.android.gms) - REL *gms_scheduler*:internal
-  12-31 17:45:58.357 - 10237 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
-  12-31 17:45:58.358 - 10237 (com.google.android.gms) - REL *gms_scheduler*:internal
-  12-31 17:45:59.129 - 1001 (com.android.ons,...) - ACQ *telephony-radio* (partial)
-  12-31 17:45:59.129 - 1001 (com.android.ons,...) - REL *telephony-radio*
-  12-31 17:45:59.129 - 1000 (System) - ACQ *telephony-radio* (partial)
-  12-31 17:45:59.130 - 1000 (System) - REL *telephony-radio*
-  12-31 17:45:59.130 - 1001 (com.android.ons,...) - ACQ *telephony-radio* (partial)
-  12-31 17:45:59.130 - 1001 (com.android.ons,...) - REL *telephony-radio*
-  12-31 17:45:59.999 - 1000 (System) - ACQ *alarm* (partial)
-  12-31 17:46:00.000 - 1000 (System) - REL *alarm*
-  12-31 17:46:00.000 - 1000 (System) - ACQ *alarm* (partial)
-  12-31 17:46:00.001 - 1000 (System) - REL *alarm*
-  12-31 17:46:00.211 - 1001 (com.android.ons,...) - ACQ *telephony-radio* (partial)
-  12-31 17:46:00.211 - 1001 (com.android.ons,...) - REL *telephony-radio*
-  12-31 17:46:00.211 - 1001 (com.android.ons,...) - ACQ *telephony-radio* (partial)
-  12-31 17:46:00.211 - 1000 (System) - ACQ NetworkStats (partial)
-  12-31 17:46:00.215 - 1001 (com.android.ons,...) - REL *telephony-radio*
-  12-31 17:46:00.215 - 1001 (com.android.ons,...) - ACQ *telephony-radio* (partial)
-  12-31 17:46:00.215 - 1001 (com.android.ons,...) - REL *telephony-radio*
-  12-31 17:46:00.217 - 1001 (com.android.ons,...) - ACQ *telephony-radio* (partial)
-  12-31 17:46:00.217 - 1001 (com.android.ons,...) - REL *telephony-radio*
-  12-31 17:46:00.217 - 1001 (com.android.ons,...) - ACQ *telephony-radio* (partial)
-  12-31 17:46:00.218 - 1001 (com.android.ons,...) - REL *telephony-radio*
-  12-31 17:46:00.218 - 1001 (com.android.ons,...) - ACQ *telephony-radio* (partial)
-  12-31 17:46:00.218 - 1001 (com.android.ons,...) - REL *telephony-radio*
-  12-31 17:46:00.220 - 1000 (System) - REL NetworkStats
-  12-31 17:46:00.221 - 10237 (com.google.android.gms) - ACQ GCM_WORK (partial)
-  12-31 17:46:00.222 - 10237 (com.google.android.gms) - REL GCM_WORK
-  12-31 17:46:08.331 - 10150 (com.google.android.dialer) - ACQ *alarm* (partial)
-  12-31 17:46:08.332 - 10150 (com.google.android.dialer) - REL *alarm*
-  12-31 17:46:08.332 - 10150 (com.google.android.dialer) - ACQ *job*r/#TikTokWorker#com.android.dialer.voicemail.service.impl.VvmTaskWorker#@androidx.work.systemjobscheduler@com.google.android.dialer/androidx.work.impl.background.systemjob.SystemJobService (partial)
-  12-31 17:46:08.332 - 10150 (com.google.android.dialer) - ACQ *job*r/#TikTokWorker#com.android.dialer.voicemail.service.impl.VvmTaskWorker#@androidx.work.systemjobscheduler@com.google.android.dialer/androidx.work.impl.background.systemjob.SystemJobService (partial)
-  12-31 17:46:08.340 - 10150 (com.google.android.dialer) - REL *job*r/#TikTokWorker#com.android.dialer.voicemail.service.impl.VvmTaskWorker#@androidx.work.systemjobscheduler@com.google.android.dialer/androidx.work.impl.background.systemjob.SystemJobService
-  12-31 17:46:08.396 - 10150 (com.google.android.dialer) - REL *job*r/#TikTokWorker#com.android.dialer.voicemail.service.impl.VvmTaskWorker#@androidx.work.systemjobscheduler@com.google.android.dialer/androidx.work.impl.background.systemjob.SystemJobService
-  12-31 17:46:11.558 - 10198 (com.google.android.apps.nexuslauncher) - ACQ *launch* (partial)
-  12-31 17:46:11.565 - 10237 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
-  12-31 17:46:11.574 - 10237 (com.google.android.gms) - ACQ *gms_scheduler*/c.g.a.g/.i.b.IpaGcmTaskService (partial)
-  12-31 17:46:11.577 - 10237 (com.google.android.gms) - REL *gms_scheduler*:internal
-  12-31 17:46:11.582 - 10237 (com.google.android.gms) - REL *gms_scheduler*/c.g.a.g/.i.b.IpaGcmTaskService
-  12-31 17:46:11.583 - 10237 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
-  12-31 17:46:11.617 - 10237 (com.google.android.gms) - REL *gms_scheduler*:internal
-  12-31 17:46:11.618 - 10198 (com.google.android.apps.nexuslauncher) - REL *launch*
-  12-31 17:46:11.621 - 10237 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
-  12-31 17:46:11.718 - 10237 (com.google.android.gms) - REL *gms_scheduler*:internal
-  12-31 17:46:12.577 - 10238 (pl.maciek.chlodnik) - ACQ *launch* (partial)
-  12-31 17:46:12.755 - 10238 (pl.maciek.chlodnik) - REL *launch*
-  12-31 17:46:17.817 - 1000 (System) - ACQ *alarm* (partial)
-  12-31 17:46:17.820 - 1000 (System) - REL *alarm*
-  12-31 17:46:19.871 - 1073 (com.google.android.networkstack,...) - REL IpReachabilityMonitor.wlan0
-  12-31 17:46:20.796 - 10198 (com.google.android.apps.nexuslauncher) - ACQ *launch* (partial)
-  12-31 17:46:20.893 - 10198 (com.google.android.apps.nexuslauncher) - REL *launch*
-  12-31 17:46:21.815 - 10238 (pl.maciek.chlodnik) - ACQ *launch* (partial)
-  12-31 17:46:21.928 - 10238 (pl.maciek.chlodnik) - REL *launch*
-  12-31 17:46:25.740 - 1041 (pl.maciek.chlodnik) - ACQ AudioMix (partial)
-  12-31 17:46:25.740 - 1041 (pl.maciek.chlodnik) - REL AudioMix
-  12-31 17:46:25.740 - 1000 (System) - ACQ AudioMix (partial)
-  12-31 17:46:25.903 - 1000 (System) - REL AudioMix
-  12-31 17:46:25.903 - 1041 (System) - ACQ AudioMix (partial)
-  12-31 17:46:28.793 - 1041 (System) - REL AudioMix
-  12-31 17:46:31.559 - 10237 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
-  12-31 17:46:31.562 - 10237 (com.google.android.gms) - ACQ *gms_scheduler*/c.g.a.g/.i.b.IpaGcmTaskService (partial)
-  12-31 17:46:31.566 - 10237 (com.google.android.gms) - REL *gms_scheduler*:internal
-  12-31 17:46:31.586 - 10237 (com.google.android.gms) - REL *gms_scheduler*/c.g.a.g/.i.b.IpaGcmTaskService
-  12-31 17:46:31.587 - 10237 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
-  12-31 17:46:31.590 - 10237 (com.google.android.gms) - REL *gms_scheduler*:internal
-  12-31 17:46:31.591 - 10237 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
-  12-31 17:46:31.593 - 10237 (com.google.android.gms) - REL *gms_scheduler*:internal
-  12-31 17:46:34.880 - 10176 (com.google.android.apps.photos) - ACQ *job*r/com.google.android.apps.photos/com.google.android.libraries.social.mediamonitor.MediaMonitorJobSchedulerService (partial)
-  12-31 17:46:34.880 - 10176 (com.google.android.apps.photos) - ACQ *job*r/com.google.android.apps.photos/com.google.android.libraries.social.mediamonitor.MediaMonitorJobSchedulerService (partial)
-  12-31 17:46:34.893 - 10176 (com.google.android.apps.photos) - REL *job*r/com.google.android.apps.photos/com.google.android.libraries.social.mediamonitor.MediaMonitorJobSchedulerService
-  12-31 17:46:34.917 - 10176 (com.google.android.apps.photos) - REL *job*r/com.google.android.apps.photos/com.google.android.libraries.social.mediamonitor.MediaMonitorJobSchedulerService
-  12-31 17:46:40.756 - 1001 (com.android.ons,...) - ACQ *telephony-radio* (partial)
-  12-31 17:46:40.757 - 1001 (com.android.ons,...) - REL *telephony-radio*
-  12-31 17:46:40.757 - 1000 (System) - ACQ *telephony-radio* (partial)
-  12-31 17:46:40.757 - 1000 (System) - REL *telephony-radio*
-  12-31 17:46:40.757 - 1001 (com.android.ons,...) - ACQ *telephony-radio* (partial)
-  12-31 17:46:40.757 - 1001 (com.android.ons,...) - REL *telephony-radio*
-  12-31 17:46:40.908 - 1001 (com.android.ons,...) - ACQ *telephony-radio* (partial)
-  12-31 17:46:40.909 - 1001 (com.android.ons,...) - REL *telephony-radio*
-  12-31 17:46:40.909 - 1000 (System) - ACQ *telephony-radio* (partial)
-  12-31 17:46:40.909 - 1000 (System) - REL *telephony-radio*
-  12-31 17:46:40.909 - 1001 (com.android.ons,...) - ACQ *telephony-radio* (partial)
-  12-31 17:46:40.909 - 1001 (com.android.ons,...) - REL *telephony-radio*
-  12-31 17:46:40.926 - 1001 (com.android.ons,...) - ACQ *telephony-radio* (partial)
-  12-31 17:46:40.926 - 1001 (com.android.ons,...) - REL *telephony-radio*
-  12-31 17:46:40.926 - 1000 (System) - ACQ *telephony-radio* (partial)
-  12-31 17:46:40.927 - 1000 (System) - REL *telephony-radio*
-  12-31 17:46:40.927 - 1001 (com.android.ons,...) - ACQ *telephony-radio* (partial)
-  12-31 17:46:40.927 - 1001 (com.android.ons,...) - REL *telephony-radio*
-  12-31 17:46:41.892 - 10113 (com.android.intentresolver) - ACQ *launch* (partial)
-  12-31 17:46:41.978 - 10202 (com.android.systemui) - ACQ SysUI:BroadcastSender (partial)
-  12-31 17:46:42.014 - 10202 (com.android.systemui) - REL SysUI:BroadcastSender
-  12-31 17:46:44.588 - 10238 (pl.maciek.chlodnik) - REL *launch*
-  12-31 17:46:47.678 - 10239 (pl.test.hog) - ACQ *launch* (partial)
-  12-31 17:46:48.992 - 10239 (pl.test.hog) - REL *launch*
-  12-31 17:46:52.006 - 10198 (com.google.android.apps.nexuslauncher) - ACQ *launch* (partial)
-  12-31 17:46:52.061 - 10198 (com.google.android.apps.nexuslauncher) - REL *launch*
-  12-31 17:46:55.049 - 10238 (pl.maciek.chlodnik) - ACQ *launch* (partial)
-  12-31 17:46:55.172 - 10238 (pl.maciek.chlodnik) - REL *launch*
-  12-31 17:46:56.905 - 10237 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
-  12-31 17:46:56.924 - 10237 (com.google.android.gms) - ACQ *gms_scheduler*/c.g.a.g/.i.b.IpaGcmTaskService (partial)
-  12-31 17:46:56.933 - 10237 (com.google.android.gms) - REL *gms_scheduler*:internal
-  12-31 17:46:57.004 - 10238 (pl.maciek.chlodnik) - ACQ NotificationManagerService:post:pl.maciek.chlodnik (partial)
-  12-31 17:46:57.097 - 10237 (com.google.android.gms) - REL *gms_scheduler*/c.g.a.g/.i.b.IpaGcmTaskService
-  12-31 17:46:57.106 - 10237 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
-  12-31 17:46:57.145 - 10237 (com.google.android.gms) - REL *gms_scheduler*:internal
-  12-31 17:46:57.146 - 10237 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
-  12-31 17:46:57.157 - 10237 (com.google.android.gms) - REL *gms_scheduler*:internal
-  12-31 17:46:57.267 - 10238 (pl.maciek.chlodnik) - REL NotificationManagerService:post:pl.maciek.chlodnik
-  12-31 17:46:59.052 - 1041 (pl.maciek.chlodnik) - ACQ AudioMix (partial)
-  12-31 17:46:59.052 - 1041 (pl.maciek.chlodnik) - REL AudioMix
-  12-31 17:46:59.052 - 1000 (System) - ACQ AudioMix (partial)
-  12-31 17:46:59.070 - 10238 (pl.maciek.chlodnik) - ACQ *launch* (partial)
-  12-31 17:46:59.214 - 1000 (System) - REL AudioMix
-  12-31 17:46:59.214 - 1041 (System) - ACQ AudioMix (partial)
-  12-31 17:46:59.618 - 10238 (pl.maciek.chlodnik) - REL *launch*
-  12-31 17:47:00.000 - 1000 (System) - ACQ *alarm* (partial)
-  12-31 17:47:00.001 - 1000 (System) - REL *alarm*
-  12-31 17:47:02.101 - 1041 (System) - REL AudioMix
-  12-31 17:47:06.140 - 1041 (System) - ACQ AudioMix (partial)
-  12-31 17:47:06.140 - 1041 (System) - REL AudioMix
-  12-31 17:47:06.140 - 1000 (System) - ACQ AudioMix (partial)
-  12-31 17:47:06.308 - 1000 (System) - REL AudioMix
-  12-31 17:47:06.308 - 1041 (System) - ACQ AudioMix (partial)
-  12-31 17:47:09.192 - 1041 (System) - REL AudioMix
-  12-31 17:47:14.048 - 10239 (pl.test.hog) - ACQ *launch* (partial)
-  12-31 17:47:14.977 - 10239 (pl.test.hog) - REL *launch*
-  12-31 17:47:16.845 - 10237 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
-  12-31 17:47:16.849 - 10237 (com.google.android.gms) - ACQ *gms_scheduler*/c.g.a.g/.i.b.IpaGcmTaskService (partial)
-  12-31 17:47:16.852 - 10237 (com.google.android.gms) - REL *gms_scheduler*:internal
-  12-31 17:47:16.869 - 10237 (com.google.android.gms) - REL *gms_scheduler*/c.g.a.g/.i.b.IpaGcmTaskService
-  12-31 17:47:16.870 - 10237 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
-  12-31 17:47:16.874 - 10237 (com.google.android.gms) - REL *gms_scheduler*:internal
-  12-31 17:47:16.875 - 10237 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
-  12-31 17:47:16.879 - 10237 (com.google.android.gms) - ACQ *gms_scheduler*/c.g.a.g/.a.a.c.f.a.CryptauthKeyAutoEnrollmentService (partial)
-  12-31 17:47:16.879 - 10237 (com.google.android.gms) - REL *gms_scheduler*:internal
-  12-31 17:47:16.892 - 10237 (com.google.android.gms) - REL *gms_scheduler*/c.g.a.g/.a.a.c.f.a.CryptauthKeyAutoEnrollmentService
-  12-31 17:47:16.892 - 10237 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
-  12-31 17:47:16.894 - 10237 (com.google.android.gms) - REL *gms_scheduler*:internal
-  12-31 17:47:16.895 - 10237 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
-  12-31 17:47:16.899 - 10237 (com.google.android.gms) - ACQ *gms_scheduler*/c.g.a.g/.t.g.TapAndPayGcmTaskService (partial)
-  12-31 17:47:16.901 - 10237 (com.google.android.gms) - REL *gms_scheduler*:internal
-  12-31 17:47:16.904 - 10237 (com.google.android.gms) - REL *gms_scheduler*/c.g.a.g/.t.g.TapAndPayGcmTaskService
-  12-31 17:47:16.905 - 10237 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
-  12-31 17:47:16.907 - 10237 (com.google.android.gms) - REL *gms_scheduler*:internal
-  12-31 17:47:16.908 - 10237 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
-  12-31 17:47:16.908 - 10237 (com.google.android.gms) - REL *gms_scheduler*:internal
-  12-31 17:47:17.698 - 10237 (com.google.android.gms) - ACQ *alarm* (partial)
-  12-31 17:47:17.699 - 10237 (com.google.android.gms) - REL *alarm*
-  12-31 17:47:17.991 - 10198 (com.google.android.apps.nexuslauncher) - ACQ *launch* (partial)
-  12-31 17:47:18.096 - 10198 (com.google.android.apps.nexuslauncher) - REL *launch*
-  12-31 17:47:20.555 - 10238 (pl.maciek.chlodnik) - ACQ NotificationManagerService:post:pl.maciek.chlodnik (partial)
-  12-31 17:47:20.809 - 10238 (pl.maciek.chlodnik) - REL NotificationManagerService:post:pl.maciek.chlodnik
-  12-31 17:47:23.029 - 1000 (System) - ACQ AnyMotionDetector (partial)
-  12-31 17:47:23.030 - 1000 (System) - REL AnyMotionDetector
-  12-31 17:47:23.031 - 1000 (System) - ACQ deviceidle_going_idle (partial)
-  12-31 17:47:23.040 - 1000 (System) - REL deviceidle_going_idle
-  12-31 17:47:23.540 - 10237 (com.google.android.gms) - ACQ CallbackRunner (partial)
-  12-31 17:47:23.540 - 10237 (com.google.android.gms) - REL CallbackRunner
-  12-31 17:47:25.521 - 1073 (com.google.android.networkstack,...) - ACQ IpReachabilityMonitor.wlan0 (partial)
-  12-31 17:47:28.131 - 10238 (pl.maciek.chlodnik) - ACQ NotificationManagerService:post:pl.maciek.chlodnik (partial)
-  12-31 17:47:28.387 - 10238 (pl.maciek.chlodnik) - REL NotificationManagerService:post:pl.maciek.chlodnik
-  12-31 17:47:28.387 - 10202 (com.android.systemui) - ACQ RingtonePlayer (partial)
-  12-31 17:47:28.388 - 1041 (com.android.systemui) - ACQ AudioMix (partial)
-  12-31 17:47:28.388 - 1041 (com.android.systemui) - ACQ AudioMix (partial)
-  12-31 17:47:28.766 - 1000 (System) - ACQ NetworkStats (partial)
-  12-31 17:47:28.775 - 1000 (System) - REL NetworkStats
-  12-31 17:47:28.946 - 10202 (com.android.systemui) - REL RingtonePlayer
-  12-31 17:47:28.982 - 1041 (com.android.systemui) - REL AudioMix
-  12-31 17:47:28.982 - 10202 (com.android.systemui) - ACQ AudioMix (partial)
-  12-31 17:47:30.751 - 10202 (com.android.systemui) - REL AudioMix
-  12-31 17:47:30.751 - 1041 (com.android.systemui) - ACQ AudioMix (partial)
-  12-31 17:47:31.393 - 1041 (com.android.systemui) - REL AudioMix
-  12-31 17:47:33.664 - 1041 (com.android.systemui) - REL AudioMix
-  12-31 17:47:41.847 - 1000 (System) - ACQ *alarm* (partial)
-  12-31 17:47:41.848 - 1000 (System) - REL *alarm*
-  12-31 17:47:44.044 - 1073 (com.google.android.networkstack,...) - REL IpReachabilityMonitor.wlan0
+  12-31 18:14:28.786 - 10193 (com.google.android.googlesdksetup) - ACQ *launch* (partial)
+  12-31 18:14:45.211 - 10216 (com.google.android.gms) - ACQ *launch* (partial)
+  12-31 18:15:55.940 - 1000 (System) - ACQ installer:packages (partial)
+  12-31 18:15:09.667 - 10165 (com.google.android.partnersetup) - ACQ *alarm* (partial)
+  12-31 18:15:03.369 - 10216 (com.google.android.gms) - ACQ wake:com.google.android.gms/.chimera.GmsIntentOperationService - 913 (partial)
+  12-31 18:15:03.448 - 10216 (com.google.android.gms) - ACQ Checkin Service (partial)
+  12-31 18:15:15.887 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*/c.g.a.g/.t.g.TapAndPayGcmTaskService (partial)
+  12-31 18:14:59.395 - 10216 (com.google.android.gms) - ACQ IntentOp:.c.a.AppDoctorConfigChangedIntentOperation (partial)
+  12-31 18:15:07.858 - 10216 (com.google.android.gms) - ACQ UlrDispSvcFastWL (partial)
+  12-31 18:16:01.484 - 1000 (System) - ACQ *launch* (partial)
+  12-31 18:15:44.603 - 10238 (pl.maciek.chlodnik) - ACQ *launch* (partial)
+  12-31 18:14:59.102 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
+  12-31 18:14:52.028 - 10216 (com.google.android.gms) - ACQ Icing (partial)
+  12-31 18:15:16.279 - 10216 (com.google.android.gms) - ACQ CallbackRunner (partial)
+  12-31 18:15:14.049 - 10216 (com.google.android.gms) - ACQ IntentOp:.c.c.z.WaitDownloadCompleteOperation (partial)
+  12-31 18:15:15.670 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*/c.g.a.g/.t.g.TapAndPayGcmTaskService (partial)
+  12-31 18:15:15.175 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
+  12-31 18:15:13.597 - 10216 (com.google.android.gms) - ACQ Checkin Service (partial)
+  12-31 18:15:26.539 - 10216 (com.google.android.gms) - ACQ IntentOp:.c.c.InitConfigOperation (partial)
+  12-31 18:15:12.901 - 10216 (com.google.android.gms) - ACQ Icing (partial)
+  12-31 18:15:11.267 - 10216 (com.google.android.gms) - ACQ CallbackRunner (partial)
+  12-31 18:15:14.040 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*/c.g.a.g/.u.s.UdcContextInitService (partial)
+  12-31 18:15:25.883 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*/c.g.a.g/.p.s.s.PhenotypeConfigurator (partial)
+  12-31 18:15:43.143 - 10216 (com.google.android.gms) - ACQ Icing (partial)
+  12-31 18:15:46.575 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*/c.g.a.g/.c.u.QosUploaderService (partial)
+  12-31 18:16:03.670 - 1073 (com.google.android.cellbroadcastservice,...) - ACQ IpReachabilityMonitor.wlan0 (partial)
+  12-31 18:16:01.700 - 1041 - ACQ AudioMix (partial)
+  12-31 18:16:04.090 - 1000 (System) - REL *launch*
+  12-31 18:16:04.350 - 10154 (com.android.vending) - REL *job*r/com.android.vending/com.google.android.finsky.scheduler.process.mainimpl.PhoneskyJobServiceMain
+  12-31 18:16:04.402 - 1000 (System) - REL installer:packages
+  12-31 18:16:04.613 - 1041 (System) - REL AudioMix
+  12-31 18:16:05.051 - 10154 (com.android.vending) - REL *job*r/#PWM:1:20#isid=4CpDjMoARce_fliGhT1LYQ#package=com.google.android.gms#reason=auto_update#@androidx.work.systemjobscheduler@com.android.vending/androidx.work.impl.background.systemjob.SystemJobService
+  12-31 18:16:05.187 - 10164 (com.google.android.settings.intelligence) - ACQ Icing (partial)
+  12-31 18:16:05.194 - 10164 (com.google.android.settings.intelligence) - REL *job*r/com.google.android.settings.intelligence/.modules.sliceindexing.impl.SliceIndexUpdateJobService
+  12-31 18:16:05.195 - 10216 (com.google.android.gms) - ACQ wake:com.google.android.gms/.auth.account.be.accountstate.LoginAccountsChangedIntentService - 999 (partial)
+  12-31 18:16:05.199 - 10216 (com.google.android.gms) - REL wake:com.google.android.gms/.auth.account.be.accountstate.LoginAccountsChangedIntentService - 999
+  12-31 18:16:05.202 - 10216 (com.google.android.gms) - ACQ IntentOp:.c.b.BackgroundBroadcastReceiverSupport$PersistentReceiverIntentOperation (partial)
+  12-31 18:16:05.203 - 10216 (com.google.android.gms) - REL IntentOp:.c.b.BackgroundBroadcastReceiverSupport$PersistentReceiverIntentOperation
+  12-31 18:16:05.241 - 10216 (com.google.android.gms) - ACQ CallbackRunner (partial)
+  12-31 18:16:05.274 - 10216 (com.google.android.gms) - REL CallbackRunner
+  12-31 18:16:05.465 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
+  12-31 18:16:05.472 - 10216 (com.google.android.gms) - ACQ CallbackRunner (partial)
+  12-31 18:16:05.473 - 10216 (com.google.android.gms) - REL CallbackRunner
+  12-31 18:16:05.508 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*/c.g.a.g/.i.b.IpaGcmTaskService (partial)
+  12-31 18:16:05.517 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*/c.g.a.g/.t.g.TapAndPayGcmTaskService (partial)
+  12-31 18:16:05.523 - 10216 (com.google.android.gms) - REL *gms_scheduler*:internal
+  12-31 18:16:05.526 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
+  12-31 18:16:05.526 - 10216 (com.google.android.gms) - REL *gms_scheduler*:internal
+  12-31 18:16:05.532 - 10216 (com.google.android.gms) - REL Icing
+  12-31 18:16:05.568 - 10216 (com.google.android.gms) - ACQ IntentOp:.c.c.z.WaitDownloadCompleteOperation (partial)
+  12-31 18:16:05.575 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
+  12-31 18:16:05.594 - 10216 (com.google.android.gms) - REL *gms_scheduler*:internal
+  12-31 18:16:05.662 - 10216 (com.google.android.gms) - REL *gms_scheduler*/c.g.a.g/.i.b.IpaGcmTaskService
+  12-31 18:16:05.666 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
+  12-31 18:16:05.668 - 10216 (com.google.android.gms) - REL *gms_scheduler*/c.g.a.g/.t.g.TapAndPayGcmTaskService
+  12-31 18:16:05.669 - 10216 (com.google.android.gms) - REL *gms_scheduler*:internal
+  12-31 18:16:05.670 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
+  12-31 18:16:05.671 - 10216 (com.google.android.gms) - REL *gms_scheduler*:internal
+  12-31 18:16:05.671 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
+  12-31 18:16:05.680 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*/c.g.a.g/.t.g.TapAndPayGcmTaskService (partial)
+  12-31 18:16:05.705 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*/c.g.a.g/.a.a.i.d.DeviceAccountTaskService (partial)
+  12-31 18:16:05.706 - 10216 (com.google.android.gms) - REL *gms_scheduler*:internal
+  12-31 18:16:05.707 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
+  12-31 18:16:05.708 - 10216 (com.google.android.gms) - REL *gms_scheduler*:internal
+  12-31 18:16:05.708 - 10216 (com.google.android.gms) - REL *gms_scheduler*/c.g.a.g/.t.g.TapAndPayGcmTaskService
+  12-31 18:16:05.708 - 10216 (com.google.android.gms) - REL *gms_scheduler*/c.g.a.g/.a.a.i.d.DeviceAccountTaskService
+  12-31 18:16:05.709 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
+  12-31 18:16:05.709 - 10216 (com.google.android.gms) - REL *gms_scheduler*:internal
+  12-31 18:16:05.709 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
+  12-31 18:16:05.716 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*/c.g.a.g/.a.s.GcmSchedulerWakeupService (partial)
+  12-31 18:16:05.720 - 10216 (com.google.android.gms) - REL *gms_scheduler*:internal
+  12-31 18:16:05.721 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
+  12-31 18:16:05.725 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*/c.g.a.g/.t.g.TapAndPayGcmTaskService (partial)
+  12-31 18:16:05.734 - 10216 (com.google.android.gms) - REL *gms_scheduler*:internal
+  12-31 18:16:05.735 - 10216 (com.google.android.gms) - REL *gms_scheduler*/c.g.a.g/.a.s.GcmSchedulerWakeupService
+  12-31 18:16:05.735 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
+  12-31 18:16:05.736 - 10216 (com.google.android.gms) - REL *gms_scheduler*:internal
+  12-31 18:16:05.737 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
+  12-31 18:16:05.750 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*/c.g.a.g/.t.g.TapAndPayGcmTaskService (partial)
+  12-31 18:16:05.754 - 10216 (com.google.android.gms) - REL *gms_scheduler*:internal
+  12-31 18:16:05.754 - 10216 (com.google.android.gms) - REL *gms_scheduler*/c.g.a.g/.t.g.TapAndPayGcmTaskService
+  12-31 18:16:05.755 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
+  12-31 18:16:05.755 - 10216 (com.google.android.gms) - REL *gms_scheduler*:internal
+  12-31 18:16:05.755 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
+  12-31 18:16:05.760 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*/c.g.a.g/.t.g.TapAndPayGcmTaskService (partial)
+  12-31 18:16:05.771 - 10216 (com.google.android.gms) - REL *gms_scheduler*:internal
+  12-31 18:16:05.771 - 10216 (com.google.android.gms) - REL *gms_scheduler*/c.g.a.g/.t.g.TapAndPayGcmTaskService
+  12-31 18:16:05.773 - 10216 (com.google.android.gms) - REL *gms_scheduler*/c.g.a.g/.t.g.TapAndPayGcmTaskService
+  12-31 18:16:05.774 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
+  12-31 18:16:05.779 - 10216 (com.google.android.gms) - REL *gms_scheduler*:internal
+  12-31 18:16:05.779 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
+  12-31 18:16:05.780 - 10216 (com.google.android.gms) - REL *gms_scheduler*:internal
+  12-31 18:16:05.780 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
+  12-31 18:16:05.781 - 10216 (com.google.android.gms) - ACQ wake:com.google.android.gms/.chimera.GmsIntentOperationService - 913 (partial)
+  12-31 18:16:05.786 - 10216 (com.google.android.gms) - ACQ Checkin Service (partial)
+  12-31 18:16:05.797 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*/c.g.a.g/.t.g.TapAndPayGcmTaskService (partial)
+  12-31 18:16:05.823 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*/c.g.a.g/.t.g.TapAndPayGcmTaskService (partial)
+  12-31 18:16:05.841 - 10216 (com.google.android.gms) - ACQ CallbackRunner (partial)
+  12-31 18:16:05.843 - 10216 (com.google.android.gms) - REL CallbackRunner
+  12-31 18:16:05.849 - 10216 (com.google.android.gms) - REL *gms_scheduler*:internal
+  12-31 18:16:05.852 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
+  12-31 18:16:05.860 - 10216 (com.google.android.gms) - REL *gms_scheduler*:internal
+  12-31 18:16:05.862 - 10216 (com.google.android.gms) - REL *gms_scheduler*/c.g.a.g/.t.g.TapAndPayGcmTaskService
+  12-31 18:16:05.862 - 10216 (com.google.android.gms) - REL *gms_scheduler*/c.g.a.g/.t.g.TapAndPayGcmTaskService
+  12-31 18:16:05.864 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
+  12-31 18:16:05.868 - 10216 (com.google.android.gms) - REL *gms_scheduler*:internal
+  12-31 18:16:05.869 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
+  12-31 18:16:05.888 - 10216 (com.google.android.gms) - ACQ GOOGLE_C2DM (partial)
+  12-31 18:16:05.905 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*/c.g.a.g/.t.g.TapAndPayGcmTaskService (partial)
+  12-31 18:16:05.906 - 10216 (com.google.android.gms) - ACQ GCM_WORK (partial)
+  12-31 18:16:05.910 - 10216 (com.google.android.gms) - ACQ GCM_CONN_ALARM (partial)
+  12-31 18:16:05.911 - 10216 (com.google.android.gms) - REL GCM_WORK
+  12-31 18:16:05.922 - 10216 (com.google.android.gms) - REL GOOGLE_C2DM
+  12-31 18:16:05.935 - 10216 (com.google.android.gms) - ACQ Icing (partial)
+  12-31 18:16:05.948 - 10216 (com.google.android.gms) - REL Icing
+  12-31 18:16:05.957 - 10216 (com.google.android.gms) - REL *gms_scheduler*:internal
+  12-31 18:16:05.961 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
+  12-31 18:16:05.991 - 10216 (com.google.android.gms) - ACQ CallbackRunner (partial)
+  12-31 18:16:05.999 - 10216 (com.google.android.gms) - REL CallbackRunner
+  12-31 18:16:06.023 - 10216 (com.google.android.gms) - ACQ GCM_WORK (partial)
+  12-31 18:16:06.050 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*/c.g.a.g/.t.g.TapAndPayGcmTaskService (partial)
+  12-31 18:16:06.063 - 10216 (com.google.android.gms) - REL GCM_WORK
+  12-31 18:16:06.064 - 10216 (com.google.android.gms) - ACQ GCM_WORK (partial)
+  12-31 18:16:06.065 - 10216 (com.google.android.gms) - REL GCM_WORK
+  12-31 18:16:06.078 - 10216 (com.google.android.gms) - ACQ Icing (partial)
+  12-31 18:16:06.101 - 10216 (com.google.android.gms) - ACQ GCM_READ (partial)
+  12-31 18:16:06.101 - 10216 (com.google.android.gms) - ACQ GCM_WORK (partial)
+  12-31 18:16:06.102 - 10216 (com.google.android.gms) - REL GCM_READ
+  12-31 18:16:06.102 - 10216 (com.google.android.gms) - ACQ GCM_READ (partial)
+  12-31 18:16:06.102 - 10216 (com.google.android.gms) - REL GCM_READ
+  12-31 18:16:06.104 - 10216 (com.google.android.gms) - REL GCM_CONN_ALARM
+  12-31 18:16:06.110 - 10216 (com.google.android.gms) - REL Icing
+  12-31 18:16:06.114 - 10216 (com.google.android.gms) - REL GCM_WORK
+  12-31 18:16:06.132 - 10216 (com.google.android.gms) - REL *gms_scheduler*:internal
+  12-31 18:16:06.132 - 10216 (com.google.android.gms) - REL *gms_scheduler*/c.g.a.g/.t.g.TapAndPayGcmTaskService
+  12-31 18:16:06.136 - 10216 (com.google.android.gms) - REL *gms_scheduler*/c.g.a.g/.t.g.TapAndPayGcmTaskService
+  12-31 18:16:06.172 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
+  12-31 18:16:06.174 - 10216 (com.google.android.gms) - REL *gms_scheduler*:internal
+  12-31 18:16:06.175 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
+  12-31 18:16:06.184 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*/c.g.a.g/.c.m.c.CredentialExporterTaskBoundService (partial)
+  12-31 18:16:06.194 - 10216 (com.google.android.gms) - REL *gms_scheduler*:internal
+  12-31 18:16:06.195 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
+  12-31 18:16:06.268 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*/c.g.a.g/.d.DroidGuardFastRefreshGmsTaskBoundService (partial)
+  12-31 18:16:06.288 - 10216 (com.google.android.gms) - REL *gms_scheduler*:internal
+  12-31 18:16:06.330 - 1041 (com.google.android.gms) - ACQ AudioMix (partial)
+  12-31 18:16:06.330 - 1041 (com.google.android.gms) - REL AudioMix
+  12-31 18:16:06.330 - 1000 (System) - ACQ AudioMix (partial)
+  12-31 18:16:06.336 - 1000 (System) - ACQ *launch* (partial)
+  12-31 18:16:06.341 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
+  12-31 18:16:06.342 - 10216 (com.google.android.gms) - REL *gms_scheduler*:internal
+  12-31 18:16:06.343 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
+  12-31 18:16:06.344 - 10216 (com.google.android.gms) - REL *gms_scheduler*:internal
+  12-31 18:16:06.344 - 10216 (com.google.android.gms) - REL *gms_scheduler*/c.g.a.g/.d.DroidGuardFastRefreshGmsTaskBoundService
+  12-31 18:16:06.344 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
+  12-31 18:16:06.345 - 10216 (com.google.android.gms) - REL *gms_scheduler*:internal
+  12-31 18:16:06.345 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
+  12-31 18:16:06.368 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*/c.g.a.g/.g.c.SchedulePeriodicTasksService (partial)
+  12-31 18:16:06.397 - 10216 (com.google.android.gms) - REL *gms_scheduler*:internal
+  12-31 18:16:06.399 - 10216 (com.google.android.gms) - REL *gms_scheduler*/c.g.a.g/.c.m.c.CredentialExporterTaskBoundService
+  12-31 18:16:06.399 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
+  12-31 18:16:06.469 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*/c.g.a.g/.p.g.PayGcmTaskService (partial)
+  12-31 18:16:06.474 - 10216 (com.google.android.gms) - ACQ IntentOp:.c.c.InitConfigOperation (partial)
+  12-31 18:16:06.478 - 10216 (com.google.android.gms) - REL *gms_scheduler*:internal
+  12-31 18:16:06.478 - 10216 (com.google.android.gms) - REL *gms_scheduler*/c.g.a.g/.g.c.SchedulePeriodicTasksService
+  12-31 18:16:06.482 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
+  12-31 18:16:06.491 - 10216 (com.google.android.gms) - REL *gms_scheduler*:internal
+  12-31 18:16:06.491 - 1000 (System) - REL AudioMix
+  12-31 18:16:06.491 - 1041 (System) - ACQ AudioMix (partial)
+  12-31 18:16:06.492 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
+  12-31 18:16:06.511 - 10216 (com.google.android.gms) - ACQ CallbackRunner (partial)
+  12-31 18:16:06.512 - 10216 (com.google.android.gms) - REL CallbackRunner
+  12-31 18:16:06.513 - 10216 (com.google.android.gms) - ACQ CallbackRunner (partial)
+  12-31 18:16:06.520 - 10216 (com.google.android.gms) - REL CallbackRunner
+  12-31 18:16:06.535 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*/c.g.a.g/.i.p.IcingInternalCorporaUpdateService (partial)
+  12-31 18:16:06.585 - 10216 (com.google.android.gms) - ACQ CallbackRunner (partial)
+  12-31 18:16:06.586 - 10216 (com.google.android.gms) - REL CallbackRunner
+  12-31 18:16:06.628 - 10216 (com.google.android.gms) - REL *gms_scheduler*:internal
+  12-31 18:16:06.628 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
+  12-31 18:16:06.635 - 10216 (com.google.android.gms) - REL *gms_scheduler*:internal
+  12-31 18:16:06.635 - 10216 (com.google.android.gms) - REL *gms_scheduler*/c.g.a.g/.p.g.PayGcmTaskService
+  12-31 18:16:06.636 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
+  12-31 18:16:06.644 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*/c.g.a.g/.p.g.PayGcmTaskService (partial)
+  12-31 18:16:06.650 - 10216 (com.google.android.gms) - REL *gms_scheduler*:internal
+  12-31 18:16:06.659 - 10216 (com.google.android.gms) - REL *gms_scheduler*/c.g.a.g/.i.p.IcingInternalCorporaUpdateService
+  12-31 18:16:06.666 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
+  12-31 18:16:06.715 - 10216 (com.google.android.gms) - REL *gms_scheduler*:internal
+  12-31 18:16:06.715 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
+  12-31 18:16:06.722 - 10216 (com.google.android.gms) - ACQ IntentOp:.c.b.BackgroundBroadcastReceiverSupport$PersistentReceiverIntentOperation (partial)
+  12-31 18:16:06.733 - 10216 (com.google.android.gms) - REL IntentOp:.c.b.BackgroundBroadcastReceiverSupport$PersistentReceiverIntentOperation
+  12-31 18:16:06.751 - 10216 (com.google.android.gms) - ACQ IntentOp:.c.b.BackgroundBroadcastReceiverSupport$PersistentReceiverIntentOperation (partial)
+  12-31 18:16:06.859 - 10165 (com.google.android.partnersetup) - ACQ *alarm* (partial)
+  12-31 18:16:06.876 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*/c.g.a.g/.p.g.PayGcmTaskService (partial)
+  12-31 18:16:06.891 - 10216 (com.google.android.gms) - REL IntentOp:.c.b.BackgroundBroadcastReceiverSupport$PersistentReceiverIntentOperation
+  12-31 18:16:06.913 - 10216 (com.google.android.gms) - REL Checkin Service
+  12-31 18:16:06.914 - 10216 (com.google.android.gms) - REL wake:com.google.android.gms/.chimera.GmsIntentOperationService - 913
+  12-31 18:16:06.915 - 10165 (com.google.android.partnersetup) - ACQ *job*r/com.google.android.partnersetup/.AppHidingJobService (partial)
+  12-31 18:16:06.916 - 10165 (com.google.android.partnersetup) - ACQ *job*r/com.google.android.partnersetup/.AppHidingJobService (partial)
+  12-31 18:16:06.928 - 10165 (com.google.android.partnersetup) - REL *job*r/com.google.android.partnersetup/.AppHidingJobService
+  12-31 18:16:06.964 - 10165 (com.google.android.partnersetup) - ACQ *job*r/com.google.android.partnersetup/.ClientIdJobService (partial)
+  12-31 18:16:06.964 - 10165 (com.google.android.partnersetup) - ACQ *job*r/com.google.android.partnersetup/.ClientIdJobService (partial)
+  12-31 18:16:06.965 - 1000 (System) - ACQ NetworkStats (partial)
+  12-31 18:16:07.007 - 1000 (System) - REL NetworkStats
+  12-31 18:16:07.027 - 10165 (com.google.android.partnersetup) - REL *job*r/com.google.android.partnersetup/.ClientIdJobService
+  12-31 18:16:07.073 - 10216 (com.google.android.gms) - REL *gms_scheduler*:internal
+  12-31 18:16:07.073 - 10216 (com.google.android.gms) - REL *gms_scheduler*/c.g.a.g/.p.g.PayGcmTaskService
+  12-31 18:16:07.113 - 10216 (com.google.android.gms) - REL *gms_scheduler*/c.g.a.g/.p.g.PayGcmTaskService
+  12-31 18:16:07.122 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
+  12-31 18:16:07.123 - 10165 (com.google.android.partnersetup) - REL *job*r/com.google.android.partnersetup/.AppHidingJobService
+  12-31 18:16:07.140 - 10216 (com.google.android.gms) - REL *gms_scheduler*:internal
+  12-31 18:16:07.141 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
+  12-31 18:16:07.229 - 10216 (com.google.android.gms) - ACQ CMWakeLock (partial)
+  12-31 18:16:07.233 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*/c.g.a.g/.c.CheckinService (partial)
+  12-31 18:16:07.426 - 10216 (com.google.android.gms) - REL *gms_scheduler*:internal
+  12-31 18:16:07.441 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
+  12-31 18:16:07.441 - 10216 (com.google.android.gms) - ACQ Icing (partial)
+  12-31 18:16:07.450 - 10216 (com.google.android.gms) - ACQ UlrDispSvcFastWL (partial)
+  12-31 18:16:07.450 - 10216 (com.google.android.gms) - REL UlrDispSvcFastWL
+  12-31 18:16:07.450 - 10216 (com.google.android.gms) - ACQ UlrDispSvcFastWL (partial)
+  12-31 18:16:07.590 - 10216 (com.google.android.gms) - REL *gms_scheduler*/c.g.a.g/.c.u.QosUploaderService
+  12-31 18:16:07.624 - 10216 (com.google.android.gms) - REL Icing
+  12-31 18:16:07.636 - 10216 (com.google.android.gms) - REL CMWakeLock
+  12-31 18:16:07.734 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*/c.g.a.g/.p.g.PayGcmTaskService (partial)
+  12-31 18:16:07.735 - 10216 (com.google.android.gms) - REL UlrDispSvcFastWL
+  12-31 18:16:07.820 - 1000 (System) - REL *launch*
+  12-31 18:16:07.895 - 10216 (com.google.android.gms) - REL *gms_scheduler*:internal
+  12-31 18:16:07.898 - 10216 (com.google.android.gms) - REL *gms_scheduler*/c.g.a.g/.c.CheckinService
+  12-31 18:16:07.908 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
+  12-31 18:16:07.916 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*/c.g.a.g/.p.g.PayGcmTaskService (partial)
+  12-31 18:16:07.949 - 10216 (com.google.android.gms) - REL *gms_scheduler*:internal
+  12-31 18:16:08.097 - 10216 (com.google.android.gms) - ACQ CallbackRunner (partial)
+  12-31 18:16:08.099 - 10216 (com.google.android.gms) - REL CallbackRunner
+  12-31 18:16:08.115 - 10216 (com.google.android.gms) - ACQ IntentOp:.c.b.BackgroundBroadcastReceiverSupport$PersistentReceiverIntentOperation (partial)
+  12-31 18:16:08.116 - 10216 (com.google.android.gms) - ACQ IntentOp:.c.b.BackgroundBroadcastReceiverSupport$PersistentReceiverIntentOperation (partial)
+  12-31 18:16:08.127 - 10216 (com.google.android.gms) - REL IntentOp:.c.b.BackgroundBroadcastReceiverSupport$PersistentReceiverIntentOperation
+  12-31 18:16:08.156 - 10216 (com.google.android.gms) - REL *gms_scheduler*/c.g.a.g/.p.g.PayGcmTaskService
+  12-31 18:16:08.158 - 10166 (com.google.android.apps.wellbeing) - ACQ Broadcast to com.google.android.apps.wellbeing.common.receiver.coalescedreceivers.ContextManagerRestartedCoalescedBroadcast_Receiver com.google.com.android.gms.contextmanager.CONTEXT_MANAGER_RESTARTED -> handleBroadcast (partial)
+  12-31 18:16:08.159 - 10216 (com.google.android.gms) - ACQ CallbackRunner (partial)
+  12-31 18:16:08.160 - 10216 (com.google.android.gms) - REL CallbackRunner
+  12-31 18:16:08.163 - 10216 (com.google.android.gms) - REL IntentOp:.c.b.BackgroundBroadcastReceiverSupport$PersistentReceiverIntentOperation
+  12-31 18:16:08.166 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
+  12-31 18:16:08.167 - 10216 (com.google.android.gms) - REL *gms_scheduler*/c.g.a.g/.p.g.PayGcmTaskService
+  12-31 18:16:08.176 - 10216 (com.google.android.gms) - ACQ UlrDispSvcFastWL (partial)
+  12-31 18:16:08.188 - 10216 (com.google.android.gms) - REL UlrDispSvcFastWL
+  12-31 18:16:08.188 - 10216 (com.google.android.gms) - ACQ UlrDispSvcFastWL (partial)
+  12-31 18:16:08.244 - 10166 (com.google.android.apps.wellbeing) - REL Broadcast to com.google.android.apps.wellbeing.common.receiver.coalescedreceivers.ContextManagerRestartedCoalescedBroadcast_Receiver com.google.com.android.gms.contextmanager.CONTEXT_MANAGER_RESTARTED -> handleBroadcast
+  12-31 18:16:08.261 - 10216 (com.google.android.gms) - REL UlrDispSvcFastWL
+  12-31 18:16:08.318 - 10166 (com.google.android.apps.wellbeing) - ACQ *job*e/#TikTokWorker#com.google.android.apps.wellbeing.task.Task#@androidx.work.systemjobscheduler@com.google.android.apps.wellbeing/androidx.work.impl.background.systemjob.SystemJobService (partial)
+  12-31 18:16:08.318 - 10166 (com.google.android.apps.wellbeing) - ACQ *job*e/#TikTokWorker#com.google.android.apps.wellbeing.task.Task#@androidx.work.systemjobscheduler@com.google.android.apps.wellbeing/androidx.work.impl.background.systemjob.SystemJobService (partial)
+  12-31 18:16:08.319 - 10166 (com.google.android.apps.wellbeing) - ACQ Broadcast to com.google.android.apps.wellbeing.common.receiver.coalescedreceivers.ContextManagerRestartedCoalescedBroadcast_Receiver com.google.com.android.gms.contextmanager.CONTEXT_MANAGER_RESTARTED -> handleBroadcast (partial)
+  12-31 18:16:08.319 - 10166 (com.google.android.apps.wellbeing) - ACQ SyncManager: Scheduling in parallel (partial)
+  12-31 18:16:08.321 - 10166 (com.google.android.apps.wellbeing) - REL *job*e/#TikTokWorker#com.google.android.apps.wellbeing.task.Task#@androidx.work.systemjobscheduler@com.google.android.apps.wellbeing/androidx.work.impl.background.systemjob.SystemJobService
+  12-31 18:16:08.325 - 10166 (com.google.android.apps.wellbeing) - REL Broadcast to com.google.android.apps.wellbeing.common.receiver.coalescedreceivers.ContextManagerRestartedCoalescedBroadcast_Receiver com.google.com.android.gms.contextmanager.CONTEXT_MANAGER_RESTARTED -> handleBroadcast
+  12-31 18:16:08.356 - 10166 (com.google.android.apps.wellbeing) - REL SyncManager: Scheduling in parallel
+  12-31 18:16:08.378 - 10166 (com.google.android.apps.wellbeing) - ACQ WorkManager:TikTokListenableWorker startWork -> com.google.android.apps.wellbeing.task.Task startWork() -> com.google.android.apps.wellbeing.task.Task startWork() -> NoAccountWorkerFactory startWork() -> Processing task for broadcast receiver. -> Perform task for WorkerId CONTEXT_MANAGER_RESTARTED_COALESCED_BROADCAST_WORKER_ID (partial)
+  12-31 18:16:08.378 - 10166 (com.google.android.apps.wellbeing) - ACQ WorkManager:TikTokListenableWorker startWork -> com.google.android.apps.wellbeing.task.Task startWork() -> com.google.android.apps.wellbeing.task.Task startWork() -> NoAccountWorkerFactory startWork() -> Processing task for broadcast receiver. -> Perform task for WorkerId CONTEXT_MANAGER_RESTARTED_COALESCED_BROADCAST_WORKER_ID (partial)
+  12-31 18:16:08.379 - 10166 (com.google.android.apps.wellbeing) - REL WorkManager:TikTokListenableWorker startWork -> com.google.android.apps.wellbeing.task.Task startWork() -> com.google.android.apps.wellbeing.task.Task startWork() -> NoAccountWorkerFactory startWork() -> Processing task for broadcast receiver. -> Perform task for WorkerId CONTEXT_MANAGER_RESTARTED_COALESCED_BROADCAST_WORKER_ID
+  12-31 18:16:08.379 - 10216 (com.google.android.gms) - ACQ CMWakeLock (partial)
+  12-31 18:16:08.381 - 10166 (com.google.android.apps.wellbeing) - ACQ *job*r/com.google.android.apps.wellbeing/.autodnd.impl.AutoDndJobService (partial)
+  12-31 18:16:08.382 - 10166 (com.google.android.apps.wellbeing) - ACQ *job*r/com.google.android.apps.wellbeing/.autodnd.impl.AutoDndJobService (partial)
+  12-31 18:16:08.382 - 10166 (com.google.android.apps.wellbeing) - REL *job*r/com.google.android.apps.wellbeing/.autodnd.impl.AutoDndJobService
+  12-31 18:16:08.382 - 10166 (com.google.android.apps.wellbeing) - REL WorkManager:TikTokListenableWorker startWork -> com.google.android.apps.wellbeing.task.Task startWork() -> com.google.android.apps.wellbeing.task.Task startWork() -> NoAccountWorkerFactory startWork() -> Processing task for broadcast receiver. -> Perform task for WorkerId CONTEXT_MANAGER_RESTARTED_COALESCED_BROADCAST_WORKER_ID
+  12-31 18:16:08.393 - 10166 (com.google.android.apps.wellbeing) - REL *job*r/com.google.android.apps.wellbeing/.autodnd.impl.AutoDndJobService
+  12-31 18:16:08.393 - 10166 (com.google.android.apps.wellbeing) - ACQ WorkManager:TikTokListenableWorker startWork -> com.google.android.apps.wellbeing.task.Task startWork() -> com.google.android.apps.wellbeing.task.Task startWork() -> NoAccountWorkerFactory startWork() -> Processing task for broadcast receiver. -> Perform task for WorkerId CONTEXT_MANAGER_RESTARTED_COALESCED_BROADCAST_WORKER_ID (partial)
+  12-31 18:16:08.394 - 10166 (com.google.android.apps.wellbeing) - REL WorkManager:TikTokListenableWorker startWork -> com.google.android.apps.wellbeing.task.Task startWork() -> com.google.android.apps.wellbeing.task.Task startWork() -> NoAccountWorkerFactory startWork() -> Processing task for broadcast receiver. -> Perform task for WorkerId CONTEXT_MANAGER_RESTARTED_COALESCED_BROADCAST_WORKER_ID
+  12-31 18:16:08.398 - 10216 (com.google.android.gms) - REL CMWakeLock
+  12-31 18:16:08.426 - 10166 (com.google.android.apps.wellbeing) - REL *job*e/#TikTokWorker#com.google.android.apps.wellbeing.task.Task#@androidx.work.systemjobscheduler@com.google.android.apps.wellbeing/androidx.work.impl.background.systemjob.SystemJobService
+  12-31 18:16:08.429 - 10216 (com.google.android.gms) - ACQ CallbackRunner (partial)
+  12-31 18:16:08.429 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*/c.g.a.g/.p.g.PayGcmTaskService (partial)
+  12-31 18:16:08.444 - 10216 (com.google.android.gms) - REL CallbackRunner
+  12-31 18:16:08.483 - 10216 (com.google.android.gms) - REL *gms_scheduler*:internal
+  12-31 18:16:08.483 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
+  12-31 18:16:08.549 - 10177 (com.google.android.inputmethod.latin) - ACQ *job*r/#mdd_download_task_unmetered_battery#@androidx.work.systemjobscheduler@com.google.android.inputmethod.latin/androidx.work.impl.background.systemjob.SystemJobService (partial)
+  12-31 18:16:08.550 - 10177 (com.google.android.inputmethod.latin) - ACQ *job*r/#mdd_download_task_unmetered_battery#@androidx.work.systemjobscheduler@com.google.android.inputmethod.latin/androidx.work.impl.background.systemjob.SystemJobService (partial)
+  12-31 18:16:08.551 - 10177 (com.google.android.inputmethod.latin) - REL *job*r/#mdd_download_task_unmetered_battery#@androidx.work.systemjobscheduler@com.google.android.inputmethod.latin/androidx.work.impl.background.systemjob.SystemJobService
+  12-31 18:16:08.630 - 10177 (com.google.android.inputmethod.latin) - REL *job*r/#mdd_download_task_unmetered_battery#@androidx.work.systemjobscheduler@com.google.android.inputmethod.latin/androidx.work.impl.background.systemjob.SystemJobService
+  12-31 18:16:08.683 - 10216 (com.google.android.gms) - ACQ IntentOp:.c.b.BackgroundBroadcastReceiverSupport$PersistentReceiverIntentOperation (partial)
+  12-31 18:16:08.683 - 10216 (com.google.android.gms) - ACQ IntentOp:.c.b.BackgroundBroadcastReceiverSupport$PersistentReceiverIntentOperation (partial)
+  12-31 18:16:08.684 - 10216 (com.google.android.gms) - REL IntentOp:.c.b.BackgroundBroadcastReceiverSupport$PersistentReceiverIntentOperation
+  12-31 18:16:08.685 - 10216 (com.google.android.gms) - REL IntentOp:.c.b.BackgroundBroadcastReceiverSupport$PersistentReceiverIntentOperation
+  12-31 18:16:08.711 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*/c.g.a.g/.p.s.s.PhenotypeConfigurator (partial)
+  12-31 18:16:08.843 - 10216 (com.google.android.gms) - REL *gms_scheduler*:internal
+  12-31 18:16:08.925 - 10165 (com.google.android.partnersetup) - REL *job*r/com.google.android.partnersetup/.ClientIdJobService
+  12-31 18:16:08.946 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
+  12-31 18:16:09.055 - 10216 (com.google.android.gms) - REL *gms_scheduler*:internal
+  12-31 18:16:09.056 - 10216 (com.google.android.gms) - REL *gms_scheduler*/c.g.a.g/.p.g.PayGcmTaskService
+  12-31 18:16:09.056 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
+  12-31 18:16:09.164 - 10177 (com.google.android.inputmethod.latin) - ACQ *job*r/#mdd_download_task_unmetered_battery#@androidx.work.systemjobscheduler@com.google.android.inputmethod.latin/androidx.work.impl.background.systemjob.SystemJobService (partial)
+  12-31 18:16:09.165 - 10177 (com.google.android.inputmethod.latin) - ACQ *job*r/#mdd_download_task_unmetered_battery#@androidx.work.systemjobscheduler@com.google.android.inputmethod.latin/androidx.work.impl.background.systemjob.SystemJobService (partial)
+  12-31 18:16:09.170 - 10177 (com.google.android.inputmethod.latin) - REL *job*r/#mdd_download_task_unmetered_battery#@androidx.work.systemjobscheduler@com.google.android.inputmethod.latin/androidx.work.impl.background.systemjob.SystemJobService
+  12-31 18:16:09.174 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*/c.g.a.g/.u.s.UdcContextInitService (partial)
+  12-31 18:16:09.189 - 10177 (com.google.android.inputmethod.latin) - ACQ *job*r/com.google.android.inputmethod.latin/com.google.android.apps.inputmethod.libs.dataservice.superpacks.SuperpacksBackgroundJobService (partial)
+  12-31 18:16:09.189 - 10177 (com.google.android.inputmethod.latin) - ACQ *job*r/com.google.android.inputmethod.latin/com.google.android.apps.inputmethod.libs.dataservice.superpacks.SuperpacksBackgroundJobService (partial)
+  12-31 18:16:09.191 - 10177 (com.google.android.inputmethod.latin) - REL *job*r/com.google.android.inputmethod.latin/com.google.android.apps.inputmethod.libs.dataservice.superpacks.SuperpacksBackgroundJobService
+  12-31 18:16:09.198 - 10216 (com.google.android.gms) - REL *gms_scheduler*:internal
+  12-31 18:16:09.269 - 10216 (com.google.android.gms) - REL *gms_scheduler*/c.g.a.g/.u.s.UdcContextInitService
+  12-31 18:16:09.279 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
+  12-31 18:16:09.295 - 10216 (com.google.android.gms) - REL *gms_scheduler*:internal
+  12-31 18:16:09.376 - 1041 (com.google.android.gms) - REL AudioMix
+  12-31 18:16:09.406 - 10177 (com.google.android.inputmethod.latin) - REL *job*r/com.google.android.inputmethod.latin/com.google.android.apps.inputmethod.libs.dataservice.superpacks.SuperpacksBackgroundJobService
+  12-31 18:16:09.871 - 10177 (com.google.android.inputmethod.latin) - REL *job*r/#mdd_download_task_unmetered_battery#@androidx.work.systemjobscheduler@com.google.android.inputmethod.latin/androidx.work.impl.background.systemjob.SystemJobService
+  12-31 18:16:10.173 - 1073 (com.google.android.cellbroadcastservice,...) - REL IpReachabilityMonitor.wlan0
+  12-31 18:16:10.515 - 10216 (com.google.android.gms) - ACQ CMWakeLock (partial)
+  12-31 18:16:10.533 - 10216 (com.google.android.gms) - REL CMWakeLock
+  12-31 18:16:10.536 - 10216 (com.google.android.gms) - ACQ CMWakeLock (partial)
+  12-31 18:16:10.537 - 10216 (com.google.android.gms) - REL CMWakeLock
+  12-31 18:16:10.540 - 10216 (com.google.android.gms) - REL IntentOp:.c.c.InitConfigOperation
+  12-31 18:16:10.561 - 10216 (com.google.android.gms) - ACQ UlrDispSvcFastWL (partial)
+  12-31 18:16:10.561 - 10216 (com.google.android.gms) - REL UlrDispSvcFastWL
+  12-31 18:16:10.561 - 10216 (com.google.android.gms) - ACQ UlrDispSvcFastWL (partial)
+  12-31 18:16:10.563 - 10216 (com.google.android.gms) - REL UlrDispSvcFastWL
+  12-31 18:16:10.574 - 10216 (com.google.android.gms) - ACQ CallbackRunner (partial)
+  12-31 18:16:10.575 - 10216 (com.google.android.gms) - REL CallbackRunner
+  12-31 18:16:10.606 - 10216 (com.google.android.gms) - ACQ CallbackRunner (partial)
+  12-31 18:16:10.607 - 10216 (com.google.android.gms) - REL CallbackRunner
+  12-31 18:16:10.633 - 10216 (com.google.android.gms) - REL *gms_scheduler*/c.g.a.g/.p.s.s.PhenotypeConfigurator
+  12-31 18:16:10.634 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
+  12-31 18:16:10.663 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*/c.g.a.g/.e.c.EsimBackupTaskService (partial)
+  12-31 18:16:10.674 - 1000 (System) - ACQ NetworkStats (partial)
+  12-31 18:16:10.679 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*/c.g.a.g/.c.u.QosUploaderService (partial)
+  12-31 18:16:10.692 - 1000 (System) - REL NetworkStats
+  12-31 18:16:10.718 - 10216 (com.google.android.gms) - REL *gms_scheduler*:internal
+  12-31 18:16:10.770 - 10216 (com.google.android.gms) - ACQ CMWakeLock (partial)
+  12-31 18:16:10.773 - 10216 (com.google.android.gms) - REL CMWakeLock
+  12-31 18:16:10.792 - 10216 (com.google.android.gms) - REL *gms_scheduler*/c.g.a.g/.e.c.EsimBackupTaskService
+  12-31 18:16:10.800 - 10216 (com.google.android.gms) - ACQ Icing (partial)
+  12-31 18:16:10.801 - 10216 (com.google.android.gms) - REL Icing
+  12-31 18:16:10.802 - 10216 (com.google.android.gms) - REL *gms_scheduler*/c.g.a.g/.c.u.QosUploaderService
+  12-31 18:16:10.808 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
+  12-31 18:16:10.809 - 10216 (com.google.android.gms) - REL *gms_scheduler*:internal
+  12-31 18:16:10.810 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
+  12-31 18:16:10.821 - 10216 (com.google.android.gms) - ACQ IntentOp:.c.c.InitConfigOperation (partial)
+  12-31 18:16:10.906 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*/c.g.a.g/.p.s.s.PhenotypeConfigurator (partial)
+  12-31 18:16:10.960 - 10216 (com.google.android.gms) - REL IntentOp:.c.c.InitConfigOperation
+  12-31 18:16:10.997 - 10216 (com.google.android.gms) - REL *gms_scheduler*:internal
+  12-31 18:16:10.998 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
+  12-31 18:16:11.044 - 10216 (com.google.android.gms) - ACQ CMWakeLock (partial)
+  12-31 18:16:11.049 - 10216 (com.google.android.gms) - REL CMWakeLock
+  12-31 18:16:11.057 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*/c.g.a.g/.p.g.PayGcmTaskService (partial)
+  12-31 18:16:11.077 - 10216 (com.google.android.gms) - REL *gms_scheduler*:internal
+  12-31 18:16:11.098 - 10216 (com.google.android.gms) - REL *gms_scheduler*/c.g.a.g/.p.g.PayGcmTaskService
+  12-31 18:16:11.098 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
+  12-31 18:16:11.099 - 10216 (com.google.android.gms) - REL *gms_scheduler*:internal
+  12-31 18:16:11.099 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
+  12-31 18:16:11.112 - 10216 (com.google.android.gms) - REL *gms_scheduler*:internal
+  12-31 18:16:11.142 - 10216 (com.google.android.gms) - ACQ CMWakeLock (partial)
+  12-31 18:16:11.142 - 10216 (com.google.android.gms) - REL CMWakeLock
+  12-31 18:16:11.174 - 10216 (com.google.android.gms) - ACQ CMWakeLock (partial)
+  12-31 18:16:11.179 - 10216 (com.google.android.gms) - REL CMWakeLock
+  12-31 18:16:11.306 - 10216 (com.google.android.gms) - ACQ CMWakeLock (partial)
+  12-31 18:16:11.307 - 10216 (com.google.android.gms) - REL CMWakeLock
+  12-31 18:16:11.383 - 10216 (com.google.android.gms) - ACQ CMWakeLock (partial)
+  12-31 18:16:11.386 - 10216 (com.google.android.gms) - REL CMWakeLock
+  12-31 18:16:11.410 - 10216 (com.google.android.gms) - ACQ IntentOp:.c.a.AppDoctorConfigChangedIntentOperation (partial)
+  12-31 18:16:11.491 - 10216 (com.google.android.gms) - ACQ CMWakeLock (partial)
+  12-31 18:16:11.494 - 10216 (com.google.android.gms) - REL CMWakeLock
+  12-31 18:16:11.496 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
+  12-31 18:16:11.519 - 10238 (pl.maciek.chlodnik) - ACQ NotificationManagerService:post:pl.maciek.chlodnik (partial)
+  12-31 18:16:11.523 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*/c.g.a.g/.t.g.TapAndPayGcmTaskService (partial)
+  12-31 18:16:11.533 - 10216 (com.google.android.gms) - REL *gms_scheduler*:internal
+  12-31 18:16:11.539 - 10216 (com.google.android.gms) - REL *gms_scheduler*/c.g.a.g/.t.g.TapAndPayGcmTaskService
+  12-31 18:16:11.540 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
+  12-31 18:16:11.547 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*/c.g.a.g/.t.g.TapAndPayGcmTaskService (partial)
+  12-31 18:16:11.582 - 10216 (com.google.android.gms) - REL *gms_scheduler*:internal
+  12-31 18:16:11.595 - 10216 (com.google.android.gms) - REL *gms_scheduler*/c.g.a.g/.t.g.TapAndPayGcmTaskService
+  12-31 18:16:11.596 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
+  12-31 18:16:11.597 - 10216 (com.google.android.gms) - REL *gms_scheduler*:internal
+  12-31 18:16:11.599 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
+  12-31 18:16:11.600 - 10216 (com.google.android.gms) - REL *gms_scheduler*:internal
+  12-31 18:16:11.607 - 10216 (com.google.android.gms) - REL IntentOp:.c.a.AppDoctorConfigChangedIntentOperation
+  12-31 18:16:11.783 - 10238 (pl.maciek.chlodnik) - REL NotificationManagerService:post:pl.maciek.chlodnik
+  12-31 18:16:11.948 - 10152 (com.google.android.googlequicksearchbox) - ACQ GoogleSearchWidgetProvider#onReceive (partial)
+  12-31 18:16:11.956 - 1000 (System) - ACQ NetworkStats (partial)
+  12-31 18:16:11.970 - 10216 (com.google.android.gms) - ACQ CMWakeLock (partial)
+  12-31 18:16:11.971 - 10216 (com.google.android.gms) - REL CMWakeLock
+  12-31 18:16:11.974 - 1000 (System) - REL NetworkStats
+  12-31 18:16:12.006 - 10152 (com.google.android.googlequicksearchbox) - REL GoogleSearchWidgetProvider#onReceive
+  12-31 18:16:12.157 - 10216 (com.google.android.gms) - ACQ CMWakeLock (partial)
+  12-31 18:16:12.162 - 10216 (com.google.android.gms) - REL CMWakeLock
+  12-31 18:16:12.203 - 10216 (com.google.android.gms) - ACQ CMWakeLock (partial)
+  12-31 18:16:12.203 - 10216 (com.google.android.gms) - REL CMWakeLock
+  12-31 18:16:12.280 - 10216 (com.google.android.gms) - REL IntentOp:.c.c.z.WaitDownloadCompleteOperation
+  12-31 18:16:12.280 - 10216 (com.google.android.gms) - REL *gms_scheduler*/c.g.a.g/.p.s.s.PhenotypeConfigurator
+  12-31 18:16:12.438 - 10216 (com.google.android.gms) - ACQ CMWakeLock (partial)
+  12-31 18:16:12.463 - 10216 (com.google.android.gms) - ACQ GOOGLE_C2DM (partial)
+  12-31 18:16:12.477 - 10216 (com.google.android.gms) - REL CMWakeLock
+  12-31 18:16:12.478 - 10216 (com.google.android.gms) - REL GOOGLE_C2DM
+  12-31 18:16:12.483 - 10216 (com.google.android.gms) - ACQ GCM_WORK (partial)
+  12-31 18:16:12.484 - 10216 (com.google.android.gms) - REL GCM_WORK
+  12-31 18:16:12.485 - 10216 (com.google.android.gms) - ACQ GCM_WORK (partial)
+  12-31 18:16:12.485 - 10216 (com.google.android.gms) - ACQ GCM_CONN_ALARM (partial)
+  12-31 18:16:12.486 - 10216 (com.google.android.gms) - REL GCM_WORK
+  12-31 18:16:12.531 - 10216 (com.google.android.gms) - ACQ CallbackRunner (partial)
+  12-31 18:16:12.556 - 10216 (com.google.android.gms) - REL CallbackRunner
+  12-31 18:16:12.595 - 10216 (com.google.android.gms) - ACQ CallbackRunner (partial)
+  12-31 18:16:12.604 - 10216 (com.google.android.gms) - REL CallbackRunner
+  12-31 18:16:12.631 - 10216 (com.google.android.gms) - ACQ CallbackRunner (partial)
+  12-31 18:16:12.632 - 10216 (com.google.android.gms) - REL CallbackRunner
+  12-31 18:16:12.633 - 10216 (com.google.android.gms) - ACQ IntentOp:.c.c.z.WaitDownloadCompleteOperation (partial)
+  12-31 18:16:12.671 - 10216 (com.google.android.gms) - ACQ CallbackRunner (partial)
+  12-31 18:16:12.685 - 10216 (com.google.android.gms) - REL CallbackRunner
+  12-31 18:16:12.691 - 10216 (com.google.android.gms) - ACQ GCM_WORK (partial)
+  12-31 18:16:12.696 - 1073 (com.google.android.cellbroadcastservice,...) - ACQ IpReachabilityMonitor.wlan0 (partial)
+  12-31 18:16:12.698 - 10216 (com.google.android.gms) - REL GCM_WORK
+  12-31 18:16:12.699 - 10216 (com.google.android.gms) - ACQ GCM_WORK (partial)
+  12-31 18:16:12.712 - 10216 (com.google.android.gms) - REL GCM_WORK
+  12-31 18:16:12.716 - 10216 (com.google.android.gms) - ACQ CallbackRunner (partial)
+  12-31 18:16:12.721 - 10216 (com.google.android.gms) - REL CallbackRunner
+  12-31 18:16:12.723 - 10216 (com.google.android.gms) - ACQ IntentOp:.c.b.BackgroundBroadcastReceiverSupport$PersistentReceiverIntentOperation (partial)
+  12-31 18:16:12.725 - 10216 (com.google.android.gms) - ACQ IntentOp:.c.b.BackgroundBroadcastReceiverSupport$PersistentReceiverIntentOperation (partial)
+  12-31 18:16:12.725 - 10216 (com.google.android.gms) - ACQ IntentOp:.c.b.BackgroundBroadcastReceiverSupport$PersistentReceiverIntentOperation (partial)
+  12-31 18:16:12.725 - 10216 (com.google.android.gms) - ACQ CMWakeLock (partial)
+  12-31 18:16:12.733 - 10166 (com.google.android.apps.wellbeing) - ACQ Broadcast to com.google.android.apps.wellbeing.common.receiver.coalescedreceivers.ContextManagerRestartedCoalescedBroadcast_Receiver com.google.com.android.gms.contextmanager.CONTEXT_MANAGER_RESTARTED -> handleBroadcast (partial)
+  12-31 18:16:12.735 - 10166 (com.google.android.apps.wellbeing) - ACQ *job*e/#TikTokWorker#com.google.android.apps.wellbeing.task.Task#@androidx.work.systemjobscheduler@com.google.android.apps.wellbeing/androidx.work.impl.background.systemjob.SystemJobService (partial)
+  12-31 18:16:12.735 - 10166 (com.google.android.apps.wellbeing) - ACQ *job*e/#TikTokWorker#com.google.android.apps.wellbeing.task.Task#@androidx.work.systemjobscheduler@com.google.android.apps.wellbeing/androidx.work.impl.background.systemjob.SystemJobService (partial)
+  12-31 18:16:12.736 - 10216 (com.google.android.gms) - ACQ GCM_READ (partial)
+  12-31 18:16:12.736 - 10216 (com.google.android.gms) - ACQ GCM_WORK (partial)
+  12-31 18:16:12.737 - 10216 (com.google.android.gms) - REL IntentOp:.c.b.BackgroundBroadcastReceiverSupport$PersistentReceiverIntentOperation
+  12-31 18:16:12.737 - 10166 (com.google.android.apps.wellbeing) - REL *job*e/#TikTokWorker#com.google.android.apps.wellbeing.task.Task#@androidx.work.systemjobscheduler@com.google.android.apps.wellbeing/androidx.work.impl.background.systemjob.SystemJobService
+  12-31 18:16:12.737 - 10216 (com.google.android.gms) - REL CMWakeLock
+  12-31 18:16:12.737 - 10166 (com.google.android.apps.wellbeing) - REL Broadcast to com.google.android.apps.wellbeing.common.receiver.coalescedreceivers.ContextManagerRestartedCoalescedBroadcast_Receiver com.google.com.android.gms.contextmanager.CONTEXT_MANAGER_RESTARTED -> handleBroadcast
+  12-31 18:16:12.746 - 10166 (com.google.android.apps.wellbeing) - ACQ WorkManager:TikTokListenableWorker startWork -> com.google.android.apps.wellbeing.task.Task startWork() -> com.google.android.apps.wellbeing.task.Task startWork() -> NoAccountWorkerFactory startWork() -> Processing task for broadcast receiver. -> Perform task for WorkerId CONTEXT_MANAGER_RESTARTED_COALESCED_BROADCAST_WORKER_ID (partial)
+  12-31 18:16:12.746 - 10166 (com.google.android.apps.wellbeing) - ACQ WorkManager:TikTokListenableWorker startWork -> com.google.android.apps.wellbeing.task.Task startWork() -> com.google.android.apps.wellbeing.task.Task startWork() -> NoAccountWorkerFactory startWork() -> Processing task for broadcast receiver. -> Perform task for WorkerId CONTEXT_MANAGER_RESTARTED_COALESCED_BROADCAST_WORKER_ID (partial)
+  12-31 18:16:12.747 - 10166 (com.google.android.apps.wellbeing) - ACQ WorkManager:TikTokListenableWorker startWork -> com.google.android.apps.wellbeing.task.Task startWork() -> com.google.android.apps.wellbeing.task.Task startWork() -> NoAccountWorkerFactory startWork() -> Processing task for broadcast receiver. -> Perform task for WorkerId CONTEXT_MANAGER_RESTARTED_COALESCED_BROADCAST_WORKER_ID (partial)
+  12-31 18:16:12.747 - 10166 (com.google.android.apps.wellbeing) - ACQ *job*r/com.google.android.apps.wellbeing/.autodnd.impl.AutoDndJobService (partial)
+  12-31 18:16:12.747 - 10166 (com.google.android.apps.wellbeing) - ACQ *job*r/com.google.android.apps.wellbeing/.autodnd.impl.AutoDndJobService (partial)
+  12-31 18:16:12.747 - 10166 (com.google.android.apps.wellbeing) - REL *job*r/com.google.android.apps.wellbeing/.autodnd.impl.AutoDndJobService
+  12-31 18:16:12.747 - 10216 (com.google.android.gms) - REL GCM_READ
+  12-31 18:16:12.748 - 10166 (com.google.android.apps.wellbeing) - REL WorkManager:TikTokListenableWorker startWork -> com.google.android.apps.wellbeing.task.Task startWork() -> com.google.android.apps.wellbeing.task.Task startWork() -> NoAccountWorkerFactory startWork() -> Processing task for broadcast receiver. -> Perform task for WorkerId CONTEXT_MANAGER_RESTARTED_COALESCED_BROADCAST_WORKER_ID
+  12-31 18:16:12.748 - 10216 (com.google.android.gms) - ACQ GCM_READ (partial)
+  12-31 18:16:12.748 - 10166 (com.google.android.apps.wellbeing) - REL WorkManager:TikTokListenableWorker startWork -> com.google.android.apps.wellbeing.task.Task startWork() -> com.google.android.apps.wellbeing.task.Task startWork() -> NoAccountWorkerFactory startWork() -> Processing task for broadcast receiver. -> Perform task for WorkerId CONTEXT_MANAGER_RESTARTED_COALESCED_BROADCAST_WORKER_ID
+  12-31 18:16:12.748 - 10166 (com.google.android.apps.wellbeing) - REL WorkManager:TikTokListenableWorker startWork -> com.google.android.apps.wellbeing.task.Task startWork() -> com.google.android.apps.wellbeing.task.Task startWork() -> NoAccountWorkerFactory startWork() -> Processing task for broadcast receiver. -> Perform task for WorkerId CONTEXT_MANAGER_RESTARTED_COALESCED_BROADCAST_WORKER_ID
+  12-31 18:16:12.752 - 10166 (com.google.android.apps.wellbeing) - REL *job*e/#TikTokWorker#com.google.android.apps.wellbeing.task.Task#@androidx.work.systemjobscheduler@com.google.android.apps.wellbeing/androidx.work.impl.background.systemjob.SystemJobService
+  12-31 18:16:12.754 - 10216 (com.google.android.gms) - REL GCM_CONN_ALARM
+  12-31 18:16:12.755 - 10216 (com.google.android.gms) - REL GCM_READ
+  12-31 18:16:12.757 - 10166 (com.google.android.apps.wellbeing) - REL *job*r/com.google.android.apps.wellbeing/.autodnd.impl.AutoDndJobService
+  12-31 18:16:12.760 - 10216 (com.google.android.gms) - REL GCM_WORK
+  12-31 18:16:12.765 - 10216 (com.google.android.gms) - ACQ CMWakeLock (partial)
+  12-31 18:16:12.766 - 10216 (com.google.android.gms) - REL CMWakeLock
+  12-31 18:16:12.769 - 10216 (com.google.android.gms) - REL IntentOp:.c.b.BackgroundBroadcastReceiverSupport$PersistentReceiverIntentOperation
+  12-31 18:16:12.784 - 10216 (com.google.android.gms) - REL IntentOp:.c.b.BackgroundBroadcastReceiverSupport$PersistentReceiverIntentOperation
+  12-31 18:16:12.807 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
+  12-31 18:16:12.812 - 10216 (com.google.android.gms) - ACQ UlrDispSvcFastWL (partial)
+  12-31 18:16:12.812 - 10216 (com.google.android.gms) - REL UlrDispSvcFastWL
+  12-31 18:16:12.812 - 10216 (com.google.android.gms) - ACQ UlrDispSvcFastWL (partial)
+  12-31 18:16:12.813 - 10216 (com.google.android.gms) - REL UlrDispSvcFastWL
+  12-31 18:16:12.814 - 10216 (com.google.android.gms) - ACQ UlrDispSvcFastWL (partial)
+  12-31 18:16:12.815 - 10216 (com.google.android.gms) - REL UlrDispSvcFastWL
+  12-31 18:16:12.842 - 10216 (com.google.android.gms) - ACQ CallbackRunner (partial)
+  12-31 18:16:12.843 - 10216 (com.google.android.gms) - REL CallbackRunner
+  12-31 18:16:12.849 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*/c.g.a.g/.i.b.IpaGcmTaskService (partial)
+  12-31 18:16:12.851 - 10216 (com.google.android.gms) - ACQ CallbackRunner (partial)
+  12-31 18:16:12.851 - 10216 (com.google.android.gms) - REL CallbackRunner
+  12-31 18:16:12.852 - 10216 (com.google.android.gms) - ACQ CallbackRunner (partial)
+  12-31 18:16:12.860 - 10216 (com.google.android.gms) - REL CallbackRunner
+  12-31 18:16:12.869 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*/c.g.a.g/.p.s.s.PhenotypeConfigurator (partial)
+  12-31 18:16:12.893 - 10216 (com.google.android.gms) - REL *gms_scheduler*:internal
+  12-31 18:16:12.894 - 10216 (com.google.android.gms) - REL *gms_scheduler*/c.g.a.g/.i.b.IpaGcmTaskService
+  12-31 18:16:12.906 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
+  12-31 18:16:12.938 - 10216 (com.google.android.gms) - REL *gms_scheduler*:internal
+  12-31 18:16:12.954 - 10216 (com.google.android.gms) - ACQ IntentOp:.c.c.InitConfigOperation (partial)
+  12-31 18:16:12.955 - 10216 (com.google.android.gms) - ACQ IntentOp:.c.c.InitConfigOperation (partial)
+  12-31 18:16:12.956 - 10216 (com.google.android.gms) - ACQ IntentOp:.c.c.z.WaitDownloadCompleteOperation (partial)
+  12-31 18:16:13.155 - 10216 (com.google.android.gms) - ACQ CMWakeLock (partial)
+  12-31 18:16:13.155 - 10216 (com.google.android.gms) - REL CMWakeLock
+  12-31 18:16:13.208 - 10216 (com.google.android.gms) - ACQ CMWakeLock (partial)
+  12-31 18:16:13.210 - 10216 (com.google.android.gms) - REL CMWakeLock
+  12-31 18:16:13.237 - 10216 (com.google.android.gms) - ACQ CMWakeLock (partial)
+  12-31 18:16:13.238 - 10216 (com.google.android.gms) - REL CMWakeLock
+  12-31 18:16:13.385 - 10216 (com.google.android.gms) - ACQ CMWakeLock (partial)
+  12-31 18:16:13.386 - 10216 (com.google.android.gms) - REL CMWakeLock
+  12-31 18:16:13.492 - 10216 (com.google.android.gms) - ACQ CMWakeLock (partial)
+  12-31 18:16:13.493 - 10216 (com.google.android.gms) - REL CMWakeLock
+  12-31 18:16:13.523 - 10216 (com.google.android.gms) - ACQ CMWakeLock (partial)
+  12-31 18:16:13.524 - 10216 (com.google.android.gms) - REL CMWakeLock
+  12-31 18:16:13.528 - 10216 (com.google.android.gms) - ACQ IntentOp:.a.a.AuthInitIntentOperation (partial)
+  12-31 18:16:13.529 - 10216 (com.google.android.gms) - ACQ IntentOp:.a.f.FrpUpdateIntentOperation (partial)
+  12-31 18:16:13.530 - 10216 (com.google.android.gms) - REL IntentOp:.a.f.FrpUpdateIntentOperation
+  12-31 18:16:13.530 - 10216 (com.google.android.gms) - REL IntentOp:.a.a.AuthInitIntentOperation
+  12-31 18:16:13.554 - 10216 (com.google.android.gms) - ACQ IntentOp:.s.c.ControlledEventsPhenotypeUpdateOperation (partial)
+  12-31 18:16:13.555 - 10216 (com.google.android.gms) - REL IntentOp:.s.c.ControlledEventsPhenotypeUpdateOperation
+  12-31 18:16:13.568 - 10216 (com.google.android.gms) - ACQ CMWakeLock (partial)
+  12-31 18:16:13.569 - 10216 (com.google.android.gms) - REL CMWakeLock
+  12-31 18:16:13.651 - 1041 (com.google.android.gms) - ACQ AudioMix (partial)
+  12-31 18:16:13.651 - 1041 (com.google.android.gms) - REL AudioMix
+  12-31 18:16:13.651 - 1000 (System) - ACQ AudioMix (partial)
+  12-31 18:16:13.660 - 10216 (com.google.android.gms) - ACQ Icing (partial)
+  12-31 18:16:13.716 - 10216 (com.google.android.gms) - ACQ CMWakeLock (partial)
+  12-31 18:16:13.720 - 10216 (com.google.android.gms) - REL CMWakeLock
+  12-31 18:16:13.828 - 1000 (System) - REL AudioMix
+  12-31 18:16:13.828 - 1041 (System) - ACQ AudioMix (partial)
+  12-31 18:16:13.977 - 10216 (com.google.android.gms) - REL IntentOp:.c.c.InitConfigOperation
+  12-31 18:16:14.069 - 10216 (com.google.android.gms) - ACQ CMWakeLock (partial)
+  12-31 18:16:14.087 - 1000 (System) - ACQ NetworkStats (partial)
+  12-31 18:16:14.088 - 10216 (com.google.android.gms) - REL CMWakeLock
+  12-31 18:16:14.109 - 1000 (System) - REL NetworkStats
+  12-31 18:16:14.149 - 10216 (com.google.android.gms) - REL Icing
+  12-31 18:16:14.356 - 10216 (com.google.android.gms) - ACQ CMWakeLock (partial)
+  12-31 18:16:14.360 - 10216 (com.google.android.gms) - REL CMWakeLock
+  12-31 18:16:14.518 - 10216 (com.google.android.gms) - REL *gms_scheduler*/c.g.a.g/.p.s.s.PhenotypeConfigurator
+  12-31 18:16:14.519 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
+  12-31 18:16:14.523 - 10216 (com.google.android.gms) - REL *gms_scheduler*:internal
+  12-31 18:16:14.525 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
+  12-31 18:16:14.525 - 10216 (com.google.android.gms) - REL *gms_scheduler*:internal
+  12-31 18:16:14.896 - 10216 (com.google.android.gms) - ACQ CMWakeLock (partial)
+  12-31 18:16:14.898 - 10216 (com.google.android.gms) - REL CMWakeLock
+  12-31 18:16:14.967 - 10216 (com.google.android.gms) - ACQ CMWakeLock (partial)
+  12-31 18:16:14.968 - 10216 (com.google.android.gms) - REL CMWakeLock
+  12-31 18:16:15.012 - 10216 (com.google.android.gms) - ACQ CMWakeLock (partial)
+  12-31 18:16:15.012 - 10216 (com.google.android.gms) - REL CMWakeLock
+  12-31 18:16:15.025 - 10216 (com.google.android.gms) - ACQ CMWakeLock (partial)
+  12-31 18:16:15.026 - 10216 (com.google.android.gms) - REL CMWakeLock
+  12-31 18:16:15.032 - 10216 (com.google.android.gms) - ACQ IntentOp:.c.b.BackgroundBroadcastReceiverSupport$PersistentReceiverIntentOperation (partial)
+  12-31 18:16:15.033 - 10216 (com.google.android.gms) - REL IntentOp:.c.b.BackgroundBroadcastReceiverSupport$PersistentReceiverIntentOperation
+  12-31 18:16:15.091 - 10216 (com.google.android.gms) - REL IntentOp:.c.c.z.WaitDownloadCompleteOperation
+  12-31 18:16:15.119 - 10216 (com.google.android.gms) - ACQ CMWakeLock (partial)
+  12-31 18:16:15.120 - 10216 (com.google.android.gms) - REL CMWakeLock
+  12-31 18:16:15.123 - 10216 (com.google.android.gms) - ACQ IntentOp:.a.a.AuthInitIntentOperation (partial)
+  12-31 18:16:15.124 - 10216 (com.google.android.gms) - REL IntentOp:.a.a.AuthInitIntentOperation
+  12-31 18:16:15.124 - 10216 (com.google.android.gms) - ACQ IntentOp:.a.f.FrpUpdateIntentOperation (partial)
+  12-31 18:16:15.125 - 10216 (com.google.android.gms) - REL IntentOp:.a.f.FrpUpdateIntentOperation
+  12-31 18:16:15.175 - 10216 (com.google.android.gms) - ACQ IntentOp:.c.c.z.WaitDownloadCompleteOperation (partial)
+  12-31 18:16:15.184 - 10216 (com.google.android.gms) - REL IntentOp:.c.c.InitConfigOperation
+  12-31 18:16:15.512 - 10216 (com.google.android.gms) - REL IntentOp:.c.c.z.WaitDownloadCompleteOperation
+  12-31 18:16:15.515 - 10216 (com.google.android.gms) - REL IntentOp:.c.c.z.WaitDownloadCompleteOperation
+  12-31 18:16:16.700 - 1041 (com.google.android.gms) - REL AudioMix
+  12-31 18:16:17.287 - 10164 (com.google.android.settings.intelligence) - ACQ Icing (partial)
+  12-31 18:16:17.288 - 10216 (com.google.android.gms) - REL Icing
+  12-31 18:16:19.201 - 1073 (com.google.android.cellbroadcastservice,...) - REL IpReachabilityMonitor.wlan0
+  12-31 18:16:19.525 - 10216 (com.google.android.gms) - ACQ *alarm* (partial)
+  12-31 18:16:19.527 - 10216 (com.google.android.gms) - REL *alarm*
+  12-31 18:16:19.528 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
+  12-31 18:16:19.532 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*/c.g.a.g/.n.r.s.NotificationsRegistrationTaskBoundService (partial)
+  12-31 18:16:19.536 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*/c.g.a.g/.p.s.s.PhenotypeConfigurator (partial)
+  12-31 18:16:19.540 - 10216 (com.google.android.gms) - REL *gms_scheduler*:internal
+  12-31 18:16:19.540 - 10216 (com.google.android.gms) - REL *gms_scheduler*/c.g.a.g/.n.r.s.NotificationsRegistrationTaskBoundService
+  12-31 18:16:19.540 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
+  12-31 18:16:19.541 - 10216 (com.google.android.gms) - REL *gms_scheduler*:internal
+  12-31 18:16:19.541 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
+  12-31 18:16:19.544 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*/c.g.a.g/.c.u.QosUploaderService (partial)
+  12-31 18:16:19.547 - 10216 (com.google.android.gms) - REL *gms_scheduler*:internal
+  12-31 18:16:19.549 - 10216 (com.google.android.gms) - REL *gms_scheduler*/c.g.a.g/.c.u.QosUploaderService
+  12-31 18:16:19.549 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
+  12-31 18:16:19.550 - 10216 (com.google.android.gms) - REL *gms_scheduler*:internal
+  12-31 18:16:19.551 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
+  12-31 18:16:19.551 - 10216 (com.google.android.gms) - REL *gms_scheduler*:internal
+  12-31 18:16:19.791 - 1041 (com.google.android.gms) - ACQ AudioMix (partial)
+  12-31 18:16:19.791 - 1041 (com.google.android.gms) - REL AudioMix
+  12-31 18:16:19.791 - 1000 (System) - ACQ AudioMix (partial)
+  12-31 18:16:19.862 - 10202 (com.android.systemui) - ACQ *launch* (partial)
+  12-31 18:16:19.959 - 1000 (System) - REL AudioMix
+  12-31 18:16:19.959 - 1041 (System) - ACQ AudioMix (partial)
+  12-31 18:16:20.142 - 10202 (com.android.systemui) - REL *launch*
+  12-31 18:16:20.403 - 10216 (com.google.android.gms) - REL *gms_scheduler*/c.g.a.g/.p.s.s.PhenotypeConfigurator
+  12-31 18:16:20.413 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
+  12-31 18:16:20.435 - 10216 (com.google.android.gms) - REL *gms_scheduler*:internal
+  12-31 18:16:20.704 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
+  12-31 18:16:20.708 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*/c.g.a.g/.i.p.IcingInternalCorporaUpdateService (partial)
+  12-31 18:16:20.710 - 10216 (com.google.android.gms) - REL *gms_scheduler*:internal
+  12-31 18:16:20.711 - 10216 (com.google.android.gms) - REL *gms_scheduler*/c.g.a.g/.i.p.IcingInternalCorporaUpdateService
+  12-31 18:16:20.711 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
+  12-31 18:16:20.712 - 10216 (com.google.android.gms) - REL *gms_scheduler*:internal
+  12-31 18:16:20.712 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
+  12-31 18:16:20.713 - 10216 (com.google.android.gms) - REL *gms_scheduler*:internal
+  12-31 18:16:21.761 - 1073 (com.google.android.cellbroadcastservice,...) - ACQ IpReachabilityMonitor.wlan0 (partial)
+  12-31 18:16:22.808 - 10164 (com.google.android.settings.intelligence) - ACQ *job*r/com.google.android.settings.intelligence/.modules.routines.impl.worker.RoutinesJobIntentService (partial)
+  12-31 18:16:22.808 - 10164 (com.google.android.settings.intelligence) - ACQ *job*r/com.google.android.settings.intelligence/.modules.routines.impl.worker.RoutinesJobIntentService (partial)
+  12-31 18:16:22.810 - 10164 (com.google.android.settings.intelligence) - REL *job*r/com.google.android.settings.intelligence/.modules.routines.impl.worker.RoutinesJobIntentService
+  12-31 18:16:22.825 - 10164 (com.google.android.settings.intelligence) - ACQ *job*r/#PhenotypeCommitAsyncWorker#@androidx.work.systemjobscheduler@com.google.android.settings.intelligence/androidx.work.impl.background.systemjob.SystemJobService (partial)
+  12-31 18:16:22.826 - 10164 (com.google.android.settings.intelligence) - ACQ *job*r/#PhenotypeCommitAsyncWorker#@androidx.work.systemjobscheduler@com.google.android.settings.intelligence/androidx.work.impl.background.systemjob.SystemJobService (partial)
+  12-31 18:16:22.829 - 10164 (com.google.android.settings.intelligence) - REL *job*r/#PhenotypeCommitAsyncWorker#@androidx.work.systemjobscheduler@com.google.android.settings.intelligence/androidx.work.impl.background.systemjob.SystemJobService
+  12-31 18:16:22.830 - 10154 (com.android.vending) - ACQ *job*r/com.android.vending/com.google.android.finsky.scheduler.process.mainimpl.PhoneskyJobServiceMain (partial)
+  12-31 18:16:22.830 - 10154 (com.android.vending) - ACQ *job*r/com.android.vending/com.google.android.finsky.scheduler.process.mainimpl.PhoneskyJobServiceMain (partial)
+  12-31 18:16:22.832 - 10154 (com.android.vending) - REL *job*r/com.android.vending/com.google.android.finsky.scheduler.process.mainimpl.PhoneskyJobServiceMain
+  12-31 18:16:22.840 - 1041 (com.android.vending) - REL AudioMix
+  12-31 18:16:22.860 - 10154 (com.android.vending) - REL *job*r/com.android.vending/com.google.android.finsky.scheduler.process.mainimpl.PhoneskyJobServiceMain
+  12-31 18:16:22.863 - 10154 (com.android.vending) - ACQ *job*r/com.android.vending/com.google.android.finsky.scheduler.process.mainimpl.PhoneskyJobServiceMain (partial)
+  12-31 18:16:22.863 - 10154 (com.android.vending) - ACQ *job*r/com.android.vending/com.google.android.finsky.scheduler.process.mainimpl.PhoneskyJobServiceMain (partial)
+  12-31 18:16:22.864 - 10154 (com.android.vending) - REL *job*r/com.android.vending/com.google.android.finsky.scheduler.process.mainimpl.PhoneskyJobServiceMain
+  12-31 18:16:22.918 - 10164 (com.google.android.settings.intelligence) - ACQ *job*r/#PhenotypeCommitAsyncWorker#@androidx.work.systemjobscheduler@com.google.android.settings.intelligence/androidx.work.impl.background.systemjob.SystemJobService (partial)
+  12-31 18:16:22.918 - 10164 (com.google.android.settings.intelligence) - ACQ *job*r/#PhenotypeCommitAsyncWorker#@androidx.work.systemjobscheduler@com.google.android.settings.intelligence/androidx.work.impl.background.systemjob.SystemJobService (partial)
+  12-31 18:16:22.919 - 10164 (com.google.android.settings.intelligence) - REL *job*r/#PhenotypeCommitAsyncWorker#@androidx.work.systemjobscheduler@com.google.android.settings.intelligence/androidx.work.impl.background.systemjob.SystemJobService
+  12-31 18:16:22.928 - 10164 (com.google.android.settings.intelligence) - REL *job*r/#PhenotypeCommitAsyncWorker#@androidx.work.systemjobscheduler@com.google.android.settings.intelligence/androidx.work.impl.background.systemjob.SystemJobService
+  12-31 18:16:22.939 - 10164 (com.google.android.settings.intelligence) - REL *job*r/com.google.android.settings.intelligence/.modules.routines.impl.worker.RoutinesJobIntentService
+  12-31 18:16:22.950 - 10164 (com.google.android.settings.intelligence) - ACQ *job*r/com.google.android.settings.intelligence/.modules.routines.impl.worker.RoutinesJobIntentService (partial)
+  12-31 18:16:22.950 - 10164 (com.google.android.settings.intelligence) - ACQ *job*r/com.google.android.settings.intelligence/.modules.routines.impl.worker.RoutinesJobIntentService (partial)
+  12-31 18:16:22.950 - 10164 (com.google.android.settings.intelligence) - REL *job*r/com.google.android.settings.intelligence/.modules.routines.impl.worker.RoutinesJobIntentService
+  12-31 18:16:22.970 - 10164 (com.google.android.settings.intelligence) - REL *job*r/#PhenotypeCommitAsyncWorker#@androidx.work.systemjobscheduler@com.google.android.settings.intelligence/androidx.work.impl.background.systemjob.SystemJobService
+  12-31 18:16:22.973 - 10164 (com.google.android.settings.intelligence) - REL *job*r/com.google.android.settings.intelligence/.modules.routines.impl.worker.RoutinesJobIntentService
+  12-31 18:16:23.067 - 10154 (com.android.vending) - REL *job*r/com.android.vending/com.google.android.finsky.scheduler.process.mainimpl.PhoneskyJobServiceMain
+  12-31 18:16:23.328 - 10216 (com.google.android.gms) - ACQ IntentOp:.c.b.BackgroundBroadcastReceiverSupport$PersistentReceiverIntentOperation (partial)
+  12-31 18:16:23.329 - 10216 (com.google.android.gms) - REL IntentOp:.c.b.BackgroundBroadcastReceiverSupport$PersistentReceiverIntentOperation
+  12-31 18:16:24.325 - 10216 (com.google.android.gms) - ACQ IntentOp:.c.b.BackgroundBroadcastReceiverSupport$PersistentReceiverIntentOperation (partial)
+  12-31 18:16:24.326 - 10216 (com.google.android.gms) - REL IntentOp:.c.b.BackgroundBroadcastReceiverSupport$PersistentReceiverIntentOperation
+  12-31 18:16:25.970 - 10164 (com.google.android.settings.intelligence) - ACQ *job*r/com.google.android.settings.intelligence/.modules.routines.impl.worker.RoutinesJobIntentService (partial)
+  12-31 18:16:25.970 - 10164 (com.google.android.settings.intelligence) - ACQ *job*r/com.google.android.settings.intelligence/.modules.routines.impl.worker.RoutinesJobIntentService (partial)
+  12-31 18:16:25.972 - 10164 (com.google.android.settings.intelligence) - REL *job*r/com.google.android.settings.intelligence/.modules.routines.impl.worker.RoutinesJobIntentService
+  12-31 18:16:25.976 - 1041 (com.google.android.settings.intelligence) - ACQ AudioMix (partial)
+  12-31 18:16:25.976 - 10164 (com.google.android.settings.intelligence) - REL *job*r/com.google.android.settings.intelligence/.modules.routines.impl.worker.RoutinesJobIntentService
+  12-31 18:16:25.978 - 1041 (com.google.android.settings.intelligence) - REL AudioMix
+  12-31 18:16:25.978 - 1000 (System) - ACQ AudioMix (partial)
+  12-31 18:16:26.144 - 1000 (System) - REL AudioMix
+  12-31 18:16:26.144 - 1041 (System) - ACQ AudioMix (partial)
+  12-31 18:16:28.269 - 1073 (com.google.android.cellbroadcastservice,...) - REL IpReachabilityMonitor.wlan0
+  12-31 18:16:28.631 - 1041 (com.google.android.cellbroadcastservice,...) - REL AudioMix
+  12-31 18:16:28.631 - 1000 (System) - ACQ AudioMix (partial)
+  12-31 18:16:28.739 - 10202 (com.android.systemui) - ACQ *launch* (partial)
+  12-31 18:16:28.870 - 1000 (System) - REL AudioMix
+  12-31 18:16:28.870 - 1041 (System) - ACQ AudioMix (partial)
+  12-31 18:16:28.972 - 1000 (System) - REL *launch*
+  12-31 18:16:30.038 - 10150 (com.google.android.dialer) - ACQ *alarm* (partial)
+  12-31 18:16:30.049 - 10150 (com.google.android.dialer) - REL *alarm*
+  12-31 18:16:30.051 - 10150 (com.google.android.dialer) - ACQ *job*r/#TikTokWorker#com.android.dialer.voicemail.service.impl.VvmTaskWorker#@androidx.work.systemjobscheduler@com.google.android.dialer/androidx.work.impl.background.systemjob.SystemJobService (partial)
+  12-31 18:16:30.052 - 10150 (com.google.android.dialer) - ACQ *job*r/#TikTokWorker#com.android.dialer.voicemail.service.impl.VvmTaskWorker#@androidx.work.systemjobscheduler@com.google.android.dialer/androidx.work.impl.background.systemjob.SystemJobService (partial)
+  12-31 18:16:30.073 - 10150 (com.google.android.dialer) - REL *job*r/#TikTokWorker#com.android.dialer.voicemail.service.impl.VvmTaskWorker#@androidx.work.systemjobscheduler@com.google.android.dialer/androidx.work.impl.background.systemjob.SystemJobService
+  12-31 18:16:30.191 - 10150 (com.google.android.dialer) - REL *job*r/#TikTokWorker#com.android.dialer.voicemail.service.impl.VvmTaskWorker#@androidx.work.systemjobscheduler@com.google.android.dialer/androidx.work.impl.background.systemjob.SystemJobService
+  12-31 18:16:30.553 - 1000 (System) - ACQ *alarm* (partial)
+  12-31 18:16:30.554 - 1000 (System) - REL *alarm*
+  12-31 18:16:30.772 - 1073 (com.google.android.cellbroadcastservice,...) - ACQ IpReachabilityMonitor.wlan0 (partial)
+  12-31 18:16:31.724 - 1041 (com.google.android.cellbroadcastservice,...) - REL AudioMix
+  12-31 18:16:32.774 - 1041 (com.google.android.cellbroadcastservice,...) - ACQ AudioMix (partial)
+  12-31 18:16:32.774 - 1041 (com.google.android.cellbroadcastservice,...) - REL AudioMix
+  12-31 18:16:32.777 - 1000 (System) - ACQ AudioMix (partial)
+  12-31 18:16:32.786 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
+  12-31 18:16:32.793 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*/c.g.a.g/.i.b.IpaGcmTaskService (partial)
+  12-31 18:16:32.804 - 10216 (com.google.android.gms) - REL *gms_scheduler*:internal
+  12-31 18:16:32.818 - 10216 (com.google.android.gms) - REL *gms_scheduler*/c.g.a.g/.i.b.IpaGcmTaskService
+  12-31 18:16:32.818 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
+  12-31 18:16:32.854 - 10216 (com.google.android.gms) - REL *gms_scheduler*:internal
+  12-31 18:16:32.855 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
+  12-31 18:16:32.862 - 10216 (com.google.android.gms) - REL *gms_scheduler*:internal
+  12-31 18:16:32.942 - 1000 (System) - REL AudioMix
+  12-31 18:16:32.942 - 1041 (System) - ACQ AudioMix (partial)
+  12-31 18:16:34.158 - 10238 (pl.maciek.chlodnik) - ACQ NotificationManagerService:post:pl.maciek.chlodnik (partial)
+  12-31 18:16:34.413 - 10238 (pl.maciek.chlodnik) - REL NotificationManagerService:post:pl.maciek.chlodnik
+  12-31 18:16:35.820 - 1041 (pl.maciek.chlodnik) - REL AudioMix
+  12-31 18:16:37.861 - 10216 (com.google.android.gms) - ACQ *alarm* (partial)
+  12-31 18:16:37.864 - 10216 (com.google.android.gms) - REL *alarm*
+  12-31 18:16:37.865 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
+  12-31 18:16:37.868 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*/c.g.a.g/.t.g.TapAndPayGcmTaskService (partial)
+  12-31 18:16:37.870 - 10216 (com.google.android.gms) - REL *gms_scheduler*:internal
+  12-31 18:16:37.874 - 10216 (com.google.android.gms) - REL *gms_scheduler*/c.g.a.g/.t.g.TapAndPayGcmTaskService
+  12-31 18:16:37.874 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
+  12-31 18:16:37.875 - 10216 (com.google.android.gms) - REL *gms_scheduler*:internal
+  12-31 18:16:37.875 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
+  12-31 18:16:37.878 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*/c.g.a.g/.t.g.TapAndPayGcmTaskService (partial)
+  12-31 18:16:37.882 - 10216 (com.google.android.gms) - REL *gms_scheduler*:internal
+  12-31 18:16:37.883 - 10216 (com.google.android.gms) - REL *gms_scheduler*/c.g.a.g/.t.g.TapAndPayGcmTaskService
+  12-31 18:16:37.884 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
+  12-31 18:16:37.884 - 10216 (com.google.android.gms) - REL *gms_scheduler*:internal
+  12-31 18:16:37.885 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
+  12-31 18:16:37.890 - 10216 (com.google.android.gms) - REL *gms_scheduler*:internal
+  12-31 18:16:42.340 - 1041 (com.google.android.gms) - ACQ AudioMix (partial)
+  12-31 18:16:42.341 - 1041 (com.google.android.gms) - REL AudioMix
+  12-31 18:16:42.341 - 1000 (System) - ACQ AudioMix (partial)
+  12-31 18:16:42.560 - 1000 (System) - REL AudioMix
+  12-31 18:16:42.560 - 1041 (System) - ACQ AudioMix (partial)
+  12-31 18:16:42.641 - 10177 (com.google.android.inputmethod.latin) - ACQ *job*r/com.google.android.inputmethod.latin/com.google.android.apps.inputmethod.libs.dataservice.superpacks.SuperpacksBackgroundJobService (partial)
+  12-31 18:16:42.641 - 10177 (com.google.android.inputmethod.latin) - ACQ *job*r/com.google.android.inputmethod.latin/com.google.android.apps.inputmethod.libs.dataservice.superpacks.SuperpacksBackgroundJobService (partial)
+  12-31 18:16:42.642 - 10177 (com.google.android.inputmethod.latin) - REL *job*r/com.google.android.inputmethod.latin/com.google.android.apps.inputmethod.libs.dataservice.superpacks.SuperpacksBackgroundJobService
+  12-31 18:16:42.693 - 10154 (com.android.vending) - ACQ *job*r/com.android.vending/com.google.android.finsky.scheduler.process.mainimpl.PhoneskyJobServiceMain (partial)
+  12-31 18:16:42.693 - 10154 (com.android.vending) - ACQ *job*r/com.android.vending/com.google.android.finsky.scheduler.process.mainimpl.PhoneskyJobServiceMain (partial)
+  12-31 18:16:42.698 - 10154 (com.android.vending) - REL *job*r/com.android.vending/com.google.android.finsky.scheduler.process.mainimpl.PhoneskyJobServiceMain
+  12-31 18:16:42.745 - 10154 (com.android.vending) - REL *job*r/com.android.vending/com.google.android.finsky.scheduler.process.mainimpl.PhoneskyJobServiceMain
+  12-31 18:16:42.932 - 10216 (com.google.android.gms) - ACQ Icing (partial)
+  12-31 18:16:42.941 - 10216 (com.google.android.gms) - REL Icing
+  12-31 18:16:43.564 - 10177 (com.google.android.inputmethod.latin) - ACQ *job*r/com.google.android.inputmethod.latin/com.google.android.apps.inputmethod.libs.dataservice.superpacks.SuperpacksBackgroundJobService (partial)
+  12-31 18:16:43.564 - 10177 (com.google.android.inputmethod.latin) - ACQ *job*r/com.google.android.inputmethod.latin/com.google.android.apps.inputmethod.libs.dataservice.superpacks.SuperpacksBackgroundJobService (partial)
+  12-31 18:16:43.564 - 10177 (com.google.android.inputmethod.latin) - REL *job*r/com.google.android.inputmethod.latin/com.google.android.apps.inputmethod.libs.dataservice.superpacks.SuperpacksBackgroundJobService
+  12-31 18:16:44.591 - 10177 (com.google.android.inputmethod.latin) - ACQ *job*r/#daily_ping_work#@androidx.work.systemjobscheduler@com.google.android.inputmethod.latin/androidx.work.impl.background.systemjob.SystemJobService (partial)
+  12-31 18:16:44.592 - 10177 (com.google.android.inputmethod.latin) - ACQ *job*r/#daily_ping_work#@androidx.work.systemjobscheduler@com.google.android.inputmethod.latin/androidx.work.impl.background.systemjob.SystemJobService (partial)
+  12-31 18:16:44.592 - 10177 (com.google.android.inputmethod.latin) - REL *job*r/#daily_ping_work#@androidx.work.systemjobscheduler@com.google.android.inputmethod.latin/androidx.work.impl.background.systemjob.SystemJobService
+  12-31 18:16:44.625 - 1000 (System) - ACQ NetworkStats (partial)
+  12-31 18:16:44.667 - 1000 (System) - REL NetworkStats
+  12-31 18:16:45.110 - 10177 (com.google.android.inputmethod.latin) - REL *job*r/#daily_ping_work#@androidx.work.systemjobscheduler@com.google.android.inputmethod.latin/androidx.work.impl.background.systemjob.SystemJobService
+  12-31 18:16:45.442 - 1041 (com.google.android.inputmethod.latin) - REL AudioMix
+  12-31 18:16:46.337 - 10177 (com.google.android.inputmethod.latin) - REL *job*r/com.google.android.inputmethod.latin/com.google.android.apps.inputmethod.libs.dataservice.superpacks.SuperpacksBackgroundJobService
+  12-31 18:16:46.387 - 10177 (com.google.android.inputmethod.latin) - REL *job*r/com.google.android.inputmethod.latin/com.google.android.apps.inputmethod.libs.dataservice.superpacks.SuperpacksBackgroundJobService
+  12-31 18:16:46.721 - 10177 (com.google.android.inputmethod.latin) - ACQ *job*r/com.google.android.inputmethod.latin/com.google.android.apps.inputmethod.libs.dataservice.superpacks.SuperpacksBackgroundJobService (partial)
+  12-31 18:16:46.722 - 10177 (com.google.android.inputmethod.latin) - ACQ *job*r/com.google.android.inputmethod.latin/com.google.android.apps.inputmethod.libs.dataservice.superpacks.SuperpacksBackgroundJobService (partial)
+  12-31 18:16:46.722 - 10177 (com.google.android.inputmethod.latin) - REL *job*r/com.google.android.inputmethod.latin/com.google.android.apps.inputmethod.libs.dataservice.superpacks.SuperpacksBackgroundJobService
+  12-31 18:16:46.761 - 10238 (pl.maciek.chlodnik) - ACQ NotificationManagerService:post:pl.maciek.chlodnik (partial)
+  12-31 18:16:46.889 - 1000 (System) - ACQ NetworkStats (partial)
+  12-31 18:16:46.979 - 1000 (System) - REL NetworkStats
+  12-31 18:16:47.035 - 10238 (pl.maciek.chlodnik) - REL NotificationManagerService:post:pl.maciek.chlodnik
+  12-31 18:16:47.577 - 1000 (System) - ACQ NotificationManagerService:post:android (partial)
+  12-31 18:16:47.851 - 1000 (System) - REL NotificationManagerService:post:android
+  12-31 18:16:47.883 - 10177 (com.google.android.inputmethod.latin) - REL *job*r/com.google.android.inputmethod.latin/com.google.android.apps.inputmethod.libs.dataservice.superpacks.SuperpacksBackgroundJobService
+  12-31 18:16:49.177 - 10238 (pl.maciek.chlodnik) - ACQ NotificationManagerService:post:pl.maciek.chlodnik (partial)
+  12-31 18:16:49.321 - 1073 (com.google.android.cellbroadcastservice,...) - REL IpReachabilityMonitor.wlan0
+  12-31 18:16:49.431 - 10238 (pl.maciek.chlodnik) - REL NotificationManagerService:post:pl.maciek.chlodnik
+  12-31 18:16:50.748 - 10198 (com.google.android.apps.nexuslauncher) - ACQ *launch* (partial)
+  12-31 18:16:51.436 - 10176 (com.google.android.apps.photos) - ACQ *job*r/com.google.android.apps.photos/com.google.android.libraries.social.mediamonitor.MediaMonitorJobSchedulerService (partial)
+  12-31 18:16:51.436 - 10176 (com.google.android.apps.photos) - ACQ *job*r/com.google.android.apps.photos/com.google.android.libraries.social.mediamonitor.MediaMonitorJobSchedulerService (partial)
+  12-31 18:16:51.599 - 10176 (com.google.android.apps.photos) - REL *job*r/com.google.android.apps.photos/com.google.android.libraries.social.mediamonitor.MediaMonitorJobSchedulerService
+  12-31 18:16:51.651 - 10198 (com.google.android.apps.nexuslauncher) - REL *launch*
+  12-31 18:16:51.851 - 1073 (com.google.android.cellbroadcastservice,...) - ACQ IpReachabilityMonitor.wlan0 (partial)
+  12-31 18:16:52.117 - 10238 (pl.maciek.chlodnik) - ACQ *launch* (partial)
+  12-31 18:16:52.724 - 10176 (com.google.android.apps.photos) - REL *job*r/com.google.android.apps.photos/com.google.android.libraries.social.mediamonitor.MediaMonitorJobSchedulerService
+  12-31 18:16:52.780 - 10238 (pl.maciek.chlodnik) - REL *launch*
+  12-31 18:16:52.798 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
+  12-31 18:16:52.845 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*/c.g.a.g/.i.b.IpaGcmTaskService (partial)
+  12-31 18:16:52.854 - 10216 (com.google.android.gms) - REL *gms_scheduler*:internal
+  12-31 18:16:52.866 - 10216 (com.google.android.gms) - REL *gms_scheduler*/c.g.a.g/.i.b.IpaGcmTaskService
+  12-31 18:16:52.881 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
+  12-31 18:16:52.893 - 10216 (com.google.android.gms) - REL *gms_scheduler*:internal
+  12-31 18:16:52.927 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
+  12-31 18:16:52.934 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*/c.g.a.g/.a.a.b.l.AuthCronService (partial)
+  12-31 18:16:52.949 - 10216 (com.google.android.gms) - REL *gms_scheduler*:internal
+  12-31 18:16:53.149 - 10238 (pl.maciek.chlodnik) - ACQ NotificationManagerService:post:pl.maciek.chlodnik (partial)
+  12-31 18:16:53.178 - 10238 (pl.maciek.chlodnik) - ACQ NotificationManagerService:post:pl.maciek.chlodnik (partial)
+  12-31 18:16:53.404 - 10238 (pl.maciek.chlodnik) - REL NotificationManagerService:post:pl.maciek.chlodnik
+  12-31 18:16:53.432 - 10238 (pl.maciek.chlodnik) - REL NotificationManagerService:post:pl.maciek.chlodnik
+  12-31 18:16:53.598 - 10216 (com.google.android.gms) - REL *gms_scheduler*/c.g.a.g/.a.a.b.l.AuthCronService
+  12-31 18:16:53.598 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
+  12-31 18:16:53.599 - 10216 (com.google.android.gms) - REL *gms_scheduler*:internal
+  12-31 18:16:53.599 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
+  12-31 18:16:53.600 - 10216 (com.google.android.gms) - REL *gms_scheduler*:internal
+  12-31 18:16:55.246 - 1001 (com.android.phone,...) - ACQ *telephony-radio* (partial)
+  12-31 18:16:55.246 - 1001 (com.android.phone,...) - REL *telephony-radio*
+  12-31 18:16:55.246 - 1000 (System) - ACQ *telephony-radio* (partial)
+  12-31 18:16:55.246 - 1000 (System) - REL *telephony-radio*
+  12-31 18:16:55.246 - 1001 (com.android.phone,...) - ACQ *telephony-radio* (partial)
+  12-31 18:16:55.247 - 1001 (com.android.phone,...) - REL *telephony-radio*
+  12-31 18:16:56.252 - 1001 (com.android.phone,...) - ACQ *telephony-radio* (partial)
+  12-31 18:16:56.252 - 1000 (System) - ACQ NetworkStats (partial)
+  12-31 18:16:56.252 - 1001 (com.android.phone,...) - REL *telephony-radio*
+  12-31 18:16:56.252 - 1001 (com.android.phone,...) - ACQ *telephony-radio* (partial)
+  12-31 18:16:56.255 - 1001 (com.android.phone,...) - REL *telephony-radio*
+  12-31 18:16:56.255 - 1001 (com.android.phone,...) - ACQ *telephony-radio* (partial)
+  12-31 18:16:56.255 - 1001 (com.android.phone,...) - REL *telephony-radio*
+  12-31 18:16:56.258 - 1001 (com.android.phone,...) - ACQ *telephony-radio* (partial)
+  12-31 18:16:56.258 - 1001 (com.android.phone,...) - REL *telephony-radio*
+  12-31 18:16:56.258 - 1001 (com.android.phone,...) - ACQ *telephony-radio* (partial)
+  12-31 18:16:56.258 - 1001 (com.android.phone,...) - REL *telephony-radio*
+  12-31 18:16:56.258 - 1001 (com.android.phone,...) - ACQ *telephony-radio* (partial)
+  12-31 18:16:56.258 - 1001 (com.android.phone,...) - REL *telephony-radio*
+  12-31 18:16:56.260 - 1000 (System) - REL NetworkStats
+  12-31 18:16:56.260 - 10216 (com.google.android.gms) - ACQ GCM_WORK (partial)
+  12-31 18:16:56.261 - 10216 (com.google.android.gms) - REL GCM_WORK
+  12-31 18:17:00.001 - 1000 (System) - ACQ *alarm* (partial)
+  12-31 18:17:00.001 - 1000 (System) - REL *alarm*
+  12-31 18:17:00.041 - 10176 (com.google.android.apps.photos) - ACQ *alarm* (partial)
+  12-31 18:17:00.044 - 10176 (com.google.android.apps.photos) - REL *alarm*
+  12-31 18:17:00.045 - 10176 (com.google.android.apps.photos) - ACQ *job*r/com.google.android.apps.photos/.dbprocessor.impl.DatabaseProcessorJobService (partial)
+  12-31 18:17:00.045 - 10176 (com.google.android.apps.photos) - ACQ *job*r/com.google.android.apps.photos/.dbprocessor.impl.DatabaseProcessorJobService (partial)
+  12-31 18:17:00.047 - 10176 (com.google.android.apps.photos) - REL *job*r/com.google.android.apps.photos/.dbprocessor.impl.DatabaseProcessorJobService
+  12-31 18:17:00.066 - 10176 (com.google.android.apps.photos) - REL *job*r/com.google.android.apps.photos/.dbprocessor.impl.DatabaseProcessorJobService
+  12-31 18:17:07.330 - 10198 (com.google.android.apps.nexuslauncher) - ACQ *launch* (partial)
+  12-31 18:17:07.362 - 10198 (com.google.android.apps.nexuslauncher) - REL *launch*
+  12-31 18:17:08.344 - 10238 (pl.maciek.chlodnik) - ACQ *launch* (partial)
+  12-31 18:17:08.430 - 10238 (pl.maciek.chlodnik) - REL *launch*
+  12-31 18:17:10.371 - 1073 (com.google.android.cellbroadcastservice,...) - REL IpReachabilityMonitor.wlan0
+  12-31 18:17:12.799 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
+  12-31 18:17:12.802 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*/c.g.a.g/.i.b.IpaGcmTaskService (partial)
+  12-31 18:17:12.806 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*/c.g.a.g/.t.g.TapAndPayGcmTaskService (partial)
+  12-31 18:17:12.809 - 10216 (com.google.android.gms) - REL *gms_scheduler*:internal
+  12-31 18:17:12.809 - 10216 (com.google.android.gms) - REL *gms_scheduler*/c.g.a.g/.i.b.IpaGcmTaskService
+  12-31 18:17:12.809 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
+  12-31 18:17:12.810 - 10216 (com.google.android.gms) - REL *gms_scheduler*/c.g.a.g/.t.g.TapAndPayGcmTaskService
+  12-31 18:17:12.811 - 10216 (com.google.android.gms) - REL *gms_scheduler*:internal
+  12-31 18:17:12.812 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
+  12-31 18:17:12.815 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*/c.g.a.g/.t.g.TapAndPayGcmTaskService (partial)
+  12-31 18:17:12.818 - 10216 (com.google.android.gms) - REL *gms_scheduler*:internal
+  12-31 18:17:12.819 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
+  12-31 18:17:12.822 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*/c.g.a.g/.t.s.SpamListSyncTaskService (partial)
+  12-31 18:17:12.825 - 10216 (com.google.android.gms) - REL *gms_scheduler*:internal
+  12-31 18:17:12.826 - 10216 (com.google.android.gms) - REL *gms_scheduler*/c.g.a.g/.t.g.TapAndPayGcmTaskService
+  12-31 18:17:12.826 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
+  12-31 18:17:12.826 - 10216 (com.google.android.gms) - REL *gms_scheduler*:internal
+  12-31 18:17:12.827 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
+  12-31 18:17:12.830 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*/c.g.a.g/.c.c.ConfigService (partial)
+  12-31 18:17:12.832 - 10216 (com.google.android.gms) - REL *gms_scheduler*:internal
+  12-31 18:17:12.833 - 10216 (com.google.android.gms) - REL *gms_scheduler*/c.g.a.g/.t.s.SpamListSyncTaskService
+  12-31 18:17:12.833 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
+  12-31 18:17:12.834 - 10216 (com.google.android.gms) - REL *gms_scheduler*:internal
+  12-31 18:17:12.834 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
+  12-31 18:17:12.835 - 10216 (com.google.android.gms) - REL *gms_scheduler*:internal
+  12-31 18:17:12.880 - 10216 (com.google.android.gms) - REL *gms_scheduler*/c.g.a.g/.c.c.ConfigService
+  12-31 18:17:12.881 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
+  12-31 18:17:12.883 - 10216 (com.google.android.gms) - REL *gms_scheduler*:internal
+  12-31 18:17:12.884 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
+  12-31 18:17:12.884 - 10216 (com.google.android.gms) - REL *gms_scheduler*:internal
+  12-31 18:17:13.856 - 1000 (System) - ACQ *alarm* (partial)
+  12-31 18:17:13.862 - 1000 (System) - REL *alarm*
+  12-31 18:17:16.313 - 10198 (com.google.android.apps.nexuslauncher) - ACQ *launch* (partial)
+  12-31 18:17:16.346 - 10198 (com.google.android.apps.nexuslauncher) - REL *launch*
+  12-31 18:17:17.327 - 10238 (pl.maciek.chlodnik) - ACQ *launch* (partial)
+  12-31 18:17:17.401 - 10238 (pl.maciek.chlodnik) - REL *launch*
+  12-31 18:17:21.115 - 1041 (pl.maciek.chlodnik) - ACQ AudioMix (partial)
+  12-31 18:17:21.116 - 1041 (pl.maciek.chlodnik) - REL AudioMix
+  12-31 18:17:21.116 - 1000 (System) - ACQ AudioMix (partial)
+  12-31 18:17:21.271 - 1000 (System) - REL AudioMix
+  12-31 18:17:21.271 - 1041 (System) - ACQ AudioMix (partial)
+  12-31 18:17:22.873 - 10216 (com.google.android.gms) - ACQ Icing (partial)
+  12-31 18:17:22.874 - 10216 (com.google.android.gms) - REL Icing
+  12-31 18:17:24.157 - 1041 (com.google.android.gms) - REL AudioMix
+  12-31 18:17:30.264 - 10176 (com.google.android.apps.photos) - ACQ *job*r/com.google.android.apps.photos/com.google.android.libraries.social.mediamonitor.MediaMonitorJobSchedulerService (partial)
+  12-31 18:17:30.264 - 10176 (com.google.android.apps.photos) - ACQ *job*r/com.google.android.apps.photos/com.google.android.libraries.social.mediamonitor.MediaMonitorJobSchedulerService (partial)
+  12-31 18:17:30.272 - 10176 (com.google.android.apps.photos) - REL *job*r/com.google.android.apps.photos/com.google.android.libraries.social.mediamonitor.MediaMonitorJobSchedulerService
+  12-31 18:17:30.283 - 10176 (com.google.android.apps.photos) - REL *job*r/com.google.android.apps.photos/com.google.android.libraries.social.mediamonitor.MediaMonitorJobSchedulerService
+  12-31 18:17:32.799 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
+  12-31 18:17:32.802 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*/c.g.a.g/.i.b.IpaGcmTaskService (partial)
+  12-31 18:17:32.805 - 10216 (com.google.android.gms) - REL *gms_scheduler*:internal
+  12-31 18:17:32.810 - 10216 (com.google.android.gms) - REL *gms_scheduler*/c.g.a.g/.i.b.IpaGcmTaskService
+  12-31 18:17:32.810 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
+  12-31 18:17:32.812 - 10216 (com.google.android.gms) - REL *gms_scheduler*:internal
+  12-31 18:17:32.812 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
+  12-31 18:17:32.816 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*/c.g.a.g/.c.u.QosUploaderService (partial)
+  12-31 18:17:32.820 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*/c.g.a.g/.a.a.b.l.AuthCronService (partial)
+  12-31 18:17:32.823 - 10216 (com.google.android.gms) - REL *gms_scheduler*:internal
+  12-31 18:17:32.824 - 10216 (com.google.android.gms) - REL *gms_scheduler*/c.g.a.g/.c.u.QosUploaderService
+  12-31 18:17:32.824 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
+  12-31 18:17:32.826 - 10216 (com.google.android.gms) - REL *gms_scheduler*:internal
+  12-31 18:17:32.826 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
+  12-31 18:17:32.829 - 10216 (com.google.android.gms) - REL *gms_scheduler*:internal
+  12-31 18:17:32.938 - 10216 (com.google.android.gms) - REL *gms_scheduler*/c.g.a.g/.a.a.b.l.AuthCronService
+  12-31 18:17:32.938 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
+  12-31 18:17:32.939 - 10216 (com.google.android.gms) - REL *gms_scheduler*:internal
+  12-31 18:17:32.940 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
+  12-31 18:17:32.940 - 10216 (com.google.android.gms) - REL *gms_scheduler*:internal
+  12-31 18:17:33.900 - 1073 (com.google.android.cellbroadcastservice,...) - ACQ IpReachabilityMonitor.wlan0 (partial)
+  12-31 18:17:36.093 - 1001 (com.android.phone,...) - ACQ *telephony-radio* (partial)
+  12-31 18:17:36.093 - 1001 (com.android.phone,...) - REL *telephony-radio*
+  12-31 18:17:36.093 - 1000 (System) - ACQ *telephony-radio* (partial)
+  12-31 18:17:36.094 - 1000 (System) - REL *telephony-radio*
+  12-31 18:17:36.094 - 1001 (com.android.phone,...) - ACQ *telephony-radio* (partial)
+  12-31 18:17:36.094 - 1001 (com.android.phone,...) - REL *telephony-radio*
+  12-31 18:17:36.245 - 1001 (com.android.phone,...) - ACQ *telephony-radio* (partial)
+  12-31 18:17:36.245 - 1001 (com.android.phone,...) - REL *telephony-radio*
+  12-31 18:17:36.245 - 1000 (System) - ACQ *telephony-radio* (partial)
+  12-31 18:17:36.245 - 1000 (System) - REL *telephony-radio*
+  12-31 18:17:36.245 - 1001 (com.android.phone,...) - ACQ *telephony-radio* (partial)
+  12-31 18:17:36.245 - 1001 (com.android.phone,...) - REL *telephony-radio*
+  12-31 18:17:36.264 - 1001 (com.android.phone,...) - ACQ *telephony-radio* (partial)
+  12-31 18:17:36.264 - 1001 (com.android.phone,...) - REL *telephony-radio*
+  12-31 18:17:36.264 - 1000 (System) - ACQ *telephony-radio* (partial)
+  12-31 18:17:36.265 - 1000 (System) - REL *telephony-radio*
+  12-31 18:17:36.265 - 1001 (com.android.phone,...) - ACQ *telephony-radio* (partial)
+  12-31 18:17:36.265 - 1001 (com.android.phone,...) - REL *telephony-radio*
+  12-31 18:17:37.153 - 10113 (com.android.intentresolver) - ACQ *launch* (partial)
+  12-31 18:17:37.214 - 10176 (com.google.android.apps.photos) - ACQ *job*r/com.google.android.apps.photos/.dbprocessor.impl.DatabaseProcessorJobService (partial)
+  12-31 18:17:37.214 - 10176 (com.google.android.apps.photos) - ACQ *job*r/com.google.android.apps.photos/.dbprocessor.impl.DatabaseProcessorJobService (partial)
+  12-31 18:17:37.218 - 10176 (com.google.android.apps.photos) - REL *job*r/com.google.android.apps.photos/.dbprocessor.impl.DatabaseProcessorJobService
+  12-31 18:17:37.230 - 10176 (com.google.android.apps.photos) - REL *job*r/com.google.android.apps.photos/.dbprocessor.impl.DatabaseProcessorJobService
+  12-31 18:17:37.258 - 10202 (com.android.systemui) - ACQ SysUI:BroadcastSender (partial)
+  12-31 18:17:37.259 - 10202 (com.android.systemui) - REL SysUI:BroadcastSender
+  12-31 18:17:40.139 - 10238 (pl.maciek.chlodnik) - REL *launch*
+  12-31 18:17:42.924 - 10239 (pl.test.hog) - ACQ *launch* (partial)
+  12-31 18:17:44.370 - 10239 (pl.test.hog) - REL *launch*
+  12-31 18:17:47.369 - 10198 (com.google.android.apps.nexuslauncher) - ACQ *launch* (partial)
+  12-31 18:17:47.409 - 10198 (com.google.android.apps.nexuslauncher) - REL *launch*
+  12-31 18:17:50.405 - 10238 (pl.maciek.chlodnik) - ACQ *launch* (partial)
+  12-31 18:17:50.503 - 10238 (pl.maciek.chlodnik) - REL *launch*
+  12-31 18:17:52.517 - 1073 (com.google.android.cellbroadcastservice,...) - REL IpReachabilityMonitor.wlan0
+  12-31 18:17:52.799 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
+  12-31 18:17:52.803 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*/c.g.a.g/.i.b.IpaGcmTaskService (partial)
+  12-31 18:17:52.807 - 10216 (com.google.android.gms) - REL *gms_scheduler*:internal
+  12-31 18:17:52.807 - 10216 (com.google.android.gms) - REL *gms_scheduler*/c.g.a.g/.i.b.IpaGcmTaskService
+  12-31 18:17:52.808 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
+  12-31 18:17:52.810 - 10216 (com.google.android.gms) - REL *gms_scheduler*:internal
+  12-31 18:17:52.810 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
+  12-31 18:17:52.813 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*/c.g.a.g/.c.u.QosUploaderService (partial)
+  12-31 18:17:52.815 - 10216 (com.google.android.gms) - REL *gms_scheduler*:internal
+  12-31 18:17:53.149 - 10216 (com.google.android.gms) - REL *gms_scheduler*/c.g.a.g/.c.u.QosUploaderService
+  12-31 18:17:53.149 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
+  12-31 18:17:53.150 - 10216 (com.google.android.gms) - REL *gms_scheduler*:internal
+  12-31 18:17:53.150 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
+  12-31 18:17:53.151 - 10216 (com.google.android.gms) - REL *gms_scheduler*:internal
+  12-31 18:17:53.176 - 10238 (pl.maciek.chlodnik) - ACQ NotificationManagerService:post:pl.maciek.chlodnik (partial)
+  12-31 18:17:53.429 - 10238 (pl.maciek.chlodnik) - REL NotificationManagerService:post:pl.maciek.chlodnik
+  12-31 18:17:54.308 - 1041 (pl.maciek.chlodnik) - ACQ AudioMix (partial)
+  12-31 18:17:54.309 - 1041 (pl.maciek.chlodnik) - REL AudioMix
+  12-31 18:17:54.309 - 1000 (System) - ACQ AudioMix (partial)
+  12-31 18:17:54.315 - 10238 (pl.maciek.chlodnik) - ACQ *launch* (partial)
+  12-31 18:17:54.471 - 1000 (System) - REL AudioMix
+  12-31 18:17:54.471 - 1041 (System) - ACQ AudioMix (partial)
+  12-31 18:17:54.832 - 10238 (pl.maciek.chlodnik) - REL *launch*
+  12-31 18:17:57.357 - 1041 (pl.maciek.chlodnik) - REL AudioMix
+  12-31 18:18:00.000 - 1000 (System) - ACQ *alarm* (partial)
+  12-31 18:18:00.000 - 1000 (System) - REL *alarm*
+  12-31 18:18:00.115 - 10216 (com.google.android.gms) - ACQ *alarm* (partial)
+  12-31 18:18:00.116 - 10216 (com.google.android.gms) - REL *alarm*
+  12-31 18:18:02.824 - 10216 (com.google.android.gms) - ACQ Icing (partial)
+  12-31 18:18:02.825 - 10216 (com.google.android.gms) - REL Icing
+  12-31 18:18:04.129 - 1041 (com.google.android.gms) - ACQ AudioMix (partial)
+  12-31 18:18:04.129 - 1041 (com.google.android.gms) - REL AudioMix
+  12-31 18:18:04.129 - 1000 (System) - ACQ AudioMix (partial)
+  12-31 18:18:04.288 - 1000 (System) - REL AudioMix
+  12-31 18:18:04.289 - 1041 (System) - ACQ AudioMix (partial)
+  12-31 18:18:07.181 - 1041 (System) - REL AudioMix
+  12-31 18:18:11.807 - 10239 (pl.test.hog) - ACQ *launch* (partial)
+  12-31 18:18:12.637 - 10239 (pl.test.hog) - REL *launch*
+  12-31 18:18:12.803 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
+  12-31 18:18:12.821 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*/c.g.a.g/.i.b.IpaGcmTaskService (partial)
+  12-31 18:18:12.827 - 10216 (com.google.android.gms) - REL *gms_scheduler*:internal
+  12-31 18:18:12.840 - 10216 (com.google.android.gms) - REL *gms_scheduler*/c.g.a.g/.i.b.IpaGcmTaskService
+  12-31 18:18:12.841 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
+  12-31 18:18:12.851 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*/c.g.a.g/.a.a.c.f.a.CryptauthKeyAutoEnrollmentService (partial)
+  12-31 18:18:12.859 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*/c.g.a.g/.t.g.TapAndPayGcmTaskService (partial)
+  12-31 18:18:12.864 - 10216 (com.google.android.gms) - REL *gms_scheduler*:internal
+  12-31 18:18:12.864 - 10216 (com.google.android.gms) - REL *gms_scheduler*/c.g.a.g/.a.a.c.f.a.CryptauthKeyAutoEnrollmentService
+  12-31 18:18:12.874 - 10216 (com.google.android.gms) - REL *gms_scheduler*/c.g.a.g/.t.g.TapAndPayGcmTaskService
+  12-31 18:18:12.875 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
+  12-31 18:18:12.876 - 10216 (com.google.android.gms) - REL *gms_scheduler*:internal
+  12-31 18:18:12.876 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
+  12-31 18:18:12.877 - 10216 (com.google.android.gms) - REL *gms_scheduler*:internal
+  12-31 18:18:12.878 - 10216 (com.google.android.gms) - ACQ *gms_scheduler*:internal (partial)
+  12-31 18:18:12.878 - 10216 (com.google.android.gms) - REL *gms_scheduler*:internal
+  12-31 18:18:15.641 - 10198 (com.google.android.apps.nexuslauncher) - ACQ *launch* (partial)
+  12-31 18:18:15.752 - 10198 (com.google.android.apps.nexuslauncher) - REL *launch*
+  12-31 18:18:18.190 - 10238 (pl.maciek.chlodnik) - ACQ NotificationManagerService:post:pl.maciek.chlodnik (partial)
+  12-31 18:18:18.443 - 10238 (pl.maciek.chlodnik) - REL NotificationManagerService:post:pl.maciek.chlodnik
+  12-31 18:18:20.615 - 1000 (System) - ACQ AnyMotionDetector (partial)
+  12-31 18:18:20.616 - 1000 (System) - REL AnyMotionDetector
+  12-31 18:18:20.616 - 1000 (System) - ACQ deviceidle_going_idle (partial)
+  12-31 18:18:20.623 - 1000 (System) - REL deviceidle_going_idle
+  12-31 18:18:21.125 - 10216 (com.google.android.gms) - ACQ CallbackRunner (partial)
+  12-31 18:18:21.125 - 10216 (com.google.android.gms) - REL CallbackRunner
+  12-31 18:18:22.072 - 1073 (com.google.android.cellbroadcastservice,...) - ACQ IpReachabilityMonitor.wlan0 (partial)
+  12-31 18:18:25.588 - 10238 (pl.maciek.chlodnik) - ACQ NotificationManagerService:post:pl.maciek.chlodnik (partial)
+  12-31 18:18:25.843 - 10202 (com.android.systemui) - ACQ RingtonePlayer (partial)
+  12-31 18:18:25.845 - 10238 (pl.maciek.chlodnik) - REL NotificationManagerService:post:pl.maciek.chlodnik
+  12-31 18:18:25.849 - 1041 (pl.maciek.chlodnik) - ACQ AudioMix (partial)
+  12-31 18:18:25.850 - 1041 (pl.maciek.chlodnik) - ACQ AudioMix (partial)
+  12-31 18:18:26.236 - 1000 (System) - ACQ NetworkStats (partial)
+  12-31 18:18:26.242 - 1000 (System) - REL NetworkStats
+  12-31 18:18:26.411 - 10202 (com.android.systemui) - REL RingtonePlayer
+  12-31 18:18:26.443 - 1041 (com.android.systemui) - REL AudioMix
+  12-31 18:18:26.443 - 10202 (com.android.systemui) - ACQ AudioMix (partial)
+  12-31 18:18:28.213 - 10202 (com.android.systemui) - REL AudioMix
+  12-31 18:18:28.213 - 1041 (com.android.systemui) - ACQ AudioMix (partial)
+  12-31 18:18:28.852 - 1041 (com.android.systemui) - REL AudioMix
+  12-31 18:18:30.553 - 1000 (System) - ACQ *alarm* (partial)
+  12-31 18:18:30.554 - 1000 (System) - REL *alarm*
+  12-31 18:18:31.125 - 1041 (System) - REL AudioMix
+  12-31 18:18:40.595 - 1073 (com.google.android.cellbroadcastservice,...) - REL IpReachabilityMonitor.wlan0
   -
-  Events: 869, Time-Resets: 103
-  Buffer, Bytes used: 3069
-  Tag Database: size(128), entries: 128, Bytes used: 20624
+  Events: 936, Time-Resets: 89
+  Buffer, Bytes used: 3070
+  Tag Database: size(128), entries: 128, Bytes used: 20372
 
 
 Wakefulness Session Observer:
@@ -1248,13 +1315,13 @@ override timeout: -1
   Wakefulness Session Power Group powerGroupId: 0
     current wakefulness: 0
     current user activity event: 0
-    current user activity duration: 27130
+    current user activity duration: 27103
     previous user activity event: 1
-    previous user activity duration: 27133
+    previous user activity duration: 27105
     is in override timeout: false
     mIsInteractive: false
     current screen policy: 3
-    current screen policy duration: 272940
+    current screen policy duration: 277342
     previous screen policy: 3
     past screen policy duration: 0
 

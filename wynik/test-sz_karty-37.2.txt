@@ -1,17 +1,128 @@
 8123
 paruj ok
-[   43] stuknięto Wireless debugging
-[   54] stuknięto Use wireless debugging
-[   62] stuknięto OK
-[   73] stuknięto Always allow on this network
-[   77] stuknięto Allow
-[   81] stuknięto Pair device with pairing code
-[   98] stuknięto Wpisz kod
+[   38] stuknięto Wireless debugging
+[   45] stuknięto Use wireless debugging
+[   53] stuknięto OK
+[   63] stuknięto Always allow on this network
+[   68] stuknięto Allow
+[   72] stuknięto Pair device with pairing code
+[   90] stuknięto Wpisz kod
 OK   jest moduł
 OK   gniazda
-chrome przed {'com.android.chrome': 4, 'com.android.chrome:privileged_process0': 65, 'com.android.chrome:sandboxed_process0:org.chromium.content.app.Sandbox': 3}
+chrome przed {'com.android.chrome:privileged_process0': 62, 'com.android.chrome:sandboxed_process0:org.chromium.content.app.Sandbox': 4}
 OK   bez zgody tylko pyta | Przeglądarka grzeje telefon | Mogę sprawdzić, która strona to robi, i uciszyć tylko ją. Zobaczę wtedy tytuły otwartych stron. Zostaną w tym telefonie. | Chłodnik sprawdził przeglądarkę
-OK   nazywa grzejącą stronę | Grzeje strona: Tajny tytul | 59% rdzenia. Mogę zatrzymać jej ruch bez zamykania. Może też przestać sama się odświeżać, np. czat albo licznik. | Chłodnik sprawdził przeglądarkę
+OK   nazywa grzejącą stronę | Grzeje strona: Tajny tytul | 113% rdzenia. Mogę zatrzymać jej ruch bez zamykania. Może też przestać sama się odświeżać, np. czat albo licznik. | Chłodnik sprawdził przeglądarkę
 OK   debugowanie wyłączone po sprawdzeniu
-nie ma na ekranie: ^Ucisz$
+[  171] stuknięto Ucisz
+OK   ucisza z powiadomienia | Uciszona: Tajny tytul | 65% → 5% rdzenia. Odświeżenie strony przywraca jej ruch. Następnym razem uciszę ją sam. | Chłodnik sprawdził przeglądarkę
+OK   debugowanie wyłączone po uciszeniu
+chrome po {}
+lista: RemoteDisconnected('Remote end closed connection without response')
+lista: RemoteDisconnected('Remote end closed connection without response')
+lista: RemoteDisconnected('Remote end closed connection without response')
+lista: RemoteDisconnected('Remote end closed connection without response')
+lista: RemoteDisconnected('Remote end closed connection without response')
+ZLE  strona żyje: ruch stoi, zegary i przyciski działają | ([62, 394, 1, 'visible'], [1, 0])
+lista: RemoteDisconnected('Remote end closed connection without response')
+lista: RemoteDisconnected('Remote end closed connection without response')
+lista: RemoteDisconnected('Remote end closed connection without response')
+lista: RemoteDisconnected('Remote end closed connection without response')
+lista: RemoteDisconnected('Remote end closed connection without response')
+lista: RemoteDisconnected('Remote end closed connection without response')
+lista: RemoteDisconnected('Remote end closed connection without response')
+lista: RemoteDisconnected('Remote end closed connection without response')
+lista: RemoteDisconnected('Remote end closed connection without response')
+lista: RemoteDisconnected('Remote end closed connection without response')
+lista: RemoteDisconnected('Remote end closed connection without response')
+lista: RemoteDisconnected('Remote end closed connection without response')
+lista: RemoteDisconnected('Remote end closed connection without response')
+lista: RemoteDisconnected('Remote end closed connection without response')
+lista: RemoteDisconnected('Remote end closed connection without response')
+ZLE  następna strona w tej karcie działa | None
+lista: RemoteDisconnected('Remote end closed connection without response')
+lista: RemoteDisconnected('Remote end closed connection without response')
+lista: RemoteDisconnected('Remote end closed connection without response')
+lista: RemoteDisconnected('Remote end closed connection without response')
+lista: RemoteDisconnected('Remote end closed connection without response')
+ZLE  pamiętaną stronę ucisza sam | 31.12 18:17  Uciszyłem stronę: 65% → 5% rdzenia
+OK   druga strona | Grzeje strona: Zegarowa | 102% rdzenia. Mogę zatrzymać jej ruch bez zamykania. Może też przestać sama się odświeżać, np. czat albo licznik. | Chłodnik sprawdził przeglądarkę
+[  305] stuknięto Ucisz
+zegar: Uciszona: Zegarowa | 75% → 0% rdzenia. Strona nie odświeża się już sama, np. czat albo licznik. Przywróci to jej odświeżenie. Następnym razem uciszę ją sam. | Chłodnik sprawdził przeglądarkę
+OK   ucisza stronę na zegarach i mówi, co to znaczy | Uciszona: Zegarowa | 75% → 0% rdzenia. Strona nie odświeża się już sama, np. czat albo licznik. Przywróci to jej odświeżenie. Następnym razem uciszę ją sam. | Chłodnik sprawdził przeglądarkę
+OK   przycisk na niej działa
+[  324] stuknięto Zamknij kartę
+OK   zamyka tylko tę kartę | ('Karta zamknięta | Znajdziesz ją w ostatnio zamkniętych kartach przeglądarki. | Chłodnik sprawdził przeglądarkę', 3, 2)
+OK   spokojna karta bez oskarżenia | 31.12 18:20  Żadna strona teraz nie grzeje. Najwięcej: Spokojna, 40% rdzenia.
+OK   nie wczytuje wyładowanych kart | ('1', '1')
+b'Target activated'
+ZLE  widzi kartę wczytaną po restarcie | 31.12 18:21  Tajny tytul: 108% → 44% rdzenia. | uciszenia od najnowszego: 108% → 44% (skrypty, animacje, sama); 75% → 0% (skrypty i zegary); 65% → 5% (skrypty, animacje)
+sprawdzeń 4, ostatnie: karta 1 widoczna 108%, karta 2 schowana 0%. Otwartych kart 2, zbadanych 2, Chrome/149.0.7827.5
+błędów łączenia 1, ostatni: połączenie: Exception przeglądarka nie odpowiada
+zgoda: tak, zapamiętanych stron 2, znane Wi-Fi: tak
+DANE karty_przed=83
+DANE karty_po=16
+DANE karty_ile=3
+DANE karty_sprawdzen=4
+DANE karty_bledy=1
+12-31 18:15:41.495  5677  5677 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-31 18:15:41.504  5677  5677 I AndroidRuntime: Using default boot image
+12-31 18:15:41.504  5677  5677 I AndroidRuntime: Leaving lock profiling enabled
+12-31 18:15:41.883  5677  5677 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-31 18:15:43.499  5677  5677 D AndroidRuntime: Shutting down VM
+12-31 18:15:45.516  5763  5763 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-31 18:15:45.520  5763  5763 I AndroidRuntime: Using default boot image
+12-31 18:15:45.520  5763  5763 I AndroidRuntime: Leaving lock profiling enabled
+12-31 18:15:45.745  5763  5763 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-31 18:15:49.482  5763  5763 D AndroidRuntime: Shutting down VM
+12-31 18:15:54.878  6026  6026 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-31 18:15:54.886  6026  6026 I AndroidRuntime: Using default boot image
+12-31 18:15:54.886  6026  6026 I AndroidRuntime: Leaving lock profiling enabled
+12-31 18:15:55.152  6026  6026 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-31 18:15:56.401  6026  6026 D AndroidRuntime: Shutting down VM
+12-31 18:15:58.470  6095  6095 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-31 18:15:58.477  6095  6095 I AndroidRuntime: Using default boot image
+12-31 18:15:58.477  6095  6095 I AndroidRuntime: Leaving lock profiling enabled
+12-31 18:15:58.628  6095  6095 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-31 18:16:00.370  6095  6095 D AndroidRuntime: Shutting down VM
+12-31 18:16:15.848  6384  6384 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-31 18:16:15.855  6384  6384 I AndroidRuntime: Using default boot image
+12-31 18:16:15.855  6384  6384 I AndroidRuntime: Leaving lock profiling enabled
+12-31 18:16:16.154  6384  6384 D AndroidRuntime: Calling main entry pl.maciek.chlodnik.core.Daemon
+12-31 18:17:18.998  7983  7983 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-31 18:17:19.008  7983  7983 I AndroidRuntime: Using default boot image
+12-31 18:17:19.008  7983  7983 I AndroidRuntime: Leaving lock profiling enabled
+12-31 18:17:19.202  7983  7983 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-31 18:17:22.216  7983  7983 D AndroidRuntime: Shutting down VM
+12-31 18:18:13.757  6527  9423 W Chlodnik: karty: połączenie: Exception przeglądarka nie odpowiada
+12-31 18:19:32.558 10420 10420 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-31 18:19:32.562 10420 10420 I AndroidRuntime: Using default boot image
+12-31 18:19:32.562 10420 10420 I AndroidRuntime: Leaving lock profiling enabled
+12-31 18:19:32.739 10420 10420 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-31 18:19:36.006 10420 10420 D AndroidRuntime: Shutting down VM
+12-31 18:19:53.803 10671 10671 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-31 18:19:53.805 10671 10671 I AndroidRuntime: Using default boot image
+12-31 18:19:53.805 10671 10671 I AndroidRuntime: Leaving lock profiling enabled
+12-31 18:19:53.870 10671 10671 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-31 18:19:55.537 10671 10671 D AndroidRuntime: Shutting down VM ACTIVITY MANAGER SERVICES (dumpsys activity services)
+  User 0 active services:
+  * ServiceRecord{740483d u0 pl.maciek.chlodnik/.WatchService c:pl.maciek.chlodnik}
+    intent={cmp=pl.maciek.chlodnik/.WatchService}
+    packageName=pl.maciek.chlodnik
+uciszenia od najnowszego: 108% → 44% (skrypty, animacje, sama); 75% → 0% (skrypty i zegary); 65% → 5% (skrypty, animacje)
+sprawdzeń 4, ostatnie: karta 1 widoczna 108%, karta 2 schowana 0%. Otwartych kart 2, zbadanych 2, Chrome/149.0.7827.5
+błędów łączenia 1, ostatni: połączenie: Exception przeglądarka nie odpowiada
+zgoda: tak, zapamiętanych stron 2, znane Wi-Fi: tak
+DANE karty_przed=83
+DANE karty_po=16
+DANE karty_ile=3
+DANE karty_sprawdzen=4
+DANE karty_bledy=1
+OK   nazw stron nie ma poza ekranem
+OK   raport ma liczby
+OK   bez Wi-Fi czeka | ON|Czeka na domowe Wi-Fi. Bez niego Android nie pozwala zajrzeć do przeglądarki.||false
+OK   wyłączenie zapomina strony | {pytanie=true, ile=4, blad=połączenie: Exception przeglądarka nie odpowiada, wyniki=108|44|skrypty, animacje|1
+75|0|skrypty i zegary|0
+65|5|skrypty, animacje|0, bledy=1, zgoda=true, ostatnia=com.android.chrome, opis=karta 1 widoczna 108%, karta 2 schowana 0%. Otwartych kart 2, zbadanych 2, Chrome/149.0.7827.5}
+OK   apka się nie wywróciła
+TEST NIEZALICZONY: strona żyje: ruch stoi, zegary i przyciski działają; następna strona w tej karcie działa; pamiętaną stronę ucisza sam; widzi kartę wczytaną po restarcie
 w /data/local/tmp: ['chrome-command-line', 'dalvik-cache']
