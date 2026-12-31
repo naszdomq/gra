@@ -1,0 +1,94 @@
+OK   chłodny telefon: nic
+wprost true
+OK   cofnięcie zapisane | e=0
+{ service call power 7 i32 2 i32 0 >/dev/null; } || e=1
+exit $e
+OK   polecenie cofnięcia działa
+OK   koniec
+próba true 100 100 50 50
+OK   look przechodzi
+chłodny takt: działa teraz; próba (dozwolony bez/z, prawdziwy bez/z, %): true 100 100 50 50
+dawkowanie: nie działa, razy: 0
+bezpiecznik zadziałał razy: 0
+OK   zmierzył albo odrzucił | chłodny takt: działa teraz; próba (dozwolony bez/z, prawdziwy bez/z, %): true 100 100 50 50
+dawkowanie: nie działa, razy: 0
+bezpiecznik zadziałał razy: 0
+OK   hamuje od 38 stopni | trwa
+OK   mówi o tym
+praca {'pl.test.hog': 68} {'pl.test.hog': 48}
+ZLE  praca spadła o jedną trzecią | ({'pl.test.hog': 68}, {'pl.test.hog': 48})
+ZLE  apka na ekranie przeżyła dotykanie | ('4425', '4425', 'koniec przerwane')
+OK   bez zawieszki
+OK   nadal ta sama
+OK   po ostygnięciu pełna szybkość | koniec przerwane
+OK   ostrzega przy 42
+OK   jeszcze działa
+OK   daje minutę
+OK   przy 43 zatrzymana
+OK   w raporcie | chłodny takt: wyłączony, trzy próby bez różnicy; próba (dozwolony bez/z, prawdziwy bez/z, %): true 100 100 50 50
+dawkowanie: nie działa, razy: 3
+bezpiecznik zadziałał razy: 1
+OK   „Nie zatrzymuj" szanowane
+OK   wyłączanie
+TEST NIEZALICZONY: praca spadła o jedną trzecią; apka na ekranie przeżyła dotykanie
+12-31 21:09:31.977   671  2574 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
+12-31 21:09:31.984   527   527 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'wpis' --es app 'pl.test.hog' --es cpu 'pl.test.hog=560' --ef temu 0.1 --ef temp 40.0'
+12-31 21:09:31.995   671  2574 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
+12-31 21:09:31.995   671  2574 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
+12-31 21:09:32.001   527   527 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'look' --es id 'termostat' --ez ekran true'
+12-31 21:09:32.012   671  2574 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
+12-31 21:09:32.012   671  2574 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
+12-31 21:09:32.322   671  1936 W ActivityManager: Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10234, TargetPkg: pl.maciek.chlodnik
+12-31 21:09:32.333   671  1129 D WindowManager: setClientSurface Surface(name=VRI-pl.maciek.chlodnik/pl.maciek.chlodnik.HomeActivity#140)/@0x8d6391b for 8ee5d89 pl.maciek.chlodnik/pl.maciek.chlodnik.HomeActivity
+12-31 21:09:32.336   671  1129 W ActivityManager: Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10234, TargetPkg: pl.maciek.chlodnik
+12-31 21:09:32.422   671   691 V WindowManager:         {WCT{RemoteToken{975728f Task{994fefb #9 type=standard A=10234:pl.maciek.chlodnik}}} m=TO_FRONT f=MOVE_TO_TOP|FLAG_CHANGED_INTERACTIVE leash=Surface(name=Task=9#102)/@0x4c0ef69 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) epz=Point(1080, 2400) d=0 taskParent=-1 winMode=1 userId=0},
+12-31 21:09:32.459   671   806 I ImeTracker: pl.maciek.chlodnik:c1f2084a: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false userId 0 displayId 0
+12-31 21:09:32.463  2987  2987 I ImeTracker: pl.maciek.chlodnik:c1f2084a: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+12-31 21:09:32.466  1796  1796 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1446 onStartInput(EditorInfo{EditorInfo{packageName=pl.maciek.chlodnik, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=0, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, false)
+12-31 21:09:32.498   671  1242 W PackageConfigPersister: App-specific configuration not found for packageName: pl.maciek.chlodnik and userId: 0
+12-31 21:09:34.449   527   527 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'report' --es id 'termostat''
+12-31 21:09:34.496   671  2574 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
+12-31 21:09:34.498   671  2574 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
+12-31 21:09:34.512   527   527 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'report' --es id 'termostat''
+12-31 21:09:34.537   671  2574 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
+12-31 21:09:34.538   671  2574 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
+12-31 21:09:34.795   671   691 V WindowManager:         {WCT{RemoteToken{975728f Task{994fefb #9 type=standard A=10234:pl.maciek.chlodnik}}} m=TO_BACK f=FLAG_CHANGED_INTERACTIVE leash=Surface(name=Task=9#102)/@0x4c0ef69 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) epz=Point(1080, 2400) d=0 taskParent=-1 winMode=1 userId=0}
+12-31 21:09:36.376   527   527 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'wpis' --es app 'pl.test.hog' --es cpu 'pl.test.hog=560' --ef temu 1.2 --ef temp 40.0'
+12-31 21:09:36.426   671  2574 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
+12-31 21:09:36.427   671  2574 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
+12-31 21:09:36.711   527   527 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'wpis' --es app 'pl.test.hog' --es cpu 'pl.test.hog=560' --ef temu 0.1 --ef temp 40.0'
+12-31 21:09:36.758   671   686 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
+12-31 21:09:36.759   671   686 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
+12-31 21:09:36.775   527   527 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'look' --es id 'termostat' --ez ekran true'
+12-31 21:09:36.820   671   686 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
+12-31 21:09:36.821   671   686 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
+12-31 21:09:38.299   527   527 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'pamiec' --es plik 'metody' --es klucz 'bezp_nie_pl.test.hog' --es typ 'l' --es wartosc '1798751378569''
+12-31 21:09:38.310   671   686 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
+12-31 21:09:38.311   671   686 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
+12-31 21:09:38.494   671   671 E NotifAttentionHelper: Muting recently noisy 0|pl.maciek.chlodnik|27|null|10234
+12-31 21:09:41.720  1143  1143 W NotifRow: cancelAppearDrawing childKey: 0|pl.maciek.chlodnik|27|null|10234 wasDrawing:false
+12-31 21:09:41.721  1143  1143 W NotifRow: cancelAppearDrawing childKey: 0|pl.maciek.chlodnik|2|null|10234 wasDrawing:false
+12-31 21:09:44.701  1143  1143 W NotifRow: cancelAppearDrawing childKey: 0|pl.maciek.chlodnik|2|null|10234 wasDrawing:false
+12-31 21:09:44.701  1143  1143 W NotifRow: cancelAppearDrawing childKey: 0|pl.maciek.chlodnik|27|null|10234 wasDrawing:false
+12-31 21:10:30.318   527   527 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'wpis' --es app 'pl.test.hog' --es cpu 'pl.test.hog=560' --ef temu 1.2 --ef temp 40.0'
+12-31 21:10:30.330   671   686 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
+12-31 21:10:30.331   671   686 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
+12-31 21:10:30.336   527   527 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'wpis' --es app 'pl.test.hog' --es cpu 'pl.test.hog=560' --ef temu 0.1 --ef temp 40.0'
+12-31 21:10:30.348   671   686 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
+12-31 21:10:30.349   671   686 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
+12-31 21:10:30.354   527   527 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'look' --es id 'termostat' --ez ekran true'
+12-31 21:10:30.365   671  2574 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
+12-31 21:10:30.366   671  2574 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
+12-31 21:10:32.433   527   527 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'undo' --es id 'termostat''
+12-31 21:10:32.445   671  2574 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
+12-31 21:10:32.446   671  2574 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
+12-31 21:10:32.453   527   527 I adbd    : adbd service requested 'shell,v2,raw:cat /data/local/tmp/chlodnik_cofnij'
+12-31 21:10:32.492   671  1129 W ActivityManager: Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10234, TargetPkg: pl.maciek.chlodnik
+12-31 21:10:32.492   671   700 W ActivityManager: Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10234, TargetPkg: pl.maciek.chlodnik
+12-31 21:10:32.497   671  1242 D WindowManager: setClientSurface Surface(name=VRI-pl.maciek.chlodnik/pl.maciek.chlodnik.HomeActivity#163)/@0x51f9ef0 for 8ee5d89 pl.maciek.chlodnik/pl.maciek.chlodnik.HomeActivity
+12-31 21:10:32.588   671   691 V WindowManager:         {WCT{RemoteToken{975728f Task{994fefb #9 type=standard A=10234:pl.maciek.chlodnik}}} m=TO_FRONT f=MOVE_TO_TOP|FLAG_CHANGED_INTERACTIVE leash=Surface(name=Task=9#102)/@0x4c0ef69 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) epz=Point(1080, 2400) d=0 taskParent=-1 winMode=1 userId=0},
+12-31 21:10:32.632   671   806 I ImeTracker: pl.maciek.chlodnik:a736994e: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false userId 0 displayId 0
+12-31 21:10:32.646  2987  2987 I ImeTracker: pl.maciek.chlodnik:a736994e: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+12-31 21:10:32.659  1796  1796 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1446 onStartInput(EditorInfo{EditorInfo{packageName=pl.maciek.chlodnik, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=0, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, false)
+12-31 21:10:32.719   671  1129 W PackageConfigPersister: App-specific configuration not found for packageName: pl.maciek.chlodnik and userId: 0
+kod 1
