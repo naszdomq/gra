@@ -85,6 +85,12 @@ public class Tlo extends Activity {
                 .setBufferSizeInBytes(88200).setAudioFormat(new AudioFormat.Builder().setSampleRate(44100).setEncoding(AudioFormat.ENCODING_PCM_16BIT).setChannelMask(AudioFormat.CHANNEL_OUT_MONO).build()).build();
         a.setVolume(glosnosc);
         a.play();
+        new Thread(() -> { // ile naprawdę zagrało: pozycja głośnika i liczba dziur
+            while (true) {
+                android.util.Log.i("DZWIEK", SystemClock.elapsedRealtime() + " " + (a.getPlaybackHeadPosition() & 0xffffffffL) + " " + a.getUnderrunCount());
+                SystemClock.sleep(50);
+            }
+        }).start();
         if (media) {
             sesja = new MediaSession(c.getApplicationContext(), "tło");
             sesja.setPlaybackState(new PlaybackState.Builder().setActions(PlaybackState.ACTION_PAUSE).setState(PlaybackState.STATE_PLAYING, 0, 1).build());
