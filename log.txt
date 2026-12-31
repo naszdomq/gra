@@ -1,0 +1,93 @@
+sieć []
+ZLE  test ma internet
+OK   domyślnie wyłączony obieg nie działa sam
+OK   włączanie
+okno 0 chain:enabled IDLE []
+Szybszy głęboki sen: sprawdzam, próby 1 z, 0 bez | Internet w paczkach: sprawdzam, próby 1 z, 0 bez | obie: 1 prób, 0,0 h, 0 mAh/h, telefon czuwał 99% czasu
+okno 1 chain:enabled IDLE []
+Szybszy głęboki sen: sprawdzam, próby 1 z, 1 bez | Internet w paczkach: sprawdzam, próby 2 z, 0 bez | paczki: 1 prób, 0,0 h, 1176 mAh/h, telefon czuwał 99% czasu | obie: 1 prób, 0,0 h, 0 mAh/h, telefon czuwał 99% czasu
+okno 2 chain:disabled IDLE []
+Szybszy głęboki sen: sprawdzam, próby 2 z, 1 bez | Internet w paczkach: sprawdzam, próby 2 z, 1 bez | szybszy sen: 1 prób, 0,0 h, 2667 mAh/h, telefon czuwał 99% czasu | paczki: 1 prób, 0,0 h, 1176 mAh/h, telefon czuwał 99% czasu | obie: 1 prób, 0,0 h, 0 mAh/h, telefon czuwał 99% czasu
+okno 3 chain:disabled IDLE []
+Szybszy głęboki sen: sprawdzam, próby 2 z, 2 bez | Internet w paczkach: sprawdzam, próby 2 z, 2 bez | bez sztuczek: 1 prób, 0,0 h, 1538 mAh/h, telefon czuwał 99% czasu | szybszy sen: 1 prób, 0,0 h, 2667 mAh/h, telefon czuwał 99% czasu | paczki: 1 prób, 0,0 h, 1176 mAh/h, telefon czuwał 99% czasu | obie: 1 prób, 0,0 h, 0 mAh/h, telefon czuwał 99% czasu
+okno 4 chain:enabled IDLE []
+Szybszy głęboki sen: sprawdzam, próby 3 z, 2 bez | Internet w paczkach: sprawdzam, próby 3 z, 2 bez | bez sztuczek: 1 prób, 0,0 h, 1538 mAh/h, telefon czuwał 99% czasu | szybszy sen: 1 prób, 0,0 h, 2667 mAh/h, telefon czuwał 99% czasu | paczki: 1 prób, 0,0 h, 1176 mAh/h, telefon czuwał 99% czasu | obie: 2 prób, 0,0 h, 769 mAh/h, telefon czuwał 99% czasu
+OK   zebrał co najmniej 4 okna | Szybszy głęboki sen: sprawdzam, próby 3 z, 2 bez
+Internet w paczkach: sprawdzam, próby 3 z, 2 bez
+bez sztuczek: 1 prób, 0,0 h, 1538 mAh/h, telefon czuwał 99% czasu
+szybszy sen: 1 prób, 0,0 h, 2667 mAh/h, telefon czuwał 99% czasu
+paczki: 1 prób, 0,0 h, 1176 mAh/h, telefon czuwał 99% czasu
+obie: 2 prób, 0,0 h, 769 mAh/h, telefon czuwał 99% czasu
+OK   internet w paczkach był próbowany
+OK   w ciszy apka nie ma internetu | []
+ZLE  w przerwie ma | []
+OK   głęboki sen bez wymuszania | ['IDLE', 'IDLE', 'IDLE', 'IDLE', 'IDLE']
+OK   blokada znów działa
+OK   ekran od razu oddaje internet
+ZLE  apka łączy się | []
+OK   ekran kończy sen
+OK   blokada przed awarią
+OK   po śmierci modułu internet wrócił
+ZLE  wyłączanie
+TEST NIEZALICZONY: test ma internet; w przerwie ma; apka łączy się; wyłączanie
+12-31 17:37:12.186   657  1508 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
+12-31 17:37:12.186   657  1508 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
+12-31 17:37:14.329  2004  2004 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'look' --es id 'samouk' --ez ekran false'
+12-31 17:37:14.346   657  1508 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
+12-31 17:37:14.346   657  1508 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
+12-31 17:37:17.467  7334  7336 I artd    : GetBestInfo: /data/app/~~bhiY4Vi0a0uF3hWwtczlow==/pl.maciek.chlodnik-F7Y9Hy6GcCfV6uuJOrN6jg==/base.apk has no usable artifacts
+12-31 17:37:17.945  7334  7336 I artd    : GetBestInfo: /data/app/~~bhiY4Vi0a0uF3hWwtczlow==/pl.maciek.chlodnik-F7Y9Hy6GcCfV6uuJOrN6jg==/base.apk has no usable artifacts
+12-31 17:37:18.335  7334  7336 I artd    : GetBestInfo: /data/app/~~bhiY4Vi0a0uF3hWwtczlow==/pl.maciek.chlodnik-F7Y9Hy6GcCfV6uuJOrN6jg==/base.apk has no usable artifacts
+12-31 17:37:20.064  7334  7336 I artd    : GetBestInfo: /data/app/~~bhiY4Vi0a0uF3hWwtczlow==/pl.maciek.chlodnik-F7Y9Hy6GcCfV6uuJOrN6jg==/base.apk has no usable artifacts
+12-31 17:37:24.822  7334  7336 I artd    : GetBestInfo: /data/app/~~bhiY4Vi0a0uF3hWwtczlow==/pl.maciek.chlodnik-F7Y9Hy6GcCfV6uuJOrN6jg==/base.apk has no usable artifacts
+12-31 17:37:25.744  7334  7336 I artd    : GetBestInfo: /data/app/~~bhiY4Vi0a0uF3hWwtczlow==/pl.maciek.chlodnik-F7Y9Hy6GcCfV6uuJOrN6jg==/base.apk has no usable artifacts
+12-31 17:37:26.409  7334  7336 I artd    : GetBestInfo: /data/app/~~bhiY4Vi0a0uF3hWwtczlow==/pl.maciek.chlodnik-F7Y9Hy6GcCfV6uuJOrN6jg==/base.apk has no usable artifacts
+12-31 17:37:33.200  7334  7336 I artd    : GetBestInfo: /data/app/~~bhiY4Vi0a0uF3hWwtczlow==/pl.maciek.chlodnik-F7Y9Hy6GcCfV6uuJOrN6jg==/base.apk has no usable artifacts
+12-31 17:37:56.752  2004  2004 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'look' --es id 'samouk' --ez ekran false'
+12-31 17:37:56.766   657  2546 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
+12-31 17:37:56.766   657  2546 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
+12-31 17:37:57.613  2004  2004 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'report' --es id 'samouk''
+12-31 17:37:57.626   657  2546 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
+12-31 17:37:57.627   657  2546 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
+12-31 17:37:57.653  2004  2004 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'look' --es id 'samouk' --ez ekran false'
+12-31 17:37:57.666   657  2546 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
+12-31 17:37:57.667   657  2546 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
+12-31 17:37:59.813  2004  2004 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'look' --es id 'samouk' --ez ekran false'
+12-31 17:37:59.827   657  2546 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
+12-31 17:37:59.828   657  2546 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
+12-31 17:38:42.107  2004  2004 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'look' --es id 'samouk' --ez ekran false'
+12-31 17:38:42.120   657  2361 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
+12-31 17:38:42.121   657  2361 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
+12-31 17:38:42.736  2004  2004 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'report' --es id 'samouk''
+12-31 17:38:42.750   657  2361 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
+12-31 17:38:42.751   657  2361 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
+12-31 17:38:42.758  2004  2004 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'report' --es id 'samouk''
+12-31 17:38:42.771   657  2361 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
+12-31 17:38:42.772   657  2361 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
+12-31 17:38:42.779  2004  2004 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'report' --es id 'samouk''
+12-31 17:38:42.795   657  2361 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
+12-31 17:38:42.796   657  2361 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
+12-31 17:38:48.096  2004  2004 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'pamiec' --es plik 'metody' --es klucz 'samouk_ile' --es typ 'i' --es wartosc '0''
+12-31 17:38:48.153   657  1197 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
+12-31 17:38:48.164   657  1197 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
+12-31 17:38:48.267  2004  2004 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'look' --es id 'samouk' --ez ekran false'
+12-31 17:38:48.319   657  2435 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
+12-31 17:38:48.321   657  2435 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
+12-31 17:38:50.351  2004  2004 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'look' --es id 'samouk' --ez ekran false'
+12-31 17:38:50.382   657  1350 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
+12-31 17:38:50.384   657  1350 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
+12-31 17:38:56.429  2320  2736 E Finsky  : [58] ItemStore: getItems RPC failed for item pl.maciek.chlodnik
+12-31 17:39:07.702  2004  2004 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'pamiec' --es plik 'metody' --es klucz 'samouk_ile' --es typ 'i' --es wartosc '0''
+12-31 17:39:07.725   657  2315 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
+12-31 17:39:07.725   657  2315 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
+12-31 17:39:07.759  2004  2004 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'look' --es id 'samouk' --ez ekran false'
+12-31 17:39:07.777   657  2315 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
+12-31 17:39:07.778   657  2315 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
+12-31 17:39:09.791  2004  2004 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'look' --es id 'samouk' --ez ekran false'
+12-31 17:39:09.821   657  2361 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
+12-31 17:39:09.823   657  2361 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
+12-31 17:39:15.224  2004  2004 I adbd    : adbd service requested 'shell,v2,raw:pkill -9 -f chlodnik_modul'
+12-31 17:39:35.336  2004  2004 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'undo' --es id 'samouk''
+12-31 17:39:35.383   657  1361 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
+12-31 17:39:35.415   657  1361 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
+kod 1
