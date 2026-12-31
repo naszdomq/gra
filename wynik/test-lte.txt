@@ -1,26 +1,26 @@
-[   46] Android ['15', 'userdebug', 'AE3A.240806.043'] root app/build/outputs/apk/release/app-release.apk
-[   47] Performing Streamed Install
+[   59] Android ['15', 'userdebug', 'AE3A.240806.043'] root app/build/outputs/apk/release/app-release.apk
+[   60] Performing Streamed Install
 Success
 
-[   48] Performing Streamed Install
+[   61] Performing Streamed Install
 Success
 
-[   48] Performing Streamed Install
+[   61] Performing Streamed Install
 Success
 
-[   56] start: ['25,0°', 'Temperatura baterii w normie', 'Telefon się grzeje?', 'Poszukam apek, które grzeją w tle, i je uspokoję.&#10;Ich powiadomienia mogą się spóźniać.&#10;Nadam sobie zgodę na pracę w tle i podgląd czasu użycia apek.&#10;Wszystko cofniesz jednym przyciskiem.&#10;&#10;Najpierw trzeba się połączyć, w 3 krokach.', 'Ulecz telefon', 'Wyślij raport', 'Co grzało', 'Ustawienia']
-[   62] stuknięto Co grzało
-[   77] stuknięto Ustawienia
-[  101] stuknięto Wybierz apki
-[  104] stuknięto Grzałka testowa
-[  107] stuknięto ZAPISZ
-[  115] stuknięto Wyślij raport
-[  126] RAPORT CHŁODNIKA, wersja 9.1, format 2
+[   70] start: ['25,0°', 'Temperatura baterii w normie', 'Telefon się grzeje?', 'Poszukam apek, które grzeją w tle, i je uspokoję.&#10;Ich powiadomienia mogą się spóźniać.&#10;Nadam sobie zgodę na pracę w tle i podgląd czasu użycia apek.&#10;Wszystko cofniesz jednym przyciskiem.&#10;&#10;Najpierw trzeba się połączyć, w 3 krokach.', 'Ulecz telefon', 'Wyślij raport', 'Co grzało', 'Ustawienia']
+[   76] stuknięto Co grzało
+[   92] stuknięto Ustawienia
+[  120] stuknięto Wybierz apki
+[  123] stuknięto Grzałka testowa
+[  126] stuknięto ZAPISZ
+[  134] stuknięto Wyślij raport
+[  143] RAPORT CHŁODNIKA, wersja 9.2, format 2
 W środku: pomiary telefonu, nazwy pakietów apek i dziennik Chłodnika. Bez kont, nazw sieci, numerów, położenia i treści powiadomień.
 Dla Claude'a: „brak” znaczy, że nie zmierzono, a nie zero. Procent procesora: 100% = jeden rdzeń. Progi OCENY są przyjęte z doświadczenia, nie z danych producenta. Waty pochodzą z licznika baterii i przy dwóch ogniwach mogą być zaniżone.
-Data: 31.12 11:57 (pomiar 4 s)
+Data: 31.12 14:18 (pomiar 4 s)
 Telefon: Google sdk_gphone64_x86_64, Android 15, sdk_gphone64_x86_64-userdebug 15 AE3A.240806.043 12960925 dev-keys, poprawki zabezpieczeń 2024-09-05
-Od włączenia telefonu: 2 min. Od ostatniego wpisu z ładowaniem: brak w zapisie. Statystyki baterii obejmują: brak
+Od włączenia telefonu: 3 min. Od ostatniego wpisu z ładowaniem: brak w zapisie. Statystyki baterii obejmują: brak
 Pełny dostęp: nie, więc brakuje procesora, blokad i stanu apek
 
 == OCENA ==
@@ -41,7 +41,7 @@ OK | Sieć: komórkowa (typ nieznany), zasięg 4/4 [uwaga: zasięg 2/4 lub słab
 OK | Ładowanie: nie ładuje się [uwaga: bezprzewodowe albo kabel przy 38°]
 OK | Zużycie baterii: cykle 10, pojemność brak, stan wg Androida: dobry [uwaga 1000 cykli lub 80%, źle 70%]
 OK | Ekran: 60 Hz, jasność 78% [sam fakt, nie oceniam]
-OK | Zapobieganie: działa 1, nie działa choć powinna 0, czeka na użytkownika 0, telefon nie obsługuje 1, do wyboru i wyłączone 7, czeka na warunki 1 [uwaga: coś nie działa albo czeka na użytkownika]
+OK | Zapobieganie: działa 1, nie działa choć powinna 0, czeka na użytkownika 0, telefon nie obsługuje 1, do wyboru i wyłączone 8, czeka na warunki 1 [uwaga: coś nie działa albo czeka na użytkownika]
 
 == PROCESOR TERAZ ==
 Pomiar procesora: brak, wymaga pełnego dostępu
@@ -69,6 +69,7 @@ CZEKA NA WARUNKI | ladowanie | Ostrzeżenie przy ładowaniu | Czeka na włączen
 TELEFON NIE OBSŁUGUJE | wydajnosc | Tryb wysokiej wydajności | Telefon nie mówi, czy ten tryb działa. Możesz to sprawdzić w ustawieniach baterii.
 WYŁĄCZONA (do wyboru) | lte | LTE zamiast 5G | Do zmiany potrzebny jest pełny dostęp.
 WYŁĄCZONA (do wyboru) | dns | Mniej reklam w przeglądarce | Do zmiany potrzebny jest pełny dostęp.
+WYŁĄCZONA (do wyboru) | calosc | Łatka na cały telefon
 WYŁĄCZONA (do wyboru) | karty | Strony, które grzeją
 WYŁĄCZONA (do wyboru) | wyjscie | Koniec pracy po wyjściu
 W PORZĄDKU | kompilacja | Porządek po aktualizacji | Czeka na zgaszony ekran i chłodną baterię. Potrzebny jest pełny dostęp.
@@ -82,8 +83,8 @@ Dziennik apki jest pusty.
 
 == DANE ==
 fmt=2
-app=9.1
-t=1798718246
+app=9.2
+t=1798726737
 android=15
 access=0
 bad=2
@@ -127,6 +128,7 @@ rule_ladowanie=OFF
 rule_wydajnosc=UNSUPPORTED
 rule_lte=OFF
 rule_dns=OFF
+rule_calosc=OFF
 rule_karty=OFF
 rule_wyjscie=OFF
 rule_kompilacja=ON
@@ -140,21 +142,21 @@ cap_learned=
 skipped=
 notok=access:ZLE,guard:ZLE,patch:UWAGA,skin:BRAK,hot:BRAK,osense:BRAK,cached:BRAK,bgcpu:BRAK,offdrain:BRAK,awake:BRAK,onwatts:BRAK,wakelock:BRAK
 
-[  155] stuknięto Co grzało
-[  169] stuknięto Ustawienia
-[  177] stuknięto Ulecz telefon
-[  195] stuknięto Co grzało
-[  209] stuknięto Ustawienia
-[  214] stuknięto Pilnuj telefonu w tle&#10;Zapisuję temperaturę i szukam tego, co grzeje.
-[  219] stuknięto Co grzało
-[  329] stuknięto Ustawienia
-[  334] stuknięto Pilnuj telefonu w tle&#10;Zapisuję temperaturę i szukam tego, co grzeje.
-[  354] po wersji 7: ['25,0°', 'Temperatura baterii w normie', 'Schłodź teraz', 'Co jest nie tak', 'Leczenie trzeba powtórzyć', 'Masz nową wersję Chłodnika. Potrzebne będzie Wi-Fi na chwilę.', 'Ulecz', 'Pomiń', 'Wyślij raport', 'Co grzało', 'Ustawienia']
-[  357] stuknięto Ulecz
-[  367] stuknięto Pomiń
-[  371] stuknięto Pomiń
-[  386] stuknięto Ustawienia
-[  396] stuknięto Ustawienia
-[  403] stuknięto Wyłącznik do snu&#10;Godzinę po zgaszeniu ekranu wciskam pauzę, żeby TikTok albo muzyka nie grały do rana.
-[  712] dźwięk przy zgaszonym ekranie grał sekund: 301
-[  712] TEST ZALICZONY
+[  173] stuknięto Co grzało
+[  187] stuknięto Ustawienia
+[  195] stuknięto Ulecz telefon
+[  214] stuknięto Co grzało
+[  228] stuknięto Ustawienia
+[  233] stuknięto Pilnuj telefonu w tle&#10;Zapisuję temperaturę i szukam tego, co grzeje.
+[  238] stuknięto Co grzało
+[  348] stuknięto Ustawienia
+[  353] stuknięto Pilnuj telefonu w tle&#10;Zapisuję temperaturę i szukam tego, co grzeje.
+[  374] po wersji 7: ['25,0°', 'Temperatura baterii w normie', 'Schłodź teraz', 'Co jest nie tak', 'Leczenie trzeba powtórzyć', 'Masz nową wersję Chłodnika. Potrzebne będzie Wi-Fi na chwilę.', 'Ulecz', 'Pomiń', 'Wyślij raport', 'Co grzało', 'Ustawienia']
+[  377] stuknięto Ulecz
+[  386] stuknięto Pomiń
+[  391] stuknięto Pomiń
+[  406] stuknięto Ustawienia
+[  416] stuknięto Ustawienia
+[  423] stuknięto Wyłącznik do snu&#10;Godzinę po zgaszeniu ekranu wciskam pauzę, żeby TikTok albo muzyka nie grały do rana.
+[  733] dźwięk przy zgaszonym ekranie grał sekund: 301
+[  733] TEST ZALICZONY
