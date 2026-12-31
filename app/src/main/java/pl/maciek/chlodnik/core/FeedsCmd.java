@@ -58,7 +58,7 @@ final class FeedsCmd {
     }
 
     /** Procesy jednej apki, a dla null wszystkie. */
-    private static List<Integer> pids(String pkg) {
+    static List<Integer> pids(String pkg) {
         List<Integer> l = new ArrayList<>();
         String[] all = new File("/proc").list();
         if (all != null) for (String n : all) if (n.matches("\\d+")) {
