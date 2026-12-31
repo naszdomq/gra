@@ -1,0 +1,23 @@
+OK   chłodny telefon: nic
+wprost true
+OK   cofnięcie zapisane | e=0
+{ service call power 7 i32 2 i32 0 >/dev/null; } || e=1
+exit $e
+OK   polecenie cofnięcia działa
+OK   koniec
+próba true 100 100 50 50
+OK   look przechodzi
+chłodny takt: działa teraz; próba (dozwolony bez/z, prawdziwy bez/z, %): true 100 100 50 50
+bezpiecznik zadziałał razy: 0
+OK   zmierzył albo odrzucił | chłodny takt: działa teraz; próba (dozwolony bez/z, prawdziwy bez/z, %): true 100 100 50 50
+bezpiecznik zadziałał razy: 0
+OK   ostrzega przy 42
+OK   jeszcze działa
+OK   daje minutę
+OK   przy 43 zatrzymana
+OK   w raporcie | chłodny takt: wyłączony, trzy próby bez różnicy; próba (dozwolony bez/z, prawdziwy bez/z, %): true 100 100 50 50
+bezpiecznik zadziałał razy: 1
+OK   „Nie zatrzymuj" szanowane
+OK   wyłączanie
+TEST ZALICZONY
+w /data/local/tmp: []

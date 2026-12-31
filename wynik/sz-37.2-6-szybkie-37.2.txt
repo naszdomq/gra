@@ -1,29 +1,16 @@
-ZLE sz_puls-37.2 kod 1, 226 s
-    praca bez {'pl.test.hog': 37}
-    OK   włączanie
-    OK   pulsuje | trwa
-    ZLE  praca spadła co najmniej o połowę | ({'pl.test.hog': 37}, {'pl.test.hog': 28})
-    OK   dźwięk bez dziur | ([156699, 1675329, 0], [211506, 4092362, 0])
-    OK   trwa dalej
-    OK   ekran kończy pulsowanie | koniec 
-    OK   dalej gra
-    OK   raport | 31.12 19:33 Grzałka testowa: 94% → 28%, sen 330 ms, zapas dźwięku 1000 ms, 1 min, koniec słuchania
-    OK   po śmierci modułu apka obudzona i gra
-    TEST NIEZALICZONY: praca spadła co najmniej o połowę
-    w /data/local/tmp: []
+ZLE sz_karty-37.2 kod 1, 513 s
+    DANE karty_przed=68
+    DANE karty_po=0
+    DANE karty_ile=1
+    DANE karty_sprawdzen=4
+    DANE karty_bledy=2
+    OK   nazw stron nie ma poza ekranem
+    OK   raport ma liczby
+    OK   bez Wi-Fi czeka | ON|Czeka na domowe Wi-Fi. Bez niego Android nie pozwala zajrzeć do przeglądarki.||false
+    OK   wyłączenie zapomina strony | {pytanie=true, ile=4, blad=połączenie: Exception przeglądarka nie odpowiada, wyniki=68|0|skrypty i zegary|0, bledy=2, zgoda=true, ostatnia=com.android.chrome, opis=karta 1 widoczna 124%, karta 2 schowana 0%. Otwartych kart 2, zbadanych 2, Chrome/149.0.7827.5}
+    OK   apka się nie wywróciła
+    TEST NIEZALICZONY: ucisza z powiadomienia; strona żyje: ruch stoi, zegary i przyciski działają; następna strona w tej karcie działa; pamiętaną stronę ucisza sam; widzi kartę wczytaną po restarcie
+    w /data/local/tmp: ['chrome-command-line', 'dalvik-cache']
 
-OK  sz_rentgen-37.2 kod 0, 148 s
-ZLE sz_wyjscie-37.2 kod za długo, 603 s
-    OK   sama wstała i została zatrzymana trzeci raz | 1798746156342|pl.test.hog|905|24|-1|-1||1|-1
-    1798745531887|pl.test.hog|900|40|0|0|nie działa|1|-1
-    1798744931887|pl.test.hog|900|40|0|0|nie działa|1|-1
-    ZLE  po trzech powrotach pytamy
-    ZLE  ograniczona po zgodzie | No operations.
-    Default mode: allow
-    OK   cofnięcie | trueNo operations.
-    Default mode: allow
-    OK   zryw zatrzymany | 1798746380997|pl.test.hog|60|5|zatrzymana, teraz 0% (stopień 250, mocniej)
-    1798746165701|pl.test.hog|24|2|po wyjściu: zatrzymana, teraz 0%
-    1798746079648|pl.test.hog|40|2|po wyjściu: zatrzymana, teraz 0%
-    w /data/local/tmp: []
-
+OK  sz_puls-37.2 kod 0, 190 s
+OK  sz_rentgen-37.2 kod 0, 146 s

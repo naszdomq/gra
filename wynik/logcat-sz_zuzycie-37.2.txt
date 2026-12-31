@@ -1,180 +1,193 @@
-12-31 19:30:50.358   652   713 D BackupManagerService: [UserID:0] restoreAtInstall pkg=pl.maciek.chlodnik token=1 restoreSet=0
-12-31 19:30:50.360   652   713 I PermissionControllerManager: Applying staged permission backup for pl.maciek.chlodnik, user 0
-12-31 19:30:50.385   652   713 I PackageManager: installation completed for package:pl.maciek.chlodnik. Final code path: /data/app/~~GHMhQLgJuwEFDHeVlwNWMQ==/pl.maciek.chlodnik-8IqMp51-6vfDZUFTng8Lrg==
-12-31 19:30:50.385   652   713 I AppsFilter: interaction: PackageSetting{a6edf2d com.android.microdroid.empty_payload/10218} -> PackageSetting{f211263 pl.maciek.chlodnik/10238} BLOCKED
-12-31 19:30:50.414  1873  2195 D MediaGrants: Removed 0 media_grants for 0 user for [pl.maciek.chlodnik]. Reason: Mode changed: android:read_external_storage
-12-31 19:30:50.418  1873  2195 D MediaGrants: Removed 0 media_grants for 0 user for [pl.maciek.chlodnik]. Reason: Mode changed: android:read_external_storage
-12-31 19:30:50.425  1873  2195 D MediaGrants: Removed 0 media_grants for 0 user for [pl.maciek.chlodnik]. Reason: Mode changed: android:read_external_storage
-12-31 19:30:50.427  2033  2033 I adbd    : adbd service requested 'shell,v2,raw:pm grant pl.maciek.chlodnik android.permission.WRITE_SECURE_SETTINGS; am start -n pl.maciek.chlodnik/.HomeActivity; sleep 4'
-12-31 19:30:50.445   652  1095 I PermissionControllerManager: Staged permission restore completed for pl.maciek.chlodnik. More pending: false
-12-31 19:30:50.871   652  1612 V ActivityTaskManager: TaskLaunchParamsModifier: phase=2 task=Task{266a71b #9 type=standard A=10238:pl.maciek.chlodnik} activity=ActivityRecord{195626659 u0 pl.maciek.chlodnik/.HomeActivity t-1} display-from-task=0 display-id=0 task-display-area-windowing-mode=1 suggested-display-area=DefaultTaskDisplayArea@65561701 inherit-from-task=fullscreen non-freeform-task-display-area display-area=DefaultTaskDisplayArea@65561701 skip-bounds-fullscreen
-12-31 19:30:50.871   652  1612 I ActivityTaskManager: START u0 {flg=0x10000000 xflg=0x5 cmp=pl.maciek.chlodnik/.HomeActivity} with LAUNCH_SINGLE_TOP from uid 2000 (com.android.shell) (BAL_ALLOW_SHELL_UID) result code=0
-12-31 19:30:50.871  1130  1185 V WindowManagerShell: Transition requested (#15): android.os.BinderProxy@4651fc8 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=9 effectiveUid=10238 seqId=0 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=pl.maciek.chlodnik/.HomeActivity } baseActivity=ComponentInfo{pl.maciek.chlodnik/pl.maciek.chlodnik.HomeActivity} topActivity=ComponentInfo{pl.maciek.chlodnik/pl.maciek.chlodnik.HomeActivity} origActivity=null realActivity=ComponentInfo{pl.maciek.chlodnik/pl.maciek.chlodnik.HomeActivity} realActivityIsAppLockEnabled=false numActivities=1 lastActiveTime=50734 supportsMultiWindow=true supportsMultiWindowWithoutConstraints=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.os.BinderProxy@b6da861} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 128 - 0, 0) topActivityInfo=ActivityInfo{3046f86 pl.maciek.chlodnik.HomeActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isInteractive=false isVisible=false isVisibleRequested=false isTopActivityNoDisplay=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false isActivityStackTransparent=false lastNonFullscreenBounds=null leafTaskBoundsFromOptions= false capturedLink=null capturedLinkTimestamp=0 requestedVisibleTypes=503 topActivityRequestOpenInBrowserEducationTimestamp=0 appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false isLeafTask= true eligibleForLetterboxEducation= false isLetterboxEducationEnabled= true isLetterboxDoubleTapEnabled= false eligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 topActivityAppBounds=Rect(0, 128 - 1080, 2337) isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false hasMinAspectRatioOverride=false topActivityLetterboxBounds=null topNonResizableActivityAspectRatio=-1.0 idealTaskOrientation=-1} topActivityMainWindowFrame=null}, pipChange = null, remoteTransitionInfo = null, displayChanges = null, requestedLocation = null, userChange = null, windowingLayerChange = null, fullscreenRequestChange = null, flags = 0, debugId = 15 }
-12-31 19:30:50.880   652  1006 I AppsFilter: interaction: PackageSetting{a6edf2d com.android.microdroid.empty_payload/10218} -> PackageSetting{2d697e8 pl.maciek.chlodnik/10238} BLOCKED
-12-31 19:30:50.881   652  1006 D DifferentDisplayCheck: Focus gained for Task Task{266a71b #9 type=standard A=10238:pl.maciek.chlodnik} on display 0
-12-31 19:30:51.006   652  2353 D WindowManager: setClientSurface Surface(name=VRI-Splash Screen pl.maciek.chlodnik#110)/@0x9dc2a48 for 2cd583a Splash Screen pl.maciek.chlodnik
-12-31 19:30:51.013   652  1122 D CoreBackPreview: Window{2cd583a u0 Splash Screen pl.maciek.chlodnik}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@35020e1, mPriority=0, mIsAnimationCallback=false, mOverrideBehavior=0}
-12-31 19:30:51.030  1130  1251 I Surface : Creating surface for consumer VRI[chlodnik]#5(BLAST Consumer)5 with slotExpansion=1 for 64 slots
-12-31 19:30:51.047  1411  1411 D TopTaskTracker: handleTaskMovedToFront: TaskInfo{userId=0 taskId=9 effectiveUid=10238 seqId=0 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=pl.maciek.chlodnik/.HomeActivity } baseActivity=ComponentInfo{pl.maciek.chlodnik/pl.maciek.chlodnik.HomeActivity} topActivity=ComponentInfo{pl.maciek.chlodnik/pl.maciek.chlodnik.HomeActivity} origActivity=null realActivity=ComponentInfo{pl.maciek.chlodnik/pl.maciek.chlodnik.HomeActivity} realActivityIsAppLockEnabled=false numActivities=1 lastActiveTime=50693 supportsMultiWindow=true supportsMultiWindowWithoutConstraints=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.os.BinderProxy@ca7557e} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 128 - 0, 0) topActivityInfo=ActivityInfo{cbffadf pl.maciek.chlodnik.HomeActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isInteractive=false isVisible=false isVisibleRequested=false isTopActivityNoDisplay=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false isActivityStackTransparent=false lastNonFullscreenBounds=null leafTaskBoundsFromOptions= false capturedLink=null capturedLinkTimestamp=0 requestedVisibleTypes=503 topActivityRequestOpenInBrowserEducationTimestamp=0 appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false isLeafTask= true eligibleForLetterboxEducation= false isLetterboxEducationEnabled= true isLetterboxDoubleTapEnabled= false eligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 topActivityAppBounds=Rect(0, 128 - 1080, 2337) isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false hasMinAspectRatioOverride=false topActivityLetterboxBounds=null topNonResizableActivityAspectRatio=-1.0 idealTaskOrientation=-1} topActivityMainWindowFrame=null}
-12-31 19:30:51.222   652   682 I ActivityManager: Start proc 3433:pl.maciek.chlodnik/u0a238 for next-top-activity {pl.maciek.chlodnik/pl.maciek.chlodnik.HomeActivity}
-12-31 19:30:51.292   652   783 D AppWinLayoutSetService: Notified package added: pl.maciek.chlodnik
-12-31 19:30:51.344   652   672 V WindowManager: Sent Transition (#15) createdAt=12-31 19:30:50.827 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=9 effectiveUid=10238 seqId=0 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=pl.maciek.chlodnik/.HomeActivity } baseActivity=ComponentInfo{pl.maciek.chlodnik/pl.maciek.chlodnik.HomeActivity} topActivity=ComponentInfo{pl.maciek.chlodnik/pl.maciek.chlodnik.HomeActivity} origActivity=null realActivity=ComponentInfo{pl.maciek.chlodnik/pl.maciek.chlodnik.HomeActivity} realActivityIsAppLockEnabled=false numActivities=1 lastActiveTime=50734 supportsMultiWindow=true supportsMultiWindowWithoutConstraints=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{a48261b Task{266a71b #9 type=standard A=10238:pl.maciek.chlodnik}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 128 - 0, 0) topActivityInfo=ActivityInfo{56e7523 pl.maciek.chlodnik.HomeActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isInteractive=false isVisible=false isVisibleRequested=false isTopActivityNoDisplay=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false isActivityStackTransparent=false lastNonFullscreenBounds=null leafTaskBoundsFromOptions= false capturedLink=null capturedLinkTimestamp=0 requestedVisibleTypes=503 topActivityRequestOpenInBrowserEducationTimestamp=0 appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false isLeafTask= true eligibleForLetterboxEducation= false isLetterboxEducationEnabled= true isLetterboxDoubleTapEnabled= false eligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 topActivityAppBounds=Rect(0, 128 - 1080, 2337) isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false hasMinAspectRatioOverride=false topActivityLetterboxBounds=null topNonResizableActivityAspectRatio=-1.0 idealTaskOrientation=-1} topActivityMainWindowFrame=null}, pipChange = null, remoteTransitionInfo = null, displayChanges = null, requestedLocation = null, userChange = null, windowingLayerChange = null, fullscreenRequestChange = null, flags = 0, debugId = 15 }
-12-31 19:30:51.346   652   672 V WindowManager:         {WCT{RemoteToken{a48261b Task{266a71b #9 type=standard A=10238:pl.maciek.chlodnik}}} m=OPEN f=MOVE_TO_TOP|FLAG_CHANGED_INTERACTIVE leash=Surface(name=Task=9#107)/@0xc6eee3b sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) epz=Point(1080, 2400) d=0 taskParent=-1 winMode=1 userId=0},
-12-31 19:30:51.415  3433  3433 I Zygote  : Process 3433 created for pl.maciek.chlodnik
-12-31 19:30:51.415  3433  3433 I maciek.chlodnik: Late-enabling -Xcheck:jni
-12-31 19:30:51.441  3433  3433 I maciek.chlodnik: Using generational CollectorTypeCMC GC.
-12-31 19:30:51.441  3433  3433 W maciek.chlodnik: Unexpected CPU variant for x86: x86_64.
-12-31 19:30:51.441  3433  3433 W maciek.chlodnik: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, alderlake, pantherlake, default
-12-31 19:30:51.567  1411  1411 D TopTaskTracker: handleTaskMovedToFront: TaskInfo{userId=0 taskId=9 effectiveUid=10238 seqId=0 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=pl.maciek.chlodnik/.HomeActivity } baseActivity=ComponentInfo{pl.maciek.chlodnik/pl.maciek.chlodnik.HomeActivity} topActivity=ComponentInfo{pl.maciek.chlodnik/pl.maciek.chlodnik.HomeActivity} origActivity=null realActivity=ComponentInfo{pl.maciek.chlodnik/pl.maciek.chlodnik.HomeActivity} realActivityIsAppLockEnabled=false numActivities=1 lastActiveTime=50734 supportsMultiWindow=true supportsMultiWindowWithoutConstraints=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.os.BinderProxy@ca7557e} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 128 - 0, 0) topActivityInfo=ActivityInfo{d4359cf pl.maciek.chlodnik.HomeActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isInteractive=true isVisible=true isVisibleRequested=true isTopActivityNoDisplay=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false isActivityStackTransparent=false lastNonFullscreenBounds=null leafTaskBoundsFromOptions= false capturedLink=null capturedLinkTimestamp=0 requestedVisibleTypes=503 topActivityRequestOpenInBrowserEducationTimestamp=0 appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false isLeafTask= true eligibleForLetterboxEducation= false isLetterboxEducationEnabled= true isLetterboxDoubleTapEnabled= false eligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=1080 topActivityLetterboxHeight=2272 topActivityAppBounds=Rect(0, 128 - 1080, 2337) isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false hasMinAspectRatioOverride=false topActivityLetterboxBounds=Rect(0, 128 - 1080, 2400) topNonResizableActivityAspectRatio=-1.0 idealTaskOrientation=-1} topActivityMainWindowFrame=null}
-12-31 19:30:51.687   652   783 D AppWinLayoutSetService: Found aspect ratio: 0 for package: pl.maciek.chlodnik
-12-31 19:30:51.687   652   783 D AppWinLayoutSetService: Notified package added: pl.maciek.chlodnik
-12-31 19:30:51.687   652   783 D AppWinLayoutSetService: Found aspect ratio: 0 for package: pl.maciek.chlodnik
-12-31 19:30:52.103   652   680 D LauncherAppsService: onPackageAdded: user=UserHandle{0}, packageName=pl.maciek.chlodnik
-12-31 19:30:52.103   652   680 D LauncherAppsService: onPackageAdded: triggering onPackageAdded for user=UserHandle{0}, packageName=pl.maciek.chlodnik
-12-31 19:30:52.103   652   680 D LauncherAppsService: onPackageAdded: triggering onPackageAdded for user=UserHandle{0}, packageName=pl.maciek.chlodnik
-12-31 19:30:52.103   652   680 D LauncherAppsService: onPackageAdded: triggering onPackageAdded for user=UserHandle{0}, packageName=pl.maciek.chlodnik
-12-31 19:30:52.103   652   680 D LauncherAppsService: onPackageAdded: Skipping - package filtered for user=UserHandle{0}, packageName=pl.maciek.chlodnik
-12-31 19:30:52.105  1130  1409 D LauncherApps: onPackageAdded 0,pl.maciek.chlodnik
-12-31 19:30:52.106  1411  3210 D LauncherApps: onPackageAdded 0,pl.maciek.chlodnik
-12-31 19:30:52.129  1871  3127 D LauncherApps: onPackageAdded 0,pl.maciek.chlodnik
-12-31 19:30:52.133  1871  1871 I AiAiEcho: AppFetcherImplV2 updateApps package:[pl.maciek.chlodnik], userId:[0], reason:[package is added.].
-12-31 19:30:52.181  3433  3433 D nativeloader: Configuring clns-9 for other apk /data/app/~~GHMhQLgJuwEFDHeVlwNWMQ==/pl.maciek.chlodnik-8IqMp51-6vfDZUFTng8Lrg==/base.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~GHMhQLgJuwEFDHeVlwNWMQ==/pl.maciek.chlodnik-8IqMp51-6vfDZUFTng8Lrg==/lib/x86_64:/data/app/~~GHMhQLgJuwEFDHeVlwNWMQ==/pl.maciek.chlodnik-8IqMp51-6vfDZUFTng8Lrg==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/pl.maciek.chlodnik
-12-31 19:30:52.187  3433  3433 D ActivityThread: Set OS env TMPDIR to /data/user/0/pl.maciek.chlodnik/cache
-12-31 19:30:52.188  3433  3433 V GraphicsEnvironment: pl.maciek.chlodnik is not listed in per-application setting
-12-31 19:30:52.278  3433  3433 V ActivityThread: getPackageInfo() caused update to cached ApplicationInfo for package pl.maciek.chlodnik
-12-31 19:30:52.298  1283  1283 D CarrierSvcBindHelper: onPackageAdded: pl.maciek.chlodnik
-12-31 19:30:52.302  3433  3433 D maciek.chlodnik: Initializing ProtoLog
-12-31 19:30:52.543   652   652 D AudioSvc: received android.intent.action.PACKAGE_ADDED replacing: false archival: false for package pl.maciek.chlodnik with uid 10238
-12-31 19:30:52.549   518   738 D NativePermissionController: updatePackagesForUid, UidPackageState{uid: 10238, packageStates: [PackageState{packageName: pl.maciek.chlodnik, targetSdk: 34, isPlaybackCaptureAllowed: true, pccId: -1}]}
-12-31 19:30:52.549   652  1077 I SdkSandboxManager: No SDKs used. Skipping SDK data reconcilation for CallingInfo{mUid=10238, mPackageName='pl.maciek.chlodnik, mAppProcessToken='null'}
-12-31 19:30:52.626   652  1271 W ActivityManager: Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10238, TargetPkg: pl.maciek.chlodnik
-12-31 19:30:52.637   652   652 I BackupManagerService: No delayed restore requests for the given dependency: pl.maciek.chlodnik
-12-31 19:30:52.949   652  1068 D ShortcutService: adding package: pl.maciek.chlodnik userId=0
-12-31 19:30:53.009  1283  1355 V MessagingReadRestrictionAllowlistMonitor: onBroadcastReceived: No AppOp changes for package: pl.maciek.chlodnik
-12-31 19:30:53.034  1283  1471 I SatelliteAppTracker: onPackageAdded : pl.maciek.chlodnik
-12-31 19:30:53.050   652   652 I AppsFilter: interaction: PackageSetting{a6edf2d com.android.microdroid.empty_payload/10218} -> PackageSetting{6e42c80 pl.maciek.chlodnik/10238} BLOCKED
-12-31 19:30:53.128   652  1123 D WindowManager: setClientSurface Surface(name=VRI-pl.maciek.chlodnik/pl.maciek.chlodnik.HomeActivity#118)/@0x7606dcc for a49541c pl.maciek.chlodnik/pl.maciek.chlodnik.HomeActivity
-12-31 19:30:53.244   652  2356 D CoreBackPreview: Window{a49541c u0 pl.maciek.chlodnik/pl.maciek.chlodnik.HomeActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@33c0bf9, mPriority=0, mIsAnimationCallback=false, mOverrideBehavior=0}
-12-31 19:30:53.322   652   681 W ActivityManager: Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10238, TargetPkg: pl.maciek.chlodnik
-12-31 19:30:53.346  1131  1131 I SafetyLabelChangedBroadcastReceiver: received broadcast packageName: pl.maciek.chlodnik, current user: UserHandle{0}, packageChangeEvent: NEW_INSTALL, intent user: UserHandle{0}
-12-31 19:30:53.527  1283  1355 V MessagingReadRestrictionAllowlistMonitor: onBroadcastReceived: No AppOp changes for package: pl.maciek.chlodnik
-12-31 19:30:53.834   652   672 I ActivityTaskManager: Displayed pl.maciek.chlodnik/.HomeActivity for user 0: +2s996ms
-12-31 19:30:53.897  1283  1471 D SatelliteController: packageStateChanged: package:pl.maciek.chlodnik defaultSmsPackageName: com.google.android.apps.messaging satelliteGatewayServicePackageName: 
-12-31 19:30:53.972  1283  1471 I SatelliteAppTracker: onPackageModified : pl.maciek.chlodnik
-12-31 19:30:54.281   652   774 I ImeTracker: pl.maciek.chlodnik:7d36aa04: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false userId 0 displayId 0
-12-31 19:30:54.308  1736  1736 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1532 onStartInput(EditorInfo{EditorInfo{packageName=pl.maciek.chlodnik, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=0, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, false)
-12-31 19:30:54.319  3433  3433 I ImeTracker: pl.maciek.chlodnik:7d36aa04: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
-12-31 19:30:54.621   652   668 W PackageConfigPersister: App-specific configuration not found for packageName: pl.maciek.chlodnik and userId: 0
-12-31 19:30:54.990  2033  2033 I adbd    : adbd service requested 'shell,v2,raw:pm path pl.maciek.chlodnik'
-12-31 19:30:55.075  2033  2033 I adbd    : adbd service requested 'shell,v2,raw:pkill -f chlodnik_modul; sleep 1'
-12-31 19:30:55.158  2033  2033 I adbd    : adbd service requested 'shell,v2,raw:CHLODNIK_KEY=24d3d8042a9a029fae662bcf989801cd43a0559cb7f3dfa2885ad5854861910a CLASSPATH='/data/app/~~GHMhQLgJuwEFDHeVlwNWMQ==/pl.maciek.chlodnik-8IqMp51-6vfDZUFTng8Lrg==/base.apk' setsid app_process /system/bin --nice-name=chlodnik_modul pl.maciek.chlodnik.core.Daemon 39871 '/data/app/~~GHMhQLgJuwEFDHeVlwNWMQ==/pl.maciek.chlodnik-8IqMp51-6vfDZUFTng8Lrg==/base.apk' </dev/null >/dev/null 2>&1 & sleep 2'
-12-31 19:30:55.316  3708  3708 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-31 19:30:55.330  3708  3708 I AndroidRuntime: Using default boot image
-12-31 19:30:55.330  3708  3708 I AndroidRuntime: Leaving lock profiling enabled
-12-31 19:30:55.332  3708  3708 I chlodnik_modul: Core platform API enforcement disabled by runtime option
-12-31 19:30:55.333  3708  3708 I chlodnik_modul: Using generational CollectorTypeCMC GC.
-12-31 19:30:55.475  3708  3708 D chlodnik_modul: u_setTimeZoneFilesDirectory("/apex/com.android.tzdata/etc/tz/versioned/10/icu") succeeded. 
-12-31 19:30:55.475  3708  3708 D chlodnik_modul: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt78l.dat
-12-31 19:30:55.477  3708  3708 I chlodnik_modul: Priority-to-niceness mapping: 19, 16, 13, 10, 0, -2, -4, -5, -6, -8
-12-31 19:30:55.478  3708  3708 W chlodnik_modul: Unexpected CPU variant for x86: x86_64.
-12-31 19:30:55.478  3708  3708 W chlodnik_modul: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, alderlake, pantherlake, default
-12-31 19:30:55.556  3708  3708 D AndroidRuntime: Calling main entry pl.maciek.chlodnik.core.Daemon
-12-31 19:30:55.698  1871  2450 I AiAiEcho: AppIndexer Package:[pl.maciek.chlodnik] UserProfile:[0] Enabled:[true].
-12-31 19:30:55.710  1871  2450 I AiAiEcho: AppFetcherImplV2 updateApps package:[pl.maciek.chlodnik], userId:[0], reason:[package is updated.].
-12-31 19:30:55.880  3433  3475 I maciek.chlodnik: Compiler allocated 4522KB to compile void android.view.ViewRootImpl.performTraversals(long)
-12-31 19:30:55.925  1283  1578 D ImsResolver: maybeAddedImsService, packageName: pl.maciek.chlodnik
-12-31 19:30:55.925  1283  1578 V ImsResolver: searchForImsServices: package=pl.maciek.chlodnik, users=[UserHandle{0}]
-12-31 19:30:55.928  1283  1578 V ImsResolver: searchForImsServices: package=pl.maciek.chlodnik, users=[UserHandle{0}]
-12-31 19:30:55.943  1283  1283 W VvmPkgInstalledRcvr: carrierVvmPkgAdded: carrier vvm packages doesn't contain pl.maciek.chlodnik
-12-31 19:30:56.614   652  1068 D ShortcutService: changing package: pl.maciek.chlodnik userId=0
-12-31 19:30:57.149  1283  1283 D CarrierSvcBindHelper: onPackageModified: pl.maciek.chlodnik
-12-31 19:30:57.193  2033  2033 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'lacze' --ei port 39871 --es klucz '24d3d8042a9a029fae662bcf989801cd43a0559cb7f3dfa2885ad5854861910a''
-12-31 19:30:57.249  1283  1578 D ImsResolver: maybeAddedImsService, packageName: pl.maciek.chlodnik
-12-31 19:30:57.249  1283  1578 V ImsResolver: searchForImsServices: package=pl.maciek.chlodnik, users=[UserHandle{0}]
-12-31 19:30:57.249  1283  1578 V ImsResolver: searchForImsServices: package=pl.maciek.chlodnik, users=[UserHandle{0}]
-12-31 19:30:57.254   652  1270 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
-12-31 19:30:57.263   652  1270 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
-12-31 19:30:58.637  2033  2033 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'straznik''
-12-31 19:30:58.714   652  2355 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
-12-31 19:30:58.724   652  2355 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
-12-31 19:30:58.899   652  1603 I ActivityManager: Background started FGS: Allowed [callingPackage: pl.maciek.chlodnik; callingUid: 10238; uidState: TOP ; uidBFSL: [BFSL]; BFGS denied: false; intent: Intent { xflg=0x4 cmp=pl.maciek.chlodnik/.WatchService }; code:PROC_STATE_TOP; tempAllowListReason:<30df206 android.intent.action.BOOT_COMPLETED/u0/0x20c1,reasonCode:BOOT_COMPLETED,duration:20000,callingUid:1000>; allowWiu:12; targetSdkVersion:34; callerTargetSdkVersion:34; startForegroundCount:0; bindFromPackage:null; isBindService:false]
-12-31 19:30:58.981   652  2361 W ActivityManager: Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10238, TargetPkg: pl.maciek.chlodnik
-12-31 19:30:59.001   652  2361 D ConnectivityService: requestNetwork for uid/pid:10238/3433 activeRequest: null callbackRequest: 130 [NetworkRequest [ REQUEST id=131, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10238 RequestorUid: 10238 RequestorPkg: pl.maciek.chlodnik UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647 isUidTracked: false declaredMethods: AVAIL|LOST|NC
-12-31 19:30:59.116   652  1014 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=131, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10238 RequestorUid: 10238 RequestorPkg: pl.maciek.chlodnik UnderlyingNetworks: Null] ]
-12-31 19:30:59.116   652  1014 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=131, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10238 RequestorUid: 10238 RequestorPkg: pl.maciek.chlodnik UnderlyingNetworks: Null] ]
-12-31 19:30:59.116   652  1014 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=131, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10238 RequestorUid: 10238 RequestorPkg: pl.maciek.chlodnik UnderlyingNetworks: Null] ]
-12-31 19:30:59.116   652  1014 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=131, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10238 RequestorUid: 10238 RequestorPkg: pl.maciek.chlodnik UnderlyingNetworks: Null] ]
-12-31 19:30:59.467   652   681 W ActivityManager: Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10238, TargetPkg: pl.maciek.chlodnik
-12-31 19:31:01.001  2033  2033 I adbd    : adbd service requested 'shell,v2,raw:dumpsys battery unplug; dumpsys battery set -f temp 300; dumpsys deviceidle whitelist +pl.maciek.chlodnik; input keyevent HOME'
-12-31 19:31:01.099   652   673 D DifferentDisplayCheck: Focus lost for Task Task{266a71b #9 type=standard A=10238:pl.maciek.chlodnik} on display 0
-12-31 19:31:01.332  1411  1466 D SessionCommitReceiver: Removing unneeded PromiseIcon for package: pl.maciek.chlodnik, install reason: 0
-12-31 19:31:01.377  1411  1466 D LauncherAppsCallbackImpl: onPackageAdded triggered for packageName=pl.maciek.chlodnik, user=UserHandle{0}
-12-31 19:31:02.645   652   672 V WindowManager:         {WCT{RemoteToken{a48261b Task{266a71b #9 type=standard A=10238:pl.maciek.chlodnik}}} m=TO_BACK f=FLAG_CHANGED_INTERACTIVE leash=Surface(name=Task=9#107)/@0xc6eee3b sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) epz=Point(1080, 2400) d=0 taskParent=-1 winMode=1 userId=0},
-12-31 19:31:09.405   652   652 D NotifAttentionHelper: buzzBeepBlinkLocked NotificationRecord(0x05b9cedf: pkg=pl.maciek.chlodnik user=UserHandle{0} id=1 tag=null importance=2 key=0|pl.maciek.chlodnik|1|null|10238: Notification(channel=watch shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|NO_CLEAR|FOREGROUND_SERVICE color=0x00000000 groupKey=straznik-watch vis=PRIVATE template=android.app.Notification$BigTextStyle))
-12-31 19:31:46.103  2033  2033 I adbd    : adbd service requested 'shell,v2,raw:for p in $(pidof pl.maciek.chlodnik) $(pidof chlodnik_modul); do echo "cpu $p $(cut -d")" -f2- /proc/$p/stat | cut -d" " -f13-16)"; echo "ctx $p $(cat /proc/$p/task/*/status 2>/dev/null | awk "/^voluntary/{n+=\$2}END{print n+0}")"; done'
-12-31 19:31:51.674  2033  2033 I adbd    : adbd service requested 'shell,v2,raw:for p in $(pidof pl.maciek.chlodnik) $(pidof chlodnik_modul); do echo "cpu $p $(cut -d")" -f2- /proc/$p/stat | cut -d" " -f13-16)"; echo "ctx $p $(cat /proc/$p/task/*/status 2>/dev/null | awk "/^voluntary/{n+=\$2}END{print n+0}")"; done'
-12-31 19:34:16.092  2033  2033 I adbd    : adbd service requested 'shell,v2,raw:for p in $(pidof pl.maciek.chlodnik) $(pidof chlodnik_modul); do echo "cpu $p $(cut -d")" -f2- /proc/$p/stat | cut -d" " -f13-16)"; echo "ctx $p $(cat /proc/$p/task/*/status 2>/dev/null | awk "/^voluntary/{n+=\$2}END{print n+0}")"; done'
-12-31 19:34:21.172  2033  2033 I adbd    : adbd service requested 'shell,v2,raw:for p in $(pidof pl.maciek.chlodnik) $(pidof chlodnik_modul); do echo "cpu $p $(cut -d")" -f2- /proc/$p/stat | cut -d" " -f13-16)"; echo "ctx $p $(cat /proc/$p/task/*/status 2>/dev/null | awk "/^voluntary/{n+=\$2}END{print n+0}")"; done'
-12-31 19:36:45.366  2033  2033 I adbd    : adbd service requested 'shell,v2,raw:for p in $(pidof pl.maciek.chlodnik) $(pidof chlodnik_modul); do echo "cpu $p $(cut -d")" -f2- /proc/$p/stat | cut -d" " -f13-16)"; echo "ctx $p $(cat /proc/$p/task/*/status 2>/dev/null | awk "/^voluntary/{n+=\$2}END{print n+0}")"; done'
-12-31 19:36:45.852  2033  2033 I adbd    : adbd service requested 'shell,v2,raw:pm uninstall pl.maciek.chlodnik'
-12-31 19:36:45.912   652   681 I ActivityManager: Force stopping pl.maciek.chlodnik appid=10238 user=-1: deletePackageX
-12-31 19:36:45.915   652   713 I AppsFilter: interaction: PackageSetting{af9c22b com.android.microdroid.empty_payload/10218} -> PackageSetting{f3b8d0b pl.maciek.chlodnik/10238} BLOCKED
-12-31 19:36:45.917   652   681 I ActivityManager: Killing 3433:pl.maciek.chlodnik/u0a238 (adj 200): stop pl.maciek.chlodnik due to deletePackageX
-12-31 19:36:45.928   652   681 W ActivityTaskManager: Force removing ActivityRecord{195626659 u0 pl.maciek.chlodnik/.HomeActivity t9 f}: app died, no saved state
-12-31 19:36:45.932   652   748 W UsageStatsService: Unexpected activity event reported! (pl.maciek.chlodnik/pl.maciek.chlodnik.HomeActivity event : 23 instanceId : 109154488)
-12-31 19:36:45.941   652  2354 E WindowOrganizerController: Attempting to externally change a non-organized container: Task{266a71b #9 type=standard A=10238:pl.maciek.chlodnik}={handlePackageUpdate:false,} playercount=2 taskorg=android.window.ITaskOrganizer$Stub$Proxy@d2e0425
-12-31 19:36:46.021   652   667 V ActivityManager: Got obituary of 3433:pl.maciek.chlodnik
-12-31 19:36:46.212   652  1069 D BicService: handlePackageRemove: removing pl.maciek.chlodnik from 0
-12-31 19:36:46.241   652   713 I ActivityManager: Force stopping pl.maciek.chlodnik appid=10238 user=0: pkg removed
-12-31 19:36:46.289   652  1061 I MR2ServiceImpl: PackageMonitor: onPackageRemoved for package: pl.maciek.chlodnik, userId: 0
-12-31 19:36:46.297   652   672 I CDM_CompanionExemptionProcessor: Removing package pl.maciek.chlodnik from exemption store.
-12-31 19:36:46.305   652   780 V StorageManagerService: Package pl.maciek.chlodnik does not have legacy storage
-12-31 19:36:46.336   652  1068 D ShortcutService: removing package: pl.maciek.chlodnik userId=0
-12-31 19:36:46.348  1283  1283 D CarrierSvcBindHelper: onPackageRemoved: pl.maciek.chlodnik
-12-31 19:36:46.348   652  1014 W WifiService: Couldn't get PackageInfo for package:pl.maciek.chlodnik for user 0
-12-31 19:36:46.348   652  1014 D WifiService: Remove settings for package:pl.maciek.chlodnik
-12-31 19:36:46.348   652  1014 D WifiConfigManager: Remove all networks for app ApplicationInfo{5c9e588 pl.maciek.chlodnik}
-12-31 19:36:46.348   652  1014 I PasspointManager: No app ops listener found for pl.maciek.chlodnik
-12-31 19:36:46.349  1283  1471 I SatelliteAppTracker: onPackageRemoved : pl.maciek.chlodnik
-12-31 19:36:46.349   652   751 I RollbackManager: broadcast=ACTION_PACKAGE_FULLY_REMOVED pkg=pl.maciek.chlodnik
-12-31 19:36:46.349   652  1014 W WifiService: Couldn't get PackageInfo for package:pl.maciek.chlodnik for user 0
-12-31 19:36:46.349   652  1014 D WifiService: Remove settings for package:pl.maciek.chlodnik
-12-31 19:36:46.349   652  1014 D WifiConfigManager: Remove all networks for app ApplicationInfo{d85c0b8 pl.maciek.chlodnik}
-12-31 19:36:46.349   652  1014 I PasspointManager: No app ops listener found for pl.maciek.chlodnik
-12-31 19:36:46.372   652  1366 I PackageRemovedReceiver: Package pl.maciek.chlodnik (UID: 10238) fully removed for user UserHandle{0}
-12-31 19:36:46.388   652  3881 E HCPackageInfoUtils: NameNotFoundException for pl.maciek.chlodnik
-12-31 19:36:46.388   652  3881 E HCPackageInfoUtils: NameNotFoundException for pl.maciek.chlodnik
-12-31 19:36:46.388   652  3881 E HCPackageInfoUtils: NameNotFoundException for pl.maciek.chlodnik
-12-31 19:36:46.388   652  3881 E HCPackageInfoUtils: NameNotFoundException for pl.maciek.chlodnik
-12-31 19:36:46.388   652  3881 E HCPackageInfoUtils: NameNotFoundException for pl.maciek.chlodnik
-12-31 19:36:46.388   652  3881 E HCPackageInfoUtils: NameNotFoundException for pl.maciek.chlodnik
-12-31 19:36:46.388   652  3881 E HCPackageInfoUtils: NameNotFoundException for pl.maciek.chlodnik
-12-31 19:36:46.389   652  3881 E HCPackageInfoUtils: NameNotFoundException for pl.maciek.chlodnik
-12-31 19:36:46.396   652   680 D PeripheralCustomizationController: Received ACTION_PACKAGE_REMOVED for package: pl.maciek.chlodnik for user: 0
-12-31 19:36:46.407   652   680 D LauncherAppsService: onPackageRemoved: triggering onPackageRemoved for user=UserHandle{0}, packageName=pl.maciek.chlodnik
-12-31 19:36:46.409  1871  1871 I AiAiEcho: AppFetcherImplV2 onPackageRemoved pl.maciek.chlodnik.
-12-31 19:36:46.414  5997  5997 I Finsky:background: [2] Package no longer installed: pl.maciek.chlodnik
-12-31 19:36:46.415  5997  5997 I Finsky:background: [2] Package no longer installed: pl.maciek.chlodnik
-12-31 19:36:46.422   652   652 I Telecom : CarModeTracker: Package pl.maciek.chlodnik is not tracked.: SSH.oR@AVc
-12-31 19:36:46.424  5997  5997 I Finsky:background: [2] Package no longer installed: pl.maciek.chlodnik
-12-31 19:36:46.431   652   680 D LauncherAppsService: onPackageRemoved: triggering onPackageRemoved for user=UserHandle{0}, packageName=pl.maciek.chlodnik
-12-31 19:36:46.431   652   680 D LauncherAppsService: onPackageRemoved: triggering onPackageRemoved for user=UserHandle{0}, packageName=pl.maciek.chlodnik
-12-31 19:36:46.431   652   680 D LauncherAppsService: onPackageRemoved: Skipping - appId not allowed for user=UserHandle{0}, packageName=pl.maciek.chlodnik
-12-31 19:36:46.431  1411  1466 D LauncherAppsCallbackImpl: onPackageRemoved triggered for packageName=pl.maciek.chlodnik, user=UserHandle{0}
-12-31 19:36:46.432  1130  1185 D Bubbles : BubbleData.removeBubblesWithPackageName() package=pl.maciek.chlodnik
-12-31 19:36:46.445  6702  9359 I Finsky  : [141] Asset module storage cleared for package pl.maciek.chlodnik.
-12-31 19:36:46.449  1411  1466 D ModelWriter: removing items from db []. Reason: [removed because the corresponding package is removed. removedPackages=[pl.maciek.chlodnik]]
-12-31 19:36:46.450   652   652 I AppSearchManagerService: Handling android.intent.action.PACKAGE_FULLY_REMOVED broadcast on package: pl.maciek.chlodnik
-12-31 19:36:46.458   652   652 I ConditionProviders: Disallowing condition provider pl.maciek.chlodnik (userSet: true)
-12-31 19:36:46.516  7254  9300 I ProximityAuth: [RecentAppsMediator] Package removed: (user=UserHandle{0}) pl.maciek.chlodnik
-12-31 19:36:46.668  5997  6041 I Finsky:background: [53] IQ:PSL: skipping onPackageRemoved(replacing=false) for untracked package=pl.maciek.chlodnik
-12-31 19:36:46.797  1873  9452 D MediaProvider: Deleted 0 Android/media items belonging to pl.maciek.chlodnik on /data/user/0/com.google.android.providers.media.module/databases/external.db
-12-31 19:36:46.838  1873  9452 I FuseDaemon: Successfully deleted rows in leveldb for owner_id:  and ownerPackageIdentifier: pl.maciek.chlodnik::0
-12-31 19:36:46.839  1873  9452 D MediaGrants: Removed 0 media_grants for 0 user for [pl.maciek.chlodnik]. Reason: Package orphaned
-12-31 19:36:46.914  7254  9296 E WorkSourceUtil: Could not find package: pl.maciek.chlodnik
-12-31 19:36:46.915  7254  9310 W RWIPackageIntentOps: Registries cleared for package: pl.maciek.chlodnik
-12-31 19:36:46.935   652  2362 W PackageManager: Could not find package setting for package: pl.maciek.chlodnik
-12-31 19:36:46.954  7254  9450 W SQLiteLog: (28) double-quoted string literal: "pl.maciek.chlodnik"
-12-31 19:36:46.956  7254  8623 I Icing   : doRemovePackageData pl.maciek.chlodnik
-12-31 19:36:46.994  1131  1131 D PersistedStoragePackageUninstalledReceiver: Received android.intent.action.PACKAGE_FULLY_REMOVED for pl.maciek.chlodnik for u0
-12-31 19:36:46.995  6702  6702 I Finsky  : [2] Received an install/uninstall event for package pl.maciek.chlodnik
+12-31 20:43:13.902  1913  2310 D MediaGrants: Removed 0 media_grants for 0 user for [pl.maciek.chlodnik]. Reason: Mode changed: android:read_external_storage
+12-31 20:43:14.022   657   720 D BackupManagerService: [UserID:0] restoreAtInstall pkg=pl.maciek.chlodnik token=1 restoreSet=0
+12-31 20:43:14.053  1913  2310 D MediaGrants: Removed 0 media_grants for 0 user for [pl.maciek.chlodnik]. Reason: Mode changed: android:read_external_storage
+12-31 20:43:14.072   657   720 I PermissionControllerManager: Applying staged permission backup for pl.maciek.chlodnik, user 0
+12-31 20:43:14.131   657   720 I PackageManager: installation completed for package:pl.maciek.chlodnik. Final code path: /data/app/~~EKksaUIaRDpa5dVCu3A9CQ==/pl.maciek.chlodnik-YMfXJvegu1WHxalwc9iPYQ==
+12-31 20:43:14.136   657   720 I AppsFilter: interaction: PackageSetting{3ccc4bb com.android.microdroid.empty_payload/10234} -> PackageSetting{5b40a60 pl.maciek.chlodnik/10238} BLOCKED
+12-31 20:43:14.137  1913  1943 D MediaGrants: Removed 0 media_grants for 0 user for [pl.maciek.chlodnik]. Reason: Mode changed: android:read_external_storage
+12-31 20:43:14.182   657  1111 I PermissionControllerManager: Staged permission restore completed for pl.maciek.chlodnik. More pending: false
+12-31 20:43:14.226  2045  2045 I adbd    : adbd service requested 'shell,v2,raw:pm grant pl.maciek.chlodnik android.permission.WRITE_SECURE_SETTINGS; am start -n pl.maciek.chlodnik/.HomeActivity; sleep 4'
+12-31 20:43:14.299   657   794 D AppWinLayoutSetService: Notified package added: pl.maciek.chlodnik
+12-31 20:43:14.652   657  2487 V ActivityTaskManager: TaskLaunchParamsModifier: phase=2 task=Task{7671c0b #8 type=standard A=10238:pl.maciek.chlodnik} activity=ActivityRecord{244237701 u0 pl.maciek.chlodnik/.HomeActivity t-1} display-from-task=0 display-id=0 task-display-area-windowing-mode=1 suggested-display-area=DefaultTaskDisplayArea@115151936 inherit-from-task=fullscreen non-freeform-task-display-area display-area=DefaultTaskDisplayArea@115151936 skip-bounds-fullscreen
+12-31 20:43:14.652   657  2487 I ActivityTaskManager: START u0 {flg=0x10000000 xflg=0x5 cmp=pl.maciek.chlodnik/.HomeActivity} with LAUNCH_SINGLE_TOP from uid 2000 (com.android.shell) (BAL_ALLOW_SHELL_UID) result code=0
+12-31 20:43:14.983  1441  1441 D TopTaskTracker: handleTaskMovedToFront: TaskInfo{userId=0 taskId=8 effectiveUid=10238 seqId=0 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=pl.maciek.chlodnik/.HomeActivity } baseActivity=ComponentInfo{pl.maciek.chlodnik/pl.maciek.chlodnik.HomeActivity} topActivity=ComponentInfo{pl.maciek.chlodnik/pl.maciek.chlodnik.HomeActivity} origActivity=null realActivity=ComponentInfo{pl.maciek.chlodnik/pl.maciek.chlodnik.HomeActivity} realActivityIsAppLockEnabled=false numActivities=1 lastActiveTime=55414 supportsMultiWindow=true supportsMultiWindowWithoutConstraints=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.os.BinderProxy@b81dc26} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 128 - 0, 0) topActivityInfo=ActivityInfo{2c28067 pl.maciek.chlodnik.HomeActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isInteractive=false isVisible=false isVisibleRequested=false isTopActivityNoDisplay=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false isActivityStackTransparent=false lastNonFullscreenBounds=null leafTaskBoundsFromOptions= false capturedLink=null capturedLinkTimestamp=0 requestedVisibleTypes=503 topActivityRequestOpenInBrowserEducationTimestamp=0 appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false isLeafTask= true eligibleForLetterboxEducation= false isLetterboxEducationEnabled= true isLetterboxDoubleTapEnabled= false eligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 topActivityAppBounds=Rect(0, 128 - 1080, 2337) isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false hasMinAspectRatioOverride=false topActivityLetterboxBounds=null topNonResizableActivityAspectRatio=-1.0 idealTaskOrientation=-1} topActivityMainWindowFrame=null}
+12-31 20:43:15.073   657  1193 I AppsFilter: interaction: PackageSetting{3ccc4bb com.android.microdroid.empty_payload/10234} -> PackageSetting{86861b0 pl.maciek.chlodnik/10238} BLOCKED
+12-31 20:43:15.074   657  1193 D DifferentDisplayCheck: Focus gained for Task Task{7671c0b #8 type=standard A=10238:pl.maciek.chlodnik} on display 0
+12-31 20:43:15.150   657   794 D AppWinLayoutSetService: Found aspect ratio: 0 for package: pl.maciek.chlodnik
+12-31 20:43:15.150   657   794 D AppWinLayoutSetService: Notified package added: pl.maciek.chlodnik
+12-31 20:43:15.150   657   794 D AppWinLayoutSetService: Found aspect ratio: 0 for package: pl.maciek.chlodnik
+12-31 20:43:15.208   657   686 I ActivityManager: Start proc 3287:pl.maciek.chlodnik/u0a238 for next-top-activity {pl.maciek.chlodnik/pl.maciek.chlodnik.HomeActivity}
+12-31 20:43:15.241  3287  3287 I Zygote  : Process 3287 created for pl.maciek.chlodnik
+12-31 20:43:15.241  3287  3287 I maciek.chlodnik: Late-enabling -Xcheck:jni
+12-31 20:43:15.266  3287  3287 I maciek.chlodnik: Using generational CollectorTypeCMC GC.
+12-31 20:43:15.266  3287  3287 W maciek.chlodnik: Unexpected CPU variant for x86: x86_64.
+12-31 20:43:15.266  3287  3287 W maciek.chlodnik: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, alderlake, pantherlake, default
+12-31 20:43:16.044  3287  3287 D nativeloader: Configuring clns-9 for other apk /data/app/~~EKksaUIaRDpa5dVCu3A9CQ==/pl.maciek.chlodnik-YMfXJvegu1WHxalwc9iPYQ==/base.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~EKksaUIaRDpa5dVCu3A9CQ==/pl.maciek.chlodnik-YMfXJvegu1WHxalwc9iPYQ==/lib/x86_64:/data/app/~~EKksaUIaRDpa5dVCu3A9CQ==/pl.maciek.chlodnik-YMfXJvegu1WHxalwc9iPYQ==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/pl.maciek.chlodnik
+12-31 20:43:16.049  3287  3287 D ActivityThread: Set OS env TMPDIR to /data/user/0/pl.maciek.chlodnik/cache
+12-31 20:43:16.055  3287  3287 V GraphicsEnvironment: pl.maciek.chlodnik is not listed in per-application setting
+12-31 20:43:16.092   657   678 E AppHibernationService: Package pl.maciek.chlodnik is not installed for user 0
+12-31 20:43:16.092   657   678 E AppHibernationService: Package pl.maciek.chlodnik is not installed for any user
+12-31 20:43:16.092   657   678 E AppHibernationService: Package pl.maciek.chlodnik is not installed for user 0
+12-31 20:43:16.092   657   678 E AppHibernationService: Package pl.maciek.chlodnik is not installed for any user
+12-31 20:43:16.143  3287  3287 D maciek.chlodnik: Initializing ProtoLog
+12-31 20:43:16.222  1295  1488 I SatelliteAppTracker: onPackageAdded : pl.maciek.chlodnik
+12-31 20:43:16.364  1295  1420 V MessagingReadRestrictionAllowlistMonitor: onBroadcastReceived: No AppOp changes for package: pl.maciek.chlodnik
+12-31 20:43:16.515   657   679 I BLASTSyncEngine: Unfinished container: ActivityRecord{244237701 u0 pl.maciek.chlodnik/.HomeActivity t8}
+12-31 20:43:16.515   657   679 I BLASTSyncEngine: Unfinished container: Task{7671c0b #8 type=standard A=10238:pl.maciek.chlodnik}
+12-31 20:43:16.523   657   676 V WindowManager:         {WCT{RemoteToken{9906c94 Task{7671c0b #8 type=standard A=10238:pl.maciek.chlodnik}}} m=OPEN f=MOVE_TO_TOP|FLAG_CHANGED_INTERACTIVE leash=Surface(name=Task=8#95)/@0xbf16801 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) epz=Point(1080, 2400) d=0 taskParent=-1 winMode=1 userId=0},
+12-31 20:43:16.525   657  1461 W ActivityTaskManager:    ChangeInfo{f14ba2c container=Task{7671c0b #8 type=standard A=10238:pl.maciek.chlodnik} flags=0x230}
+12-31 20:43:16.525   657  1461 W ActivityTaskManager:    ChangeInfo{3a35371 container=ActivityRecord{244237701 u0 pl.maciek.chlodnik/.HomeActivity t8} flags=0x0}
+12-31 20:43:16.573   657  1461 D WindowManager: setClientSurface Surface(name=VRI-Splash Screen pl.maciek.chlodnik#102)/@0x3df9863 for fd1065c Splash Screen pl.maciek.chlodnik
+12-31 20:43:16.574  1146  1281 I Surface : Creating surface for consumer VRI[chlodnik]#3(BLAST Consumer)3 with slotExpansion=1 for 64 slots
+12-31 20:43:16.751   657   684 D LauncherAppsService: onPackageAdded: user=UserHandle{0}, packageName=pl.maciek.chlodnik
+12-31 20:43:16.751   657   684 D LauncherAppsService: onPackageAdded: triggering onPackageAdded for user=UserHandle{0}, packageName=pl.maciek.chlodnik
+12-31 20:43:16.751   657   684 D LauncherAppsService: onPackageAdded: triggering onPackageAdded for user=UserHandle{0}, packageName=pl.maciek.chlodnik
+12-31 20:43:16.751   657   684 D LauncherAppsService: onPackageAdded: triggering onPackageAdded for user=UserHandle{0}, packageName=pl.maciek.chlodnik
+12-31 20:43:16.751   657   684 D LauncherAppsService: onPackageAdded: Skipping - package filtered for user=UserHandle{0}, packageName=pl.maciek.chlodnik
+12-31 20:43:16.753  1146  1563 D LauncherApps: onPackageAdded 0,pl.maciek.chlodnik
+12-31 20:43:16.756   657  1104 W ActivityManager: Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10238, TargetPkg: pl.maciek.chlodnik
+12-31 20:43:16.795  1441  3370 D LauncherApps: onPackageAdded 0,pl.maciek.chlodnik
+12-31 20:43:16.886   657   743 D CoreBackPreview: Window{fd1065c u0 Splash Screen pl.maciek.chlodnik}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@d6dc3e4, mPriority=0, mIsAnimationCallback=false, mOverrideBehavior=0}
+12-31 20:43:17.074   657   671 D CoreBackPreview: Window{e260395 u0 pl.maciek.chlodnik/pl.maciek.chlodnik.HomeActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@dfbf1b9, mPriority=0, mIsAnimationCallback=false, mOverrideBehavior=0}
+12-31 20:43:17.079   657  1459 D WindowManager: setClientSurface Surface(name=VRI-pl.maciek.chlodnik/pl.maciek.chlodnik.HomeActivity#104)/@0x3fbf4a4 for e260395 pl.maciek.chlodnik/pl.maciek.chlodnik.HomeActivity
+12-31 20:43:17.294  1910  2359 D LauncherApps: onPackageAdded 0,pl.maciek.chlodnik
+12-31 20:43:17.294   657   685 W ActivityManager: Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10238, TargetPkg: pl.maciek.chlodnik
+12-31 20:43:17.298  1910  1910 I AiAiEcho: AppFetcherImplV2 updateApps package:[pl.maciek.chlodnik], userId:[0], reason:[package is added.].
+12-31 20:43:17.777  1441  1441 D TopTaskTracker: handleTaskMovedToFront: TaskInfo{userId=0 taskId=8 effectiveUid=10238 seqId=0 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=pl.maciek.chlodnik/.HomeActivity } baseActivity=ComponentInfo{pl.maciek.chlodnik/pl.maciek.chlodnik.HomeActivity} topActivity=ComponentInfo{pl.maciek.chlodnik/pl.maciek.chlodnik.HomeActivity} origActivity=null realActivity=ComponentInfo{pl.maciek.chlodnik/pl.maciek.chlodnik.HomeActivity} realActivityIsAppLockEnabled=false numActivities=1 lastActiveTime=56893 supportsMultiWindow=true supportsMultiWindowWithoutConstraints=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.os.BinderProxy@b81dc26} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 128 - 0, 0) topActivityInfo=ActivityInfo{f06746c pl.maciek.chlodnik.HomeActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isInteractive=true isVisible=true isVisibleRequested=true isTopActivityNoDisplay=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false isActivityStackTransparent=false lastNonFullscreenBounds=null leafTaskBoundsFromOptions= false capturedLink=null capturedLinkTimestamp=0 requestedVisibleTypes=503 topActivityRequestOpenInBrowserEducationTimestamp=0 appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false isLeafTask= true eligibleForLetterboxEducation= false isLetterboxEducationEnabled= true isLetterboxDoubleTapEnabled= false eligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 topActivityAppBounds=Rect(0, 128 - 1080, 2337) isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false hasMinAspectRatioOverride=false topActivityLetterboxBounds=null topNonResizableActivityAspectRatio=-1.0 idealTaskOrientation=-1} topActivityMainWindowFrame=null}
+12-31 20:43:17.976   657   657 D AudioSvc: received android.intent.action.PACKAGE_ADDED replacing: false archival: false for package pl.maciek.chlodnik with uid 10238
+12-31 20:43:17.983   657  1088 I SdkSandboxManager: No SDKs used. Skipping SDK data reconcilation for CallingInfo{mUid=10238, mPackageName='pl.maciek.chlodnik, mAppProcessToken='null'}
+12-31 20:43:18.043   516   542 D NativePermissionController: updatePackagesForUid, UidPackageState{uid: 10238, packageStates: [PackageState{packageName: pl.maciek.chlodnik, targetSdk: 34, isPlaybackCaptureAllowed: true, pccId: -1}]}
+12-31 20:43:18.110   657   657 I BackupManagerService: No delayed restore requests for the given dependency: pl.maciek.chlodnik
+12-31 20:43:18.138   657   657 I AppsFilter: interaction: PackageSetting{3ccc4bb com.android.microdroid.empty_payload/10234} -> PackageSetting{86861b0 pl.maciek.chlodnik/10238} BLOCKED
+12-31 20:43:18.589   657   676 I ActivityTaskManager: Displayed pl.maciek.chlodnik/.HomeActivity for user 0: +4s105ms
+12-31 20:43:18.847  1295  1488 D SatelliteController: packageStateChanged: package:pl.maciek.chlodnik defaultSmsPackageName: com.google.android.apps.messaging satelliteGatewayServicePackageName: 
+12-31 20:43:18.847  1295  1488 I SatelliteAppTracker: onPackageModified : pl.maciek.chlodnik
+12-31 20:43:18.851  1295  1420 V MessagingReadRestrictionAllowlistMonitor: onBroadcastReceived: No AppOp changes for package: pl.maciek.chlodnik
+12-31 20:43:18.973  2045  2045 I adbd    : adbd service requested 'shell,v2,raw:pm path pl.maciek.chlodnik'
+12-31 20:43:19.030  2045  2045 I adbd    : adbd service requested 'shell,v2,raw:pkill -f chlodnik_modul; sleep 1'
+12-31 20:43:19.124  2045  2045 I adbd    : adbd service requested 'shell,v2,raw:CHLODNIK_KEY=e0066817a967cf3d1efba3c3c3a67638998612a916497c7b0fa8e2b98f8561bf CLASSPATH='/data/app/~~EKksaUIaRDpa5dVCu3A9CQ==/pl.maciek.chlodnik-YMfXJvegu1WHxalwc9iPYQ==/base.apk' setsid app_process /system/bin --nice-name=chlodnik_modul pl.maciek.chlodnik.core.Daemon 39871 '/data/app/~~EKksaUIaRDpa5dVCu3A9CQ==/pl.maciek.chlodnik-YMfXJvegu1WHxalwc9iPYQ==/base.apk' </dev/null >/dev/null 2>&1 & sleep 2'
+12-31 20:43:19.134   657   781 I ImeTracker: pl.maciek.chlodnik:ef464aef: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false userId 0 displayId 0
+12-31 20:43:19.167  3287  3287 I ImeTracker: pl.maciek.chlodnik:ef464aef: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+12-31 20:43:19.209  1816  1816 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1532 onStartInput(EditorInfo{EditorInfo{packageName=pl.maciek.chlodnik, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=0, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, false)
+12-31 20:43:19.240   657  1459 W PackageConfigPersister: App-specific configuration not found for packageName: pl.maciek.chlodnik and userId: 0
+12-31 20:43:19.414  3287  3295 I maciek.chlodnik: Compiler allocated 4522KB to compile void android.view.ViewRootImpl.performTraversals(long)
+12-31 20:43:19.574  3569  3569 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-31 20:43:19.602  3569  3569 I AndroidRuntime: Using default boot image
+12-31 20:43:19.602  3569  3569 I AndroidRuntime: Leaving lock profiling enabled
+12-31 20:43:19.607  3569  3569 I chlodnik_modul: Core platform API enforcement disabled by runtime option
+12-31 20:43:19.608  3569  3569 I chlodnik_modul: Using generational CollectorTypeCMC GC.
+12-31 20:43:20.016  3569  3569 D chlodnik_modul: u_setTimeZoneFilesDirectory("/apex/com.android.tzdata/etc/tz/versioned/10/icu") succeeded. 
+12-31 20:43:20.016  3569  3569 D chlodnik_modul: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt78l.dat
+12-31 20:43:20.019  3569  3569 I chlodnik_modul: Priority-to-niceness mapping: 19, 16, 13, 10, 0, -2, -4, -5, -6, -8
+12-31 20:43:20.020  3569  3569 W chlodnik_modul: Unexpected CPU variant for x86: x86_64.
+12-31 20:43:20.020  3569  3569 W chlodnik_modul: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, alderlake, pantherlake, default
+12-31 20:43:20.120  1295  1295 D CarrierSvcBindHelper: onPackageAdded: pl.maciek.chlodnik
+12-31 20:43:20.161  3569  3569 D AndroidRuntime: Calling main entry pl.maciek.chlodnik.core.Daemon
+12-31 20:43:20.281  1147  1147 I SafetyLabelChangedBroadcastReceiver: received broadcast packageName: pl.maciek.chlodnik, current user: UserHandle{0}, packageChangeEvent: NEW_INSTALL, intent user: UserHandle{0}
+12-31 20:43:20.478  1295  1566 D ImsResolver: maybeAddedImsService, packageName: pl.maciek.chlodnik
+12-31 20:43:20.479  1295  1566 V ImsResolver: searchForImsServices: package=pl.maciek.chlodnik, users=[UserHandle{0}]
+12-31 20:43:20.479  1295  1566 V ImsResolver: searchForImsServices: package=pl.maciek.chlodnik, users=[UserHandle{0}]
+12-31 20:43:20.534  1295  1295 W VvmPkgInstalledRcvr: carrierVvmPkgAdded: carrier vvm packages doesn't contain pl.maciek.chlodnik
+12-31 20:43:20.953  1910  2979 I AiAiEcho: AppIndexer Package:[pl.maciek.chlodnik] UserProfile:[0] Enabled:[true].
+12-31 20:43:20.955  1910  2979 I AiAiEcho: AppFetcherImplV2 updateApps package:[pl.maciek.chlodnik], userId:[0], reason:[package is updated.].
+12-31 20:43:21.235  2045  2045 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'lacze' --ei port 39871 --es klucz 'e0066817a967cf3d1efba3c3c3a67638998612a916497c7b0fa8e2b98f8561bf''
+12-31 20:43:21.307   657  1745 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
+12-31 20:43:21.481   657  1745 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
+12-31 20:43:22.153  2045  2045 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'straznik''
+12-31 20:43:22.225  1295  1295 D CarrierSvcBindHelper: onPackageModified: pl.maciek.chlodnik
+12-31 20:43:22.271  1441  1495 I Launcher.IconCache: Database bulk icon loading failed, using fallback bulk icon loading for: ComponentInfo{pl.maciek.chlodnik/pl.maciek.chlodnik.HomeActivity}
+12-31 20:43:22.288   657  1080 D ShortcutService: adding package: pl.maciek.chlodnik userId=0
+12-31 20:43:22.381   657  1874 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
+12-31 20:43:22.476   657  1874 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
+12-31 20:43:22.514  1295  1566 D ImsResolver: maybeAddedImsService, packageName: pl.maciek.chlodnik
+12-31 20:43:22.514  1295  1566 V ImsResolver: searchForImsServices: package=pl.maciek.chlodnik, users=[UserHandle{0}]
+12-31 20:43:22.514  1295  1566 V ImsResolver: searchForImsServices: package=pl.maciek.chlodnik, users=[UserHandle{0}]
+12-31 20:43:22.590   657  1080 D ShortcutService: changing package: pl.maciek.chlodnik userId=0
+12-31 20:43:22.607   657  2354 I ActivityManager: Background started FGS: Allowed [callingPackage: pl.maciek.chlodnik; callingUid: 10238; uidState: TOP ; uidBFSL: [BFSL]; BFGS denied: false; intent: Intent { xflg=0x4 cmp=pl.maciek.chlodnik/.WatchService }; code:PROC_STATE_TOP; tempAllowListReason:<null>; allowWiu:12; targetSdkVersion:34; callerTargetSdkVersion:34; startForegroundCount:0; bindFromPackage:null; isBindService:false]
+12-31 20:43:22.733   657  1229 W ActivityManager: Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10238, TargetPkg: pl.maciek.chlodnik
+12-31 20:43:22.755   657  2338 D ConnectivityService: requestNetwork for uid/pid:10238/3287 activeRequest: null callbackRequest: 108 [NetworkRequest [ REQUEST id=109, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10238 RequestorUid: 10238 RequestorPkg: pl.maciek.chlodnik UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647 isUidTracked: false declaredMethods: AVAIL|LOST|NC
+12-31 20:43:22.855   657  1025 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=109, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10238 RequestorUid: 10238 RequestorPkg: pl.maciek.chlodnik UnderlyingNetworks: Null] ]
+12-31 20:43:22.888   657  1025 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=109, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10238 RequestorUid: 10238 RequestorPkg: pl.maciek.chlodnik UnderlyingNetworks: Null] ]
+12-31 20:43:22.892   657  1025 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=109, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10238 RequestorUid: 10238 RequestorPkg: pl.maciek.chlodnik UnderlyingNetworks: Null] ]
+12-31 20:43:22.892   657  1025 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=109, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10238 RequestorUid: 10238 RequestorPkg: pl.maciek.chlodnik UnderlyingNetworks: Null] ]
+12-31 20:43:23.098   657  2361 W ActivityManager: Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10238, TargetPkg: pl.maciek.chlodnik
+12-31 20:43:25.114  2045  2045 I adbd    : adbd service requested 'shell,v2,raw:dumpsys battery unplug; dumpsys battery set -f temp 300; dumpsys deviceidle whitelist +pl.maciek.chlodnik; input keyevent HOME'
+12-31 20:43:25.347   657   677 D DifferentDisplayCheck: Focus lost for Task Task{7671c0b #8 type=standard A=10238:pl.maciek.chlodnik} on display 0
+12-31 20:43:25.741   657   676 V WindowManager:         {WCT{RemoteToken{9906c94 Task{7671c0b #8 type=standard A=10238:pl.maciek.chlodnik}}} m=TO_BACK f=FLAG_CHANGED_INTERACTIVE leash=Surface(name=Task=8#95)/@0xbf16801 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) epz=Point(1080, 2400) d=0 taskParent=-1 winMode=1 userId=0},
+12-31 20:43:32.432  1441  1495 D SessionCommitReceiver: Removing unneeded PromiseIcon for package: pl.maciek.chlodnik, install reason: 0
+12-31 20:43:33.098  1441  1495 D LauncherAppsCallbackImpl: onPackageAdded triggered for packageName=pl.maciek.chlodnik, user=UserHandle{0}
+12-31 20:43:33.222   657   657 D NotifAttentionHelper: buzzBeepBlinkLocked NotificationRecord(0x084cf749: pkg=pl.maciek.chlodnik user=UserHandle{0} id=1 tag=null importance=2 key=0|pl.maciek.chlodnik|1|null|10238: Notification(channel=watch shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|NO_CLEAR|FOREGROUND_SERVICE color=0x00000000 groupKey=straznik-watch vis=PRIVATE template=android.app.Notification$BigTextStyle))
+12-31 20:44:10.255  2045  2045 I adbd    : adbd service requested 'shell,v2,raw:for p in $(pidof pl.maciek.chlodnik) $(pidof chlodnik_modul); do echo "cpu $p $(cut -d")" -f2- /proc/$p/stat | cut -d" " -f13-16)"; echo "ctx $p $(cat /proc/$p/task/*/status 2>/dev/null | awk "/^voluntary/{n+=\$2}END{print n+0}")"; done'
+12-31 20:44:16.041  2045  2045 I adbd    : adbd service requested 'shell,v2,raw:for p in $(pidof pl.maciek.chlodnik) $(pidof chlodnik_modul); do echo "cpu $p $(cut -d")" -f2- /proc/$p/stat | cut -d" " -f13-16)"; echo "ctx $p $(cat /proc/$p/task/*/status 2>/dev/null | awk "/^voluntary/{n+=\$2}END{print n+0}")"; done'
+12-31 20:46:07.532  6279  6307 I Finsky  : [58] ItemStore: Not cached: pl.maciek.chlodnik
+12-31 20:46:07.639  6279  6306 E Finsky  : [57] ItemStore: getItems RPC failed for item pl.maciek.chlodnik
+12-31 20:46:40.512  2045  2045 I adbd    : adbd service requested 'shell,v2,raw:for p in $(pidof pl.maciek.chlodnik) $(pidof chlodnik_modul); do echo "cpu $p $(cut -d")" -f2- /proc/$p/stat | cut -d" " -f13-16)"; echo "ctx $p $(cat /proc/$p/task/*/status 2>/dev/null | awk "/^voluntary/{n+=\$2}END{print n+0}")"; done'
+12-31 20:46:45.612  2045  2045 I adbd    : adbd service requested 'shell,v2,raw:for p in $(pidof pl.maciek.chlodnik) $(pidof chlodnik_modul); do echo "cpu $p $(cut -d")" -f2- /proc/$p/stat | cut -d" " -f13-16)"; echo "ctx $p $(cat /proc/$p/task/*/status 2>/dev/null | awk "/^voluntary/{n+=\$2}END{print n+0}")"; done'
+12-31 20:49:09.804  2045  2045 I adbd    : adbd service requested 'shell,v2,raw:for p in $(pidof pl.maciek.chlodnik) $(pidof chlodnik_modul); do echo "cpu $p $(cut -d")" -f2- /proc/$p/stat | cut -d" " -f13-16)"; echo "ctx $p $(cat /proc/$p/task/*/status 2>/dev/null | awk "/^voluntary/{n+=\$2}END{print n+0}")"; done'
+12-31 20:49:10.363  2045  2045 I adbd    : adbd service requested 'shell,v2,raw:pm uninstall pl.maciek.chlodnik'
+12-31 20:49:10.522   657   720 I AppsFilter: interaction: PackageSetting{d02b040 com.android.microdroid.empty_payload/10234} -> PackageSetting{43f63c8 pl.maciek.chlodnik/10238} BLOCKED
+12-31 20:49:10.522   657   685 I ActivityManager: Force stopping pl.maciek.chlodnik appid=10238 user=-1: deletePackageX
+12-31 20:49:10.525   657   685 I ActivityManager: Killing 3287:pl.maciek.chlodnik/u0a238 (adj 200): stop pl.maciek.chlodnik due to deletePackageX
+12-31 20:49:10.533   657   685 W ActivityTaskManager: Force removing ActivityRecord{244237701 u0 pl.maciek.chlodnik/.HomeActivity t8 f}: app died, no saved state
+12-31 20:49:10.544   657   753 W UsageStatsService: Unexpected activity event reported! (pl.maciek.chlodnik/pl.maciek.chlodnik.HomeActivity event : 23 instanceId : 217348840)
+12-31 20:49:10.557   657  1017 E WindowOrganizerController: Attempting to externally change a non-organized container: Task{7671c0b #8 type=standard A=10238:pl.maciek.chlodnik}={handlePackageUpdate:false,} playercount=2 taskorg=android.window.ITaskOrganizer$Stub$Proxy@1be9057
+12-31 20:49:10.610   657  2533 V ActivityManager: Got obituary of 3287:pl.maciek.chlodnik
+12-31 20:49:10.610   657  1031 D ConnectivityService: releasing NetworkRequest [ REQUEST id=109, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10238 RequestorUid: 10238 RequestorPkg: pl.maciek.chlodnik UnderlyingNetworks: Null] ] (release request)
+12-31 20:49:10.990   657  1081 D BicService: handlePackageRemove: removing pl.maciek.chlodnik from 0
+12-31 20:49:11.003   657   720 I ActivityManager: Force stopping pl.maciek.chlodnik appid=10238 user=0: pkg removed
+12-31 20:49:11.052   657  1025 W WifiService: Couldn't get PackageInfo for package:pl.maciek.chlodnik for user 0
+12-31 20:49:11.052   657  1025 D WifiService: Remove settings for package:pl.maciek.chlodnik
+12-31 20:49:11.052   657  1025 D WifiConfigManager: Remove all networks for app ApplicationInfo{892fe4c pl.maciek.chlodnik}
+12-31 20:49:11.053   657  1025 I PasspointManager: No app ops listener found for pl.maciek.chlodnik
+12-31 20:49:11.061   657   758 I RollbackManager: broadcast=ACTION_PACKAGE_FULLY_REMOVED pkg=pl.maciek.chlodnik
+12-31 20:49:11.068  1295  1295 D CarrierSvcBindHelper: onPackageRemoved: pl.maciek.chlodnik
+12-31 20:49:11.072   657  1025 W WifiService: Couldn't get PackageInfo for package:pl.maciek.chlodnik for user 0
+12-31 20:49:11.072   657  1025 D WifiService: Remove settings for package:pl.maciek.chlodnik
+12-31 20:49:11.072   657  1025 D WifiConfigManager: Remove all networks for app ApplicationInfo{39db147 pl.maciek.chlodnik}
+12-31 20:49:11.072   657  1025 I PasspointManager: No app ops listener found for pl.maciek.chlodnik
+12-31 20:49:11.073   657  1080 D ShortcutService: removing package: pl.maciek.chlodnik userId=0
+12-31 20:49:11.074  1295  1488 I SatelliteAppTracker: onPackageRemoved : pl.maciek.chlodnik
+12-31 20:49:11.085   657  1384 I PackageRemovedReceiver: Package pl.maciek.chlodnik (UID: 10238) fully removed for user UserHandle{0}
+12-31 20:49:11.086  6323  6323 I Finsky:background: [2] Package no longer installed: pl.maciek.chlodnik
+12-31 20:49:11.087  6323  6323 I Finsky:background: [2] Package no longer installed: pl.maciek.chlodnik
+12-31 20:49:11.089  6279  8580 I Finsky  : [188] Asset module storage cleared for package pl.maciek.chlodnik.
+12-31 20:49:11.091   657   787 V StorageManagerService: Package pl.maciek.chlodnik does not have legacy storage
+12-31 20:49:11.092   657   676 I CDM_CompanionExemptionProcessor: Removing package pl.maciek.chlodnik from exemption store.
+12-31 20:49:11.092   657  1073 I MR2ServiceImpl: PackageMonitor: onPackageRemoved for package: pl.maciek.chlodnik, userId: 0
+12-31 20:49:11.093  6323  6396 I Finsky:background: [61] IQ:PSL: skipping onPackageRemoved(replacing=false) for untracked package=pl.maciek.chlodnik
+12-31 20:49:11.094  6323  6323 I Finsky:background: [2] Package no longer installed: pl.maciek.chlodnik
+12-31 20:49:11.117   657   684 D PeripheralCustomizationController: Received ACTION_PACKAGE_REMOVED for package: pl.maciek.chlodnik for user: 0
+12-31 20:49:11.117   657   684 D LauncherAppsService: onPackageRemoved: triggering onPackageRemoved for user=UserHandle{0}, packageName=pl.maciek.chlodnik
+12-31 20:49:11.118   657   684 D LauncherAppsService: onPackageRemoved: triggering onPackageRemoved for user=UserHandle{0}, packageName=pl.maciek.chlodnik
+12-31 20:49:11.118  1146  1237 D Bubbles : BubbleData.removeBubblesWithPackageName() package=pl.maciek.chlodnik
+12-31 20:49:11.119   657   684 D LauncherAppsService: onPackageRemoved: triggering onPackageRemoved for user=UserHandle{0}, packageName=pl.maciek.chlodnik
+12-31 20:49:11.119  1441  1495 D LauncherAppsCallbackImpl: onPackageRemoved triggered for packageName=pl.maciek.chlodnik, user=UserHandle{0}
+12-31 20:49:11.119   657   684 D LauncherAppsService: onPackageRemoved: Skipping - appId not allowed for user=UserHandle{0}, packageName=pl.maciek.chlodnik
+12-31 20:49:11.124  1910  1910 I AiAiEcho: AppFetcherImplV2 onPackageRemoved pl.maciek.chlodnik.
+12-31 20:49:11.145  1441  1495 D ModelWriter: removing items from db []. Reason: [removed because the corresponding package is removed. removedPackages=[pl.maciek.chlodnik]]
+12-31 20:49:11.152   657  4079 E HCPackageInfoUtils: NameNotFoundException for pl.maciek.chlodnik
+12-31 20:49:11.152   657  4079 E HCPackageInfoUtils: NameNotFoundException for pl.maciek.chlodnik
+12-31 20:49:11.152   657  4079 E HCPackageInfoUtils: NameNotFoundException for pl.maciek.chlodnik
+12-31 20:49:11.152   657  4079 E HCPackageInfoUtils: NameNotFoundException for pl.maciek.chlodnik
+12-31 20:49:11.152   657  4079 E HCPackageInfoUtils: NameNotFoundException for pl.maciek.chlodnik
+12-31 20:49:11.152   657  4079 E HCPackageInfoUtils: NameNotFoundException for pl.maciek.chlodnik
+12-31 20:49:11.152   657  4079 E HCPackageInfoUtils: NameNotFoundException for pl.maciek.chlodnik
+12-31 20:49:11.152   657  4079 E HCPackageInfoUtils: NameNotFoundException for pl.maciek.chlodnik
+12-31 20:49:11.179   657   657 I Telecom : CarModeTracker: Package pl.maciek.chlodnik is not tracked.: SSH.oR@AVs
+12-31 20:49:11.191   657   657 I AppSearchManagerService: Handling android.intent.action.PACKAGE_FULLY_REMOVED broadcast on package: pl.maciek.chlodnik
+12-31 20:49:11.316   657   657 I ConditionProviders: Disallowing condition provider pl.maciek.chlodnik (userSet: true)
+12-31 20:49:11.335  6279  6308 I Finsky  : [59] AIM: AppInfoManager-Perf > OnDeviceAppInfo > cacheHitCount=0, cacheMissCount=1. Missed  in cache (limit 10) : [pl.maciek.chlodnik]
+12-31 20:49:11.339  1434  8545 I ProximityAuth: [RecentAppsMediator] Package removed: (user=UserHandle{0}) pl.maciek.chlodnik
+12-31 20:49:11.410  6279  6308 I Finsky  : [59] AIM: AppInfoManager-Perf > ItemModel > CacheSize=0, cacheHitCount=0, cacheMissCount=1, total appsWithNoServerDataCount=0. Missed  in cache (limit 10) : [pl.maciek.chlodnik]
+12-31 20:49:11.437  6279  6307 I Finsky  : [58] ItemStore: Not cached: pl.maciek.chlodnik
+12-31 20:49:11.441  6279  6307 E Finsky  : [58] ItemStore: getItems RPC failed for item pl.maciek.chlodnik
+12-31 20:49:11.482  1913  8681 D MediaProvider: Deleted 0 Android/media items belonging to pl.maciek.chlodnik on /data/user/0/com.google.android.providers.media.module/databases/external.db
+12-31 20:49:11.517  1913  8681 I FuseDaemon: Successfully deleted rows in leveldb for owner_id:  and ownerPackageIdentifier: pl.maciek.chlodnik::0
+12-31 20:49:11.517  1913  8681 D MediaGrants: Removed 0 media_grants for 0 user for [pl.maciek.chlodnik]. Reason: Package orphaned
+12-31 20:49:11.561  5897  8541 W RWIPackageIntentOps: Registries cleared for package: pl.maciek.chlodnik
+12-31 20:49:11.585  1147  1147 D PersistedStoragePackageUninstalledReceiver: Received android.intent.action.PACKAGE_FULLY_REMOVED for pl.maciek.chlodnik for u0
+12-31 20:49:11.597  5897  8667 W SQLiteLog: (28) double-quoted string literal: "pl.maciek.chlodnik"
+12-31 20:49:11.606  6279  6279 I Finsky  : [2] Received an install/uninstall event for package pl.maciek.chlodnik
+12-31 20:49:11.625   657   743 W PackageManager: Could not find package setting for package: pl.maciek.chlodnik
+12-31 20:49:11.628  5897  5994 E WorkSourceUtil: Could not find package: pl.maciek.chlodnik
+12-31 20:49:11.629  5897  6618 I Icing   : doRemovePackageData pl.maciek.chlodnik
