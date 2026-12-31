@@ -1,0 +1,398 @@
+user
+37.2
+uid=2000(shell) gid=2000(shell) groups=2000(shell),1004(input),1007(log),1011(adb),1015(sdcard_rw),1028(sdcard_r),1078(ext_data_rw),1079(ext_obb_rw),3001(net_bt_admin),3002(net_bt),3003(inet),3006(net_bw_stats),3009(readproc),3011(uhid),3012(readtracefs) context=u:r:shell:s0
+Performing Streamed Install
+Success
+Performing Streamed Install
+Success
+Current Battery Service state:
+  (UPDATES STOPPED -- use 'reset' to restart)
+  AC powered: false
+  USB powered: false
+  Wireless powered: false
+  Dock powered: false
+== stan i stałe
+    quick_doze_delay_to=+1m0s0ms
+    use_mode_manager=false
+  mForceIdle=false
+  mUseMotionSensor=true mMotionSensor=null
+  mMotionActive=false
+  mMotionListener.activatedTimeElapsed=0
+  mState=ACTIVE mLightState=ACTIVE
+  Flags:
+    com.android.server.deviceidle.remove_idle_location=true
+    com.android.server.deviceidle.stop_power_save_temp_whitelist_broadcast=true
+
+  Settings:
+    flex_time_short=+1m0s0ms
+    light_after_inactive_to=+4m0s0ms
+    light_idle_to=+5m0s0ms
+    light_idle_to_initial_flex=+1m0s0ms
+    light_max_idle_to_flex=+15m0s0ms
+    light_idle_factor=2.0
+    light_idle_increase_linearly=true
+    light_idle_linear_increase_factor_ms=300000
+    light_idle_flex_linear_increase_factor_ms=60000
+    light_max_idle_to=+30m0s0ms
+    light_idle_maintenance_min_budget=+1m0s0ms
+    light_idle_maintenance_max_budget=+5m0s0ms
+    min_light_maintenance_time=+5s0ms
+    min_deep_maintenance_time=+30s0ms
+    inactive_to=+15s0ms
+    sensing_to=+15s0ms
+    locating_to=+15s0ms
+    location_accuracy=20.0m
+    motion_inactive_to=+30s0ms
+    motion_inactive_to_flex=+1m0s0ms
+    idle_after_inactive_to=+15s0ms
+    idle_pending_to=+5m0s0ms
+    max_idle_pending_to=+10m0s0ms
+    idle_pending_factor=2.0
+    quick_doze_delay_to=+1m0s0ms
+    idle_to=+1h0m0s0ms
+    max_idle_to=+6h0m0s0ms
+    idle_factor=2.0
+    min_time_to_alarm=+1h0m0s0ms
+    max_temp_app_allowlist_duration_ms=+5m0s0ms
+    mms_temp_app_allowlist_duration_ms=+1m0s0ms
+    sms_temp_app_allowlist_duration_ms=+20s0ms
+    notification_allowlist_duration_ms=+30s0ms
+    wait_for_unlock=true
+    use_window_alarms=true
+    use_mode_manager=false
+  Whitelist (except idle) system apps:
+    com.android.providers.calendar
+    com.android.providers.downloads
+    com.google.android.apps.safetyhub
+    com.android.vending
+    com.android.cellbroadcastreceiver
+    com.google.android.rkpdapp
+    com.google.android.gms
+    com.android.proxyhandler
+    com.android.imsserviceentitlement
+    com.android.shell
+    com.android.emergency
+    com.google.android.cellbroadcastreceiver
+    com.android.providers.contacts
+    com.android.devicelockcontroller
+  Whitelist system apps:
+    com.android.providers.calendar
+    com.android.providers.downloads
+    com.google.android.apps.safetyhub
+    com.android.cellbroadcastreceiver
+    com.google.android.rkpdapp
+    com.google.android.gms
+    com.android.shell
+    com.android.emergency
+    com.google.android.cellbroadcastreceiver
+    com.android.devicelockcontroller
+  Whitelist (except idle) all app ids:
+    2000
+    10110
+    10111
+    10122
+    10123
+    10127
+    10154
+== czy da sie zapisac device_config
+null
+
+Exception occurred while executing 'put':
+java.lang.SecurityException: Permission denial for flag 'device_idle/use_mode_manager'; allowlist permission granted, but must add flag to the allowlist
+	at com.android.providers.settings.SettingsProvider.enforceDeviceConfigWritePermission(SettingsProvider.java:2764)
+	at com.android.providers.settings.SettingsProvider.mutateConfigSetting(SettingsProvider.java:1460)
+	at com.android.providers.settings.SettingsProvider.insertConfigSetting(SettingsProvider.java:1312)
+	at com.android.providers.settings.SettingsProvider.call(SettingsProvider.java:512)
+	at android.content.ContentProvider.call(ContentProvider.java:2754)
+	at android.content.ContentProvider$Transport.call(ContentProvider.java:647)
+	at android.provider.Settings$NameValueCache.putStringForUser(Settings.java:3845)
+	at android.provider.Settings$Config.putString(Settings.java:22214)
+	at android.provider.SettingsConfigDataStore.setProperty(SettingsConfigDataStore.java:61)
+	at android.provider.DeviceConfig.setProperty(DeviceConfig.java:1223)
+	at com.android.providers.settings.DeviceConfigService$MyShellCommand.onCommand(DeviceConfigService.java:509)
+	at com.android.modules.utils.BasicShellCommandHandler.exec(BasicShellCommandHandler.java:97)
+	at android.os.ShellCommand.exec(ShellCommand.java:40)
+	at com.android.providers.settings.DeviceConfigService.onShellCommand(DeviceConfigService.java:101)
+	at android.os.Binder.shellCommand(Binder.java:1061)
+	at android.os.Binder.onTransact(Binder.java:921)
+	at android.os.Binder.execTransactInternal(Binder.java:1347)
+	at android.os.Binder.execTransact(Binder.java:1301)
+null
+    quick_doze_delay_to=+1m0s0ms
+    use_mode_manager=false
+  mForceIdle=false
+  mUseMotionSensor=true mMotionSensor=null
+  mMotionActive=false
+  mMotionListener.activatedTimeElapsed=0
+  mState=ACTIVE mLightState=ACTIVE
+== T1 zwykly sen 60 s
+  +10s deep=ACTIVE light=ACTIVE force=false ekran=true
+  +20s deep=INACTIVE light=INACTIVE force=false ekran=false
+  +30s deep=INACTIVE light=INACTIVE force=false ekran=false
+  +40s deep=INACTIVE light=INACTIVE force=false ekran=false
+  +50s deep=INACTIVE light=INACTIVE force=false ekran=false
+  +60s deep=INACTIVE light=INACTIVE force=false ekran=false
+== T2 quickdoze trybu menedzera
+mForceModeManagerQuickDozeRequest: true
+mModeManagerRequestedQuickDoze: true
+    quick_doze_delay_to=+1m0s0ms
+    use_mode_manager=false
+  mForceIdle=false
+  mUseMotionSensor=true mMotionSensor=null
+  mMotionActive=false
+  mMotionListener.activatedTimeElapsed=0
+  mState=ACTIVE mLightState=ACTIVE
+  +10s deep=ACTIVE light=ACTIVE force=false ekran=true
+  +20s deep=INACTIVE light=INACTIVE force=false ekran=false
+  +30s deep=INACTIVE light=INACTIVE force=false ekran=false
+  +40s deep=INACTIVE light=INACTIVE force=false ekran=false
+  +50s deep=INACTIVE light=INACTIVE force=false ekran=false
+  +60s deep=INACTIVE light=INACTIVE force=false ekran=false
+  +70s deep=INACTIVE light=INACTIVE force=false ekran=false
+  +80s deep=INACTIVE light=INACTIVE force=false ekran=false
+  +90s deep=INACTIVE light=INACTIVE force=false ekran=false
+  +100s deep=INACTIVE light=INACTIVE force=false ekran=false
+  +110s deep=INACTIVE light=INACTIVE force=false ekran=false
+  +120s deep=INACTIVE light=INACTIVE force=false ekran=false
+    quick_doze_delay_to=+1m0s0ms
+    use_mode_manager=false
+  mForceIdle=false
+  mUseMotionSensor=true mMotionSensor=null
+  mMotionActive=false
+  mMotionListener.activatedTimeElapsed=0
+  mState=INACTIVE mLightState=INACTIVE
+== T2b ekran wlaczony i znowu zgaszony
+deep=ACTIVE light=ACTIVE force=false ekran=true
+  +10s deep=INACTIVE light=INACTIVE force=false ekran=false
+  +20s deep=INACTIVE light=INACTIVE force=false ekran=false
+  +30s deep=INACTIVE light=INACTIVE force=false ekran=false
+  +40s deep=INACTIVE light=INACTIVE force=false ekran=false
+  +50s deep=INACTIVE light=INACTIVE force=false ekran=false
+  +60s deep=INACTIVE light=INACTIVE force=false ekran=false
+  +70s deep=INACTIVE light=INACTIVE force=false ekran=false
+  +80s deep=INACTIVE light=INACTIVE force=false ekran=false
+  +90s deep=INACTIVE light=INACTIVE force=false ekran=false
+== T2c ruch
+Light state: INACTIVE, deep state: INACTIVE
+deep=INACTIVE light=INACTIVE force=false ekran=false
+deep=INACTIVE light=INACTIVE force=false ekran=false
+== T2d cofniecie
+Light state: ACTIVE, deep state: ACTIVE
+mForceModeManagerQuickDozeRequest: false
+mForceModeManagerOffBodyState: false
+    quick_doze_delay_to=+1m0s0ms
+    use_mode_manager=false
+  mForceIdle=false
+  mUseMotionSensor=true mMotionSensor=null
+  mMotionActive=false
+  mMotionListener.activatedTimeElapsed=0
+  mState=ACTIVE mLightState=ACTIVE
+  +10s deep=INACTIVE light=INACTIVE force=false ekran=false
+  +20s deep=INACTIVE light=INACTIVE force=false ekran=false
+  +30s deep=INACTIVE light=INACTIVE force=false ekran=false
+  +40s deep=INACTIVE light=INACTIVE force=false ekran=false
+== T3 schodki step deep bez force
+Stepped to deep: IDLE_PENDING
+deep=IDLE_PENDING light=INACTIVE force=false ekran=false
+Stepped to deep: SENSING
+deep=SENSING light=INACTIVE force=false ekran=false
+Stepped to deep: IDLE
+deep=IDLE light=OVERRIDE force=false ekran=false
+Stepped to deep: IDLE_MAINTENANCE
+deep=IDLE_MAINTENANCE light=OVERRIDE force=false ekran=false
+Stepped to deep: IDLE
+deep=IDLE light=OVERRIDE force=false ekran=false
+Stepped to deep: IDLE_MAINTENANCE
+deep=IDLE_MAINTENANCE light=OVERRIDE force=false ekran=false
+    quick_doze_delay_to=+1m0s0ms
+    use_mode_manager=false
+  mForceIdle=false
+  mUseMotionSensor=true mMotionSensor=null
+  mMotionActive=false
+  mMotionListener.activatedTimeElapsed=0
+  mState=IDLE_MAINTENANCE mLightState=OVERRIDE
+-- ruch
+Light state: INACTIVE, deep state: INACTIVE
+deep=INACTIVE light=INACTIVE force=false ekran=false
+-- znowu schodki, potem ekran
+Stepped to deep: IDLE_PENDING
+Stepped to deep: SENSING
+Stepped to deep: IDLE
+deep=IDLE light=OVERRIDE force=false ekran=false
+deep=ACTIVE light=ACTIVE force=false ekran=true
+Starting: Intent { cmp=pl.test.hog.gra/pl.test.hog.Sen (has extras) }
+Starting: Intent { cmp=pl.test.hog/.Sen (has extras) }
+deep=INACTIVE light=INACTIVE force=false ekran=false
+== R zwykle
+deep=INACTIVE light=INACTIVE force=false ekran=false
+cpu  13985 11664 20672 116100 1715 1508 863 16437 0 0
+cpu  14251 11700 21329 174831 1718 1737 882 16460 0 0
+  zwykle exact siec ok: 8
+  zwykle exact siec brak: 0
+  zwykle awi siec ok: 2
+  zwykle awi siec brak: 0
+  zwykle clock siec ok: 1
+  zwykle clock siec brak: 0
+  zwykle siec ok: 0
+  zwykle siec brak: 0
+  muzyka: ok 15 brak 0 12-31 16:43:36.910  9630 11063 I SEN     : muzyka 221 s, zaciecia 0, siec ok
+4
+9,10235,l,wua,*walarm*:NetworkLocationActivityDetection,2
+9,10238,l,wua,*walarm*:awi,2
+9,10238,l,wua,*walarm*:exact,8
+9,10238,l,wua,*walarm*:clock,1
+Wake Locks: size=1
+  PARTIAL_WAKE_LOCK                 'AudioMix' ACQ=-3m44s480ms LONG (uid=1041 isFrozen=false isAttributedUidCached=false ws=WorkSource{ chains=WorkChain{(10239), (1041)}} powerGroupId=-1)
+
+Suspend Blockers: size=5
+  PowerManagerService.Booting: ref count=0 []
+  PowerManagerService.WakeLocks: ref count=1 [unknown: (12-31 16:39:43.517)]
+  PowerManagerService.Display: ref count=0 []
+  PowerManagerService.Broadcasts: ref count=0 []
+  PowerManagerService.WirelessChargerDetector: ref count=0 []
+Audio manager commands:
+Starting: Intent { cmp=pl.test.hog.gra/pl.test.hog.Sen (has extras) }
+Starting: Intent { cmp=pl.test.hog/.Sen (has extras) }
+mForceModeManagerQuickDozeRequest: true
+mModeManagerRequestedQuickDoze: true
+deep=INACTIVE light=INACTIVE force=false ekran=false
+== R quickdoze
+deep=INACTIVE light=INACTIVE force=false ekran=false
+cpu  14536 11896 22183 205107 1790 1886 898 17265 0 0
+cpu  14691 11928 22611 263898 1793 2110 915 17284 0 0
+  quickdoze exact siec ok: 8
+  quickdoze exact siec brak: 0
+  quickdoze awi siec ok: 2
+  quickdoze awi siec brak: 0
+  quickdoze clock siec ok: 1
+  quickdoze clock siec brak: 0
+  quickdoze siec ok: 0
+  quickdoze siec brak: 0
+  muzyka: ok 15 brak 0 12-31 16:47:27.908 11274 12698 I SEN     : muzyka 221 s, zaciecia 0, siec ok
+4
+9,10235,l,wua,*walarm*:NetworkLocationActivityDetection,1
+9,10238,l,wua,*walarm*:awi,2
+9,10238,l,wua,*walarm*:exact,8
+9,10238,l,wua,*walarm*:clock,1
+Wake Locks: size=1
+  PARTIAL_WAKE_LOCK                 'AudioMix' ACQ=-3m45s145ms LONG (uid=1041 isFrozen=false isAttributedUidCached=false ws=WorkSource{ chains=WorkChain{(10239), (1041)}} powerGroupId=-1)
+
+Suspend Blockers: size=5
+  PowerManagerService.Booting: ref count=0 []
+  PowerManagerService.WakeLocks: ref count=1 [unknown: (12-31 16:39:43.517)]
+  PowerManagerService.Display: ref count=0 []
+  PowerManagerService.Broadcasts: ref count=0 []
+  PowerManagerService.WirelessChargerDetector: ref count=0 []
+Audio manager commands:
+Starting: Intent { cmp=pl.test.hog.gra/pl.test.hog.Sen (has extras) }
+Starting: Intent { cmp=pl.test.hog/.Sen (has extras) }
+Stepped to deep: INACTIVE
+Stepped to deep: INACTIVE
+Stepped to deep: INACTIVE
+Stepped to deep: INACTIVE
+Stepped to deep: INACTIVE
+Stepped to deep: INACTIVE
+deep=INACTIVE light=INACTIVE force=false ekran=false
+== R schodki
+deep=INACTIVE light=INACTIVE force=false ekran=false
+cpu  14942 12086 23403 294513 1795 2252 926 18027 0 0
+cpu  15206 12104 23852 353374 1799 2479 947 18040 0 0
+  schodki exact siec ok: 8
+  schodki exact siec brak: 0
+  schodki awi siec ok: 2
+  schodki awi siec brak: 0
+  schodki clock siec ok: 1
+  schodki clock siec brak: 0
+  schodki siec ok: 0
+  schodki siec brak: 0
+  muzyka: ok 15 brak 0 12-31 16:51:19.584 12839 14263 I SEN     : muzyka 221 s, zaciecia 0, siec ok
+3
+9,10238,l,wua,*walarm*:awi,2
+9,10238,l,wua,*walarm*:exact,8
+9,10238,l,wua,*walarm*:clock,1
+Wake Locks: size=1
+  PARTIAL_WAKE_LOCK                 'AudioMix' ACQ=-3m45s340ms LONG (uid=1041 isFrozen=false isAttributedUidCached=false ws=WorkSource{ chains=WorkChain{(10239), (1041)}} powerGroupId=-1)
+
+Suspend Blockers: size=5
+  PowerManagerService.Booting: ref count=0 []
+  PowerManagerService.WakeLocks: ref count=1 [unknown: (12-31 16:39:43.517)]
+  PowerManagerService.Display: ref count=0 []
+  PowerManagerService.Broadcasts: ref count=0 []
+  PowerManagerService.WirelessChargerDetector: ref count=0 []
+Audio manager commands:
+Starting: Intent { cmp=pl.test.hog.gra/pl.test.hog.Sen (has extras) }
+Starting: Intent { cmp=pl.test.hog/.Sen (has extras) }
+deep=INACTIVE light=INACTIVE force=false ekran=false
+== R zwykle2
+deep=INACTIVE light=INACTIVE force=false ekran=false
+cpu  15433 12270 24612 383812 1804 2637 960 18832 0 0
+cpu  15571 12283 25030 442742 1805 2851 978 18845 0 0
+  zwykle2 exact siec ok: 8
+  zwykle2 exact siec brak: 0
+  zwykle2 awi siec ok: 2
+  zwykle2 awi siec brak: 0
+  zwykle2 clock siec ok: 1
+  zwykle2 clock siec brak: 0
+  zwykle2 siec ok: 0
+  zwykle2 siec brak: 0
+  muzyka: ok 15 brak 0 12-31 16:55:11.754 14420 15793 I SEN     : muzyka 221 s, zaciecia 0, siec ok
+3
+9,10238,l,wua,*walarm*:awi,2
+9,10238,l,wua,*walarm*:exact,8
+9,10238,l,wua,*walarm*:clock,1
+Wake Locks: size=1
+  PARTIAL_WAKE_LOCK                 'AudioMix' ACQ=-3m44s969ms LONG (uid=1041 isFrozen=false isAttributedUidCached=false ws=WorkSource{ chains=WorkChain{(10239), (1041)}} powerGroupId=-1)
+
+Suspend Blockers: size=5
+  PowerManagerService.Booting: ref count=0 []
+  PowerManagerService.WakeLocks: ref count=1 [unknown: (12-31 16:39:43.517)]
+  PowerManagerService.Display: ref count=0 []
+  PowerManagerService.Broadcasts: ref count=0 []
+  PowerManagerService.WirelessChargerDetector: ref count=0 []
+Audio manager commands:
+Starting: Intent { cmp=pl.test.hog.gra/pl.test.hog.Sen (has extras) }
+Starting: Intent { cmp=pl.test.hog/.Sen (has extras) }
+mForceModeManagerQuickDozeRequest: true
+mModeManagerRequestedQuickDoze: true
+deep=INACTIVE light=INACTIVE force=false ekran=false
+== R quickdoze2
+deep=INACTIVE light=INACTIVE force=false ekran=false
+cpu  15791 12459 25812 473111 1860 2995 990 19672 0 0
+cpu  15950 12480 26371 531828 1862 3231 1010 19694 0 0
+  quickdoze2 exact siec ok: 8
+  quickdoze2 exact siec brak: 0
+  quickdoze2 awi siec ok: 2
+  quickdoze2 awi siec brak: 0
+  quickdoze2 clock siec ok: 1
+  quickdoze2 clock siec brak: 0
+  quickdoze2 siec ok: 0
+  quickdoze2 siec brak: 0
+  muzyka: ok 15 brak 0 12-31 16:59:03.361 15933 17347 I SEN     : muzyka 221 s, zaciecia 0, siec ok
+4
+9,10235,l,wua,*walarm*:NetworkLocationActivityDetection,1
+9,10238,l,wua,*walarm*:awi,2
+9,10238,l,wua,*walarm*:exact,8
+9,10238,l,wua,*walarm*:clock,1
+Wake Locks: size=1
+  PARTIAL_WAKE_LOCK                 'AudioMix' ACQ=-3m45s101ms LONG (uid=1041 isFrozen=false isAttributedUidCached=false ws=WorkSource{ chains=WorkChain{(10239), (1041)}} powerGroupId=-1)
+
+Suspend Blockers: size=5
+  PowerManagerService.Booting: ref count=0 []
+  PowerManagerService.WakeLocks: ref count=1 [unknown: (12-31 16:39:43.517)]
+  PowerManagerService.Display: ref count=0 []
+  PowerManagerService.Broadcasts: ref count=0 []
+  PowerManagerService.WirelessChargerDetector: ref count=0 []
+Audio manager commands:
+Light state: ACTIVE, deep state: ACTIVE
+mForceModeManagerQuickDozeRequest: false
+mForceModeManagerOffBodyState: false
+    quick_doze_delay_to=+1m0s0ms
+    use_mode_manager=false
+  mForceIdle=false
+  mUseMotionSensor=true mMotionSensor=null
+  mMotionActive=false
+  mMotionListener.activatedTimeElapsed=0
+  mState=ACTIVE mLightState=ACTIVE
+deep=ACTIVE light=ACTIVE force=false ekran=true
+KONIEC
+kod 0
