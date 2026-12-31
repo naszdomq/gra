@@ -1,16 +1,16 @@
-OK  sz_dex-37.0 kod 0, 165 s
-OK  sz_gra-37.0 kod 0, 370 s
-ZLE sz_karty-37.0 kod 1, 360 s
-    DANE karty_ile=3
-    DANE karty_sprawdzen=5
-    DANE karty_bledy=0
-    OK   nazw stron nie ma poza ekranem
-    OK   raport ma liczby
-    OK   bez Wi-Fi czeka | ON|Czeka na domowe Wi-Fi. Bez niego Android nie pozwala zajrzeć do przeglądarki.||false
-    OK   wyłączenie zapomina strony | {pytanie=true, zgoda=true, ile=5, ostatnia=com.android.chrome, wyniki=81|0|skrypty i zegary|0
-    129|2|skrypty, animacje|1
-    86|0|skrypty, animacje|0, opis=karta 1 widoczna 128%, karta 2 schowana 0%. Otwartych kart 2, zbadanych 2, Chrome/145.0.7632.218}
-    OK   apka się nie wywróciła
-    TEST NIEZALICZONY: widzi kartę wczytaną po restarcie
+OK  sz_dex-37.0 kod 0, 183 s
+OK  sz_gra-37.0 kod 0, 374 s
+ZLE sz_karty-37.0 kod 1, 227 s
+    OK   debugowanie wyłączone po sprawdzeniu
+    [  130] stuknięto Ucisz
+    OK   ucisza z powiadomienia | Uciszona: Tajny tytul | 85% → 10% rdzenia. Odświeżenie strony przywraca jej ruch. Następnym razem uciszę ją sam. | Chłodnik sprawdził przeglądarkę
+    OK   debugowanie wyłączone po uciszeniu
+    chrome po {}
+    OK   strona żyje: ruch stoi, zegary i przyciski działają | ([80, 380, 1, 'visible'], [80, 400])
+    OK   następna strona w tej karcie działa | 39
+    OK   pamiętaną stronę ucisza sam | 31.12 19:43  Uciszyłem stronę, którą pamiętam: 111% → 13% rdzenia
+    31.12 19:42  Uciszyłem stronę: 85% → 10% rdzenia
+    OK   druga strona | Grzeje strona: Zegarowa | 106% rdzenia. Mogę zatrzymać jej ruch bez zamykania. Może też przestać sama się odświeżać, np. czat albo licznik. | Chłodnik sprawdził przeglądarkę
+    nie ma na ekranie: ^Ucisz$
     w /data/local/tmp: ['chrome-command-line', 'dalvik-cache']
 
