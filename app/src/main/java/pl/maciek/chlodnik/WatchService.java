@@ -212,6 +212,7 @@ public class WatchService extends Service {
     }
 
     private void onTemp(double t) {
+        if (RecordService.running) return; // w grze żadnych pomiarów ani zatrzymywania
         ui.post(tick);
         if (Engine.prefs(this).getBoolean("watch", false)) Link.WORK.execute(() -> {
             try {

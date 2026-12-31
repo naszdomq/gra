@@ -84,6 +84,11 @@ public class TestReceiver extends BroadcastReceiver {
                 }
                 return "" + p.getAll().get(k);
             }
+            case "gra": {
+                String g = i.getStringExtra("gra");
+                if (g.equals("stop")) c.startService(new Intent(c, RecordService.class).putExtra("stop", true)); else RecordService.start(c, g);
+                return "ok";
+            }
             case "modul": return Link.call(c, 40_000, i.getStringExtra("polecenie").split("\\|", -1));
             case "chwilowe": return "" + Temp.set(c, i.getStringExtra("klucz"), i.getStringExtra("wartosc")); // cofa "cofnij"
             case "ustawienie": return "" + android.provider.Settings.Global.getString(c.getContentResolver(), i.getStringExtra("klucz")); // tak jak widzi je apka
