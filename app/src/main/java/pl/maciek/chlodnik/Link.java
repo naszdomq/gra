@@ -97,9 +97,19 @@ final class Link {
         }
     }
 
+    /** Telefon odpowiedział, ale nie zna naszego klucza. */
+    private static boolean forgotten(Throwable e) {
+        for (int i = 0; e != null && i < 8; e = e.getCause(), i++)
+            if (e.getClass().getName().endsWith("AdbPairingRequiredException") || String.valueOf(e.getMessage()).toLowerCase(java.util.Locale.ROOT).contains("pairing is required")) return true;
+        return false;
+    }
+
+    /** Było sparowanie, ale telefon je usunął. */
+    static boolean lost(Context c) { return p(c).getBoolean("zapomniany", false); }
+
     static void pair(Context c, String host, int port, String code) throws Exception {
         new Adb(c).pair(host, port, code);
-        p(c).edit().putBoolean("paired", true).apply();
+        p(c).edit().putBoolean("paired", true).remove("zapomniany").apply();
     }
 
     static boolean canSwitch(Context c) {
@@ -126,6 +136,7 @@ final class Link {
         try {
             Exception last = null;
             boolean on = false;
+            int refused = 0;
             // Tuż po włączeniu system potrafi podać jeszcze stary adres, więc próbujemy przez chwilę.
             long until = System.nanoTime() + 30_000_000_000L;
             while (!on && System.nanoTime() < until) try {
@@ -133,6 +144,10 @@ final class Link {
             } catch (Exception e) {
                 last = e;
                 android.util.Log.w("Chlodnik", "próba połączenia: " + e);
+                if (forgotten(e) && ++refused >= 2) { // usunięto nas z listy sparowanych urządzeń, więc potrzebny jest nowy kod
+                    p(c).edit().putBoolean("paired", false).putBoolean("zapomniany", true).commit();
+                    throw new Exception("telefon zapomniał parowania", e);
+                }
                 try { adb.disconnect(); } catch (Exception ignored) { }
                 Thread.sleep(2000);
             }

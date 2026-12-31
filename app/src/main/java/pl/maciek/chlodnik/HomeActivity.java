@@ -376,7 +376,7 @@ public class HomeActivity extends Activity {
             case PAIR:
                 show("Krok 3 z 3", note.startsWith("Wpisz kod") ? "Wpisz kod w powiadomieniu"
                                 : note.startsWith("Nie widzisz") ? "Wpisz port i kod w powiadomieniu" : note.startsWith("Kod ma") ? "Wpisz kod jeszcze raz w powiadomieniu" : note.startsWith("Nie udało") ? "Kod nie zadziałał, spróbuj jeszcze raz" : "Połącz Chłodnika",
-                        "1. Włącz i otwórz „Debugowanie bezprzewodowe”.\n2. Wybierz „Sparuj urządzenie za pomocą kodu”.\n3. Nie zamykaj okienka. Rozwiń powiadomienie Chłodnika i wpisz tam 6 cyfr.\n4. Wróć tutaj.", false);
+                        (Link.lost(this) ? "Telefon zapomniał Chłodnika, więc potrzebny jest nowy kod.\n\n" : "") + "1. Włącz i otwórz „Debugowanie bezprzewodowe”.\n2. Wybierz „Sparuj urządzenie za pomocą kodu”.\n3. Nie zamykaj okienka. Rozwiń powiadomienie Chłodnika i wpisz tam 6 cyfr.\n4. Wróć tutaj.", false);
                 button("Otwórz debugowanie", v -> pair());
                 break;
             case LINKING:
@@ -400,7 +400,7 @@ public class HomeActivity extends Activity {
         if (s == START && !startError.isEmpty() && !cooling) {
             side("Otwórz debugowanie", v -> { // błąd każe je włączyć, więc musi być jak tam wejść
                 go = true;
-                debugging();
+                pair(); // z polem na kod, gdyby trzeba było sparować od nowa
             });
         } else if (s == DEV && Build.VERSION.SDK_INT >= 37) {
             side("Są już włączone", v -> {
@@ -409,7 +409,7 @@ public class HomeActivity extends Activity {
             });
         } else if (s != DONE && s != CHECK && s != LINKING && cooling && !coolBusy) side("Zakończ chłodzenie", v -> cool(false));
         else side(null, null);
-        again.setVisibility(s == START && !startError.isEmpty() ? View.VISIBLE : View.GONE);
+        again.setVisibility(s == START ? View.VISIBLE : View.GONE);
     }
 
     private void show(String kicker, String head, String body, boolean wait) {
@@ -520,7 +520,7 @@ public class HomeActivity extends Activity {
             String msg = err;
             ui.post(() -> {
                 starting = false;
-                startError = msg;
+                startError = Link.paired(app) ? msg : ""; // bez parowania kreator sam prosi o kod
                 if (!isDestroyed()) update();
             });
         });
