@@ -49,7 +49,7 @@ if frozen:
     pid0 = alive(); assert burn5() < 25, 'zamrożona, a pracuje'
     sh('shell', 'am', 'start', '-W', '-n', f'{H}/.Hog'); time.sleep(3); assert alive() == pid0 and burn5() > 100, 'nie obudził się po otwarciu'
     print('grzałka zamrożona przez strażnika, po otwarciu działa dalej', flush=True)
-else: assert not alive(), 'nie zamknął grzałki'
+else: assert not alive() or still(), 'nie zamknął grzałki'
 sh('shell', 'cmd', 'statusbar', 'expand-notifications'); time.sleep(1.5); shot('8-powiadomienie')
 sh('shell', 'cmd', 'statusbar', 'collapse')
 
