@@ -21,7 +21,7 @@ import pl.maciek.chlodnik.core.Diagnoser;
 public class HeatActivity extends Activity {
     private final Handler ui = new Handler(Looper.getMainLooper());
     private Ui k;
-    private LinearLayout past, now;
+    private LinearLayout past, tabs, now;
     private Button again;
     private boolean measuring;
 
@@ -35,6 +35,10 @@ public class HeatActivity extends Activity {
         past = k.column();
         page.addView(past, k.gap(20));
         past.addView(k.text("Czytam zapis…", 17, Ui.DIM, false));
+        page.addView(k.heading("Strony w przeglądarce"), k.gap(36));
+        tabs = k.column();
+        page.addView(tabs, k.gap(4));
+        page.addView(k.button("Sprawdź karty", false, v -> Tabs.open(this)), k.gap(16));
         page.addView(k.heading("Co pracuje teraz"), k.gap(36));
         now = k.column();
         now.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
@@ -51,6 +55,10 @@ public class HeatActivity extends Activity {
     protected void onStart() {
         super.onStart();
         BlackBox.load(this, r -> { if (!isDestroyed()) past(r); });
+        tabs.removeAllViews();
+        List<String> l = Tabs.shown(this);
+        if (l.isEmpty()) l.add("Pokażę, która karta grzeje telefon. Potrzebne jest domowe Wi-Fi.");
+        for (String x : l) tabs.addView(k.text(x, 17, Ui.DIM, false), k.gap(4));
     }
 
     // --- ostatnia doba ---
@@ -77,6 +85,8 @@ public class HeatActivity extends Activity {
             row.addView(k.text(s.title, i == 0 ? 22 : 18, i == 0 ? Ui.PINK : Ui.TEXT, true));
             int end = s.why.indexOf("°. ");
             row.addView(k.text(end < 0 ? s.why : s.why.substring(0, end + 2), 17, Ui.DIM, false), k.gap(2));
+            String what = s.pkg == null ? "" : Xray.say(this, s.pkg);
+            if (!what.isEmpty()) row.addView(k.text(what, 17, Ui.TEXT, false), k.gap(4));
             if (i > 0) past.addView(k.line());
             past.addView(row);
         }

@@ -183,7 +183,7 @@ public final class Diagnoser {
         l.add(e.measured ? new Check("Procesy systemu", Math.round(sys) + "% rdzenia", sys < 60 ? 1 : 0) : none("Procesy systemu"));
         l.add(heat("Temperatura procesora", e.cpuTemp, 70));
         l.add(heat("Temperatura grafiki", e.gpuTemp, 60));
-        l.add(heat("Temperatura obudowy", e.skinTemp, 40));
+        l.add(heat("Czujnik przy procesorze", e.skinTemp, 55));
         l.add(e.gpu < 0 ? none("Obciążenie grafiki") : new Check("Obciążenie grafiki", e.gpu + "%", e.gpu < 60 ? 1 : 0));
         l.add(names("GPS", e.gps));
         l.add(names("Aparat", e.camera));

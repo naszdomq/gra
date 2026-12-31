@@ -86,7 +86,7 @@ public final class Health {
     public static List<Check> judge(In i) {
         List<Check> l = new ArrayList<>();
         l.add(over("temp", "Temperatura baterii teraz", i.temp, 38, 42, "°"));
-        l.add(over("skin", "Temperatura obudowy teraz", i.skin, 40, 44, "°"));
+        l.add(over("skin", "Czujnik przy procesorze teraz", i.skin, 55, 65, "°"));
         boolean log = i.hot >= 0 && i.hours >= 1;
         l.add(new Check("hot", "Nagrzania w 48 h", !log ? V.BRAK : i.hot == 0 ? V.OK : i.hot > 3 || i.peak >= 42 ? V.ZLE : V.UWAGA,
                 i.hot < 0 ? "nie zmierzono" : i.hot + ", szczyt " + n(i.peak) + "°, zapis obejmuje " + n(i.hours) + " h", "od " + n(HOT_IN) + "°; źle: ponad 3 albo szczyt 42°"));
@@ -816,10 +816,10 @@ public final class Health {
         for (Detective.Row r : top) {
             List<String> c = new ArrayList<>();
             r.cpu.entrySet().stream().sorted((a, b) -> Double.compare(b.getValue(), a.getValue())).limit(3).forEach(x -> c.add(x.getKey() + " " + Math.round(x.getValue()) + "%"));
-            out.add("* " + date(r.t, zone) + " obudowa " + n(r.skin) + "°, bateria " + n(r.temp) + "°" + (r.charging ? ", ładowanie" : "") + (r.screen ? "" : ", ekran zgaszony")
+            out.add("* " + date(r.t, zone) + " czujnik przy procesorze " + n(r.skin) + "°, bateria " + n(r.temp) + "°" + (r.charging ? ", ładowanie" : "") + (r.screen ? "" : ", ekran zgaszony")
                     + "; na ekranie: " + (r.app.isEmpty() ? "brak danych" : r.app) + (c.isEmpty() ? "" : "; procesor: " + String.join(", ", c)));
         }
-        if (!out.isEmpty()) out.add(0, "Najcieplejsza obudowa:");
+        if (!out.isEmpty()) out.add(0, "Najcieplej przy procesorze:");
         return out;
     }
 

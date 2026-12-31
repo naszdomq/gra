@@ -274,8 +274,6 @@ public class HomeActivity extends Activity {
         temp.setTextColor(Ui.heat(t));
         temp.setContentDescription("Bateria ma " + Ui.deg(t));
         set(state, t >= Diagnoser.HOT ? "Bateria jest gorąca" : t >= Diagnoser.WARM ? "Bateria jest za ciepła" : "Temperatura baterii w normie");
-        double skin = BlackBox.skin();
-        if (skin >= 38 && t < Diagnoser.WARM) set(state, "Bateria w normie, obudowa ma " + Math.round(skin) + "°");
     }
 
     /** Wstecz w trakcie łączenia wraca na ekran główny, zamiast zamykać apkę. */
@@ -401,6 +399,11 @@ public class HomeActivity extends Activity {
                 go = true;
                 debugging();
             });
+        } else if (s == DEV && Build.VERSION.SDK_INT >= 37) {
+            side("Są już włączone", v -> {
+                Engine.prefs(this).edit().putBoolean("programista", true).apply();
+                update();
+            });
         } else if (s != DONE && s != CHECK && s != LINKING && cooling && !coolBusy) side("Zakończ chłodzenie", v -> cool(false));
         else side(null, null);
         again.setVisibility(s == START && !startError.isEmpty() ? View.VISIBLE : View.GONE);
@@ -442,8 +445,10 @@ public class HomeActivity extends Activity {
 
     // --- łączenie ---
 
+    /** Android 17 ukrywa to przed apkami i zawsze mówi „wyłączone", więc wtedy wierzę parowaniu albo użytkownikowi. */
     private boolean developer() {
-        return Settings.Global.getInt(getContentResolver(), Settings.Global.DEVELOPMENT_SETTINGS_ENABLED, 0) != 0;
+        return Settings.Global.getInt(getContentResolver(), Settings.Global.DEVELOPMENT_SETTINGS_ENABLED, 0) != 0
+                || Build.VERSION.SDK_INT >= 37 && (Link.paired(this) || Engine.prefs(this).getBoolean("programista", false));
     }
 
     private boolean debugOn() {

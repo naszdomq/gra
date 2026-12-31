@@ -39,6 +39,7 @@ public class TestReceiver extends BroadcastReceiver {
                 Engine.prefs(c).edit().putBoolean("watch", true).commit();
                 WatchService.start(c);
                 return "ok";
+            case "paruj": PairService.start(c); return "ok";
             case "przebieg": return work(() -> { Prevent.now(); Prevent.watch(c); return "ok"; }); // jeden pełny obieg strażnika
             case "look": return work(() -> { u.look(c, i.getBooleanExtra("ekran", true), android.os.SystemClock.elapsedRealtime()); return "ok"; });
             case "screen": u.screen(c, i.getBooleanExtra("ekran", true)); return "ok";
@@ -84,6 +85,19 @@ public class TestReceiver extends BroadcastReceiver {
                 return "" + p.getAll().get(k);
             }
             case "modul": return Link.call(c, 40_000, i.getStringExtra("polecenie").split("\\|", -1));
+            case "chwilowe": return "" + Temp.set(c, i.getStringExtra("klucz"), i.getStringExtra("wartosc")); // cofa "cofnij"
+            case "ustawienie": return "" + android.provider.Settings.Global.getString(c.getContentResolver(), i.getStringExtra("klucz")); // tak jak widzi je apka
+            case "cofnij": return "" + Temp.all(c);
+            case "chlodzenie": { // początek i koniec, tak jak przycisk „Schłodź teraz"
+                java.util.concurrent.CountDownLatch l = new java.util.concurrent.CountDownLatch(1);
+                if (i.getBooleanExtra("wlacz", true)) Cool.start(c, l::countDown); else Cool.stop(c, l::countDown);
+                return l.await(50, TimeUnit.SECONDS) + " " + Cool.steps(c);
+            }
+            case "debugowanie": // jak w połowie łączenia: apka włączyła debugowanie bezprzewodowe i ma je zaraz wyłączyć
+                c.getSharedPreferences("link", 0).edit().putBoolean("wlaczone", true).commit();
+                android.provider.Settings.Global.putInt(c.getContentResolver(), "adb_wifi_enabled", 1);
+                return "ok";
+            case "koniec_gry": c.startService(new Intent(c, RecordService.class).putExtra("stop", true)); return "ok";
             case "raport": // trwa do minuty, wynik czeka w pliku files/raport.txt
                 Reporter.make(c, r -> { });
                 return "ok";
