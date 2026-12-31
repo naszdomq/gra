@@ -51,7 +51,7 @@ options(); find('^Ulecz jeszcze raz$', tries=25, scroll=True); shot('12-ustawien
 no_crash()
 
 # --- całkowite wyłączenie z ekranu głównego i powrót po otwarciu ---
-home(); tap('^Wyłącz Chłodnika$', tries=12, scroll=True); shot('13-wylacz'); tap('^Wyłącz$')
+home(); tap('^Wyłącz Chłodnika$', tries=12, scroll=True); shot('13-wylacz'); tap('(?i)^wyłącz$')
 wait(lambda: not module() and not sh('shell', 'pidof', P).strip(), 40, 'koniec apki i modułu')
 for i in range(3): time.sleep(20); assert not module() and not sh('shell', 'pidof', P).strip(), 'apka wróciła sama'
 assert 'stopped=true' in sh('shell', 'dumpsys', 'package', P), 'telefon może ją jeszcze obudzić'; print('wyłączona całkiem', flush=True)
