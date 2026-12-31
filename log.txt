@@ -1,0 +1,60 @@
+Performing Streamed Install
+Success
+proba/dev.sh: 1 file pushed, 0 skipped. 19.2 MB/s (2287 bytes in 0.000s)
+Status: ok
+== rozpoznanie
+/top-app
+maps: ls: /proc/5037/maps/: Not a directory cat: /proc/5037/maps: Permission denied
+smaps_rollup: ls: /proc/5037/smaps_rollup/: Not a directory cat: /proc/5037/smaps_rollup: Permission denied
+fd: ls: /proc/5037/fd/: Permission denied cat: /proc/5037/fd: Permission denied
+VmRSS:	  155392 kB
+RssAnon:	   59344 kB
+RssFile:	   87012 kB
+      2 binder:5037_4
+      1 w2
+      1 w1
+      1 w0
+      1 spi 9
+      1 spi 8
+      1 spi 7
+      1 spi 6
+      1 spi 5
+      1 spi 4
+      1 spi 3
+      1 spi 2
+package:/data/app/~~sa4hRa50IJeLyI5EaINCKA==/com.android.chrome-1ZxX53LblE6QNijVHvXlqw==/Chrome.apk
+  3239680  2009-01-01 00:00   lib/x86_64/libelements.so
+     2744  2009-01-01 00:00   lib/x86_64/libmonochrome_64_stack_unwinder_partition.so
+    13840  2009-01-01 00:00   lib/x86_64/libchromium_android_linker.so
+        0  2009-01-01 00:00   lib/x86/libplaceholder.so
+total 55644
+-rw-r--r-- 1 system system 56973498 2026-12-31 20:49 Chrome.apk
+drwxr-xr-x 3 system system     4096 2026-12-31 20:49 lib
+drwxr-x--x 3 system system     4096 2026-12-31 20:49 oat
+    0m00.02s real     0m00.00s user     0m00.00s system
+ls: /data/data/pl.test.hog: Permission denied
+taskset: taskset: failed to get pid 5037's affinity: Permission denied
+renice: renice: setpriority 5037: Operation not permitted
+== pomiar
+bez: rdzeni% 97 zyje=5037 frozen=false
+bez2: rdzeni% 113 zyje=5037 frozen=false
+praca/sen 1 0.5: rdzeni% 148 zyje=5037 frozen=false
+praca/sen 1 1: rdzeni% 146 zyje=5037 frozen=false
+praca/sen 0.6 1.5: rdzeni% 83 zyje=5037 frozen=false
+praca/sen 2 2: rdzeni% 149 zyje=5037 frozen=false
+po: rdzeni% 295 zyje=5037 frozen=false
+== dotyk przy pulsie 1/1, 90 s
+dotyk: rdzeni% 147 zyje=5037 frozen=false
+  mCurrentFocus=Window{fe8ca36 u0 pl.test.hog/pl.test.hog.Watki}
+== pulpit i powrot przy pulsie
+Warning: Activity not started, its current task has been brought to the front
+pulpit: rdzeni% 155 zyje=5037 frozen=false
+koniec: rdzeni% 296 zyje=5037 frozen=false
+== pulpit cpuset
+/background
+0-3
+0-3
+0-3
+== dziennik
+zyje: 5037
+kod 0
