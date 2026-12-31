@@ -60,9 +60,17 @@ final class Beat extends Unit {
     /** Ekran włączony, na nim lokalne AI, a pod spodem gra np. TikTok, którego nie widać. Gdy wróci na ekran, moduł sam natychmiast przestaje. */
     static void under(Context c) throws Exception {
         PowerManager pm = c.getSystemService(PowerManager.class);
+        int[] miss = new int[1]; // pod obciążeniem odczyt ekranu czasem się nie udaje
         for (String pkg : Silent.playing(Link.call(c, 8000, "raport", "dzwiek")))
             if (Feeds.feed(c, pkg) && !banned(c, pkg) && Feeds.work(c, pkg).adj < 1001)
-                ((Beat) Units.get("puls")).guard(c, pkg, () -> pm.isInteractive() && !RecordService.running && Units.get("ai").on(c) && Ai.front(c));
+                ((Beat) Units.get("puls")).guard(c, pkg, () -> pm.isInteractive() && !RecordService.running && Units.get("ai").on(c) && ai(c, miss));
+    }
+
+    private static boolean ai(Context c, int[] miss) {
+        String f = Usage.foreground(c);
+        if (f == null) return ++miss[0] <= 6;
+        if (Ai.app(c, f)) { miss[0] = 0; return true; }
+        return false;
     }
 
     /** Cały czas pilnuje jednej apki. true = na tę noc koniec. */

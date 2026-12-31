@@ -137,7 +137,10 @@ final class Thermo extends Unit {
     private static boolean vetoed(Context c, String pkg, long now) { return now - p(c).getLong("bezp_nie_" + pkg, 0) < 3600_000L; }
 
     /** Rozmowa, aparat i apki systemowe zostają w spokoju. */
-    private static boolean may(Context c, String pkg) { return c.getSystemService(AudioManager.class).getMode() == AudioManager.MODE_NORMAL && Prevent.spare(c, pkg, Tweaks.needed(c)) == null; }
+    private static boolean may(Context c, String pkg) {
+        if (c.getSystemService(AudioManager.class).getMode() != AudioManager.MODE_NORMAL) return false;
+        return Ai.app(c, pkg) ? !Tweaks.keep(c).contains(pkg) : Prevent.spare(c, pkg, Tweaks.needed(c)) == null;
+    }
 
     // --- bezpiecznik ---
 
