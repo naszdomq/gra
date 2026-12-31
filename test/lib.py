@@ -141,6 +141,7 @@ def report():
         back(); end = time.time() + 6
         while P not in resumed() and time.time() < end: time.sleep(0.5)
         if P in resumed(): break
+    if P not in resumed(): home()  # o jedno „wstecz" za dużo
     wait(lambda: P in resumed(), 5, 'powrót do apki')
     find('^Raport skopiowany', tries=12, scroll=True); find('^Udostępnij jeszcze raz$', scroll=True); shot('raport-gotowy')
     r = own('cat files/raport.txt')
