@@ -20,6 +20,7 @@ final class Extra {
             case "karty": return TabsCmd.run(c);
             case "watki": return ThreadsCmd.run(c);
             case "producent": return VendorCmd.run(c);
+            case "puls": return PulseCmd.run(c);
             case "gra": return GameCmd.run(c);
             case "dex": return DexCmd.run(c);
             case "tlo": return FeedsCmd.run(c);
