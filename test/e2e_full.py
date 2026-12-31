@@ -25,7 +25,7 @@ for part in ['== PROCESOR TERAZ ==', '== ŁATKA ==', 'access=1']: assert part in
 
 # --- co pracuje teraz ---
 hog(); heat(); find('^Grzałka testowa$', tries=20, scroll=True); shot('7-co-pracuje')
-tap('^Zmierz jeszcze raz$', scroll=True); find('^Zmierz jeszcze raz$', tries=20); find('^Grzałka testowa$', tries=8)
+tap('^Zmierz jeszcze raz$', scroll=True); find('^Zmierz jeszcze raz$', tries=20, scroll=True); find('^Grzałka testowa$', tries=20, scroll=True)
 
 # --- strażnik sam zamyka winną apkę ---
 sh('shell', 'am', 'force-stop', H); hog()
