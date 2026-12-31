@@ -1,0 +1,43 @@
+=== PROBA 1
+przed 47 65 stopień 50
+TEST ZALICZONY
+12-31 23:37:33.806   665   723 I ActivityManager: Killing 1768:com.android.devicelockcontroller/u0a228 (adj 0): change com.android.devicelockcontroller
+12-31 23:37:34.319   665   723 I ActivityManager: Killing 3854:com.android.nfc/1027 (adj 905): change com.android.nfc
+12-31 23:37:35.256   665   723 I ActivityManager: Killing 3997:com.google.android.healthconnect.controller/u0a213 (adj 0): change com.google.android.healthconnect.controller
+12-31 23:37:35.813   665   723 I ActivityManager: Killing 4030:com.google.android.nfc/1027 (adj 0): change com.google.android.nfc
+12-31 23:37:36.129   665   723 I ActivityManager: Killing 1758:com.google.android.ext.services/u0a210 (adj 0): change com.google.android.ext.services
+12-31 23:37:39.073   665   723 I ActivityManager: Killing 4124:com.google.android.settings.intelligence/u0a155 (adj 0): change com.google.android.settings.intelligence
+12-31 23:37:54.858  2560  2560 W TimedProcessReaper: onTrimMemory=40. Killing process to refresh configuration
+12-31 23:38:34.357  2207  2207 W TimedProcessReaper: onTrimMemory=40. Killing process to refresh configuration
+12-31 23:38:56.375   665   723 I ActivityManager: Killing 4205:com.google.android.settings.intelligence/u0a155 (adj 0): change com.google.android.settings.intelligence
+12-31 23:39:29.752   665   695 I ActivityManager: Killing 4320:pl.test.hog.gra/u0a236 (adj 700): stop pl.test.hog.gra due to deletePackageX
+12-31 23:39:29.752   665   695 I am_kill : [0,4320,pl.test.hog.gra,700,stop pl.test.hog.gra due to deletePackageX,158768]
+Success
+=== PROBA 2
+Traceback (most recent call last):
+  File "/home/runner/work/gra/gra/test/sz_ai.py", line 21, in <module>
+    s.check('pracuje mniej', h1 < max(h0 * .8, 45), (h0, h1)); s.check('gra bez dziur', b[2] == a[2] and (b[1] - a[1]) / 44.1 / (b[0] - a[0]) > .98, (a, b))
+                                                                                                         ~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~
+ZeroDivisionError: division by zero
+przed 40 89 stopień 700
+ZLE  TikTok w tle pulsuje przy włączonym ekranie | ('koniec ', 'topResumedActivity=ActivityRecord{27217115 u0 pl.test.hog.gra/pl.test.hog.Tlo t12}\nFailed to write while dumping service', 'mWakefulness=Awake\nFailed to write while dumping service power: Broken pipe')
+12-31 23:39:31.622   665   689 I ActivityManager: Killing 4031:pl.test.hog/u0a235 (adj 0): stop pl.test.hog due to killDueToPackageUpdate
+12-31 23:39:31.622   665   689 I am_kill : [0,4031,pl.test.hog,0,stop pl.test.hog due to killDueToPackageUpdate,163760]
+Success
+=== PROBA 3
+Traceback (most recent call last):
+  File "/home/runner/work/gra/gra/test/sz_ai.py", line 20, in <module>
+    s.check('TikTok w tle pulsuje przy włączonym ekranie', puls() == 'trwa', (puls(), front(), s.sh('dumpsys power | grep -m1 mWakefulness='))); a = sound(); h1 = cpu(H); time.sleep(20); b = sound()
+                                                                                                                                                     ~~~~~^^
+  File "/home/runner/work/gra/gra/test/sz_ai.py", line 9, in sound
+    def sound(): return list(map(int, [x for x in s.sh('logcat -d -s DZWIEK:I | tail -3').splitlines() if 'DZWIEK' in x][-1].split('DZWIEK')[1].split(':')[1].split()))
+                                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^
+IndexError: list index out of range
+przed 40 40 stopień 700
+ZLE  TikTok w tle pulsuje przy włączonym ekranie | ('koniec ', 'topResumedActivity=ActivityRecord{108614166 u0 pl.test.hog.gra/pl.test.hog.Tlo t12}\nFailed to write while dumping servic', 'mWakefulness=Awake\nFailed to write while dumping service power: Broken pipe')
+12-31 23:41:12.804   665   689 I ActivityManager: Killing 6691:pl.test.hog/u0a235 (adj 900): stop pl.test.hog due to killDueToPackageUpdate
+12-31 23:41:21.317   665   689 I ActivityManager: Killing 6727:pl.test.hog.gra/u0a238 (adj 700): stop pl.test.hog.gra due to killDueToPackageUpdate
+12-31 23:41:12.804   665   689 I am_kill : [0,6691,pl.test.hog,900,stop pl.test.hog due to killDueToPackageUpdate,126776]
+12-31 23:41:21.317   665   689 I am_kill : [0,6727,pl.test.hog.gra,700,stop pl.test.hog.gra due to killDueToPackageUpdate,154636]
+Success
+kod 0
