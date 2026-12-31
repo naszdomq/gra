@@ -41,6 +41,7 @@ final class Game extends Unit {
     static void release(Context c) {
         if (Cool.active(c)) Cool.cancel(c);
         Temp.all(c);
+        Thermo.off(c);
         for (String t : new String[]{"cisza", "goraczka", "dane"}) Tweaks.off(c, t);
         if (Restore.p(c).contains("idle")) Restore.idle(c);
     }

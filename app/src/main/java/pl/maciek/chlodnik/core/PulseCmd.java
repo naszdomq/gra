@@ -43,6 +43,7 @@ final class PulseCmd {
         try {
             while (System.nanoTime() < until) {
                 if (!p.exists()) { end = "zniknela"; break; }
+                if (Daemon.read(p + "/oom_score_adj").trim().equals("0")) { end = "na ekranie"; break; } // system zabiłby ją za zamrożenie
                 Daemon.exec("cmd", "activity", "freeze", "" + pid);
                 Thread.sleep(sleep);
                 Daemon.exec("cmd", "activity", "unfreeze", "" + pid);

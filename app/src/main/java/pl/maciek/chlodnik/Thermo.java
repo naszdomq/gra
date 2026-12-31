@@ -1,0 +1,131 @@
+package pl.maciek.chlodnik;
+
+import android.app.Notification;
+import android.app.NotificationChannel;
+import android.app.NotificationManager;
+import android.content.Context;
+import android.content.Intent;
+import android.media.AudioManager;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Locale;
+
+import pl.maciek.chlodnik.core.Detective;
+import pl.maciek.chlodnik.core.Heat;
+
+/** Termostat całego telefonu: przy ciężkiej pracy chłodny takt, a przy 43° bezpiecznik. W grach nic nie robi. */
+final class Thermo extends Unit {
+    private static volatile boolean pace;
+    private static String warned;
+    private static long warnT;
+
+    Thermo() { super("termostat", "Termostat", "Przy ciężkiej pracy, np. lokalnym AI, proszę telefon o chłodniejsze tempo. Gdy bateria ma 42°, ostrzegam, a przy 43° zatrzymuję apkę, która grzeje. W grach nic nie zmieniam.", true, true); }
+
+    private static String build() { return android.os.Build.VERSION.INCREMENTAL; }
+
+    /** Telefon nie obsługuje chłodnego taktu albo trzy próby pod obciążeniem nic nie dały. */
+    private static boolean useless(Context c) { return build().equals(p(c).getString("takt_nie", "")); }
+
+    @Override void state(Context c, Prevent.Rule r, boolean ready) throws Exception {
+        super.state(c, r, ready);
+        if (r.state == Prevent.State.ON && ready) r.detail = pace ? "Chłodny takt działa teraz." : useless(c) ? "Chłodny takt na tym telefonie nic nie daje, działa sam bezpiecznik." : "";
+    }
+
+    @Override boolean restore(Context c) { warned = null; return off(c); }
+
+    /** Pełna szybkość wraca od razu, np. gdy rusza gra. */
+    static boolean off(Context c) {
+        if (!pace) return true;
+        try { if (Link.call(c, 6000, "takt", "koniec").trim().equals("ok")) pace = false; } catch (Exception ignored) { }
+        if (pace && !Link.ping(c)) pace = false; // modułu już nie ma, a jego strażnik cofa takt sam
+        return !pace;
+    }
+
+    @Override void look(Context c, boolean screen, long now) throws Exception {
+        List<Detective.Row> l = BlackBox.recent();
+        long t = System.currentTimeMillis();
+        double temp = Engine.temp(c);
+        boolean game = RecordService.running || game(c, l), heavy = Heat.heavy(l, t);
+        if (!Link.ready) { pace = false; return; }
+        boolean want = Heat.pace(pace, temp, heavy, game) && !useless(c);
+        if (!want) off(c);
+        else if (heavy && !p(c).getBoolean("takt_tak", false)) test(c);
+        else if (Link.call(c, 6000, "takt", "wlacz").trim().equals("true")) pace = true; // ponawiane co minutę, bo telefon może tryb zgubić
+        else refuse(c, "telefon nie obsługuje");
+        fuse(c, l, temp, game, t);
+    }
+
+    private static boolean game(Context c, List<Detective.Row> l) {
+        String app = l.isEmpty() ? "" : l.get(l.size() - 1).app;
+        try {
+            return app != null && !app.isEmpty() && (app.startsWith("com.riotgames.") || c.getPackageManager().getApplicationInfo(app, 0).category == android.content.pm.ApplicationInfo.CATEGORY_GAME);
+        } catch (android.content.pm.PackageManager.NameNotFoundException e) { return false; }
+    }
+
+    /** Raz, pod prawdziwym obciążeniem: czy takt naprawdę spada. */
+    private static void test(Context c) throws Exception {
+        pace = true;
+        String out = Link.call(c, 20_000, "takt", "proba").trim();
+        int e = Heat.effect(out), n = p(c).getInt("takt_proby", 0) + 1;
+        p(c).edit().putString("takt_wynik", out).putInt("takt_proby", n).commit();
+        if (e == 1) {
+            p(c).edit().putBoolean("takt_tak", true).commit();
+            Engine.log(c, "Termostat: chłodny takt działa na tym telefonie (" + out + ")");
+        } else if (e == 2) refuse(c, "telefon nie obsługuje");
+        else if (n >= 3) refuse(c, "trzy próby bez różnicy");
+    }
+
+    private static void refuse(Context c, String why) {
+        pace = true; // żeby cofnięcie poszło także po nieudanym włączeniu
+        off(c);
+        p(c).edit().putString("takt_nie", build()).putString("takt_czemu", why).commit();
+    }
+
+    // --- bezpiecznik ---
+
+    private static void fuse(Context c, List<Detective.Row> l, double temp, boolean game, long now) throws Exception {
+        NotificationManager nm = c.getSystemService(NotificationManager.class);
+        if (temp < Heat.WARN) { if (warned != null) nm.cancel(27); warned = null; return; }
+        String pkg = Heat.winner(l, now);
+        if (pkg == null || game || c.getSystemService(AudioManager.class).getMode() != AudioManager.MODE_NORMAL || Prevent.spare(c, pkg, Tweaks.needed(c)) != null
+                || now - p(c).getLong("bezp_nie_" + pkg, 0) < 3600_000L) return;
+        String name = Engine.label(c, pkg);
+        if (!pkg.equals(warned)) {
+            warned = pkg;
+            warnT = now;
+            note(c, String.format(new Locale("pl"), "%s grzeje telefon: %.0f°", name, temp), "Przy 43° zatrzymam tę apkę. Zapisz, co trzeba.", pkg);
+        } else if (temp >= Heat.STOP && now - warnT >= 50_000) { // najmniej minuta na reakcję
+            double cpu = l.get(l.size() - 1).cpu.get(pkg);
+            if (!Feeds.stop(c, pkg, true).startsWith("ok")) return;
+            warned = null;
+            p(c).edit().putInt("bezp_ile", p(c).getInt("bezp_ile", 0) + 1).commit();
+            Engine.log(c, String.format(new Locale("pl"), "Bezpiecznik: zatrzymałem %s przy %.1f°, brała %.0f%% rdzenia", name, temp, cpu));
+            note(c, "Zatrzymałem: " + name, String.format(new Locale("pl"), "Bateria miała %.0f°. Poczekaj z nią, aż telefon ostygnie.", temp), null);
+        }
+    }
+
+    private static void note(Context c, String title, String text, String pkg) {
+        NotificationManager nm = c.getSystemService(NotificationManager.class);
+        nm.createNotificationChannel(new NotificationChannel("bezpiecznik", "Bezpiecznik ciepła", NotificationManager.IMPORTANCE_HIGH));
+        Notification.Builder b = new Notification.Builder(c, "bezpiecznik").setSmallIcon(R.drawable.ic_stat).setGroup("bezpiecznik").setAutoCancel(true)
+                .setContentTitle(title).setContentText(text).setStyle(new Notification.BigTextStyle().bigText(text));
+        if (pkg != null) b.addAction(new Notification.Action.Builder(null, "Nie zatrzymuj", WatchService.action(c, 271, "termostat", "nie", pkg)).build());
+        nm.notify(27, b.build());
+    }
+
+    @Override void act(Context c, String action, Intent i) {
+        if (!"nie".equals(action)) return;
+        p(c).edit().putLong("bezp_nie_" + i.getStringExtra("co"), System.currentTimeMillis()).commit();
+        c.getSystemService(NotificationManager.class).cancel(27);
+    }
+
+    @Override List<String> report(Context c) {
+        String out = p(c).getString("takt_wynik", "");
+        List<String> l = new ArrayList<>(Arrays.asList("chłodny takt: " + (useless(c) ? "wyłączony, " + p(c).getString("takt_czemu", "") : pace ? "działa teraz" : p(c).getBoolean("takt_tak", false) ? "czeka na ciepło" : "jeszcze niesprawdzony pod obciążeniem")
+                + (out.isEmpty() ? "" : "; próba (dozwolony bez/z, prawdziwy bez/z, %): " + out)));
+        l.add("bezpiecznik zadziałał razy: " + p(c).getInt("bezp_ile", 0));
+        return l;
+    }
+}
