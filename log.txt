@@ -1,0 +1,41 @@
+Performing Streamed Install
+Success
+proba/dev.sh: 1 file pushed, 0 skipped. 27.2 MB/s (2242 bytes in 0.000s)
+Status: ok
+== rozpoznanie
+/top-app
+maps: ls: /proc/5554/maps/: Not a directory cat: /proc/5554/maps: Permission denied
+smaps_rollup: ls: /proc/5554/smaps_rollup/: Not a directory cat: /proc/5554/smaps_rollup: Permission denied
+fd: ls: /proc/5554/fd/: Permission denied cat: /proc/5554/fd: Permission denied
+VmRSS:	  147660 kB
+RssAnon:	   51464 kB
+RssFile:	   87652 kB
+      2 binder:5554_2
+      1 w2
+      1 w1
+      1 w0
+      1 spi 9
+      1 spi 8
+      1 spi 7
+      1 spi 6
+      1 spi 5
+      1 spi 4
+      1 spi 3
+      1 spi 2
+package:/data/app/~~65CZ1pL0UE56wjf-5cS1ag==/com.android.chrome-A3xsg9m9p869oxrfJyuWsA==/Chrome.apk
+  3239680  2009-01-01 00:00   lib/x86_64/libelements.so
+     2744  2009-01-01 00:00   lib/x86_64/libmonochrome_64_stack_unwinder_partition.so
+    13840  2009-01-01 00:00   lib/x86_64/libchromium_android_linker.so
+        0  2009-01-01 00:00   lib/x86/libplaceholder.so
+total 55644
+-rw-r--r-- 1 system system 56973498 2026-12-31 20:15 Chrome.apk
+drwxr-xr-x 3 system system     4096 2026-12-31 20:15 lib
+drwxr-x--x 3 system system     4096 2026-12-31 20:15 oat
+    0m00.01s real     0m00.00s user     0m00.00s system
+ls: /data/data/pl.test.hog: Permission denied
+taskset: taskset: failed to get pid 5554's affinity: Permission denied
+renice: renice: setpriority 5554: Operation not permitted
+== pomiar
+bez: rdzeni% 1872 zyje=5554 frozen=false
+bez2: rdzeni% -3761 zyje=5554 frozen=false
+kod 124
