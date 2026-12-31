@@ -7,6 +7,7 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK"/>
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM"/>
+    <uses-permission android:name="android.permission.WAKE_LOCK"/>
     <application android:label="Grzałka testowa" android:appCategory="${kat}">
         <service android:name=".Work"/>
         <service android:name=".Oko" android:exported="true" android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
@@ -33,5 +34,8 @@
         <service android:name=".Tlo$Zadanie" android:permission="android.permission.BIND_JOB_SERVICE"/>
         <receiver android:name=".Tlo$Budzik"/>
         <receiver android:name=".Tlo$Odbior" android:exported="true"/>
+        <activity android:name=".Sen" android:exported="true"/>
+        <receiver android:name=".Sen$B"/>
+        <service android:name=".Sen$M" android:foregroundServiceType="mediaPlayback"/>
     </application>
 </manifest>
