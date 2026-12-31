@@ -1,21 +1,16 @@
-OK  sz_dex-37.0 kod 0, 172 s
-ZLE sz_karty-37.0 kod 1, 1 s
-    Traceback (most recent call last):
-      File "/home/runner/work/gra/gra/test/sz_karty.py", line 3, in <module>
-        import websocket
-    ModuleNotFoundError: No module named 'websocket'
-    w /data/local/tmp: []
+OK  sz_dex-37.0 kod 0, 182 s
+ZLE sz_karty-37.0 kod 1, 391 s
+    DANE karty_ile=3
+    DANE karty_sprawdzen=5
+    DANE karty_bledy=0
+    OK   nazw stron nie ma poza ekranem
+    OK   raport ma liczby
+    OK   bez Wi-Fi czeka | ON|Czeka na domowe Wi-Fi. Bez niego Android nie pozwala zajrzeć do przeglądarki.||false
+    OK   wyłączenie zapomina strony | {pytanie=true, zgoda=true, ile=5, ostatnia=com.android.chrome, wyniki=78|1|skrypty i zegary|0
+    116|0|skrypty, animacje|1
+    73|3|skrypty, animacje|0, opis=karta 1 widoczna 117%, karta 2 schowana 0%. Otwartych kart 2, zbadanych 2, Chrome/145.0.7632.218}
+    OK   apka się nie wywróciła
+    TEST NIEZALICZONY: widzi kartę wczytaną po restarcie
+    w /data/local/tmp: ['chrome-command-line', 'dalvik-cache']
 
-ZLE sz_rentgen-37.0 kod 1, 24 s
-    @	0	pl.test.hog				0.00	0	0	1001	7.29
-    
-    ZLE  nazwa z nawiasami i osobny proces
-    ZLE  adres serwera ukryty
-    ZLE  liczba wątków i koszt poniżej 60 ms | 0 wątków, 7.29 ms
-    Traceback (most recent call last):
-      File "/home/runner/work/gra/gra/test/sz_rentgen.py", line 39, in <module>
-        s.check('rdzeń znany', w['bytevc1_dec_0']['core'] in range(16), w['bytevc1_dec_0'])
-                               ~^^^^^^^^^^^^^^^^^
-    KeyError: 'bytevc1_dec_0'
-    w /data/local/tmp: []
-
+OK  sz_rentgen-37.0 kod 0, 150 s
