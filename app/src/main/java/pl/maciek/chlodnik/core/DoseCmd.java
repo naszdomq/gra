@@ -17,16 +17,20 @@ final class DoseCmd {
         switch (c[1]) {
             case "start": { // pakiet, ms odpoczynku
                 int ms = Integer.parseInt(c[3]);
-                if (ms < 500 || ms > 1500) throw new Exception("niedozwolone");
+                if (ms < 500 || ms > 2500) throw new Exception("niedozwolone");
                 sleep = ms;
                 until = System.nanoTime() + 150_000_000_000L;
                 if (loop != null && loop.isAlive()) return "trwa";
                 int p = busiest(Daemon.pkg(c[2]));
+                if (p == 0 && c.length > 4 && c[4].equals("grafika")) { // liczy układ graficzny, więc procesor prawie stoi: główny proces
+                    for (int x : FeedsCmd.pids(c[2])) if (Daemon.read("/proc/" + x + "/cmdline").split("\0")[0].trim().equals(c[2])) p = x;
+                }
                 if (p == 0) return "nie pracuje";
+                int one = p;
                 end = "";
-                pid = p;
-                Daemon.promise("dawka", "cmd activity unfreeze " + p);
-                loop = new Thread(() -> beat(p));
+                pid = one;
+                Daemon.promise("dawka", "cmd activity unfreeze " + one);
+                loop = new Thread(() -> beat(one));
                 loop.start();
                 return "trwa";
             }

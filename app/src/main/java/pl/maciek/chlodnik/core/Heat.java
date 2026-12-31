@@ -47,6 +47,22 @@ public final class Heat {
         return temp >= 40 ? 1500 : temp >= 39 ? 1000 : 500;
     }
 
+    /** Lokalne AI: hamowanie zaczyna się wcześniej i sięga dalej, bo to praca, która sama nie ustaje. temp to prognoza na 3 minuty. */
+    public static int restAi(boolean on, double temp) {
+        if (temp < (on ? 35.5 : 37)) return 0;
+        return temp >= 40 ? 2500 : temp >= 39 ? 1800 : temp >= 38 ? 1000 : 500;
+    }
+
+    /** Dokąd dojdzie temperatura za 3 minuty, gdy będzie rosła tak jak ostatnio. */
+    public static double soon(List<Detective.Row> l, double temp, long now) {
+        for (int i = 0; i < l.size(); i++) {
+            double min = (now - l.get(i).t) / 60_000.0;
+            if (min > 6) continue;
+            return min < 2 ? temp : temp + Math.min(3, Math.max(0, (temp - l.get(i).temp) / min * 3));
+        }
+        return temp;
+    }
+
     /** Wynik próby taktu: 1 pomaga, 2 telefon tego nie obsługuje, 0 nie widać różnicy. */
     public static int effect(String out) {
         String[] p = (out == null ? "" : out.trim()).split(" ");

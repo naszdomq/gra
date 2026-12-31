@@ -76,7 +76,7 @@ final class Thermo extends Unit {
     private static boolean game(Context c, List<Detective.Row> l) {
         String app = l.isEmpty() ? "" : l.get(l.size() - 1).app;
         try {
-            return app != null && !app.isEmpty() && (app.startsWith("com.riotgames.") || c.getPackageManager().getApplicationInfo(app, 0).category == android.content.pm.ApplicationInfo.CATEGORY_GAME);
+            return app != null && !app.isEmpty() && !Ai.app(c, app) && (app.startsWith("com.riotgames.") || c.getPackageManager().getApplicationInfo(app, 0).category == android.content.pm.ApplicationInfo.CATEGORY_GAME);
         } catch (android.content.pm.PackageManager.NameNotFoundException e) { return false; }
     }
 
@@ -103,7 +103,10 @@ final class Thermo extends Unit {
 
     private static void dose(Context c, List<Detective.Row> l, double temp, boolean game, long now) throws Exception {
         String pkg = dosed;
-        int ms = Heat.rest(pkg != null, temp);
+        String front = pkg != null ? pkg : l.isEmpty() ? null : l.get(l.size() - 1).app;
+        boolean ai = Ai.app(c, front);
+        int ms = ai ? Heat.restAi(pkg != null, Heat.soon(l, temp, now)) : Heat.rest(pkg != null, temp);
+        int gpu = ai && ms > 0 ? Ai.gpu(c) : 0;
         if (game || ms == 0) { free(c, game ? "ruszyła gra" : "telefon ostygł"); return; }
         if (pkg != null) {
             String s = Link.call(c, 5000, "dawka", "stan");
@@ -113,14 +116,16 @@ final class Thermo extends Unit {
                 return;
             }
             if (vetoed(c, pkg, now)) { free(c, "tak wybrałeś"); return; }
-            if (!l.isEmpty() && l.get(l.size() - 1).cpu.getOrDefault(pkg, 0.0) < 40) { free(c, "skończyła liczyć"); return; }
+            if (!l.isEmpty() && l.get(l.size() - 1).cpu.getOrDefault(pkg, 0.0) < 40 && gpu < 20) { free(c, "skończyła liczyć"); return; }
         } else {
-            pkg = Heat.winner(l, now);
-            if (pkg == null || l.get(l.size() - 1).cpu.get(pkg) < Heat.MANY || l.get(l.size() - 2).cpu.getOrDefault(pkg, 0.0) < Heat.MANY || vetoed(c, pkg, now)
+            pkg = ai ? front : Heat.winner(l, now);
+            boolean busy = pkg != null && (ai ? l.get(l.size() - 1).cpu.getOrDefault(pkg, 0.0) >= 100 || gpu >= 50
+                    : l.get(l.size() - 1).cpu.get(pkg) >= Heat.MANY && l.get(l.size() - 2).cpu.getOrDefault(pkg, 0.0) >= Heat.MANY);
+            if (!busy || vetoed(c, pkg, now)
                     || now - p(c).getLong("dawka_nie_" + pkg, 0) < 7 * 24 * 3600_000L || !may(c, pkg)) return;
         }
         if (Silent.playing(Link.call(c, 8000, "raport", "dzwiek")).contains(pkg)) { free(c, "gra dźwięk"); return; }
-        if (!Link.call(c, 9000, "dawka", "start", pkg, "" + ms).trim().equals("trwa")) return;
+        if (!Link.call(c, 9000, "dawka", "start", pkg, "" + ms, gpu >= 50 ? "grafika" : "").trim().equals("trwa")) return;
         if (dosed == null) {
             dosed = pkg;
             p(c).edit().putInt("dawka_ile", p(c).getInt("dawka_ile", 0) + 1).commit();

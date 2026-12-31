@@ -11,7 +11,7 @@ import java.util.List;
 /** Rejestr metod. Kłopot jednej nigdy nie zatrzymuje pozostałych. */
 final class Units {
     static final List<Unit> ALL = Collections.unmodifiableList(Arrays.asList(
-            new Thermo(), new Whole(), new Beat(), new Learner(), new Tabs(), new Feeds(), new Dex(), new Xray(), new Phone(), new Game()));
+            new Thermo(), new Ai(), new Whole(), new Beat(), new Learner(), new Tabs(), new Feeds(), new Dex(), new Xray(), new Phone(), new Game()));
 
     interface Job { void run(Unit u) throws Exception; }
 

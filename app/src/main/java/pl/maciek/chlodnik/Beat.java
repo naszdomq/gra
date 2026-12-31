@@ -41,7 +41,7 @@ final class Beat extends Unit {
         Thread.sleep(wait);
         while (turn == TURN.get() && on(c) && !c.getSystemService(PowerManager.class).isInteractive()) {
             if (Link.ready || Link.ping(c)) for (String pkg : Silent.playing(Link.call(c, 8000, "raport", "dzwiek")))
-                if (Feeds.feed(c, pkg) && !banned(c, pkg) && guard(c, pkg, turn)) return;
+                if (Feeds.feed(c, pkg) && !banned(c, pkg) && guard(c, pkg, () -> live(c, turn) && on(c))) return;
             Thread.sleep(Math.max(5000, wait));
         }
     }
@@ -55,12 +55,22 @@ final class Beat extends Unit {
 
     private static Pulse track(Context c, int uid) throws Exception { return Pulse.parse(Link.call(c, 8000, "puls", "slad", "" + uid), uid); }
 
+    private interface Live { boolean yes(); }
+
+    /** Ekran włączony, na nim lokalne AI, a pod spodem gra np. TikTok, którego nie widać. Gdy wróci na ekran, moduł sam natychmiast przestaje. */
+    static void under(Context c) throws Exception {
+        PowerManager pm = c.getSystemService(PowerManager.class);
+        for (String pkg : Silent.playing(Link.call(c, 8000, "raport", "dzwiek")))
+            if (Feeds.feed(c, pkg) && !banned(c, pkg) && Feeds.work(c, pkg).adj < 1001)
+                ((Beat) Units.get("puls")).guard(c, pkg, () -> pm.isInteractive() && !RecordService.running && Units.get("ai").on(c) && Ai.front(c));
+    }
+
     /** Cały czas pilnuje jednej apki. true = na tę noc koniec. */
-    private boolean guard(Context c, String pkg, int turn) throws Exception {
+    private boolean guard(Context c, String pkg, Live live) throws Exception {
         int uid;
         try { uid = c.getPackageManager().getApplicationInfo(pkg, 0).uid; } catch (PackageManager.NameNotFoundException e) { return false; }
         double before = Feeds.work(c, pkg).cpu;
-        if (before < 60 || !live(c, turn)) return false;
+        if (before < 60 || !live.yes()) return false;
         Pulse a = track(c, uid);
         if (a == null) return false;
         int ms = Pulse.sleep(a.buffer);
@@ -72,11 +82,13 @@ final class Beat extends Unit {
         working = true;
         try {
             boolean tried = false;
-            while (live(c, turn) && on(c)) {
+            while (live.yes()) {
                 Link.call(c, 5000, "puls", "start", "" + a.pid, pkg, "" + ms);
                 Thread.sleep(Double.isNaN(after) ? 5000 : 15_000);
-                if (!live(c, turn)) break;
-                if (Link.call(c, 5000, "puls", "stan").contains("zniknela")) { end = "telefon zamknął apkę"; ban = true; break; }
+                if (!live.yes()) break;
+                String state = Link.call(c, 5000, "puls", "stan");
+                if (state.contains("na ekranie")) { end = "wróciła na ekran"; break; }
+                if (state.contains("zniknela")) { end = "telefon zamknął apkę"; ban = true; break; }
                 Pulse b = track(c, uid);
                 if (b == null || b.pid != a.pid) break;
                 if (b.gaps - gaps > 2 || b.gaps < gaps) {
