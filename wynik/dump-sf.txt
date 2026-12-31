@@ -21,7 +21,7 @@ Features
 Policy
     pacesetterDisplayId=4619827259835644672
     forcedPacesetterDisplayId=nullopt
-    layerHistory={size=94, active=1}
+    layerHistory={size=105, active=1}
 	displayArea=2592000
 	GameFrameRateOverrides=
 		(uid, gameModeOverride, gameDefaultOverride)=
@@ -37,8 +37,8 @@ FrameRateOverrides=none
   GL early app duration:  16666666 ns	GL early SF duration:  15666666 ns
        HWC min duration:         0 ns
 
-ScreenOff: 0d00:00:00.090
-60.00 Hz: 0d00:16:32.674
+ScreenOff: 0d00:00:00.017
+60.00 Hz: 0d00:17:33.473
 
 Pacesetter Display 4619827259835644672
     renderRate=60.00 Hz
@@ -50,48 +50,47 @@ Pacesetter Display 4619827259835644672
     idleTimer=
         interval=nullopt
         controller=Platform
-    Total missed frame count: 1116
-    HWC missed frame count: 927
-    GPU missed frame count: 187
+    Total missed frame count: 1109
+    HWC missed frame count: 966
+    GPU missed frame count: 138
     isModeChangePending=false
     displayPowerTimer=nullopt
 
 
 debugDisplayModeSetByBackdoor=false
 
-app: state=Idle VSyncState={displayId=4619827259835644672, count=3995}
-mWorkDuration=16.67 mReadyDuration=15.67 last vsync time -1012.82ms relative to now
- with vsync committed at -1029.49ms  pending events (count=0):
-  connections (count=29):
-    Connection{0x75dde000ba10, VSyncRequest::None, owned by (pid=658, uid=1000)}
-    Connection{0x75dde000af90, VSyncRequest::None, owned by (pid=658, uid=1000)}
-    Connection{0x75dde000c310, VSyncRequest::None, owned by (pid=658, uid=1000)}
-    Connection{0x75dde000bdd0, VSyncRequest::None, owned by (pid=658, uid=1000)}
-    Connection{0x75dde000d2d0, VSyncRequest::None, owned by (pid=658, uid=1000)}
-    Connection{0x75dde000b110, VSyncRequest::None, owned by (pid=658, uid=1000)}
-    Connection{0x75dde00105d0, VSyncRequest::None, owned by (pid=1139, uid=10202)}
-    Connection{0x75dde000ec50, VSyncRequest::None, owned by (pid=1139, uid=10202)}
-    Connection{0x75dde000dc90, VSyncRequest::None, owned by (pid=1139, uid=10202)}
-    Connection{0x75dde000dbd0, VSyncRequest::None, owned by (pid=1309, uid=10193)}
-    Connection{0x75dde000fe50, VSyncRequest::None, owned by (pid=1411, uid=10198)}
-    Connection{0x75dde0011110, VSyncRequest::None, owned by (pid=1139, uid=10202)}
-    Connection{0x75dde000b290, VSyncRequest::None, owned by (pid=1139, uid=10202)}
-    Connection{0x75dde000fcd0, VSyncRequest::None, owned by (pid=1411, uid=10198)}
-    Connection{0x75dde000ead0, VSyncRequest::None, owned by (pid=1139, uid=10202)}
-    Connection{0x75dde000e4d0, VSyncRequest::None, owned by (pid=1411, uid=10198)}
-    Connection{0x75dde000f850, VSyncRequest::None, owned by (pid=1139, uid=10202)}
-    Connection{0x75dde000cf10, VSyncRequest::None, owned by (pid=658, uid=1000)}
-    Connection{0x75dde000ef50, VSyncRequest::None, owned by (pid=2323, uid=10163)}
-    Connection{0x75dde0010990, VSyncRequest::None, owned by (pid=3623, uid=10150)}
-    Connection{0x75dde0011710, VSyncRequest::None, owned by (pid=5629, uid=10238)}
-    Connection{0x75dde0011950, VSyncRequest::None, owned by (pid=5629, uid=10238)}
-    Connection{0x75dde0011290, VSyncRequest::None, owned by (pid=1139, uid=10202)}
-    Connection{0x75dde000ed10, VSyncRequest::None, owned by (pid=1399, uid=1000)}
-    Connection{0x75dde000be90, VSyncRequest::None, owned by (pid=1399, uid=1000)}
-    Connection{0x75dde000f550, VSyncRequest::None, owned by (pid=7780, uid=10113)}
-    Connection{0x75dde000fc10, VSyncRequest::None, owned by (pid=7780, uid=10113)}
-    Connection{0x75dde0011590, VSyncRequest::None, owned by (pid=13781, uid=10177)}
-    Connection{0x75dde0010c90, VSyncRequest::None, owned by (pid=13781, uid=10177)}
+app: state=Idle VSyncState={displayId=4619827259835644672, count=3872}
+mWorkDuration=16.67 mReadyDuration=15.67 last vsync time -1986.82ms relative to now
+ with vsync committed at -2003.49ms  pending events (count=0):
+  connections (count=28):
+    Connection{0x778d9be0ef50, VSyncRequest::None, owned by (pid=657, uid=1000)}
+    Connection{0x778d9be0df90, VSyncRequest::None, owned by (pid=657, uid=1000)}
+    Connection{0x778d9be12910, VSyncRequest::None, owned by (pid=657, uid=1000)}
+    Connection{0x778d9be0d510, VSyncRequest::None, owned by (pid=657, uid=1000)}
+    Connection{0x778d9be11b90, VSyncRequest::None, owned by (pid=657, uid=1000)}
+    Connection{0x778d9be10e10, VSyncRequest::None, owned by (pid=657, uid=1000)}
+    Connection{0x778d9be10bd0, VSyncRequest::None, owned by (pid=1146, uid=10202)}
+    Connection{0x778d9be11d10, VSyncRequest::None, owned by (pid=1146, uid=10202)}
+    Connection{0x778d9be10750, VSyncRequest::None, owned by (pid=1146, uid=10202)}
+    Connection{0x778d9be0fcd0, VSyncRequest::None, owned by (pid=1146, uid=10202)}
+    Connection{0x778d9be12190, VSyncRequest::None, owned by (pid=1146, uid=10202)}
+    Connection{0x778d9be0e110, VSyncRequest::None, owned by (pid=1437, uid=10198)}
+    Connection{0x778d9be10690, VSyncRequest::None, owned by (pid=1437, uid=10198)}
+    Connection{0x778d9be11950, VSyncRequest::None, owned by (pid=1146, uid=10202)}
+    Connection{0x778d9be10090, VSyncRequest::None, owned by (pid=1437, uid=10198)}
+    Connection{0x778d9be10f90, VSyncRequest::None, owned by (pid=657, uid=1000)}
+    Connection{0x778d9be16a50, VSyncRequest::None, owned by (pid=2259, uid=10163)}
+    Connection{0x778d9be14d10, VSyncRequest::None, owned by (pid=1146, uid=10202)}
+    Connection{0x778d9be16090, VSyncRequest::None, owned by (pid=3739, uid=10150)}
+    Connection{0x778d9be13090, VSyncRequest::None, owned by (pid=6074, uid=10238)}
+    Connection{0x778d9be12e50, VSyncRequest::None, owned by (pid=6074, uid=10238)}
+    Connection{0x778d9be141d0, VSyncRequest::None, owned by (pid=1146, uid=10202)}
+    Connection{0x778d9be0ded0, VSyncRequest::None, owned by (pid=1409, uid=1000)}
+    Connection{0x778d9be10390, VSyncRequest::None, owned by (pid=1409, uid=1000)}
+    Connection{0x778d9be13d50, VSyncRequest::None, owned by (pid=7169, uid=10177)}
+    Connection{0x778d9be0fd90, VSyncRequest::None, owned by (pid=7169, uid=10177)}
+    Connection{0x778d9be11dd0, VSyncRequest::None, owned by (pid=9435, uid=10113)}
+    Connection{0x778d9be11650, VSyncRequest::None, owned by (pid=9435, uid=10113)}
 
 VsyncSchedule for pacesetter 4619827259835644672:
 hwVsyncState=Enabled
@@ -114,42 +113,42 @@ VsyncDispatch:
 		DebugState: Waiting
 	mTimerSlack: 0.50ms mMinVsyncDistance: 3.00ms
 	mIntendedWakeupTime: 9223370964992.00ms from now
-	mLastTimerCallback: 1045.08ms ago mLastTimerSchedule: 1061.73ms ago
+	mLastTimerCallback: 1918.49ms ago mLastTimerSchedule: 1921.06ms ago
 	Callbacks:
 		sf:  
-			workDuration: 15.67ms readyDuration: 0.00ms lastVsync: -1979.52ms relative to now committedVsync: -1979.52ms relative to now
-			mLastDispatchTime: 1929.52ms ago
+			workDuration: 15.67ms readyDuration: 0.00ms lastVsync: -1936.85ms relative to now committedVsync: -1936.85ms relative to now
+			mLastDispatchTime: 1903.52ms ago
 		app:  
-			workDuration: 16.67ms readyDuration: 15.67ms lastVsync: -1029.52ms relative to now committedVsync: -1029.52ms relative to now
-			mLastDispatchTime: 1012.86ms ago
+			workDuration: 16.67ms readyDuration: 15.67ms lastVsync: -2003.52ms relative to now committedVsync: -2003.52ms relative to now
+			mLastDispatchTime: 1986.85ms ago
  Early Wakeup Requests (count=0):
 
-Active Layers - layers with client handles (count = 94)
+Active Layers - layers with client handles (count = 105)
 
 Composition list (top to bottom)
 LayerStack=0
-  Layer [101] VRI-ScreenDecorOverlayBottom#101
-    visible reason= buffer=4891967750155 frame=1
+  Layer [102] VRI-ScreenDecorOverlayBottom#102
+    visible reason= buffer=4922032521227 frame=1
     bounds={0,2337,2400,1080} toDisplayTransform={ tx=0.0000 ty=2337.0000 }
     input{(NOT_FOCUSABLE | TRUSTED_OVERLAY | SLIPPERY) touchableRegion={0,2337,2337,0}} desiredHdrSdrRatio=1
-  Layer [99] VRI-ScreenDecorOverlay#99
-    visible reason= buffer=4891967750152 frame=1
+  Layer [101] VRI-ScreenDecorOverlay#101
+    visible reason= buffer=4922032521230 frame=2
     bounds={0,0,128,1080}
     input{(NOT_FOCUSABLE | TRUSTED_OVERLAY | SLIPPERY) touchableRegion={0,0,0,0}} desiredHdrSdrRatio=1
-  Layer [67] VRI-Taskbar#67
-    visible reason= buffer=6060198854679 frame=40
+  Layer [70] VRI-Taskbar#70
+    visible reason= buffer=6171868004384 frame=40
     bounds={0,2337,2400,1080} toDisplayTransform={ tx=0.0000 ty=2337.0000 }
     input{(NOT_FOCUSABLE | TRUSTED_OVERLAY | WATCH_OUTSIDE_TOUCH | SLIPPERY) touchableRegion={0,2337,2337,0}} desiredHdrSdrRatio=1
-  Layer [80] VRI-StatusBar#80
-    visible reason= buffer=4891967750148 frame=89
+  Layer [86] VRI-StatusBar#86
+    visible reason= buffer=4922032521218 frame=94
     bounds={0,0,63,1080}
     input{(NOT_FOCUSABLE | TRUSTED_OVERLAY) touchableRegion={0,0,63,1080}} desiredHdrSdrRatio=1
-  Layer [487] VRI-pl.maciek.chlodnik/pl.maciek.chlodnik.HomeActivity#487
-    visible reason= buffer=24176370909213 frame=14 contentDirty
+  Layer [512] VRI-pl.maciek.chlodnik/pl.maciek.chlodnik.HomeActivity#512
+    visible reason= buffer=26087631355935 frame=15 contentDirty
     bounds={0,128,2400,1080}
     opaqueRegion={0,0,2272,1080}  toDisplayTransform={ tx=0.0000 ty=128.0000 }
-    input{(0x0) canOccludePresentation touchCropId=108 touchableRegion={0,128,2400,1080}} desiredHdrSdrRatio=1
-  Layer [113] ShellLetterboxSurface-LetterboxKey(displayId=0, taskId=9, activityToken=null)#113
+    input{(0x0) canOccludePresentation touchCropId=299 touchableRegion={0,128,2400,1080}} desiredHdrSdrRatio=1
+  Layer [311] ShellLetterboxSurface-LetterboxKey(displayId=0, taskId=11, activityToken=null)#311
     visible reason= color{< 0, 0, 0, 1 >}
     bounds={0,0,2400,1080}
     opaqueRegion={0,0,2400,1080} 
@@ -157,23 +156,23 @@ LayerStack=0
 
 Input list
 LayerStack=0
-  Layer [101] VRI-ScreenDecorOverlayBottom#101
-    visible reason= buffer=4891967750155 frame=1
+  Layer [102] VRI-ScreenDecorOverlayBottom#102
+    visible reason= buffer=4922032521227 frame=1
     bounds={0,2337,2400,1080} toDisplayTransform={ tx=0.0000 ty=2337.0000 }
     input{(NOT_FOCUSABLE | TRUSTED_OVERLAY | SLIPPERY) touchableRegion={0,2337,2337,0}} desiredHdrSdrRatio=1
-  Layer [99] VRI-ScreenDecorOverlay#99
-    visible reason= buffer=4891967750152 frame=1
+  Layer [101] VRI-ScreenDecorOverlay#101
+    visible reason= buffer=4922032521230 frame=2
     bounds={0,0,128,1080}
     input{(NOT_FOCUSABLE | TRUSTED_OVERLAY | SLIPPERY) touchableRegion={0,0,0,0}} desiredHdrSdrRatio=1
   Layer [31] PointerEventDispatcherOverlay0#31
     invisible reason=nothing to draw
     bounds={-10800,-24000,24000,10800}
     input{(NOT_FOCUSABLE | TRUSTED_OVERLAY | SPY | DO_NOT_PILFER) replaceTouchableRegionWithCrop touchableRegion={-10800,-24000,24000,10800}}
-  Layer [469] IME Handwriting Surface#469
+  Layer [180] IME Handwriting Surface#180
     invisible reason=nothing to draw
     bounds={-10800,-24000,24000,10800}
     input{(NOT_FOCUSABLE | NOT_TOUCHABLE | TRUSTED_OVERLAY | SPY | INTERCEPTS_STYLUS) replaceTouchableRegionWithCrop touchableRegion={-10800,-24000,24000,10800}}
-  Layer [92] [Gesture Monitor] swipe-up#92
+  Layer [87] [Gesture Monitor] swipe-up#87
     invisible reason=nothing to draw
     bounds={-10800,-24000,24000,10800}
     input{(NOT_FOCUSABLE | TRUSTED_OVERLAY | SPY) replaceTouchableRegionWithCrop touchableRegion={-10800,-24000,24000,10800}}
@@ -181,187 +180,198 @@ LayerStack=0
     invisible reason=nothing to draw
     bounds={-10800,-24000,24000,10800}
     input{(NOT_FOCUSABLE | TRUSTED_OVERLAY | SPY) replaceTouchableRegionWithCrop touchableRegion={-10800,-24000,24000,10800}}
-  Layer [67] VRI-Taskbar#67
-    visible reason= buffer=6060198854679 frame=40
+  Layer [70] VRI-Taskbar#70
+    visible reason= buffer=6171868004384 frame=40
     bounds={0,2337,2400,1080} toDisplayTransform={ tx=0.0000 ty=2337.0000 }
     input{(NOT_FOCUSABLE | TRUSTED_OVERLAY | WATCH_OUTSIDE_TOUCH | SLIPPERY) touchableRegion={0,2337,2337,0}} desiredHdrSdrRatio=1
-  Layer [80] VRI-StatusBar#80
-    visible reason= buffer=4891967750148 frame=89
+  Layer [86] VRI-StatusBar#86
+    visible reason= buffer=4922032521218 frame=94
     bounds={0,0,63,1080}
     input{(NOT_FOCUSABLE | TRUSTED_OVERLAY) touchableRegion={0,0,63,1080}} desiredHdrSdrRatio=1
-  Layer [114] ShellLetterboxInputSurface Surface(name=Task=9#108)/@0xcf3d560#114
+  Layer [312] ShellLetterboxInputSurface Surface(name=Task=11#299)/@0x34cf43f#312
     invisible reason=nothing to draw
     bounds={0,0,2400,1080}
     input{(NOT_FOCUSABLE | TRUSTED_OVERLAY | SPY) touchableRegion={0,0,2400,1080}}
-  Layer [487] VRI-pl.maciek.chlodnik/pl.maciek.chlodnik.HomeActivity#487
-    visible reason= buffer=24176370909213 frame=14 contentDirty
+  Layer [512] VRI-pl.maciek.chlodnik/pl.maciek.chlodnik.HomeActivity#512
+    visible reason= buffer=26087631355935 frame=15 contentDirty
     bounds={0,128,2400,1080}
     opaqueRegion={0,0,2272,1080}  toDisplayTransform={ tx=0.0000 ty=128.0000 }
-    input{(0x0) canOccludePresentation touchCropId=108 touchableRegion={0,128,2400,1080}} desiredHdrSdrRatio=1
-  Layer [115] f0ce269 ActivityRecordInputSink pl.maciek.chlodnik/.HomeActivity#115
+    input{(0x0) canOccludePresentation touchCropId=299 touchableRegion={0,128,2400,1080}} desiredHdrSdrRatio=1
+  Layer [305] 980413b ActivityRecordInputSink pl.maciek.chlodnik/.HomeActivity#305
     invisible reason=nothing to draw
     bounds={-10800,-24000,24000,10800}
     input{(NO_INPUT_CHANNEL | NOT_FOCUSABLE) replaceTouchableRegionWithCrop touchableRegion={-10800,-24000,24000,10800}}
-  Layer [113] ShellLetterboxSurface-LetterboxKey(displayId=0, taskId=9, activityToken=null)#113
+  Layer [311] ShellLetterboxSurface-LetterboxKey(displayId=0, taskId=11, activityToken=null)#311
     visible reason= color{< 0, 0, 0, 1 >}
     bounds={0,0,2400,1080}
     opaqueRegion={0,0,2400,1080} 
     input{(NO_INPUT_CHANNEL) touchableRegion={0,0,0,0}}
-  Layer [450] fccd70c ActivityRecordInputSink com.android.settings/.homepage.SettingsHomepageActivity#450
-    invisible reason=hidden by parent or layer flag
-    bounds={-1133.99,0,2400,-53.9868} toDisplayTransform={ tx=-1133.9868 ty=0.0000 }
-    input{(NO_INPUT_CHANNEL | NOT_VISIBLE | NOT_FOCUSABLE | NOT_TOUCHABLE) replaceTouchableRegionWithCrop touchableRegion={-1134,0,2400,-54}}
-  Layer [60] Dim layer#60
+  Layer [484] 3ade551 ActivityRecordInputSink com.android.settings/.homepage.SettingsHomepageActivity#484
     invisible reason=hidden by parent or layer flag
     bounds={-10800,-24000,24000,10800}
-    opaqueRegion={-10800,-26400,21600,10800}  toDisplayTransform={ tx=0.0000 ty=2400.0000 }
-    input{(NO_INPUT_CHANNEL | NOT_VISIBLE) touchableRegion={0,2400,2400,0}}
+    input{(NO_INPUT_CHANNEL | NOT_VISIBLE | NOT_FOCUSABLE | NOT_TOUCHABLE) replaceTouchableRegionWithCrop touchableRegion={-10800,-24000,24000,10800}}
   Layer [59] Dim layer#59
     invisible reason=hidden by parent or layer flag
     bounds={-10800,-24000,24000,10800}
     opaqueRegion={-10800,-24000,24000,10800} 
     input{(NO_INPUT_CHANNEL | NOT_VISIBLE) touchableRegion={0,0,0,0}}
-  Layer [49] f147027 ActivityRecordInputSink com.google.android.apps.nexuslauncher/.NexusLauncherActivity#49
+  Layer [58] Dim layer#58
+    invisible reason=hidden by parent or layer flag
+    bounds={-10800,-24000,24000,10800}
+    opaqueRegion={-10800,-24000,24000,10800} 
+    input{(NO_INPUT_CHANNEL | NOT_VISIBLE) touchableRegion={0,0,0,0}}
+  Layer [48] 8994f31 ActivityRecordInputSink com.google.android.apps.nexuslauncher/.NexusLauncherActivity#48
     invisible reason=hidden by parent or layer flag
     bounds={-10800,-24000,24000,10800}
     input{(NO_INPUT_CHANNEL | NOT_VISIBLE | NOT_FOCUSABLE | NOT_TOUCHABLE) replaceTouchableRegionWithCrop touchableRegion={-10800,-24000,24000,10800}}
-  Layer [476] [Gesture Monitor] minus-one#476
+  Layer [361] [Gesture Monitor] minus-one#361
     invisible reason=hidden by parent or layer flag
     bounds={-10800,-24000,24000,10800}
     input{(NOT_VISIBLE | NOT_FOCUSABLE | TRUSTED_OVERLAY | SPY) replaceTouchableRegionWithCrop touchableRegion={-10800,-24000,24000,10800}}
-  Layer [90] b3923bc TaskInputSink 3#90
+  Layer [97] 42c38a6 TaskInputSink 3#97
     invisible reason=hidden by parent or layer flag
     bounds={-10800,-24000,24000,10800}
     input{(NO_INPUT_CHANNEL | NOT_VISIBLE | NOT_FOCUSABLE | NOT_TOUCHABLE) replaceTouchableRegionWithCrop touchableRegion={-10800,-24000,24000,10800}}
-  Layer [42] Wallpaper BBQ wrapper#42
+  Layer [40] Wallpaper BBQ wrapper#40
     invisible reason=hidden by parent or layer flag
     bounds={-54,-120,2520,2323.1} toDisplayTransform={ scale x=2.5782 y=2.5781  tx=-54.0000 ty=-120.0000 }
     input{(NO_INPUT_CHANNEL | NOT_VISIBLE) touchableRegion={-53,-119,-119,-53}}
-  Layer [40] WallpaperService-com.android.systemui#40
+  Layer [38] WallpaperService-com.android.systemui#38
     invisible reason=hidden by parent or layer flag
     bounds={-10800,-24000,24000,10800} toDisplayTransform={ scale x=2.5782 y=2.5781  tx=-54.0000 ty=-120.0000 }
     input{(NOT_VISIBLE | NOT_FOCUSABLE | NOT_TOUCHABLE | IS_WALLPAPER) touchableRegion={-53,-119,-119,-53}}
 
 Layer Hierarchy
  ROOT
- ├─ Display 0 name="Built-in Screen"#27 alpha=1 opaque=1 pid=658 uid=1000
- │  ├─ WindowedMagnification:0:31#1 alpha=1 opaque=0 pid=658 uid=1000
- │  │  ├─ OneHanded:0:23#2 alpha=1 opaque=0 pid=658 uid=1000
- │  │  │  ├─ AppZoomOut:0:0#3 alpha=1 opaque=0 pid=658 uid=1000
- │  │  │  │  └─ Leaf:0:0#4 alpha=1 opaque=0 pid=658 uid=1000
- │  │  │  ├─ Leaf:1:1#5 alpha=1 opaque=0 pid=658 uid=1000
- │  │  │  │  └─ WallpaperWindowToken{137196d}#38 alpha=1 opaque=0 pid=658 uid=1000
- │  │  │  │     └─ ee035ac com.android.systemui.wallpapers.ImageWallpaper#39 alpha=1 opaque=0 pid=658 uid=1000
- │  │  │  │        └─ WallpaperService-com.android.systemui#40 alpha=1 opaque=0 pid=1139 uid=10202
- │  │  │  │           └─ Wallpaper Transform wrapper#41 alpha=1 opaque=0 pid=1139 uid=10202
- │  │  │  │              └─ Wallpaper BBQ wrapper#42 alpha=1 opaque=0 pid=1139 uid=10202
- │  │  │  ├─ AppZoomOut:2:14#6 alpha=1 opaque=0 pid=658 uid=1000
- │  │  │  │  ├─ DefaultTaskDisplayArea#7 alpha=1 opaque=0 pid=658 uid=1000
- │  │  │  │  │  ├─ Task=1#33 alpha=1 opaque=0 pid=658 uid=1000
- │  │  │  │  │  │  ├─ Task=3#36 alpha=1 opaque=0 pid=658 uid=1000
- │  │  │  │  │  │  │  ├─ b3923bc TaskInputSink 3#90 alpha=1 opaque=0 pid=658 uid=1000
- │  │  │  │  │  │  │  ├─ TaskFragment{9307e3c mode=fullscreen}#477 alpha=1 opaque=0 pid=658 uid=1000
- │  │  │  │  │  │  │  │  └─ [Gesture Monitor] minus-one#476 alpha=1 opaque=0 pid=658 uid=1000
- │  │  │  │  │  │  │  └─ ActivityRecord{185193172 u0 com.goog[...]uncher/.NexusLauncherActivity t3}#37 alpha=1 opaque=0 pid=658 uid=1000
- │  │  │  │  │  │  │     ├─ f147027 ActivityRecordInputSink com.[...]uslauncher/.NexusLauncherActivity#49 alpha=1 opaque=0 pid=658 uid=1000
- │  │  │  │  │  │  │     └─ 1702fc2 com.google.android.apps.nexu[...]uslauncher.NexusLauncherActivity#475 alpha=1 opaque=0 pid=658 uid=1000
- │  │  │  │  │  │  └─ home_task_overlay_container#46 alpha=1 opaque=0 pid=1139 uid=10202
- │  │  │  │  │  ├─ Task=5(SplitRoot)#53 alpha=1 opaque=0 pid=658 uid=1000
- │  │  │  │  │  │  ├─ Task=6(main)#54 alpha=1 opaque=0 pid=658 uid=1000
- │  │  │  │  │  │  │  └─ Dim layer#59 alpha=1 opaque=0 pid=1139 uid=10202
- │  │  │  │  │  │  └─ Task=7(side)#55 alpha=1 opaque=0 pid=658 uid=1000
- │  │  │  │  │  │     └─ Dim layer#60 alpha=1 opaque=0 pid=1139 uid=10202
- │  │  │  │  │  ├─ Task=4(Bubbles)#52 alpha=1 opaque=0 pid=658 uid=1000
- │  │  │  │  │  │  └─ Task=0(Bubbles-visibility-barrier)#56 alpha=1 opaque=0 pid=658 uid=1000
- │  │  │  │  │  ├─ Task=15#445 alpha=1 opaque=0 pid=658 uid=1000
- │  │  │  │  │  │  └─ ActivityRecord{50686037 u0 com.android.settings/.Settings t15}#446 alpha=1 opaque=0 pid=658 uid=1000
- │  │  │  │  │  │     ├─ fccd70c ActivityRecordInputSink com.[...]omepage.SettingsHomepageActivity#450 alpha=1 opaque=0 pid=658 uid=1000
- │  │  │  │  │  │     └─ b052889 com.android.settings/com.android.settings.Settings#453 alpha=1 opaque=0 pid=658 uid=1000
- │  │  │  │  │  └─ Task=9#108 alpha=1 opaque=0 pid=658 uid=1000
- │  │  │  │  │     ├─ ShellLetterboxSurface-LetterboxKey(d[...]0, taskId=9, activityToken=null)#113 alpha=1 opaque=0 pid=1139 uid=10202
- │  │  │  │  │     ├─ ActivityRecord{195990766 u0 pl.maciek.chlodnik/.HomeActivity t9}#109 alpha=1 opaque=0 pid=658 uid=1000
- │  │  │  │  │     │  ├─ f0ce269 ActivityRecordInputSink pl.maciek.chlodnik/.HomeActivity#115 alpha=1 opaque=0 pid=658 uid=1000
- │  │  │  │  │     │  ├─ 14c1ff6 pl.maciek.chlodnik/pl.maciek.chlodnik.HomeActivity#118 alpha=1 opaque=0 pid=658 uid=1000
- │  │  │  │  │     │  │  ├─ VRI-pl.maciek.chlodnik/pl.maciek.chlodnik.HomeActivity#487 desiredHdrSdrRatio=1 alpha=1 opaque=1 pid=5629 uid=10238
- │  │  │  │  │     │  │  └─ (Relative) ImeContainer#10 parent=109 alpha=1 opaque=0 pid=658 uid=1000
- │  │  │  │  │     │  │     └─ WindowToken{4adb45 type=2011 android.os.Binder@1147bb6}#79 alpha=1 opaque=0 pid=658 uid=1000
- │  │  │  │  │     │  │        └─ Surface(name=78acd5c InputMethod#470[...]mation-leash of insets_animation#493 alpha=0 opaque=0 pid=658 uid=1000
- │  │  │  │  │     │  │           └─ 78acd5c InputMethod#470 alpha=1 opaque=0 pid=658 uid=1000
- │  │  │  │  │     └─ ShellLetterboxInputSurface Surface(name=Task=9#108)/@0xcf3d560#114 alpha=1 opaque=0 pid=1139 uid=10202
- │  │  │  │  ├─ Leaf:3:12#8 alpha=1 opaque=0 pid=658 uid=1000
- │  │  │  │  │  └─ WindowToken{30e625d type=2038 android.os.BinderProxy@63ce4b3}#57 alpha=1 opaque=0 pid=658 uid=1000
- │  │  │  │  │     └─ d5bbd46 ShellDropTarget#58 alpha=1 opaque=0 pid=658 uid=1000
- │  │  │  │  └─ ImePlaceholder:13:14#9 alpha=1 opaque=0 pid=658 uid=1000
- │  │  │  ├─ Leaf:15:15#11 alpha=1 opaque=0 pid=658 uid=1000
- │  │  │  │  └─ WindowToken{7d7be9e type=2000 android.os.BinderProxy@6ac2320}#76 alpha=1 opaque=0 pid=658 uid=1000
- │  │  │  │     └─ Surface(name=f247d7f StatusBar#77)/@[...]mation-leash of insets_animation#489 alpha=1 opaque=0 pid=658 uid=1000
- │  │  │  │        └─ f247d7f StatusBar#77 alpha=1 opaque=0 pid=658 uid=1000
- │  │  │  │           └─ VRI-StatusBar#80 desiredHdrSdrRatio=1 alpha=1 opaque=0 pid=1139 uid=10202
- │  │  │  ├─ AppZoomOut:16:16#12 alpha=1 opaque=0 pid=658 uid=1000
- │  │  │  │  └─ Leaf:16:16#13 alpha=1 opaque=0 pid=658 uid=1000
- │  │  │  ├─ Leaf:17:19#14 alpha=1 opaque=0 pid=658 uid=1000
- │  │  │  │  └─ WindowToken{9a7769b type=2040 android.os.BinderProxy@5b8c54c}#73 alpha=1 opaque=0 pid=658 uid=1000
- │  │  │  │     └─ 56cbaaa NotificationShade#74 alpha=1 opaque=0 pid=658 uid=1000
- │  │  │  ├─ AppZoomOut:20:22#15 alpha=1 opaque=0 pid=658 uid=1000
- │  │  │  │  └─ Leaf:20:22#16 alpha=1 opaque=0 pid=658 uid=1000
- │  │  │  └─ Leaf:23:23#17 alpha=1 opaque=0 pid=658 uid=1000
- │  │  ├─ Leaf:24:25#18 alpha=1 opaque=0 pid=658 uid=1000
- │  │  │  ├─ WindowToken{14231a5 type=2019 android.os.BinderProxy@bbf6fc4}#64 alpha=1 opaque=0 pid=658 uid=1000
- │  │  │  │  └─ Surface(name=564b39c Taskbar#65)/@0x[...]mation-leash of insets_animation#488 alpha=1 opaque=0 pid=658 uid=1000
- │  │  │  │     └─ 564b39c Taskbar#65 alpha=1 opaque=0 pid=658 uid=1000
- │  │  │  │        └─ VRI-Taskbar#67 desiredHdrSdrRatio=1 alpha=1 opaque=0 pid=1411 uid=10198
- │  │  │  └─ WindowToken{16511d7 type=2024 android.os.BinderProxy@8ddf621}#70 alpha=1 opaque=0 pid=658 uid=1000
- │  │  │     └─ 7170d56 DisplayBackGestureHandler 0#71 alpha=1 opaque=0 pid=658 uid=1000
- │  │  └─ OneHanded:26:31#19 alpha=1 opaque=0 pid=658 uid=1000
- │  │     └─ Leaf:26:31#20 alpha=1 opaque=0 pid=658 uid=1000
- │  ├─ OneHanded:32:32#21 alpha=1 opaque=0 pid=658 uid=1000
- │  │  └─ Leaf:32:32#22 alpha=1 opaque=0 pid=658 uid=1000
- │  ├─ Leaf:33:33#23 alpha=1 opaque=0 pid=658 uid=1000
- │  ├─ OneHanded:34:35#24 alpha=1 opaque=0 pid=658 uid=1000
- │  │  └─ Leaf:34:35#25 alpha=1 opaque=0 pid=658 uid=1000
- │  ├─ Leaf:36:36#26 alpha=1 opaque=0 pid=658 uid=1000
- │  ├─ Accessibility Overlays#32 alpha=1 opaque=1 pid=658 uid=1000
- │  ├─ Input Overlays#30 alpha=1 opaque=1 pid=658 uid=1000
- │  │  ├─ [Gesture Monitor] edge-swipe#72 alpha=1 opaque=0 pid=658 uid=1000
- │  │  ├─ [Gesture Monitor] swipe-up#92 alpha=1 opaque=0 pid=658 uid=1000
- │  │  ├─ IME Handwriting Surface#469 alpha=1 opaque=0 pid=658 uid=1000
- │  │  └─ PointerEventDispatcherOverlay0#31 alpha=1 opaque=1 pid=658 uid=1000
- │  └─ Display Overlays#28 alpha=1 opaque=1 pid=658 uid=1000
- │     └─ Pointer Overlays#29 alpha=1 opaque=1 pid=658 uid=1000
- ├─ Input Consumer recents_animation_input_consumer#83 alpha=1 opaque=0 pid=658 uid=1000
- ├─ WindowToken{4a36636 type=2024 android.os.BinderProxy@c88bd1}#43 alpha=1 opaque=0 pid=658 uid=1000
- │  └─ 897ea4 ScreenDecorOverlay#44 alpha=1 opaque=0 pid=658 uid=1000
- │     └─ VRI-ScreenDecorOverlay#99 desiredHdrSdrRatio=1 alpha=1 opaque=0 pid=1139 uid=10202
- └─ WindowToken{b66fd11 type=2024 android.os.BinderProxy@5b11938}#50 alpha=1 opaque=0 pid=658 uid=1000
-    └─ c181c77 ScreenDecorOverlayBottom#51 alpha=1 opaque=0 pid=658 uid=1000
-       └─ VRI-ScreenDecorOverlayBottom#101 desiredHdrSdrRatio=1 alpha=1 opaque=0 pid=1139 uid=10202
+ ├─ Display 0 name="Built-in Screen"#27 alpha=1 opaque=1 pid=657 uid=1000
+ │  ├─ WindowedMagnification:0:31#1 alpha=1 opaque=0 pid=657 uid=1000
+ │  │  ├─ OneHanded:0:23#2 alpha=1 opaque=0 pid=657 uid=1000
+ │  │  │  ├─ AppZoomOut:0:0#3 alpha=1 opaque=0 pid=657 uid=1000
+ │  │  │  │  └─ Leaf:0:0#4 alpha=1 opaque=0 pid=657 uid=1000
+ │  │  │  ├─ Leaf:1:1#5 alpha=1 opaque=0 pid=657 uid=1000
+ │  │  │  │  └─ WallpaperWindowToken{a4d5b4f}#36 alpha=1 opaque=0 pid=657 uid=1000
+ │  │  │  │     └─ 99238c2 com.android.systemui.wallpapers.ImageWallpaper#37 alpha=1 opaque=0 pid=657 uid=1000
+ │  │  │  │        └─ WallpaperService-com.android.systemui#38 alpha=1 opaque=0 pid=1146 uid=10202
+ │  │  │  │           └─ Wallpaper Transform wrapper#39 alpha=1 opaque=0 pid=1146 uid=10202
+ │  │  │  │              └─ Wallpaper BBQ wrapper#40 alpha=1 opaque=0 pid=1146 uid=10202
+ │  │  │  ├─ AppZoomOut:2:14#6 alpha=1 opaque=0 pid=657 uid=1000
+ │  │  │  │  ├─ DefaultTaskDisplayArea#7 alpha=1 opaque=0 pid=657 uid=1000
+ │  │  │  │  │  ├─ Task=1#33 alpha=1 opaque=0 pid=657 uid=1000
+ │  │  │  │  │  │  ├─ Task=3#43 alpha=1 opaque=0 pid=657 uid=1000
+ │  │  │  │  │  │  │  ├─ 42c38a6 TaskInputSink 3#97 alpha=1 opaque=0 pid=657 uid=1000
+ │  │  │  │  │  │  │  ├─ TaskFragment{7850675 mode=fullscreen}#363 alpha=1 opaque=0 pid=657 uid=1000
+ │  │  │  │  │  │  │  │  └─ [Gesture Monitor] minus-one#361 alpha=1 opaque=0 pid=657 uid=1000
+ │  │  │  │  │  │  │  └─ ActivityRecord{5101078 u0 com.google[...]uncher/.NexusLauncherActivity t3}#44 alpha=1 opaque=0 pid=657 uid=1000
+ │  │  │  │  │  │  │     ├─ 8994f31 ActivityRecordInputSink com.[...]uslauncher/.NexusLauncherActivity#48 alpha=1 opaque=0 pid=657 uid=1000
+ │  │  │  │  │  │  │     └─ 29670c6 com.google.android.apps.nexu[...]uslauncher.NexusLauncherActivity#362 alpha=1 opaque=0 pid=657 uid=1000
+ │  │  │  │  │  │  └─ home_task_overlay_container#49 alpha=1 opaque=0 pid=1146 uid=10202
+ │  │  │  │  │  ├─ Task=5(SplitRoot)#51 alpha=1 opaque=0 pid=657 uid=1000
+ │  │  │  │  │  │  ├─ Task=6(main)#52 alpha=1 opaque=0 pid=657 uid=1000
+ │  │  │  │  │  │  │  └─ Dim layer#58 alpha=1 opaque=0 pid=1146 uid=10202
+ │  │  │  │  │  │  └─ Task=7(side)#53 alpha=1 opaque=0 pid=657 uid=1000
+ │  │  │  │  │  │     └─ Dim layer#59 alpha=1 opaque=0 pid=1146 uid=10202
+ │  │  │  │  │  ├─ Task=4(Bubbles)#50 alpha=1 opaque=0 pid=657 uid=1000
+ │  │  │  │  │  │  └─ Task=0(Bubbles-visibility-barrier)#55 alpha=1 opaque=0 pid=657 uid=1000
+ │  │  │  │  │  ├─ Task=16#479 alpha=1 opaque=0 pid=657 uid=1000
+ │  │  │  │  │  │  └─ ActivityRecord{177177014 u0 com.android.settings/.Settings t16}#480 alpha=1 opaque=0 pid=657 uid=1000
+ │  │  │  │  │  │     ├─ 3ade551 ActivityRecordInputSink com.[...]omepage.SettingsHomepageActivity#484 alpha=1 opaque=0 pid=657 uid=1000
+ │  │  │  │  │  │     └─ 5f1cb11 com.android.settings/com.android.settings.Settings#487 alpha=1 opaque=0 pid=657 uid=1000
+ │  │  │  │  │  └─ Task=11#299 alpha=1 opaque=0 pid=657 uid=1000
+ │  │  │  │  │     ├─ ShellLetterboxSurface-LetterboxKey(d[...], taskId=11, activityToken=null)#311 alpha=1 opaque=0 pid=1146 uid=10202
+ │  │  │  │  │     ├─ ActivityRecord{236843096 u0 pl.maciek.chlodnik/.HomeActivity t11}#300 alpha=1 opaque=0 pid=657 uid=1000
+ │  │  │  │  │     │  ├─ 980413b ActivityRecordInputSink pl.maciek.chlodnik/.HomeActivity#305 alpha=1 opaque=0 pid=657 uid=1000
+ │  │  │  │  │     │  ├─ c1ad546 pl.maciek.chlodnik/pl.maciek.chlodnik.HomeActivity#303 alpha=1 opaque=0 pid=657 uid=1000
+ │  │  │  │  │     │  │  ├─ VRI-pl.maciek.chlodnik/pl.maciek.chlodnik.HomeActivity#512 desiredHdrSdrRatio=1 alpha=1 opaque=1 pid=6074 uid=10238
+ │  │  │  │  │     │  │  └─ (Relative) ImeContainer#10 parent=300 alpha=1 opaque=0 pid=657 uid=1000
+ │  │  │  │  │     │  │     └─ WindowToken{7035921 type=2011 android.os.Binder@a741b88}#82 alpha=1 opaque=0 pid=657 uid=1000
+ │  │  │  │  │     │  │        └─ Surface(name=bf7276d InputMethod#181[...]mation-leash of insets_animation#517 alpha=0 opaque=0 pid=657 uid=1000
+ │  │  │  │  │     │  │           └─ bf7276d InputMethod#181 alpha=1 opaque=0 pid=657 uid=1000
+ │  │  │  │  │     └─ ShellLetterboxInputSurface Surface(name=Task=11#299)/@0x34cf43f#312 alpha=1 opaque=0 pid=1146 uid=10202
+ │  │  │  │  ├─ Leaf:3:12#8 alpha=1 opaque=0 pid=657 uid=1000
+ │  │  │  │  │  └─ WindowToken{8ed677a type=2038 android.os.BinderProxy@fe68540}#56 alpha=1 opaque=0 pid=657 uid=1000
+ │  │  │  │  │     └─ d673622 ShellDropTarget#57 alpha=1 opaque=0 pid=657 uid=1000
+ │  │  │  │  └─ ImePlaceholder:13:14#9 alpha=1 opaque=0 pid=657 uid=1000
+ │  │  │  ├─ Leaf:15:15#11 alpha=1 opaque=0 pid=657 uid=1000
+ │  │  │  │  └─ WindowToken{9564e01 type=2000 android.os.BinderProxy@62c4d0b}#75 alpha=1 opaque=0 pid=657 uid=1000
+ │  │  │  │     └─ Surface(name=1d0aee7 StatusBar#76)/@[...]mation-leash of insets_animation#514 alpha=1 opaque=0 pid=657 uid=1000
+ │  │  │  │        └─ 1d0aee7 StatusBar#76 alpha=1 opaque=0 pid=657 uid=1000
+ │  │  │  │           └─ VRI-StatusBar#86 desiredHdrSdrRatio=1 alpha=1 opaque=0 pid=1146 uid=10202
+ │  │  │  ├─ AppZoomOut:16:16#12 alpha=1 opaque=0 pid=657 uid=1000
+ │  │  │  │  └─ Leaf:16:16#13 alpha=1 opaque=0 pid=657 uid=1000
+ │  │  │  ├─ Leaf:17:19#14 alpha=1 opaque=0 pid=657 uid=1000
+ │  │  │  │  └─ WindowToken{b0556f4 type=2040 android.os.BinderProxy@f0d84e1}#73 alpha=1 opaque=0 pid=657 uid=1000
+ │  │  │  │     └─ ab8f0c7 NotificationShade#74 alpha=1 opaque=0 pid=657 uid=1000
+ │  │  │  ├─ AppZoomOut:20:22#15 alpha=1 opaque=0 pid=657 uid=1000
+ │  │  │  │  └─ Leaf:20:22#16 alpha=1 opaque=0 pid=657 uid=1000
+ │  │  │  └─ Leaf:23:23#17 alpha=1 opaque=0 pid=657 uid=1000
+ │  │  ├─ Leaf:24:25#18 alpha=1 opaque=0 pid=657 uid=1000
+ │  │  │  ├─ WindowToken{6d62eaf type=2019 android.os.BinderProxy@cf21ce7}#66 alpha=1 opaque=0 pid=657 uid=1000
+ │  │  │  │  └─ Surface(name=a49b68e Taskbar#67)/@0x[...]mation-leash of insets_animation#513 alpha=1 opaque=0 pid=657 uid=1000
+ │  │  │  │     └─ a49b68e Taskbar#67 alpha=1 opaque=0 pid=657 uid=1000
+ │  │  │  │        └─ VRI-Taskbar#70 desiredHdrSdrRatio=1 alpha=1 opaque=0 pid=1437 uid=10198
+ │  │  │  └─ WindowToken{4888725 type=2024 android.os.BinderProxy@84d5257}#69 alpha=1 opaque=0 pid=657 uid=1000
+ │  │  │     └─ 24d55f2 DisplayBackGestureHandler 0#71 alpha=1 opaque=0 pid=657 uid=1000
+ │  │  └─ OneHanded:26:31#19 alpha=1 opaque=0 pid=657 uid=1000
+ │  │     └─ Leaf:26:31#20 alpha=1 opaque=0 pid=657 uid=1000
+ │  ├─ OneHanded:32:32#21 alpha=1 opaque=0 pid=657 uid=1000
+ │  │  └─ Leaf:32:32#22 alpha=1 opaque=0 pid=657 uid=1000
+ │  ├─ Leaf:33:33#23 alpha=1 opaque=0 pid=657 uid=1000
+ │  ├─ OneHanded:34:35#24 alpha=1 opaque=0 pid=657 uid=1000
+ │  │  └─ Leaf:34:35#25 alpha=1 opaque=0 pid=657 uid=1000
+ │  ├─ Leaf:36:36#26 alpha=1 opaque=0 pid=657 uid=1000
+ │  ├─ Accessibility Overlays#32 alpha=1 opaque=1 pid=657 uid=1000
+ │  ├─ Input Overlays#30 alpha=1 opaque=1 pid=657 uid=1000
+ │  │  ├─ [Gesture Monitor] edge-swipe#72 alpha=1 opaque=0 pid=657 uid=1000
+ │  │  ├─ [Gesture Monitor] swipe-up#87 alpha=1 opaque=0 pid=657 uid=1000
+ │  │  ├─ IME Handwriting Surface#180 alpha=1 opaque=0 pid=657 uid=1000
+ │  │  └─ PointerEventDispatcherOverlay0#31 alpha=1 opaque=1 pid=657 uid=1000
+ │  └─ Display Overlays#28 alpha=1 opaque=1 pid=657 uid=1000
+ │     └─ Pointer Overlays#29 alpha=1 opaque=1 pid=657 uid=1000
+ ├─ Input Consumer recents_animation_input_consumer#88 alpha=1 opaque=0 pid=657 uid=1000
+ ├─ WindowToken{9f104a6 type=2024 android.os.BinderProxy@7c8de01}#41 alpha=1 opaque=0 pid=657 uid=1000
+ │  └─ 2e4593d ScreenDecorOverlay#42 alpha=1 opaque=0 pid=657 uid=1000
+ │     └─ VRI-ScreenDecorOverlay#101 desiredHdrSdrRatio=1 alpha=1 opaque=0 pid=1146 uid=10202
+ └─ WindowToken{8619720 type=2024 android.os.BinderProxy@6d2a623}#45 alpha=1 opaque=0 pid=657 uid=1000
+    └─ 99f817f ScreenDecorOverlayBottom#46 alpha=1 opaque=0 pid=657 uid=1000
+       └─ VRI-ScreenDecorOverlayBottom#102 desiredHdrSdrRatio=1 alpha=1 opaque=0 pid=1146 uid=10202
 Offscreen Hierarchy
  ROOT
- ├─ VRI-NotificationShade#91 desiredHdrSdrRatio=1 alpha=1 opaque=0 pid=1139 uid=10202
- ├─ Task=13#368 alpha=1 opaque=0 pid=658 uid=1000
- └─ Task=14#419 alpha=1 opaque=0 pid=658 uid=1000
+ ├─ VRI-NotificationShade#89 desiredHdrSdrRatio=1 alpha=1 opaque=0 pid=1146 uid=10202
+ ├─ Surface(name=c1ad546 pl.maciek.chlod[...]imation-leash of starting_reveal#313 alpha=1 opaque=0 pid=657 uid=1000
+ ├─ Surface(name=70c3647 pl.test.hog/pl.[...]imation-leash of starting_reveal#331 alpha=1 opaque=0 pid=657 uid=1000
+ ├─ Surface(name=83ffb50 pl.test.hog/pl.[...]imation-leash of starting_reveal#383 alpha=1 opaque=0 pid=657 uid=1000
+ ├─ Surface(name=5aa1055 pl.test.hog/pl.[...]imation-leash of starting_reveal#414 alpha=1 opaque=0 pid=657 uid=1000
+ ├─ Surface(name=c1ad546 pl.maciek.chlod[...]imation-leash of starting_reveal#430 alpha=1 opaque=0 pid=657 uid=1000
+ ├─ Surface(name=2b53d55 pl.test.hog/pl.[...]imation-leash of starting_reveal#468 alpha=1 opaque=0 pid=657 uid=1000
+ ├─ Surface(name=5f1cb11 com.android.set[...]imation-leash of starting_reveal#491 alpha=1 opaque=0 pid=657 uid=1000
+ ├─ Task=9#115 alpha=1 opaque=0 pid=657 uid=1000
+ ├─ Task=12#316 alpha=1 opaque=0 pid=657 uid=1000
+ ├─ Task=14#400 alpha=1 opaque=0 pid=657 uid=1000
+ ├─ Task=10#167 alpha=1 opaque=0 pid=657 uid=1000
+ ├─ Task=13#368 alpha=1 opaque=0 pid=657 uid=1000
+ └─ Task=15#453 alpha=1 opaque=0 pid=657 uid=1000
 
 Display 4619827259835644672 HWC layers (top to bottom):
 ---------------------------------------------------------------------------------------------------------------------------------------------------------------
  Layer name
            Z |  Window Type |  Comp Type |  Transform |   Disp Frame (LTRB) |          Source Crop (LTRB) |     Frame Rate (Explicit) (Seamlessness) [Focused]
 ---------------------------------------------------------------------------------------------------------------------------------------------------------------
- VRI-ScreenDecorOverlayBottom#101
+ VRI-ScreenDecorOverlayBottom#102
           19 |         2024 |     DEVICE |          0 |    0 2337 1080 2400 |    0.0    0.0 1080.0   63.0 |                                              [ ]
 ---------------------------------------------------------------------------------------------------------------------------------------------------------------
- VRI-ScreenDecorOverlay#99
+ VRI-ScreenDecorOverlay#101
           18 |         2024 |     DEVICE |          0 |    0    0 1080  128 |    0.0    0.0 1080.0  128.0 |                                              [ ]
 ---------------------------------------------------------------------------------------------------------------------------------------------------------------
- VRI-Taskbar#67
+ VRI-Taskbar#70
           13 |         2019 |     DEVICE |          0 |    0 2337 1080 2400 |    0.0    0.0 1080.0   63.0 |                                              [ ]
 ---------------------------------------------------------------------------------------------------------------------------------------------------------------
- VRI-StatusBar#80
+ VRI-StatusBar#86
           12 |         2000 |     DEVICE |          0 |    0    0 1080   63 |    0.0    0.0 1080.0   63.0 |                                              [ ]
 ---------------------------------------------------------------------------------------------------------------------------------------------------------------
- VRI-pl.maciek.chlodnik/pl.maciek.chlodnik.HomeActivity#487
+ VRI-pl.maciek.chlodnik/pl.maciek.chlodnik.HomeActivity#512
           10 |            1 |     DEVICE |          0 |    0  128 1080 2400 |    0.0    0.0 1080.0 2272.0 |                                              [*]
 ---------------------------------------------------------------------------------------------------------------------------------------------------------------
- ShellLetterboxSurface-LetterboxKey(d[...]0, taskId=9, activityToken=null)#113
+ ShellLetterboxSurface-LetterboxKey(d[...], taskId=11, activityToken=null)#311
            8 |            0 | SOLID_COLOR |          0 |    0    0 1080 2400 |    0.0    0.0    0.0    0.0 |                                              [ ]
 ---------------------------------------------------------------------------------------------------------------------------------------------------------------
 
@@ -417,138 +427,138 @@ Display 4619827259835644672 (physical, "EMU_display_0")
    Hdr Luminance Info:desiredMinLuminance=0.000000 desiredMaxLuminance=500.000000 desiredMaxAverageLuminance=500.000000 
 
    Composition RenderSurface State:
-   size=[1080 2400] ANativeWindow=0x75dc900150e0 (format 1) 
+   size=[1080 2400] ANativeWindow=0x778c2be17460 (format 1) 
    FramebufferSurface
       mDataspace=Default (0)
 mAbandoned=0
 - BufferQueue mMaxAcquiredBufferCount=1 mMaxDequeuedBufferCount=1
   mDequeueBufferCannotBlock=0 mAsyncMode=0
   mQueueBufferCanDrop=0 mLegacyBufferDrop=1
-  default-size=[1080x2400] default-format=1   transform-hint=00 frame-counter=194
+  default-size=[1080x2400] default-format=1   transform-hint=00 frame-counter=144
   mTransformHintInUse=00 mAutoPrerotation=0
   mProducerThrottlingEnabled=false
 FIFO(0):
 (mConsumerName=FramebufferSurface, mConnectedApi=1, mConsumerUsageBits=6656, mPresentMode=1
-mId=20600000000, producer=[518:/system/bin/surfaceflinger], consumer=[518:/system/bin/surfaceflinger])
+mId=20500000000, producer=[517:/system/bin/surfaceflinger], consumer=[517:/system/bin/surfaceflinger])
 Slots:
- >[00:0x75dd40009070] state=ACQUIRED 0x75dd7001ebe0 frame=194 [1080x2400:   0,  1]
-  [01:0x75dd40008060] state=FREE     0x75dd7001d980 frame=193 [1080x2400:   0,  1]
+ >[00:0x778d5be06060] state=ACQUIRED 0x778cfbe14790 frame=144 [1080x2400:   0,  1]
+  [01:0x778d5be07070] state=FREE     0x778cfbe16a20 frame=143 [1080x2400:   0,  1]
 
    6 Layers
-  - Output Layer 0x75dc90057d70(ShellLetterboxSurface-LetterboxKey(displayId=0, taskId=9, activityToken=null)#113)
-        Region visibleRegion (this=0x75dc90057d88, count=1)
+  - Output Layer 0x778c2be546d0(ShellLetterboxSurface-LetterboxKey(displayId=0, taskId=11, activityToken=null)#311)
+        Region visibleRegion (this=0x778c2be546e8, count=1)
     [  0,   0, 1080, 128]
-        Region visibleNonTransparentRegion (this=0x75dc90057df0, count=1)
+        Region visibleNonTransparentRegion (this=0x778c2be54750, count=1)
     [  0,   0, 1080, 128]
-        Region coveredRegion (this=0x75dc90057e58, count=1)
+        Region coveredRegion (this=0x778c2be547b8, count=1)
     [  0,   0, 1080, 2400]
-        Region output visibleRegion (this=0x75dc90057f30, count=1)
+        Region output visibleRegion (this=0x778c2be54890, count=1)
     [  0,   0, 1080, 128]
-        Region shadowRegion (this=0x75dc90057f98, count=1)
+        Region shadowRegion (this=0x778c2be548f8, count=1)
     [  0,   0,   0,   0]
-        Region outputSpaceBlockingRegionHint (this=0x75dc90058030, count=1)
+        Region outputSpaceBlockingRegionHint (this=0x778c2be54990, count=1)
     [  0,   0,   0,   0]
-      forceClientComposition=false clearClientTarget=false displayFrame=[0 0 1080 2400] sourceCrop=[0.000000 0.000000 0.000000 0.000000] bufferTransform=0 (0) dataspace=UNKNOWN (0) whitePointNits=-1.000000 dimmingRatio=1.000000 override buffer=0x0 override acquire fence=0x0 override display frame=[0 0 -1 -1] override dataspace=UNKNOWN (0) override display space=ProjectionSpace{bounds=Rect(0, 0, -1, -1), content=Rect(0, 0, -1, -1), orientation=ROTATION_0} override damage region=  Region  (this=0x75dc900580f0, count=1)
+      forceClientComposition=false clearClientTarget=false displayFrame=[0 0 1080 2400] sourceCrop=[0.000000 0.000000 0.000000 0.000000] bufferTransform=0 (0) dataspace=UNKNOWN (0) whitePointNits=-1.000000 dimmingRatio=1.000000 override buffer=0x0 override acquire fence=0x0 override display frame=[0 0 -1 -1] override dataspace=UNKNOWN (0) override display space=ProjectionSpace{bounds=Rect(0, 0, -1, -1), content=Rect(0, 0, -1, -1), orientation=ROTATION_0} override damage region=  Region  (this=0x778c2be54a50, count=1)
     [  0,   0,  -1,  -1]
- override visible region=  Region  (this=0x75dc90058158, count=1)
+ override visible region=  Region  (this=0x778c2be54ab8, count=1)
     [  0,   0,   0,   0]
  override peekThroughLayer=0x0 override disableBackgroundBlur=false 
-      hwc: layer=0x0860 composition=SOLID_COLOR (3) 
-  - Output Layer 0x75dc900549f0(VRI-pl.maciek.chlodnik/pl.maciek.chlodnik.HomeActivity#487)
-        Region visibleRegion (this=0x75dc90054a08, count=1)
+      hwc: layer=0x0865 composition=SOLID_COLOR (3) 
+  - Output Layer 0x778c2be4cc80(VRI-pl.maciek.chlodnik/pl.maciek.chlodnik.HomeActivity#512)
+        Region visibleRegion (this=0x778c2be4cc98, count=1)
     [  0, 128, 1080, 2400]
-        Region visibleNonTransparentRegion (this=0x75dc90054a70, count=1)
+        Region visibleNonTransparentRegion (this=0x778c2be4cd00, count=1)
     [  0, 128, 1080, 2400]
-        Region coveredRegion (this=0x75dc90054ad8, count=1)
+        Region coveredRegion (this=0x778c2be4cd68, count=1)
     [  0, 2337, 1080, 2400]
-        Region output visibleRegion (this=0x75dc90054bb0, count=1)
+        Region output visibleRegion (this=0x778c2be4ce40, count=1)
     [  0, 128, 1080, 2400]
-        Region shadowRegion (this=0x75dc90054c18, count=1)
+        Region shadowRegion (this=0x778c2be4cea8, count=1)
     [  0,   0,   0,   0]
-        Region outputSpaceBlockingRegionHint (this=0x75dc90054cb0, count=1)
+        Region outputSpaceBlockingRegionHint (this=0x778c2be4cf40, count=1)
     [  0,   0,   0,   0]
-      forceClientComposition=false clearClientTarget=false displayFrame=[0 128 1080 2400] sourceCrop=[0.000000 0.000000 1080.000000 2272.000000] bufferTransform=0 (0) dataspace=V0_SRGB (142671872) whitePointNits=-1.000000 dimmingRatio=1.000000 override buffer=0x0 override acquire fence=0x0 override display frame=[0 0 -1 -1] override dataspace=UNKNOWN (0) override display space=ProjectionSpace{bounds=Rect(0, 0, -1, -1), content=Rect(0, 0, -1, -1), orientation=ROTATION_0} override damage region=  Region  (this=0x75dc90054d70, count=1)
+      forceClientComposition=false clearClientTarget=false displayFrame=[0 128 1080 2400] sourceCrop=[0.000000 0.000000 1080.000000 2272.000000] bufferTransform=0 (0) dataspace=V0_SRGB (142671872) whitePointNits=-1.000000 dimmingRatio=1.000000 override buffer=0x0 override acquire fence=0x0 override display frame=[0 0 -1 -1] override dataspace=UNKNOWN (0) override display space=ProjectionSpace{bounds=Rect(0, 0, -1, -1), content=Rect(0, 0, -1, -1), orientation=ROTATION_0} override damage region=  Region  (this=0x778c2be4d000, count=1)
     [  0,   0,  -1,  -1]
- override visible region=  Region  (this=0x75dc90054dd8, count=1)
+ override visible region=  Region  (this=0x778c2be4d068, count=1)
     [  0,   0,   0,   0]
  override peekThroughLayer=0x0 override disableBackgroundBlur=false 
-      hwc: layer=0x085f composition=DEVICE (2) 
-  - Output Layer 0x75dc9003f4c0(VRI-StatusBar#80)
-        Region visibleRegion (this=0x75dc9003f4d8, count=1)
+      hwc: layer=0x0864 composition=DEVICE (2) 
+  - Output Layer 0x778c2be2f020(VRI-StatusBar#86)
+        Region visibleRegion (this=0x778c2be2f038, count=1)
     [  0,   0, 1080,  63]
-        Region visibleNonTransparentRegion (this=0x75dc9003f540, count=1)
+        Region visibleNonTransparentRegion (this=0x778c2be2f0a0, count=1)
     [  0,   0, 1080,  63]
-        Region coveredRegion (this=0x75dc9003f5a8, count=1)
+        Region coveredRegion (this=0x778c2be2f108, count=1)
     [  0,   0, 1080,  63]
-        Region output visibleRegion (this=0x75dc9003f680, count=1)
+        Region output visibleRegion (this=0x778c2be2f1e0, count=1)
     [  0,   0, 1080,  63]
-        Region shadowRegion (this=0x75dc9003f6e8, count=1)
+        Region shadowRegion (this=0x778c2be2f248, count=1)
     [  0,   0,   0,   0]
-        Region outputSpaceBlockingRegionHint (this=0x75dc9003f780, count=1)
+        Region outputSpaceBlockingRegionHint (this=0x778c2be2f2e0, count=1)
     [  0,   0,   0,   0]
-      forceClientComposition=false clearClientTarget=false displayFrame=[0 0 1080 63] sourceCrop=[0.000000 0.000000 1080.000000 63.000000] bufferTransform=0 (0) dataspace=UNKNOWN (0) whitePointNits=-1.000000 dimmingRatio=1.000000 override buffer=0x0 override acquire fence=0x0 override display frame=[0 0 -1 -1] override dataspace=UNKNOWN (0) override display space=ProjectionSpace{bounds=Rect(0, 0, -1, -1), content=Rect(0, 0, -1, -1), orientation=ROTATION_0} override damage region=  Region  (this=0x75dc9003f840, count=1)
+      forceClientComposition=false clearClientTarget=false displayFrame=[0 0 1080 63] sourceCrop=[0.000000 0.000000 1080.000000 63.000000] bufferTransform=0 (0) dataspace=UNKNOWN (0) whitePointNits=-1.000000 dimmingRatio=1.000000 override buffer=0x0 override acquire fence=0x0 override display frame=[0 0 -1 -1] override dataspace=UNKNOWN (0) override display space=ProjectionSpace{bounds=Rect(0, 0, -1, -1), content=Rect(0, 0, -1, -1), orientation=ROTATION_0} override damage region=  Region  (this=0x778c2be2f3a0, count=1)
     [  0,   0,  -1,  -1]
- override visible region=  Region  (this=0x75dc9003f8a8, count=1)
+ override visible region=  Region  (this=0x778c2be2f408, count=1)
+    [  0,   0,   0,   0]
+ override peekThroughLayer=0x0 override disableBackgroundBlur=false 
+      hwc: layer=0x0811 composition=DEVICE (2) 
+  - Output Layer 0x778c2be44550(VRI-Taskbar#70)
+        Region visibleRegion (this=0x778c2be44568, count=1)
+    [  0, 2337, 1080, 2400]
+        Region visibleNonTransparentRegion (this=0x778c2be445d0, count=1)
+    [  0, 2337, 1080, 2400]
+        Region coveredRegion (this=0x778c2be44638, count=1)
+    [  0, 2337, 1080, 2400]
+        Region output visibleRegion (this=0x778c2be44710, count=1)
+    [  0, 2337, 1080, 2400]
+        Region shadowRegion (this=0x778c2be44778, count=1)
+    [  0,   0,   0,   0]
+        Region outputSpaceBlockingRegionHint (this=0x778c2be44810, count=1)
+    [  0,   0,   0,   0]
+      forceClientComposition=false clearClientTarget=false displayFrame=[0 2337 1080 2400] sourceCrop=[0.000000 0.000000 1080.000000 63.000000] bufferTransform=0 (0) dataspace=V0_SRGB (142671872) whitePointNits=-1.000000 dimmingRatio=1.000000 override buffer=0x0 override acquire fence=0x0 override display frame=[0 0 -1 -1] override dataspace=UNKNOWN (0) override display space=ProjectionSpace{bounds=Rect(0, 0, -1, -1), content=Rect(0, 0, -1, -1), orientation=ROTATION_0} override damage region=  Region  (this=0x778c2be448d0, count=1)
+    [  0,   0,  -1,  -1]
+ override visible region=  Region  (this=0x778c2be44938, count=1)
+    [  0,   0,   0,   0]
+ override peekThroughLayer=0x0 override disableBackgroundBlur=false 
+      hwc: layer=0x0815 composition=DEVICE (2) 
+  - Output Layer 0x778c2be411d0(VRI-ScreenDecorOverlay#101)
+        Region visibleRegion (this=0x778c2be411e8, count=1)
+    [  0,   0, 1080, 128]
+        Region visibleNonTransparentRegion (this=0x778c2be41250, count=1)
+    [  0,   0, 1080, 128]
+        Region coveredRegion (this=0x778c2be412b8, count=1)
+    [  0,   0,   0,   0]
+        Region output visibleRegion (this=0x778c2be41390, count=1)
+    [  0,   0, 1080, 128]
+        Region shadowRegion (this=0x778c2be413f8, count=1)
+    [  0,   0,   0,   0]
+        Region outputSpaceBlockingRegionHint (this=0x778c2be41490, count=1)
+    [  0,   0,   0,   0]
+      forceClientComposition=false clearClientTarget=false displayFrame=[0 0 1080 128] sourceCrop=[0.000000 0.000000 1080.000000 128.000000] bufferTransform=0 (0) dataspace=UNKNOWN (0) whitePointNits=-1.000000 dimmingRatio=1.000000 override buffer=0x0 override acquire fence=0x0 override display frame=[0 0 -1 -1] override dataspace=UNKNOWN (0) override display space=ProjectionSpace{bounds=Rect(0, 0, -1, -1), content=Rect(0, 0, -1, -1), orientation=ROTATION_0} override damage region=  Region  (this=0x778c2be41550, count=1)
+    [  0,   0,  -1,  -1]
+ override visible region=  Region  (this=0x778c2be415b8, count=1)
     [  0,   0,   0,   0]
  override peekThroughLayer=0x0 override disableBackgroundBlur=false 
       hwc: layer=0x08e composition=DEVICE (2) 
-  - Output Layer 0x75dc90050320(VRI-Taskbar#67)
-        Region visibleRegion (this=0x75dc90050338, count=1)
+  - Output Layer 0x778c2be458a0(VRI-ScreenDecorOverlayBottom#102)
+        Region visibleRegion (this=0x778c2be458b8, count=1)
     [  0, 2337, 1080, 2400]
-        Region visibleNonTransparentRegion (this=0x75dc900503a0, count=1)
+        Region visibleNonTransparentRegion (this=0x778c2be45920, count=1)
     [  0, 2337, 1080, 2400]
-        Region coveredRegion (this=0x75dc90050408, count=1)
-    [  0, 2337, 1080, 2400]
-        Region output visibleRegion (this=0x75dc900504e0, count=1)
-    [  0, 2337, 1080, 2400]
-        Region shadowRegion (this=0x75dc90050548, count=1)
+        Region coveredRegion (this=0x778c2be45988, count=1)
     [  0,   0,   0,   0]
-        Region outputSpaceBlockingRegionHint (this=0x75dc900505e0, count=1)
+        Region output visibleRegion (this=0x778c2be45a60, count=1)
+    [  0, 2337, 1080, 2400]
+        Region shadowRegion (this=0x778c2be45ac8, count=1)
     [  0,   0,   0,   0]
-      forceClientComposition=false clearClientTarget=false displayFrame=[0 2337 1080 2400] sourceCrop=[0.000000 0.000000 1080.000000 63.000000] bufferTransform=0 (0) dataspace=V0_SRGB (142671872) whitePointNits=-1.000000 dimmingRatio=1.000000 override buffer=0x0 override acquire fence=0x0 override display frame=[0 0 -1 -1] override dataspace=UNKNOWN (0) override display space=ProjectionSpace{bounds=Rect(0, 0, -1, -1), content=Rect(0, 0, -1, -1), orientation=ROTATION_0} override damage region=  Region  (this=0x75dc900506a0, count=1)
+        Region outputSpaceBlockingRegionHint (this=0x778c2be45b60, count=1)
+    [  0,   0,   0,   0]
+      forceClientComposition=false clearClientTarget=false displayFrame=[0 2337 1080 2400] sourceCrop=[0.000000 0.000000 1080.000000 63.000000] bufferTransform=0 (0) dataspace=UNKNOWN (0) whitePointNits=-1.000000 dimmingRatio=1.000000 override buffer=0x0 override acquire fence=0x0 override display frame=[0 0 -1 -1] override dataspace=UNKNOWN (0) override display space=ProjectionSpace{bounds=Rect(0, 0, -1, -1), content=Rect(0, 0, -1, -1), orientation=ROTATION_0} override damage region=  Region  (this=0x778c2be45c20, count=1)
     [  0,   0,  -1,  -1]
- override visible region=  Region  (this=0x75dc90050708, count=1)
+ override visible region=  Region  (this=0x778c2be45c88, count=1)
     [  0,   0,   0,   0]
  override peekThroughLayer=0x0 override disableBackgroundBlur=false 
-      hwc: layer=0x0814 composition=DEVICE (2) 
-  - Output Layer 0x75dc90048260(VRI-ScreenDecorOverlay#99)
-        Region visibleRegion (this=0x75dc90048278, count=1)
-    [  0,   0, 1080, 128]
-        Region visibleNonTransparentRegion (this=0x75dc900482e0, count=1)
-    [  0,   0, 1080, 128]
-        Region coveredRegion (this=0x75dc90048348, count=1)
-    [  0,   0,   0,   0]
-        Region output visibleRegion (this=0x75dc90048420, count=1)
-    [  0,   0, 1080, 128]
-        Region shadowRegion (this=0x75dc90048488, count=1)
-    [  0,   0,   0,   0]
-        Region outputSpaceBlockingRegionHint (this=0x75dc90048520, count=1)
-    [  0,   0,   0,   0]
-      forceClientComposition=false clearClientTarget=false displayFrame=[0 0 1080 128] sourceCrop=[0.000000 0.000000 1080.000000 128.000000] bufferTransform=0 (0) dataspace=UNKNOWN (0) whitePointNits=-1.000000 dimmingRatio=1.000000 override buffer=0x0 override acquire fence=0x0 override display frame=[0 0 -1 -1] override dataspace=UNKNOWN (0) override display space=ProjectionSpace{bounds=Rect(0, 0, -1, -1), content=Rect(0, 0, -1, -1), orientation=ROTATION_0} override damage region=  Region  (this=0x75dc900485e0, count=1)
-    [  0,   0,  -1,  -1]
- override visible region=  Region  (this=0x75dc90048648, count=1)
-    [  0,   0,   0,   0]
- override peekThroughLayer=0x0 override disableBackgroundBlur=false 
-      hwc: layer=0x0812 composition=DEVICE (2) 
-  - Output Layer 0x75dc9004bc50(VRI-ScreenDecorOverlayBottom#101)
-        Region visibleRegion (this=0x75dc9004bc68, count=1)
-    [  0, 2337, 1080, 2400]
-        Region visibleNonTransparentRegion (this=0x75dc9004bcd0, count=1)
-    [  0, 2337, 1080, 2400]
-        Region coveredRegion (this=0x75dc9004bd38, count=1)
-    [  0,   0,   0,   0]
-        Region output visibleRegion (this=0x75dc9004be10, count=1)
-    [  0, 2337, 1080, 2400]
-        Region shadowRegion (this=0x75dc9004be78, count=1)
-    [  0,   0,   0,   0]
-        Region outputSpaceBlockingRegionHint (this=0x75dc9004bf10, count=1)
-    [  0,   0,   0,   0]
-      forceClientComposition=false clearClientTarget=false displayFrame=[0 2337 1080 2400] sourceCrop=[0.000000 0.000000 1080.000000 63.000000] bufferTransform=0 (0) dataspace=UNKNOWN (0) whitePointNits=-1.000000 dimmingRatio=1.000000 override buffer=0x0 override acquire fence=0x0 override display frame=[0 0 -1 -1] override dataspace=UNKNOWN (0) override display space=ProjectionSpace{bounds=Rect(0, 0, -1, -1), content=Rect(0, 0, -1, -1), orientation=ROTATION_0} override damage region=  Region  (this=0x75dc9004bfd0, count=1)
-    [  0,   0,  -1,  -1]
- override visible region=  Region  (this=0x75dc9004c038, count=1)
-    [  0,   0,   0,   0]
- override peekThroughLayer=0x0 override disableBackgroundBlur=false 
-      hwc: layer=0x0813 composition=DEVICE (2) 
+      hwc: layer=0x08f composition=DEVICE (2) 
 
 
 SurfaceFlinger global state:
@@ -562,49 +572,49 @@ RenderEngine supports protected context: 0
 RenderEngine is in protected context: 0
 RenderEngine shaders cached since last dump/primeCache: 0
 Skia's CPU caches:  0 bytes, 0.00 bytes (0.00 bytes is purgeable)
-Skia's GPU caches (context, 34.61 MiB limit):  13180616 bytes, 12.57 MB (12.52 MB is purgeable)
-  Texture/RenderBuffer: 11.32 MB (10 entries)
-    skia/gpu_resources/resource_1546/texture_renderbuffer: size[9.67 KB] type[RenderTarget] purgeable_size[9.67 KB] category[Scratch] label[ResourceAllocatorRegister]
-    skia/gpu_resources/resource_326/texture_renderbuffer: size[158.20 KB] type[RenderTarget] purgeable_size[158.20 KB] category[Scratch] label[ResourceAllocatorRegister]
-    skia/gpu_resources/resource_325/texture_renderbuffer: size[632.81 KB] type[RenderTarget] purgeable_size[632.81 KB] category[Scratch] label[ResourceAllocatorRegister]
-    skia/gpu_resources/resource_2566/texture_renderbuffer: size[9.89 MB] type[RenderTarget] purgeable_size[9.89 MB] category[Scratch] label[ResourceAllocatorRegister]
-    skia/gpu_resources/resource_327/texture_renderbuffer: size[39.26 KB] type[RenderTarget] purgeable_size[39.26 KB] category[Scratch] label[ResourceAllocatorRegister]
-    skia/gpu_resources/resource_32/texture_renderbuffer: size[576.00 bytes] type[RenderTarget] purgeable_size[576.00 bytes] category[Scratch] label[MakeDevice]
-    skia/gpu_resources/resource_24/texture_renderbuffer: size[36.00 KB] type[RenderTarget] purgeable_size[36.00 KB] category[Scratch] label[ResourceAllocatorRegister]
-    skia/gpu_resources/resource_25/texture_renderbuffer: size[9.00 KB] type[RenderTarget] purgeable_size[9.00 KB] category[Scratch] label[ResourceAllocatorRegister]
-    skia/gpu_resources/resource_23/texture_renderbuffer: size[576.00 KB] type[RenderTarget] purgeable_size[576.00 KB] category[Scratch] label[MakeDevice]
-    skia/gpu_resources/resource_31/texture_renderbuffer: size[2.25 KB] type[RenderTarget] purgeable_size[2.25 KB] category[Scratch] label[MakeDevice]
+Skia's GPU caches (context, 34.61 MiB limit):  2812616 bytes, 2.68 MB (2.64 MB is purgeable)
+  Texture/RenderBuffer: 1.43 MB (9 entries)
+    skia/gpu_resources/resource_1235/texture_renderbuffer: size[9.67 KB] category[Scratch] purgeable_size[9.67 KB] label[ResourceAllocatorRegister] type[RenderTarget]
+    skia/gpu_resources/resource_325/texture_renderbuffer: size[632.81 KB] category[Scratch] purgeable_size[632.81 KB] label[ResourceAllocatorRegister] type[RenderTarget]
+    skia/gpu_resources/resource_326/texture_renderbuffer: size[158.20 KB] category[Scratch] purgeable_size[158.20 KB] label[ResourceAllocatorRegister] type[RenderTarget]
+    skia/gpu_resources/resource_327/texture_renderbuffer: size[39.26 KB] category[Scratch] purgeable_size[39.26 KB] label[ResourceAllocatorRegister] type[RenderTarget]
+    skia/gpu_resources/resource_32/texture_renderbuffer: size[576.00 bytes] category[Scratch] purgeable_size[576.00 bytes] label[MakeDevice] type[RenderTarget]
+    skia/gpu_resources/resource_24/texture_renderbuffer: size[36.00 KB] category[Scratch] purgeable_size[36.00 KB] label[ResourceAllocatorRegister] type[RenderTarget]
+    skia/gpu_resources/resource_25/texture_renderbuffer: size[9.00 KB] category[Scratch] purgeable_size[9.00 KB] label[ResourceAllocatorRegister] type[RenderTarget]
+    skia/gpu_resources/resource_23/texture_renderbuffer: size[576.00 KB] category[Scratch] purgeable_size[576.00 KB] label[MakeDevice] type[RenderTarget]
+    skia/gpu_resources/resource_31/texture_renderbuffer: size[2.25 KB] category[Scratch] purgeable_size[2.25 KB] label[MakeDevice] type[RenderTarget]
   Texture: 1.00 MB (4 entries)
-    skia/gpu_resources/resource_11/texture: size[128.00 bytes] type[Texture] category[Scratch] label[ProxyProvider_CreateNonMippedProxyFromBitmap]
-    skia/gpu_resources/resource_68/texture: size[64.00 bytes] type[Texture] purgeable_size[64.00 bytes] category[Image] label[ProxyProvider_CreateNonMippedProxyFromBitmap]
-    skia/gpu_resources/resource_3/texture: size[1.00 MB] type[Texture] purgeable_size[1.00 MB] category[Scratch] label[]
-    skia/gpu_resources/resource_19/texture: size[256.00 bytes] type[Texture] purgeable_size[256.00 bytes] category[Image] label[ProxyProvider_CreateNonMippedProxyFromBitmap]
+    skia/gpu_resources/resource_11/texture: size[128.00 bytes] category[Scratch] label[ProxyProvider_CreateNonMippedProxyFromBitmap] type[Texture]
+    skia/gpu_resources/resource_68/texture: size[64.00 bytes] category[Image] purgeable_size[64.00 bytes] label[ProxyProvider_CreateNonMippedProxyFromBitmap] type[Texture]
+    skia/gpu_resources/resource_3/texture: size[1.00 MB] category[Scratch] purgeable_size[1.00 MB] label[] type[Texture]
+    skia/gpu_resources/resource_19/texture: size[256.00 bytes] category[Image] purgeable_size[256.00 bytes] label[ProxyProvider_CreateNonMippedProxyFromBitmap] type[Texture]
   Other: 258.50 KB (8 entries)
-    skia/gpu_resources/resource_6: size[1.88 KB] type[Buffer Object] purgeable_size[1.88 KB] category[Other] label[MakeGlBuffer]
-    skia/gpu_resources/resource_15: size[144.00 KB] type[StencilAttachment] purgeable_size[144.00 KB] category[Other] label[GLAttachmentMakeStencil]
-    skia/gpu_resources/resource_13: size[272.00 bytes] type[Buffer Object] purgeable_size[272.00 bytes] category[Other] label[MakeGlBuffer]
-    skia/gpu_resources/resource_4: size[32.00 KB] type[Buffer Object] purgeable_size[32.00 KB] category[Scratch] label[MakeGlBuffer]
-    skia/gpu_resources/resource_12: size[32.00 KB] type[Buffer Object] purgeable_size[32.00 KB] category[Scratch] label[MakeGlBuffer]
-    skia/gpu_resources/resource_5: size[180.00 bytes] type[Buffer Object] purgeable_size[180.00 bytes] category[Other] label[MakeGlBuffer]
-    skia/gpu_resources/resource_14: size[192.00 bytes] type[Buffer Object] purgeable_size[192.00 bytes] category[Other] label[MakeGlBuffer]
-    skia/gpu_resources/resource_1295: size[48.00 KB] type[Buffer Object] category[Scratch] label[MakeGlBuffer]
+    skia/gpu_resources/resource_15: size[144.00 KB] category[Other] purgeable_size[144.00 KB] label[GLAttachmentMakeStencil] type[StencilAttachment]
+    skia/gpu_resources/resource_6: size[1.88 KB] category[Other] purgeable_size[1.88 KB] label[MakeGlBuffer] type[Buffer Object]
+    skia/gpu_resources/resource_13: size[272.00 bytes] category[Other] purgeable_size[272.00 bytes] label[MakeGlBuffer] type[Buffer Object]
+    skia/gpu_resources/resource_14: size[192.00 bytes] category[Other] purgeable_size[192.00 bytes] label[MakeGlBuffer] type[Buffer Object]
+    skia/gpu_resources/resource_4: size[32.00 KB] category[Scratch] purgeable_size[32.00 KB] label[MakeGlBuffer] type[Buffer Object]
+    skia/gpu_resources/resource_970: size[48.00 KB] category[Scratch] label[MakeGlBuffer] type[Buffer Object]
+    skia/gpu_resources/resource_12: size[32.00 KB] category[Scratch] purgeable_size[32.00 KB] label[MakeGlBuffer] type[Buffer Object]
+    skia/gpu_resources/resource_5: size[180.00 bytes] category[Other] purgeable_size[180.00 bytes] label[MakeGlBuffer] type[Buffer Object]
 Skia's wrapped objects (context):
   Texture/RenderBuffer: 19.79 MB (3 entries)
+    skia/gpu_resources/resource_343/texture_renderbuffer: size[11.09 KB]
     skia/gpu_resources/resource_328/texture_renderbuffer: size[9.89 MB]
-    skia/gpu_resources/resource_378/texture_renderbuffer: size[11.09 KB]
     skia/gpu_resources/resource_317/texture_renderbuffer: size[9.89 MB]
-  Texture: 24.67 MB (11 entries)
-    skia/gpu_resources/resource_3262/texture: size[265.78 KB]
-    skia/gpu_resources/resource_3127/texture: size[265.78 KB]
-    skia/gpu_resources/resource_3261/texture: size[265.78 KB]
-    skia/gpu_resources/resource_3169/texture: size[265.78 KB]
-    skia/gpu_resources/resource_3208/texture: size[265.78 KB]
-    skia/gpu_resources/resource_2817/texture: size[265.78 KB]
-    skia/gpu_resources/resource_3279/texture: size[9.36 MB]
-    skia/gpu_resources/resource_3264/texture: size[265.78 KB]
-    skia/gpu_resources/resource_3263/texture: size[540.00 KB]
-    skia/gpu_resources/resource_3276/texture: size[9.36 MB]
-    skia/gpu_resources/resource_3193/texture: size[3.60 MB]
+  Texture: 34.03 MB (12 entries)
+    skia/gpu_resources/resource_2847/texture: size[9.36 MB]
+    skia/gpu_resources/resource_2841/texture: size[265.78 KB]
+    skia/gpu_resources/resource_2848/texture: size[9.36 MB]
+    skia/gpu_resources/resource_2840/texture: size[540.00 KB]
+    skia/gpu_resources/resource_2853/texture: size[9.36 MB]
+    skia/gpu_resources/resource_2768/texture: size[265.78 KB]
+    skia/gpu_resources/resource_2732/texture: size[265.78 KB]
+    skia/gpu_resources/resource_2787/texture: size[3.60 MB]
+    skia/gpu_resources/resource_2838/texture: size[265.78 KB]
+    skia/gpu_resources/resource_2733/texture: size[265.78 KB]
+    skia/gpu_resources/resource_2839/texture: size[265.78 KB]
+    skia/gpu_resources/resource_2661/texture: size[265.78 KB]
 
 RenderEngine chosen blur algorithm: KawaseDualFilterV2
 RenderEngine LinearEffects (RuntimeEffects): 22
@@ -787,59 +797,60 @@ RenderEngine LinearEffects (RuntimeEffects): 22
 
 RenderEngine tracked buffers: 15
 Dumping buffer ids...
-- 0x15fd0000001c - 1 refs 
-- 0x15fd0000001d - 1 refs 
-- 0x15fd0000001b - 1 refs 
-- 0x58300000019 - 1 refs 
-- 0x47300000003 - 1 refs 
-- 0x58300000018 - 1 refs 
-- 0x58300000017 - 1 refs 
-- 0x47300000008 - 1 refs 
-- 0x47300000002 - 1 refs 
-- 0x2060000000c - 1 refs 
-- 0x4730000000b - 1 refs 
-- 0x2060000000b - 1 refs 
-- 0x47300000004 - 1 refs 
-- 0x2060000000d - 1 refs 
-- 0x47300000000 - 1 refs 
+- 0x17ba0000001f - 1 refs 
+- 0x17ba00000020 - 1 refs 
+- 0x17ba0000001e - 1 refs 
+- 0x47a0000000e - 1 refs 
+- 0x2050000000a - 1 refs 
+- 0x59d00000022 - 1 refs 
+- 0x59d00000020 - 1 refs 
+- 0x47a00000003 - 1 refs 
+- 0x47a0000000b - 1 refs 
+- 0x2050000000d - 1 refs 
+- 0x47a00000004 - 1 refs 
+- 0x59d00000023 - 1 refs 
+- 0x2050000000c - 1 refs 
+- 0x47a00000002 - 1 refs 
+- 0x47a00000000 - 1 refs 
 RenderEngine AHB/BackendTexture cache size: 15
 Dumping buffer ids...
-- 0x15fd0000001c (isOutputBuffer=false, GaneshBackendTexture(dimensions=1080x2272, internalColorType: 4, )))
-- 0x15fd0000001d (isOutputBuffer=false, GaneshBackendTexture(dimensions=1080x2272, internalColorType: 4, )))
-- 0x15fd0000001b (isOutputBuffer=false, GaneshBackendTexture(dimensions=1080x2272, internalColorType: 4, )))
-- 0x58300000019 (isOutputBuffer=false, GaneshBackendTexture(dimensions=1080x63, internalColorType: 4, )))
-- 0x47300000003 (isOutputBuffer=false, GaneshBackendTexture(dimensions=1080x63, internalColorType: 4, )))
-- 0x58300000018 (isOutputBuffer=false, GaneshBackendTexture(dimensions=1080x63, internalColorType: 4, )))
-- 0x58300000017 (isOutputBuffer=false, GaneshBackendTexture(dimensions=1080x63, internalColorType: 4, )))
-- 0x47300000008 (isOutputBuffer=false, GaneshBackendTexture(dimensions=1080x128, internalColorType: 4, )))
-- 0x47300000002 (isOutputBuffer=false, GaneshBackendTexture(dimensions=1080x63, internalColorType: 4, )))
-- 0x2060000000c (isOutputBuffer=true, GaneshBackendTexture(dimensions=1080x2400, internalColorType: 4, )))
-- 0x4730000000b (isOutputBuffer=false, GaneshBackendTexture(dimensions=1080x63, internalColorType: 4, )))
-- 0x2060000000b (isOutputBuffer=true, GaneshBackendTexture(dimensions=1080x2400, internalColorType: 4, )))
-- 0x47300000004 (isOutputBuffer=false, GaneshBackendTexture(dimensions=1080x63, internalColorType: 4, )))
-- 0x2060000000d (isOutputBuffer=true, GaneshBackendTexture(dimensions=284x10, internalColorType: 4, )))
-- 0x47300000000 (isOutputBuffer=false, GaneshBackendTexture(dimensions=922x1024, internalColorType: 4, )))
+- 0x17ba0000001f (isOutputBuffer=false, GaneshBackendTexture(dimensions=1080x2272, internalColorType: 4, )))
+- 0x17ba00000020 (isOutputBuffer=false, GaneshBackendTexture(dimensions=1080x2272, internalColorType: 4, )))
+- 0x17ba0000001e (isOutputBuffer=false, GaneshBackendTexture(dimensions=1080x2272, internalColorType: 4, )))
+- 0x47a0000000e (isOutputBuffer=false, GaneshBackendTexture(dimensions=1080x128, internalColorType: 4, )))
+- 0x2050000000a (isOutputBuffer=true, GaneshBackendTexture(dimensions=1080x2400, internalColorType: 4, )))
+- 0x59d00000022 (isOutputBuffer=false, GaneshBackendTexture(dimensions=1080x63, internalColorType: 4, )))
+- 0x59d00000020 (isOutputBuffer=false, GaneshBackendTexture(dimensions=1080x63, internalColorType: 4, )))
+- 0x47a00000003 (isOutputBuffer=false, GaneshBackendTexture(dimensions=1080x63, internalColorType: 4, )))
+- 0x47a0000000b (isOutputBuffer=false, GaneshBackendTexture(dimensions=1080x63, internalColorType: 4, )))
+- 0x2050000000d (isOutputBuffer=true, GaneshBackendTexture(dimensions=284x10, internalColorType: 4, )))
+- 0x47a00000004 (isOutputBuffer=false, GaneshBackendTexture(dimensions=1080x63, internalColorType: 4, )))
+- 0x59d00000023 (isOutputBuffer=false, GaneshBackendTexture(dimensions=1080x63, internalColorType: 4, )))
+- 0x2050000000c (isOutputBuffer=true, GaneshBackendTexture(dimensions=1080x2400, internalColorType: 4, )))
+- 0x47a00000002 (isOutputBuffer=false, GaneshBackendTexture(dimensions=1080x63, internalColorType: 4, )))
+- 0x47a00000000 (isOutputBuffer=false, GaneshBackendTexture(dimensions=922x1024, internalColorType: 4, )))
 
 ClientCache state:
- Cache owner: 0x75dc7001e1e0
-	ID: 4891967750147, size: 1080x63
-	ID: 4891967750152, size: 1080x128
-	ID: 4891967750148, size: 1080x63
-	ID: 4891967750146, size: 1080x63
-	ID: 4891967750155, size: 1080x63
-	ID: 4891967750144, size: 922x1024
- Cache owner: 0x75dc70024e80
-	ID: 6060198854680, size: 1080x63
-	ID: 6060198854681, size: 1080x63
-	ID: 6060198854679, size: 1080x63
- Cache owner: 0x75dc7002b2e0
-	ID: 24176370909212, size: 1080x2272
-	ID: 24176370909213, size: 1080x2272
-	ID: 24176370909211, size: 1080x2272
- Cache owner: 0x75dc7002caf0
- Cache owner: 0x75dc70033370
- Cache owner: 0x75dc700355d0
-  Region undefinedRegion (this=0x75dca0005328, count=1)
+ Cache owner: 0x778d4be15800
+	ID: 4922032521230, size: 1080x128
+	ID: 4922032521219, size: 1080x63
+	ID: 4922032521220, size: 1080x63
+	ID: 4922032521218, size: 1080x63
+	ID: 4922032521227, size: 1080x63
+	ID: 4922032521216, size: 922x1024
+ Cache owner: 0x778d4be17d20
+	ID: 6171868004386, size: 1080x63
+	ID: 6171868004387, size: 1080x63
+	ID: 6171868004384, size: 1080x63
+ Cache owner: 0x778d4be1c130
+ Cache owner: 0x778d4be21720
+ Cache owner: 0x778d4be25870
+	ID: 26087631355935, size: 1080x2272
+	ID: 26087631355936, size: 1080x2272
+	ID: 26087631355934, size: 1080x2272
+ Cache owner: 0x778d4be28730
+ Cache owner: 0x778d4be28b50
+  Region undefinedRegion (this=0x778d7be11a98, count=1)
     [  0,   0,   0,   0]
   orientation=ROTATION_0, isPoweredOn=1
   transaction-flags         : 00000000
@@ -853,31 +864,31 @@ Transaction tracing: disabled
 Planner is disabled
 h/w composer state:
   h/w composer enabled
-android.hardware.graphics.composer3.IComposer version:5 hash:07c2ff93a65553c0f274ab0f688fd55f42402facTODODisplay 4619827259835644672 HWC present count: 1621
+android.hardware.graphics.composer3.IComposer version:5 hash:07c2ff93a65553c0f274ab0f688fd55f42402facTODODisplay 4619827259835644672 HWC present count: 1636
 OverlayProperties:
 OverlayProperties{combinations: [], supportMixedColorSpaces: false, lutProperties: (null)}
 GraphicBufferAllocator buffers:
             Handle |         Size |     W (Stride) x H | Layers |   Format |      Usage | Requestor
-    0x75dd7001d980 |      unknown | 1080 (   0) x 2400 |      1 |        1 | 0x    1b00 | FramebufferSurface
-    0x75dd7001ebe0 |      unknown | 1080 (   0) x 2400 |      1 |        1 | 0x    1b00 | FramebufferSurface
-    0x75dd700208c0 |    11.09 KiB |  284 ( 284) x   10 |      1 |        1 | 0x     303 | RegionSamplingThread
+    0x778cfbe14790 |      unknown | 1080 (   0) x 2400 |      1 |        1 | 0x    1b00 | FramebufferSurface
+    0x778cfbe16a20 |      unknown | 1080 (   0) x 2400 |      1 |        1 | 0x    1b00 | FramebufferSurface
+    0x778cfbe184d0 |    11.09 KiB |  284 ( 284) x   10 |      1 |        1 | 0x     303 | RegionSamplingThread
 Total allocated by GraphicBufferAllocator (estimate): 11.09 KB
 Imported gralloc buffers:
-+ name:VRI[HomeActivity]#9(BLAST Consumer)9, id:362, size:9595.31KiB, w/h:1080x2272, usage: 0xb00, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x8810000, compressed: false
-+ name:VRI[HomeActivity]#9(BLAST Consumer)9, id:361, size:9595.31KiB, w/h:1080x2272, usage: 0xb00, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x8810000, compressed: false
-+ name:VRI[Taskbar]#5(BLAST Consumer)5, id:53, size:276.09KiB, w/h:1080x63, usage: 0xb00, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x8810000, compressed: false
-+ name:FramebufferSurface, id:20, size:10135.31KiB, w/h:1080x2400, usage: 0x1b00, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
-+ name:VRI[StatusBar]#1(BLAST Consumer)1, id:31, size:276.09KiB, w/h:1080x63, usage: 0xb00, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x8810000, compressed: false
-+ name:VRI[Taskbar]#5(BLAST Consumer)5, id:54, size:276.09KiB, w/h:1080x63, usage: 0xb00, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x8810000, compressed: false
-+ name:VRI[ScreenDecorOverlayBottom]#4(BLAST Consumer)4, id:47, size:276.09KiB, w/h:1080x63, usage: 0xb00, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x8810000, compressed: false
-+ name:VRI[HomeActivity]#9(BLAST Consumer)9, id:363, size:9595.31KiB, w/h:1080x2272, usage: 0xb00, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x8810000, compressed: false
-+ name:VRI[ScreenDecorOverlay]#3(BLAST Consumer)3, id:44, size:550.31KiB, w/h:1080x128, usage: 0xb00, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x8810000, compressed: false
-+ name:VRI[StatusBar]#1(BLAST Consumer)1, id:32, size:276.09KiB, w/h:1080x63, usage: 0xb00, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x8810000, compressed: false
-+ name:VRI[StatusBar]#1(BLAST Consumer)1, id:29, size:276.09KiB, w/h:1080x63, usage: 0xb00, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x8810000, compressed: false
++ name:VRI[HomeActivity]#10(BLAST Consumer)10, id:391, size:9595.31KiB, w/h:1080x2272, usage: 0xb00, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x8810000, compressed: false
++ name:VRI[HomeActivity]#10(BLAST Consumer)10, id:392, size:9595.31KiB, w/h:1080x2272, usage: 0xb00, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x8810000, compressed: false
++ name:VRI[HomeActivity]#10(BLAST Consumer)10, id:390, size:9595.31KiB, w/h:1080x2272, usage: 0xb00, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x8810000, compressed: false
++ name:VRI[ScreenDecorOverlayBottom]#4(BLAST Consumer)4, id:52, size:276.09KiB, w/h:1080x63, usage: 0xb00, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x8810000, compressed: false
++ name:VRI[ScreenDecorOverlay]#3(BLAST Consumer)3, id:59, size:550.31KiB, w/h:1080x128, usage: 0xb00, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x8810000, compressed: false
++ name:VRI[Taskbar]#8(BLAST Consumer)8, id:65, size:276.09KiB, w/h:1080x63, usage: 0xb00, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x8810000, compressed: false
++ name:VRI[Taskbar]#8(BLAST Consumer)8, id:63, size:276.09KiB, w/h:1080x63, usage: 0xb00, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x8810000, compressed: false
++ name:RegionSamplingThread, id:25, size:32.50KiB, w/h:284x10, usage: 0x303, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
++ name:VRI[Taskbar]#8(BLAST Consumer)8, id:66, size:276.09KiB, w/h:1080x63, usage: 0xb00, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x8810000, compressed: false
++ name:VRI[StatusBar]#1(BLAST Consumer)1, id:34, size:276.09KiB, w/h:1080x63, usage: 0xb00, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x8810000, compressed: false
 + name:Wallpaper#0(BLAST Consumer)0, id:10, size:3698.31KiB, w/h:922x1024, usage: 0xb00, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x8810000, compressed: false
 + name:FramebufferSurface, id:21, size:10135.31KiB, w/h:1080x2400, usage: 0x1b00, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
-+ name:VRI[Taskbar]#5(BLAST Consumer)5, id:52, size:276.09KiB, w/h:1080x63, usage: 0xb00, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x8810000, compressed: false
-+ name:RegionSamplingThread, id:25, size:32.50KiB, w/h:284x10, usage: 0x303, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
++ name:VRI[StatusBar]#1(BLAST Consumer)1, id:35, size:276.09KiB, w/h:1080x63, usage: 0xb00, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x8810000, compressed: false
++ name:VRI[StatusBar]#1(BLAST Consumer)1, id:33, size:276.09KiB, w/h:1080x63, usage: 0xb00, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x8810000, compressed: false
++ name:FramebufferSurface, id:20, size:10135.31KiB, w/h:1080x2400, usage: 0x1b00, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
 Total imported by gralloc: 55270.34KiB
 FlagManager values: 
 debug.sf.disable_sched_fifo_sf: false

@@ -1,7 +1,7 @@
-Captured at: 22:29:01.939
+Captured at: 23:10:55.518
 Sensor Device:
 Total 12 h/w sensors, 12 running 0 disabled clients:
-0x00000000) active-count = 2; sampling_period(ms) = {200.0, 66.7}, selected = 66.67 ms; batching_period(ms) = {2000.0, 100.0}, selected = 100.00 ms
+0x00000000) active-count = 2; sampling_period(ms) = {66.7, 200.0}, selected = 66.67 ms; batching_period(ms) = {100.0, 2000.0}, selected = 100.00 ms
 Sensor List:
 0000000000) Goldfish 3-axis Accelerometer | The Android Open Source Project | ver: 1 | type: android.sensor.accelerometer(1) | perm: n/a | flags: 0x00000050
 	continuous | minRate=2.00Hz | maxRate=100.00Hz | no batching | non-wakeUp | data-injection, has-additional-info, 
@@ -44,108 +44,121 @@ Sensor List:
 0x5f797072) Orientation Sensor        | AOSP            | ver: 1 | type: android.sensor.orientation(3) | perm: n/a | flags: 0x00000000
 	continuous | maxDelay=0us | maxRate=100.00Hz | no batching | non-wakeUp | 
 Fusion States:
-9-axis fusion disabled (0 clients), gyro-rate= 200.00Hz, q=< 0.677329, -3.56648e-06, 0.000221734, 0.73568 > (1), b=< 7.67397e-10, 9.88535e-10, 8.60193e-10 >
-game fusion(no mag) disabled (0 clients), gyro-rate= 200.00Hz, q=< 0.630605, -0.24717, -0.268256, 0.685043 > (1), b=< 0, 0, 0 >
+9-axis fusion disabled (0 clients), gyro-rate= 200.00Hz, q=< 0.677401, -1.50926e-05, 0.000235391, 0.735614 > (1), b=< 2.52062e-07, 2.41621e-07, 2.31099e-07 >
+game fusion(no mag) disabled (0 clients), gyro-rate= 200.00Hz, q=< 0.677401, -1.33925e-05, 0.000237328, 0.735614 > (1), b=< 0, 0, 0 >
 geomag fusion (no gyro) disabled (0 clients), gyro-rate= 200.00Hz, q=< 0, 0, 0, 0 > (0), b=< 0, 0, 0 >
 Recent Sensor events:
 Rotation Vector Sensor: last 10 events
-	 1 (ts=783.374699578, wall=22:25:27.587) 0.68, 0.00, 0.00, 0.74, 0.00, 
-	 2 (ts=783.394699578, wall=22:25:27.607) 0.68, 0.00, 0.00, 0.74, 0.00, 
-	 3 (ts=783.414699578, wall=22:25:27.629) 0.68, 0.00, 0.00, 0.74, 0.00, 
-	 4 (ts=783.434699578, wall=22:25:27.647) 0.68, 0.00, 0.00, 0.74, 0.00, 
-	 5 (ts=783.454699578, wall=22:25:27.667) 0.68, 0.00, 0.00, 0.74, 0.00, 
-	 6 (ts=783.474699578, wall=22:25:27.687) 0.68, 0.00, 0.00, 0.74, 0.00, 
-	 7 (ts=783.494699578, wall=22:25:27.707) 0.68, -0.00, 0.00, 0.74, 0.00, 
-	 8 (ts=783.514699578, wall=22:25:27.727) 0.68, -0.00, 0.00, 0.74, 0.00, 
-	 9 (ts=783.534699578, wall=22:25:27.747) 0.68, -0.00, 0.00, 0.74, 0.00, 
-	10 (ts=783.554699578, wall=22:25:27.767) 0.68, -0.00, 0.00, 0.74, 0.00, 
+	 1 (ts=547.185109149, wall=23:02:24.412) 0.68, -0.00, 0.00, 0.74, 0.00, 
+	 2 (ts=547.205109149, wall=23:02:24.432) 0.68, -0.00, 0.00, 0.74, 0.00, 
+	 3 (ts=547.225109149, wall=23:02:24.452) 0.68, -0.00, 0.00, 0.74, 0.00, 
+	 4 (ts=547.245109149, wall=23:02:24.472) 0.68, -0.00, 0.00, 0.74, 0.00, 
+	 5 (ts=547.265109149, wall=23:02:24.492) 0.68, -0.00, 0.00, 0.74, 0.00, 
+	 6 (ts=547.285109149, wall=23:02:24.512) 0.68, -0.00, 0.00, 0.74, 0.00, 
+	 7 (ts=547.305109149, wall=23:02:24.532) 0.68, -0.00, 0.00, 0.74, 0.00, 
+	 8 (ts=547.325109149, wall=23:02:24.552) 0.68, -0.00, 0.00, 0.74, 0.00, 
+	 9 (ts=547.345109149, wall=23:02:24.572) 0.68, -0.00, 0.00, 0.74, 0.00, 
+	10 (ts=547.365109149, wall=23:02:24.592) 0.68, -0.00, 0.00, 0.74, 0.00, 
 Goldfish 3-axis Gyroscope (uncalibrated): last 10 events
-	 1 (ts=783.526988747, wall=22:25:27.740) 0.00, 0.00, 0.00, -0.00, -0.00, -0.00, 
-	 2 (ts=783.531988747, wall=22:25:27.744) 0.00, 0.00, 0.00, -0.00, -0.00, -0.00, 
-	 3 (ts=783.536988747, wall=22:25:27.750) 0.00, 0.00, 0.00, -0.00, 0.00, 0.00, 
-	 4 (ts=783.541988747, wall=22:25:27.754) 0.00, 0.00, 0.00, -0.00, 0.00, 0.00, 
-	 5 (ts=783.546988747, wall=22:25:27.759) 0.00, 0.00, 0.00, -0.00, -0.00, 0.00, 
-	 6 (ts=783.551988747, wall=22:25:27.764) 0.00, 0.00, 0.00, -0.00, -0.00, 0.00, 
-	 7 (ts=783.556988747, wall=22:25:27.769) 0.00, 0.00, 0.00, -0.00, -0.00, 0.00, 
-	 8 (ts=783.561988747, wall=22:25:27.774) 0.00, 0.00, 0.00, -0.00, -0.00, 0.00, 
-	 9 (ts=783.566988747, wall=22:25:27.779) 0.00, 0.00, 0.00, 0.00, -0.00, 0.00, 
-	10 (ts=783.571988747, wall=22:25:27.784) 0.00, 0.00, 0.00, 0.00, -0.00, 0.00, 
+	 1 (ts=547.355247908, wall=23:02:24.582) 0.00, 0.00, 0.00, -0.00, -0.00, 0.00, 
+	 2 (ts=547.360247908, wall=23:02:24.587) 0.00, 0.00, 0.00, -0.00, -0.00, 0.00, 
+	 3 (ts=547.365247908, wall=23:02:24.592) 0.00, 0.00, 0.00, 0.00, -0.00, -0.00, 
+	 4 (ts=547.370247908, wall=23:02:24.597) 0.00, 0.00, 0.00, 0.00, -0.00, -0.00, 
+	 5 (ts=547.375247908, wall=23:02:24.602) 0.00, 0.00, 0.00, 0.00, 0.00, -0.00, 
+	 6 (ts=547.380247908, wall=23:02:24.607) 0.00, 0.00, 0.00, 0.00, 0.00, -0.00, 
+	 7 (ts=686.293207597, wall=23:04:43.520) 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	 8 (ts=686.298207597, wall=23:04:43.525) 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	 9 (ts=686.303207597, wall=23:04:43.530) 0.00, 0.00, 0.00, 0.00, 0.00, -0.00, 
+	10 (ts=686.308207597, wall=23:04:43.535) 0.00, 0.00, 0.00, 0.00, 0.00, -0.00, 
+Goldfish Pressure sensor: last 10 events
+	 1 (ts=496.855489573, wall=23:01:34.083) 1013.25, 0.00, 0.00, 
+	 2 (ts=496.955489573, wall=23:01:34.183) 1013.25, 0.00, 0.00, 
+	 3 (ts=497.055489573, wall=23:01:34.283) 1013.25, 0.00, 0.00, 
+	 4 (ts=497.155489573, wall=23:01:34.383) 1013.25, 0.00, 0.00, 
+	 5 (ts=497.255489573, wall=23:01:34.483) 1013.25, 0.00, 0.00, 
+	 6 (ts=497.355489573, wall=23:01:34.583) 1013.25, 0.00, 0.00, 
+	 7 (ts=497.455489573, wall=23:01:34.683) 1013.25, 0.00, 0.00, 
+	 8 (ts=497.555489573, wall=23:01:34.783) 1013.25, 0.00, 0.00, 
+	 9 (ts=497.655489573, wall=23:01:34.883) 1013.25, 0.00, 0.00, 
+	10 (ts=497.755489573, wall=23:01:34.983) 1013.25, 0.00, 0.00, 
 Linear Acceleration Sensor: last 10 events
-	 1 (ts=783.374699578, wall=22:25:27.587) -0.00, 0.00, 0.00, 
-	 2 (ts=783.394699578, wall=22:25:27.607) -0.00, 0.00, 0.00, 
-	 3 (ts=783.414699578, wall=22:25:27.629) -0.00, 0.00, 0.00, 
-	 4 (ts=783.434699578, wall=22:25:27.647) -0.00, 0.00, 0.00, 
-	 5 (ts=783.454699578, wall=22:25:27.667) -0.00, 0.00, 0.00, 
-	 6 (ts=783.474699578, wall=22:25:27.687) -0.00, 0.00, 0.00, 
-	 7 (ts=783.494699578, wall=22:25:27.707) -0.00, 0.00, 0.00, 
-	 8 (ts=783.514699578, wall=22:25:27.727) -0.00, 0.00, 0.00, 
-	 9 (ts=783.534699578, wall=22:25:27.747) -0.00, 0.00, 0.00, 
-	10 (ts=783.554699578, wall=22:25:27.767) -0.00, 0.00, 0.00, 
+	 1 (ts=547.185109149, wall=23:02:24.412) -0.00, 0.00, 0.01, 
+	 2 (ts=547.205109149, wall=23:02:24.432) -0.00, 0.00, 0.01, 
+	 3 (ts=547.225109149, wall=23:02:24.452) -0.00, 0.00, 0.01, 
+	 4 (ts=547.245109149, wall=23:02:24.472) -0.00, 0.00, 0.01, 
+	 5 (ts=547.265109149, wall=23:02:24.492) -0.00, 0.00, 0.01, 
+	 6 (ts=547.285109149, wall=23:02:24.512) -0.00, 0.00, 0.01, 
+	 7 (ts=547.305109149, wall=23:02:24.532) -0.00, 0.00, 0.01, 
+	 8 (ts=547.325109149, wall=23:02:24.552) -0.00, 0.00, 0.01, 
+	 9 (ts=547.345109149, wall=23:02:24.572) -0.00, 0.00, 0.01, 
+	10 (ts=547.365109149, wall=23:02:24.592) -0.00, 0.00, 0.01, 
+Goldfish Light sensor: last 1 events
+	 1 (ts=36.652614952, wall=22:53:53.880) 0.00, 0.00, 0.00, 
 Goldfish Proximity sensor: last 2 events
-	 1 (ts=37.070561371, wall=22:13:01.315) 1.00, 0.00, 0.00, 
-	 2 (ts=43.895817129, wall=22:13:08.110) 1.00, 0.00, 0.00, 
+	 1 (ts=35.718773493, wall=22:53:52.957) 1.00, 0.00, 0.00, 
+	 2 (ts=38.296765080, wall=22:53:55.525) 1.00, 0.00, 0.00, 
 Goldfish 3-axis Magnetic field sensor: last 10 events
-	 1 (ts=783.481283754, wall=22:25:27.694) 0.00, 9.88, -47.75, 
-	 2 (ts=783.491283754, wall=22:25:27.704) 0.00, 9.88, -47.75, 
-	 3 (ts=783.501283754, wall=22:25:27.714) 0.00, 9.88, -47.75, 
-	 4 (ts=783.511283754, wall=22:25:27.724) 0.00, 9.88, -47.75, 
-	 5 (ts=783.521283754, wall=22:25:27.734) 0.00, 9.88, -47.75, 
-	 6 (ts=783.531283754, wall=22:25:27.744) 0.00, 9.88, -47.75, 
-	 7 (ts=783.541283754, wall=22:25:27.754) 0.00, 9.88, -47.75, 
-	 8 (ts=783.551283754, wall=22:25:27.764) 0.00, 9.88, -47.75, 
-	 9 (ts=783.561283754, wall=22:25:27.774) 0.00, 9.88, -47.75, 
-	10 (ts=783.571283754, wall=22:25:27.784) 0.00, 9.88, -47.75, 
+	 1 (ts=547.312395356, wall=23:02:24.540) 0.00, 9.88, -47.75, 
+	 2 (ts=547.322395356, wall=23:02:24.550) 0.00, 9.88, -47.75, 
+	 3 (ts=547.332395356, wall=23:02:24.560) 0.00, 9.88, -47.75, 
+	 4 (ts=547.342395356, wall=23:02:24.570) 0.00, 9.88, -47.75, 
+	 5 (ts=547.352395356, wall=23:02:24.580) 0.00, 9.88, -47.75, 
+	 6 (ts=547.362395356, wall=23:02:24.590) 0.00, 9.88, -47.75, 
+	 7 (ts=547.372395356, wall=23:02:24.600) 0.00, 9.88, -47.75, 
+	 8 (ts=547.382395356, wall=23:02:24.610) 0.00, 9.88, -47.75, 
+	 9 (ts=686.299761724, wall=23:04:43.527) 0.00, 9.88, -47.75, 
+	10 (ts=686.309761724, wall=23:04:43.537) 0.00, 9.88, -47.75, 
 Goldfish 3-axis Accelerometer: last 50 events
-	 1 (ts=994.375753578, wall=22:28:58.588) 0.00, 9.78, 0.81, 
-	 2 (ts=994.442420578, wall=22:28:58.655) 0.00, 9.78, 0.81, 
-	 3 (ts=994.509087578, wall=22:28:58.721) 0.00, 9.78, 0.81, 
-	 4 (ts=994.575754578, wall=22:28:58.788) 0.00, 9.78, 0.81, 
-	 5 (ts=994.642421578, wall=22:28:58.855) 0.00, 9.78, 0.81, 
-	 6 (ts=994.709088578, wall=22:28:58.921) 0.00, 9.78, 0.81, 
-	 7 (ts=994.775755578, wall=22:28:58.988) 0.00, 9.78, 0.81, 
-	 8 (ts=994.842422578, wall=22:28:59.055) 0.00, 9.78, 0.81, 
-	 9 (ts=994.909089578, wall=22:28:59.121) 0.00, 9.78, 0.81, 
-	10 (ts=994.975756578, wall=22:28:59.188) 0.00, 9.78, 0.81, 
-	11 (ts=995.042423578, wall=22:28:59.255) 0.00, 9.78, 0.81, 
-	12 (ts=995.109090578, wall=22:28:59.321) 0.00, 9.78, 0.81, 
-	13 (ts=995.175757578, wall=22:28:59.388) 0.00, 9.78, 0.81, 
-	14 (ts=995.242424578, wall=22:28:59.455) 0.00, 9.78, 0.81, 
-	15 (ts=995.309091578, wall=22:28:59.522) 0.00, 9.78, 0.81, 
-	16 (ts=995.375758578, wall=22:28:59.588) 0.00, 9.78, 0.81, 
-	17 (ts=995.442425578, wall=22:28:59.655) 0.00, 9.78, 0.81, 
-	18 (ts=995.509092578, wall=22:28:59.721) 0.00, 9.78, 0.81, 
-	19 (ts=995.575759578, wall=22:28:59.788) 0.00, 9.78, 0.81, 
-	20 (ts=995.642426578, wall=22:28:59.855) 0.00, 9.78, 0.81, 
-	21 (ts=995.709093578, wall=22:28:59.921) 0.00, 9.78, 0.81, 
-	22 (ts=995.775760578, wall=22:28:59.988) 0.00, 9.78, 0.81, 
-	23 (ts=995.842427578, wall=22:29:00.056) 0.00, 9.78, 0.81, 
-	24 (ts=995.909094578, wall=22:29:00.122) 0.00, 9.78, 0.81, 
-	25 (ts=995.975761578, wall=22:29:00.188) 0.00, 9.78, 0.81, 
-	26 (ts=996.042428578, wall=22:29:00.255) 0.00, 9.78, 0.81, 
-	27 (ts=996.109095578, wall=22:29:00.322) 0.00, 9.78, 0.81, 
-	28 (ts=996.175762578, wall=22:29:00.388) 0.00, 9.78, 0.81, 
-	29 (ts=996.242429578, wall=22:29:00.455) 0.00, 9.78, 0.81, 
-	30 (ts=996.309096578, wall=22:29:00.522) 0.00, 9.78, 0.81, 
-	31 (ts=996.375763578, wall=22:29:00.588) 0.00, 9.78, 0.81, 
-	32 (ts=996.442430578, wall=22:29:00.655) 0.00, 9.78, 0.81, 
-	33 (ts=996.509097578, wall=22:29:00.722) 0.00, 9.78, 0.81, 
-	34 (ts=996.575764578, wall=22:29:00.788) 0.00, 9.78, 0.81, 
-	35 (ts=996.642431578, wall=22:29:00.855) 0.00, 9.78, 0.81, 
-	36 (ts=996.709098578, wall=22:29:00.922) 0.00, 9.78, 0.81, 
-	37 (ts=996.775765578, wall=22:29:00.988) 0.00, 9.78, 0.81, 
-	38 (ts=996.842432578, wall=22:29:01.055) 0.00, 9.78, 0.81, 
-	39 (ts=996.909099578, wall=22:29:01.122) 0.00, 9.78, 0.81, 
-	40 (ts=996.975766578, wall=22:29:01.188) 0.00, 9.78, 0.81, 
-	41 (ts=997.042433578, wall=22:29:01.255) 0.00, 9.78, 0.81, 
-	42 (ts=997.109100578, wall=22:29:01.322) 0.00, 9.78, 0.81, 
-	43 (ts=997.175767578, wall=22:29:01.388) 0.00, 9.78, 0.81, 
-	44 (ts=997.242434578, wall=22:29:01.455) 0.00, 9.78, 0.81, 
-	45 (ts=997.309101578, wall=22:29:01.522) 0.00, 9.78, 0.81, 
-	46 (ts=997.375768578, wall=22:29:01.588) 0.00, 9.78, 0.81, 
-	47 (ts=997.442435578, wall=22:29:01.658) 0.00, 9.78, 0.81, 
-	48 (ts=997.509102578, wall=22:29:01.726) 0.00, 9.78, 0.81, 
-	49 (ts=997.575769578, wall=22:29:01.789) 0.00, 9.78, 0.81, 
-	50 (ts=997.642436578, wall=22:29:01.855) 0.00, 9.78, 0.81, 
+	 1 (ts=1054.960946149, wall=23:10:52.188) 0.00, 9.78, 0.81, 
+	 2 (ts=1055.027613149, wall=23:10:52.255) 0.00, 9.78, 0.81, 
+	 3 (ts=1055.094280149, wall=23:10:52.321) 0.00, 9.78, 0.81, 
+	 4 (ts=1055.160947149, wall=23:10:52.388) 0.00, 9.78, 0.81, 
+	 5 (ts=1055.227614149, wall=23:10:52.455) 0.00, 9.78, 0.81, 
+	 6 (ts=1055.294281149, wall=23:10:52.521) 0.00, 9.78, 0.81, 
+	 7 (ts=1055.360948149, wall=23:10:52.588) 0.00, 9.78, 0.81, 
+	 8 (ts=1055.427615149, wall=23:10:52.655) 0.00, 9.78, 0.81, 
+	 9 (ts=1055.494282149, wall=23:10:52.721) 0.00, 9.78, 0.81, 
+	10 (ts=1055.560949149, wall=23:10:52.788) 0.00, 9.78, 0.81, 
+	11 (ts=1055.627616149, wall=23:10:52.855) 0.00, 9.78, 0.81, 
+	12 (ts=1055.694283149, wall=23:10:52.921) 0.00, 9.78, 0.81, 
+	13 (ts=1055.760950149, wall=23:10:52.988) 0.00, 9.78, 0.81, 
+	14 (ts=1055.827617149, wall=23:10:53.055) 0.00, 9.78, 0.81, 
+	15 (ts=1055.894284149, wall=23:10:53.121) 0.00, 9.78, 0.81, 
+	16 (ts=1055.960951149, wall=23:10:53.188) 0.00, 9.78, 0.81, 
+	17 (ts=1056.027618149, wall=23:10:53.255) 0.00, 9.78, 0.81, 
+	18 (ts=1056.094285149, wall=23:10:53.321) 0.00, 9.78, 0.81, 
+	19 (ts=1056.160952149, wall=23:10:53.388) 0.00, 9.78, 0.81, 
+	20 (ts=1056.227619149, wall=23:10:53.455) 0.00, 9.78, 0.81, 
+	21 (ts=1056.294286149, wall=23:10:53.521) 0.00, 9.78, 0.81, 
+	22 (ts=1056.360953149, wall=23:10:53.588) 0.00, 9.78, 0.81, 
+	23 (ts=1056.427620149, wall=23:10:53.655) 0.00, 9.78, 0.81, 
+	24 (ts=1056.494287149, wall=23:10:53.721) 0.00, 9.78, 0.81, 
+	25 (ts=1056.560954149, wall=23:10:53.788) 0.00, 9.78, 0.81, 
+	26 (ts=1056.627621149, wall=23:10:53.855) 0.00, 9.78, 0.81, 
+	27 (ts=1056.694288149, wall=23:10:53.922) 0.00, 9.78, 0.81, 
+	28 (ts=1056.760955149, wall=23:10:53.988) 0.00, 9.78, 0.81, 
+	29 (ts=1056.827622149, wall=23:10:54.055) 0.00, 9.78, 0.81, 
+	30 (ts=1056.894289149, wall=23:10:54.121) 0.00, 9.78, 0.81, 
+	31 (ts=1056.960956149, wall=23:10:54.188) 0.00, 9.78, 0.81, 
+	32 (ts=1057.027623149, wall=23:10:54.255) 0.00, 9.78, 0.81, 
+	33 (ts=1057.094290149, wall=23:10:54.322) 0.00, 9.78, 0.81, 
+	34 (ts=1057.160957149, wall=23:10:54.388) 0.00, 9.78, 0.81, 
+	35 (ts=1057.227624149, wall=23:10:54.455) 0.00, 9.78, 0.81, 
+	36 (ts=1057.294291149, wall=23:10:54.521) 0.00, 9.78, 0.81, 
+	37 (ts=1057.360958149, wall=23:10:54.588) 0.00, 9.78, 0.81, 
+	38 (ts=1057.427625149, wall=23:10:54.655) 0.00, 9.78, 0.81, 
+	39 (ts=1057.494292149, wall=23:10:54.721) 0.00, 9.78, 0.81, 
+	40 (ts=1057.560959149, wall=23:10:54.788) 0.00, 9.78, 0.81, 
+	41 (ts=1057.627626149, wall=23:10:54.855) 0.00, 9.78, 0.81, 
+	42 (ts=1057.694293149, wall=23:10:54.922) 0.00, 9.78, 0.81, 
+	43 (ts=1057.760960149, wall=23:10:54.988) 0.00, 9.78, 0.81, 
+	44 (ts=1057.827627149, wall=23:10:55.055) 0.00, 9.78, 0.81, 
+	45 (ts=1057.894294149, wall=23:10:55.122) 0.00, 9.78, 0.81, 
+	46 (ts=1057.960961149, wall=23:10:55.188) 0.00, 9.78, 0.81, 
+	47 (ts=1058.027628149, wall=23:10:55.255) 0.00, 9.78, 0.81, 
+	48 (ts=1058.094295149, wall=23:10:55.322) 0.00, 9.78, 0.81, 
+	49 (ts=1058.160962149, wall=23:10:55.390) 0.00, 9.78, 0.81, 
+	50 (ts=1058.227629149, wall=23:10:55.459) 0.00, 9.78, 0.81, 
 Active sensors:
 Goldfish 3-axis Accelerometer (handle=0x00000000, connections=2)
 Socket Buffer size = 39 events
@@ -153,195 +166,203 @@ WakeLock Status: not held
 Mode : NORMAL
 Sensor Privacy: disabled
 
---- Client Listeners (8 registered) ---
- Client 0 [PID: 13882, UID: 10166, IsFrozen: true]
- Client 1 [PID: 13725, UID: 10235, IsFrozen: true]
- Client 2 [PID: 1399, UID: 1000, IsFrozen: true]
- Client 3 [PID: 1834, UID: 10152, IsFrozen: false]
- Client 4 [PID: 14224, UID: 10235, IsFrozen: false]
- Client 5 [PID: 1878, UID: 10157, IsFrozen: false]
- Client 6 [PID: 1411, UID: 10198, IsFrozen: false]
- Client 7 [PID: 1139, UID: 10202, IsFrozen: false]
+--- Client Listeners (7 registered) ---
+ Client 0 [PID: 7873, UID: 10235, IsFrozen: false]
+ Client 1 [PID: 1409, UID: 1000, IsFrozen: true]
+ Client 2 [PID: 1861, UID: 10152, IsFrozen: false]
+ Client 3 [PID: 1437, UID: 10198, IsFrozen: false]
+ Client 4 [PID: 1878, UID: 10157, IsFrozen: false]
+ Client 5 [PID: 7136, UID: 10235, IsFrozen: false]
+ Client 6 [PID: 1146, UID: 10202, IsFrozen: false]
 2 open event connections
 Connection Number: 0 
 	Operating Mode: NORMAL
-	 com.android.server.power.FaceDownDetector | WakeLockRefCount 0 | uid 1000 | cache size 0 | max cache size 0 | has sensor access: true
+	 com.android.server.wm.WindowOrientationListener$AccelSensorJudge | WakeLockRefCount 0 | uid 1000 | cache size 0 | max cache size 0 | has sensor access: true
 	 Goldfish 3-axis Accelerometer 0x00000000 | first flush pending: false | pending flush events 0 
-		Session Start: 22:15:49 | Active Duration: 00:13:12 | Suspended Duration: 00:00:00
+		Session Start: 22:53:52 | Active Duration: 00:17:02 | Suspended Duration: 00:00:00
 Connection Number: 1 
 	Operating Mode: NORMAL
-	 com.android.server.wm.WindowOrientationListener$AccelSensorJudge | WakeLockRefCount 0 | uid 1000 | cache size 0 | max cache size 984 | has sensor access: true
+	 com.android.server.power.FaceDownDetector | WakeLockRefCount 0 | uid 1000 | cache size 0 | max cache size 0 | has sensor access: true
 	 Goldfish 3-axis Accelerometer 0x00000000 | first flush pending: false | pending flush events 0 
-		Session Start: 22:13:00 | Active Duration: 00:16:01 | Suspended Duration: 00:00:00
+		Session Start: 22:57:05 | Active Duration: 00:13:50 | Suspended Duration: 00:00:00
 0 open direct connections
 Previous Registrations:
-22:25:27 - 0x5f6c696e pid=13725 uid=10235 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (Linear Acceleration Sensor , com.google.ccc.abuse.droidguard.events.b)
-    Final Duration: 00:00:01 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
-22:25:27 - 0x5f726f76 pid=13725 uid=10235 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (Rotation Vector Sensor     , com.google.ccc.abuse.droidguard.events.b)
-    Final Duration: 00:00:01 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
-22:25:26 + 0x5f726f76 pid=13725 uid=10235 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (Rotation Vector Sensor     , com.google.ccc.abuse.droidguard.events.b)
-22:25:26 + 0x5f6c696e pid=13725 uid=10235 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (Linear Acceleration Sensor , com.google.ccc.abuse.droidguard.events.b)
-22:25:23 - 0x5f6c696e pid=13725 uid=10235 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (Linear Acceleration Sensor , com.google.ccc.abuse.droidguard.events.b)
-    Final Duration: 00:00:00 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
-22:25:23 - 0x5f726f76 pid=13725 uid=10235 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (Rotation Vector Sensor     , com.google.ccc.abuse.droidguard.events.b)
-    Final Duration: 00:00:00 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
-22:25:23 + 0x5f726f76 pid=13725 uid=10235 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (Rotation Vector Sensor     , com.google.ccc.abuse.droidguard.events.b)
-22:25:23 + 0x5f6c696e pid=13725 uid=10235 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (Linear Acceleration Sensor , com.google.ccc.abuse.droidguard.events.b)
-22:25:02 - 0x5f6c696e pid= 2700 uid=10235 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (Linear Acceleration Sensor , com.google.ccc.abuse.droidguard.events.b)
-    Final Duration: 00:00:00 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
-22:25:02 - 0x5f726f76 pid= 2700 uid=10235 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (Rotation Vector Sensor     , com.google.ccc.abuse.droidguard.events.b)
-    Final Duration: 00:00:00 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
-22:25:02 + 0x5f726f76 pid= 2700 uid=10235 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (Rotation Vector Sensor     , com.google.ccc.abuse.droidguard.events.b)
-22:25:02 + 0x5f6c696e pid= 2700 uid=10235 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (Linear Acceleration Sensor , com.google.ccc.abuse.droidguard.events.b)
-22:25:00 - 0x00000000 pid= 1476 uid=10235 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (Goldfish 3-axis Accelerometer, com.google.android.location.collectionlib.SensorScanner$SensorEventListenerAdapter)
+23:07:15 - 0x00000000 pid= 7873 uid=10235 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (Goldfish 3-axis Accelerometer, com.google.android.location.collectionlib.SensorScanner$SensorEventListenerAdapter)
     Final Duration: 00:00:03 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
-22:24:59 - 0x5f6c696e pid= 2700 uid=10235 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (Linear Acceleration Sensor , com.google.ccc.abuse.droidguard.events.b)
-    Final Duration: 00:00:01 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
-22:24:59 - 0x5f726f76 pid= 2700 uid=10235 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (Rotation Vector Sensor     , com.google.ccc.abuse.droidguard.events.b)
-    Final Duration: 00:00:01 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
-22:24:57 + 0x5f726f76 pid= 2700 uid=10235 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (Rotation Vector Sensor     , com.google.ccc.abuse.droidguard.events.b)
-22:24:57 + 0x5f6c696e pid= 2700 uid=10235 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (Linear Acceleration Sensor , com.google.ccc.abuse.droidguard.events.b)
-22:24:56 + 0x00000000 pid= 1476 uid=10235 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (Goldfish 3-axis Accelerometer, com.google.android.location.collectionlib.SensorScanner$SensorEventListenerAdapter)
-22:24:46 - 0x5f6c696e pid= 2700 uid=10235 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (Linear Acceleration Sensor , com.google.ccc.abuse.droidguard.events.b)
+23:07:12 + 0x00000000 pid= 7873 uid=10235 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (Goldfish 3-axis Accelerometer, com.google.android.location.collectionlib.SensorScanner$SensorEventListenerAdapter)
+23:07:12 - 0x00000000 pid= 7873 uid=10235 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (Goldfish 3-axis Accelerometer, com.google.android.location.collectionlib.SensorScanner$SensorEventListenerAdapter)
+    Final Duration: 00:00:03 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+23:07:08 + 0x00000000 pid= 7873 uid=10235 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (Goldfish 3-axis Accelerometer, com.google.android.location.collectionlib.SensorScanner$SensorEventListenerAdapter)
+23:04:43 - 0x5f6c696e pid= 7136 uid=10235 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (Linear Acceleration Sensor , com.google.ccc.abuse.droidguard.events.b)
     Final Duration: 00:00:00 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
-22:24:46 - 0x5f726f76 pid= 2700 uid=10235 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (Rotation Vector Sensor     , com.google.ccc.abuse.droidguard.events.b)
+23:04:43 - 0x5f726f76 pid= 7136 uid=10235 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (Rotation Vector Sensor     , com.google.ccc.abuse.droidguard.events.b)
     Final Duration: 00:00:00 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
-22:24:45 + 0x5f726f76 pid= 2700 uid=10235 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (Rotation Vector Sensor     , com.google.ccc.abuse.droidguard.events.b)
-22:24:45 + 0x5f6c696e pid= 2700 uid=10235 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (Linear Acceleration Sensor , com.google.ccc.abuse.droidguard.events.b)
-22:24:26 - 0x5f6c696e pid= 2700 uid=10235 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (Linear Acceleration Sensor , com.google.ccc.abuse.droidguard.events.b)
-    Final Duration: 00:00:00 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
-22:24:26 - 0x5f726f76 pid= 2700 uid=10235 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (Rotation Vector Sensor     , com.google.ccc.abuse.droidguard.events.b)
-    Final Duration: 00:00:00 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
-22:24:26 + 0x5f726f76 pid= 2700 uid=10235 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (Rotation Vector Sensor     , com.google.ccc.abuse.droidguard.events.b)
-22:24:26 + 0x5f6c696e pid= 2700 uid=10235 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (Linear Acceleration Sensor , com.google.ccc.abuse.droidguard.events.b)
-22:20:53 - 0x5f726f76 pid= 2700 uid=10235 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (Rotation Vector Sensor     , com.google.ccc.abuse.droidguard.events.b)
+23:04:43 + 0x5f726f76 pid= 7136 uid=10235 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (Rotation Vector Sensor     , com.google.ccc.abuse.droidguard.events.b)
+23:04:43 + 0x5f6c696e pid= 7136 uid=10235 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (Linear Acceleration Sensor , com.google.ccc.abuse.droidguard.events.b)
+23:02:24 - 0x5f726f76 pid= 7136 uid=10235 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (Rotation Vector Sensor     , com.google.ccc.abuse.droidguard.events.b)
     Final Duration: 00:00:10 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
-22:20:53 - 0x5f6c696e pid= 2700 uid=10235 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (Linear Acceleration Sensor , com.google.ccc.abuse.droidguard.events.b)
+23:02:24 - 0x5f6c696e pid= 7136 uid=10235 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (Linear Acceleration Sensor , com.google.ccc.abuse.droidguard.events.b)
     Final Duration: 00:00:10 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
-22:20:45 - 0x00000000 pid= 1476 uid=10235 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (Goldfish 3-axis Accelerometer, com.google.android.location.collectionlib.SensorScanner$SensorEventListenerAdapter)
+23:02:14 + 0x5f726f76 pid= 7136 uid=10235 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (Rotation Vector Sensor     , com.google.ccc.abuse.droidguard.events.b)
+23:02:14 + 0x5f6c696e pid= 7136 uid=10235 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (Linear Acceleration Sensor , com.google.ccc.abuse.droidguard.events.b)
+23:02:13 - 0x00000000 pid= 7873 uid=10235 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (Goldfish 3-axis Accelerometer, com.google.android.location.collectionlib.SensorScanner$SensorEventListenerAdapter)
     Final Duration: 00:00:03 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
-22:20:43 + 0x5f726f76 pid= 2700 uid=10235 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (Rotation Vector Sensor     , com.google.ccc.abuse.droidguard.events.b)
-22:20:43 + 0x5f6c696e pid= 2700 uid=10235 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (Linear Acceleration Sensor , com.google.ccc.abuse.droidguard.events.b)
-22:20:42 - 0x5f6c696e pid= 2700 uid=10235 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (Linear Acceleration Sensor , com.google.ccc.abuse.droidguard.events.b)
-    Final Duration: 00:00:00 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
-22:20:42 - 0x5f726f76 pid= 2700 uid=10235 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (Rotation Vector Sensor     , com.google.ccc.abuse.droidguard.events.b)
-    Final Duration: 00:00:00 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
-22:20:41 + 0x5f726f76 pid= 2700 uid=10235 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (Rotation Vector Sensor     , com.google.ccc.abuse.droidguard.events.b)
-22:20:41 + 0x5f6c696e pid= 2700 uid=10235 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (Linear Acceleration Sensor , com.google.ccc.abuse.droidguard.events.b)
-22:20:41 + 0x00000000 pid= 1476 uid=10235 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (Goldfish 3-axis Accelerometer, com.google.android.location.collectionlib.SensorScanner$SensorEventListenerAdapter)
-22:17:09 - 0x00000000 pid=  658 uid= 1000 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (Goldfish 3-axis Accelerometer, com.android.server.AnyMotionDetector$1)
-    Final Duration: 00:00:00 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
-22:17:09 + 0x00000000 pid=  658 uid= 1000 samplingPeriod=   40000us batchingPeriod=       0us result=OK (sensor, package): (Goldfish 3-axis Accelerometer, com.android.server.AnyMotionDetector$1)
-22:15:49 + 0x00000000 pid=  658 uid= 1000 samplingPeriod=  200000us batchingPeriod= 2000000us result=OK (sensor, package): (Goldfish 3-axis Accelerometer, com.android.server.power.FaceDownDetector)
-22:15:36 - 0x00000000 pid=  658 uid= 1000 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (Goldfish 3-axis Accelerometer, com.android.server.power.FaceDownDetector)
-    Final Duration: 00:01:15 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
-22:15:28 - 0x5f6c696e pid= 2700 uid=10235 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (Linear Acceleration Sensor , com.google.ccc.abuse.droidguard.events.b)
-    Final Duration: 00:00:00 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
-22:15:28 - 0x5f726f76 pid= 2700 uid=10235 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (Rotation Vector Sensor     , com.google.ccc.abuse.droidguard.events.b)
-    Final Duration: 00:00:00 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
-22:15:28 + 0x5f726f76 pid= 2700 uid=10235 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (Rotation Vector Sensor     , com.google.ccc.abuse.droidguard.events.b)
-22:15:28 + 0x5f6c696e pid= 2700 uid=10235 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (Linear Acceleration Sensor , com.google.ccc.abuse.droidguard.events.b)
-22:14:20 + 0x00000000 pid=  658 uid= 1000 samplingPeriod=  200000us batchingPeriod= 2000000us result=OK (sensor, package): (Goldfish 3-axis Accelerometer, com.android.server.power.FaceDownDetector)
-22:14:18 - 0x5f6c696e pid= 2700 uid=10235 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (Linear Acceleration Sensor , com.google.ccc.abuse.droidguard.events.b)
-    Final Duration: 00:00:00 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
-22:14:18 - 0x5f726f76 pid= 2700 uid=10235 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (Rotation Vector Sensor     , com.google.ccc.abuse.droidguard.events.b)
-    Final Duration: 00:00:00 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
-22:14:18 + 0x5f726f76 pid= 2700 uid=10235 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (Rotation Vector Sensor     , com.google.ccc.abuse.droidguard.events.b)
-22:14:18 + 0x5f6c696e pid= 2700 uid=10235 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (Linear Acceleration Sensor , com.google.ccc.abuse.droidguard.events.b)
-22:14:03 - 0x00000000 pid= 1476 uid=10235 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (Goldfish 3-axis Accelerometer, com.google.android.location.collectionlib.SensorScanner$SensorEventListenerAdapter)
+23:02:10 + 0x00000000 pid= 7873 uid=10235 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (Goldfish 3-axis Accelerometer, com.google.android.location.collectionlib.SensorScanner$SensorEventListenerAdapter)
+23:02:10 - 0x00000000 pid= 7873 uid=10235 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (Goldfish 3-axis Accelerometer, com.google.android.location.collectionlib.SensorScanner$SensorEventListenerAdapter)
     Final Duration: 00:00:03 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
-22:14:02 - 0x5f6c696e pid= 2700 uid=10235 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (Linear Acceleration Sensor , com.google.ccc.abuse.droidguard.events.b)
-    Final Duration: 00:00:01 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
-22:14:02 - 0x5f726f76 pid= 2700 uid=10235 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (Rotation Vector Sensor     , com.google.ccc.abuse.droidguard.events.b)
-    Final Duration: 00:00:01 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
-22:14:00 - 0x5f6c696e pid= 2700 uid=10235 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (Linear Acceleration Sensor , com.google.ccc.abuse.droidguard.events.b)
+23:02:06 + 0x00000000 pid= 7873 uid=10235 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (Goldfish 3-axis Accelerometer, com.google.android.location.collectionlib.SensorScanner$SensorEventListenerAdapter)
+23:01:35 - 0x5f6c696e pid= 7136 uid=10235 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (Linear Acceleration Sensor , com.google.ccc.abuse.droidguard.events.b)
     Final Duration: 00:00:00 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
-22:14:00 - 0x5f726f76 pid= 2700 uid=10235 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (Rotation Vector Sensor     , com.google.ccc.abuse.droidguard.events.b)
+23:01:35 - 0x5f726f76 pid= 7136 uid=10235 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (Rotation Vector Sensor     , com.google.ccc.abuse.droidguard.events.b)
     Final Duration: 00:00:00 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
-22:14:00 + 0x5f726f76 pid= 2700 uid=10235 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (Rotation Vector Sensor     , com.google.ccc.abuse.droidguard.events.b)
-22:14:00 + 0x5f6c696e pid= 2700 uid=10235 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (Linear Acceleration Sensor , com.google.ccc.abuse.droidguard.events.b)
-22:14:00 + 0x5f726f76 pid= 2700 uid=10235 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (Rotation Vector Sensor     , com.google.ccc.abuse.droidguard.events.b)
-22:14:00 + 0x5f6c696e pid= 2700 uid=10235 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (Linear Acceleration Sensor , com.google.ccc.abuse.droidguard.events.b)
-22:13:59 + 0x00000000 pid= 1476 uid=10235 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (Goldfish 3-axis Accelerometer, com.google.android.location.collectionlib.SensorScanner$SensorEventListenerAdapter)
-22:13:58 - 0x5f6c696e pid= 2700 uid=10235 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (Linear Acceleration Sensor , com.google.ccc.abuse.droidguard.events.b)
+23:01:35 + 0x5f726f76 pid= 7136 uid=10235 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (Rotation Vector Sensor     , com.google.ccc.abuse.droidguard.events.b)
+23:01:35 + 0x5f6c696e pid= 7136 uid=10235 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (Linear Acceleration Sensor , com.google.ccc.abuse.droidguard.events.b)
+23:01:34 - 0x00000007 pid= 7873 uid=10235 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (Goldfish Pressure sensor   , com.google.android.gms.libs.location.validation.platform.SensorListenerAdapter)
     Final Duration: 00:00:04 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
-22:13:58 - 0x5f726f76 pid= 2700 uid=10235 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (Rotation Vector Sensor     , com.google.ccc.abuse.droidguard.events.b)
+23:01:34 - 0x00000000 pid= 7873 uid=10235 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (Goldfish 3-axis Accelerometer, com.google.android.gms.libs.location.validation.platform.SensorListenerAdapter)
+    Final Duration: 00:00:01 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+23:01:33 + 0x00000000 pid= 7873 uid=10235 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (Goldfish 3-axis Accelerometer, com.google.android.gms.libs.location.validation.platform.SensorListenerAdapter)
+23:01:33 - 0x00000000 pid= 7873 uid=10235 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (Goldfish 3-axis Accelerometer, com.google.android.location.collectionlib.SensorScanner$SensorEventListenerAdapter)
     Final Duration: 00:00:03 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
-22:13:54 - 0x00000000 pid= 1476 uid=10235 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (Goldfish 3-axis Accelerometer, com.google.android.location.collectionlib.SensorScanner$SensorEventListenerAdapter)
+23:01:30 + 0x00000007 pid= 7873 uid=10235 samplingPeriod=  100000us batchingPeriod=       0us result=OK (sensor, package): (Goldfish Pressure sensor   , com.google.android.gms.libs.location.validation.platform.SensorListenerAdapter)
+23:01:30 + 0x00000000 pid= 7873 uid=10235 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (Goldfish 3-axis Accelerometer, com.google.android.location.collectionlib.SensorScanner$SensorEventListenerAdapter)
+23:01:30 - 0x00000000 pid= 7873 uid=10235 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (Goldfish 3-axis Accelerometer, com.google.android.location.collectionlib.SensorScanner$SensorEventListenerAdapter)
     Final Duration: 00:00:03 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
-22:13:54 + 0x5f726f76 pid= 2700 uid=10235 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (Rotation Vector Sensor     , com.google.ccc.abuse.droidguard.events.b)
-22:13:54 + 0x5f6c696e pid= 2700 uid=10235 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (Linear Acceleration Sensor , com.google.ccc.abuse.droidguard.events.b)
-22:13:52 - 0x5f6c696e pid= 2700 uid=10235 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (Linear Acceleration Sensor , com.google.ccc.abuse.droidguard.events.b)
+23:01:26 + 0x00000000 pid= 7873 uid=10235 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (Goldfish 3-axis Accelerometer, com.google.android.location.collectionlib.SensorScanner$SensorEventListenerAdapter)
+22:58:42 - 0x00000000 pid=  657 uid= 1000 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (Goldfish 3-axis Accelerometer, com.android.server.AnyMotionDetector$1)
     Final Duration: 00:00:00 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
-22:13:52 - 0x5f726f76 pid= 2700 uid=10235 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (Rotation Vector Sensor     , com.google.ccc.abuse.droidguard.events.b)
+22:58:42 + 0x00000000 pid=  657 uid= 1000 samplingPeriod=   40000us batchingPeriod=       0us result=OK (sensor, package): (Goldfish 3-axis Accelerometer, com.android.server.AnyMotionDetector$1)
+22:57:37 - 0x5f6c696e pid= 7136 uid=10235 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (Linear Acceleration Sensor , com.google.ccc.abuse.droidguard.events.b)
     Final Duration: 00:00:00 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
-22:13:52 + 0x5f726f76 pid= 2700 uid=10235 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (Rotation Vector Sensor     , com.google.ccc.abuse.droidguard.events.b)
-22:13:52 + 0x5f6c696e pid= 2700 uid=10235 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (Linear Acceleration Sensor , com.google.ccc.abuse.droidguard.events.b)
-22:13:51 + 0x00000000 pid= 1476 uid=10235 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (Goldfish 3-axis Accelerometer, com.google.android.location.collectionlib.SensorScanner$SensorEventListenerAdapter)
-22:13:46 - 0x00000000 pid= 1476 uid=10235 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (Goldfish 3-axis Accelerometer, com.google.android.location.collectionlib.SensorScanner$SensorEventListenerAdapter)
+22:57:37 - 0x5f726f76 pid= 7136 uid=10235 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (Rotation Vector Sensor     , com.google.ccc.abuse.droidguard.events.b)
+    Final Duration: 00:00:00 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+22:57:37 + 0x5f726f76 pid= 7136 uid=10235 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (Rotation Vector Sensor     , com.google.ccc.abuse.droidguard.events.b)
+22:57:37 + 0x5f6c696e pid= 7136 uid=10235 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (Linear Acceleration Sensor , com.google.ccc.abuse.droidguard.events.b)
+22:57:05 + 0x00000000 pid=  657 uid= 1000 samplingPeriod=  200000us batchingPeriod= 2000000us result=OK (sensor, package): (Goldfish 3-axis Accelerometer, com.android.server.power.FaceDownDetector)
+22:56:56 - 0x5f6c696e pid= 7136 uid=10235 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (Linear Acceleration Sensor , com.google.ccc.abuse.droidguard.events.b)
+    Final Duration: 00:00:00 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+22:56:56 - 0x5f726f76 pid= 7136 uid=10235 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (Rotation Vector Sensor     , com.google.ccc.abuse.droidguard.events.b)
+    Final Duration: 00:00:00 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+22:56:56 + 0x5f726f76 pid= 7136 uid=10235 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (Rotation Vector Sensor     , com.google.ccc.abuse.droidguard.events.b)
+22:56:56 + 0x5f6c696e pid= 7136 uid=10235 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (Linear Acceleration Sensor , com.google.ccc.abuse.droidguard.events.b)
+22:56:51 - 0x00000000 pid=  657 uid= 1000 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (Goldfish 3-axis Accelerometer, com.android.server.power.FaceDownDetector)
+    Final Duration: 00:01:21 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+22:56:20 - 0x5f6c696e pid= 7136 uid=10235 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (Linear Acceleration Sensor , com.google.ccc.abuse.droidguard.events.b)
+    Final Duration: 00:00:01 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+22:56:20 - 0x5f726f76 pid= 7136 uid=10235 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (Rotation Vector Sensor     , com.google.ccc.abuse.droidguard.events.b)
+    Final Duration: 00:00:01 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+22:56:19 + 0x5f726f76 pid= 7136 uid=10235 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (Rotation Vector Sensor     , com.google.ccc.abuse.droidguard.events.b)
+22:56:19 + 0x5f6c696e pid= 7136 uid=10235 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (Linear Acceleration Sensor , com.google.ccc.abuse.droidguard.events.b)
+22:56:15 - 0x5f6c696e pid= 7136 uid=10235 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (Linear Acceleration Sensor , com.google.ccc.abuse.droidguard.events.b)
+    Final Duration: 00:00:00 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+22:56:15 - 0x5f726f76 pid= 7136 uid=10235 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (Rotation Vector Sensor     , com.google.ccc.abuse.droidguard.events.b)
+    Final Duration: 00:00:00 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+22:56:15 - 0x5f6c696e pid= 7136 uid=10235 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (Linear Acceleration Sensor , com.google.ccc.abuse.droidguard.events.b)
+    Final Duration: 00:00:00 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+22:56:15 - 0x5f726f76 pid= 7136 uid=10235 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (Rotation Vector Sensor     , com.google.ccc.abuse.droidguard.events.b)
+    Final Duration: 00:00:00 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+22:56:15 + 0x5f726f76 pid= 7136 uid=10235 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (Rotation Vector Sensor     , com.google.ccc.abuse.droidguard.events.b)
+22:56:15 + 0x5f6c696e pid= 7136 uid=10235 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (Linear Acceleration Sensor , com.google.ccc.abuse.droidguard.events.b)
+22:56:15 + 0x5f726f76 pid= 7136 uid=10235 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (Rotation Vector Sensor     , com.google.ccc.abuse.droidguard.events.b)
+22:56:15 + 0x5f6c696e pid= 7136 uid=10235 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (Linear Acceleration Sensor , com.google.ccc.abuse.droidguard.events.b)
+22:55:40 - 0x5f6c696e pid= 2926 uid=10235 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (Linear Acceleration Sensor , com.google.ccc.abuse.droidguard.events.b)
+    Final Duration: 00:00:00 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+22:55:40 - 0x5f726f76 pid= 2926 uid=10235 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (Rotation Vector Sensor     , com.google.ccc.abuse.droidguard.events.b)
+    Final Duration: 00:00:00 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+22:55:40 + 0x5f726f76 pid= 2926 uid=10235 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (Rotation Vector Sensor     , com.google.ccc.abuse.droidguard.events.b)
+22:55:40 + 0x5f6c696e pid= 2926 uid=10235 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (Linear Acceleration Sensor , com.google.ccc.abuse.droidguard.events.b)
+22:55:40 - 0x5f6c696e pid= 2926 uid=10235 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (Linear Acceleration Sensor , com.google.ccc.abuse.droidguard.events.b)
+    Final Duration: 00:00:00 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+22:55:40 - 0x5f726f76 pid= 2926 uid=10235 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (Rotation Vector Sensor     , com.google.ccc.abuse.droidguard.events.b)
+    Final Duration: 00:00:00 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+22:55:39 + 0x5f726f76 pid= 2926 uid=10235 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (Rotation Vector Sensor     , com.google.ccc.abuse.droidguard.events.b)
+22:55:39 + 0x5f6c696e pid= 2926 uid=10235 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (Linear Acceleration Sensor , com.google.ccc.abuse.droidguard.events.b)
+22:55:30 + 0x00000000 pid=  657 uid= 1000 samplingPeriod=  200000us batchingPeriod= 2000000us result=OK (sensor, package): (Goldfish 3-axis Accelerometer, com.android.server.power.FaceDownDetector)
+22:54:56 - 0x00000000 pid= 1465 uid=10235 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (Goldfish 3-axis Accelerometer, com.google.android.location.collectionlib.SensorScanner$SensorEventListenerAdapter)
     Final Duration: 00:00:03 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
-22:13:44 - 0x5f6c696e pid= 2700 uid=10235 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (Linear Acceleration Sensor , com.google.ccc.abuse.droidguard.events.b)
-    Final Duration: 00:00:01 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
-22:13:44 - 0x5f726f76 pid= 2700 uid=10235 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (Rotation Vector Sensor     , com.google.ccc.abuse.droidguard.events.b)
-    Final Duration: 00:00:01 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
-22:13:43 - 0x5f6c696e pid= 2700 uid=10235 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (Linear Acceleration Sensor , com.google.ccc.abuse.droidguard.events.b)
-    Final Duration: 00:00:01 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
-22:13:43 - 0x5f726f76 pid= 2700 uid=10235 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (Rotation Vector Sensor     , com.google.ccc.abuse.droidguard.events.b)
-    Final Duration: 00:00:01 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
-22:13:43 - 0x5f6c696e pid= 2700 uid=10235 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (Linear Acceleration Sensor , com.google.ccc.abuse.droidguard.events.b)
+22:54:53 + 0x00000000 pid= 1465 uid=10235 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (Goldfish 3-axis Accelerometer, com.google.android.location.collectionlib.SensorScanner$SensorEventListenerAdapter)
+22:54:48 - 0x00000000 pid= 1465 uid=10235 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (Goldfish 3-axis Accelerometer, com.google.android.location.collectionlib.SensorScanner$SensorEventListenerAdapter)
+    Final Duration: 00:00:03 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+22:54:47 - 0x5f6c696e pid= 2926 uid=10235 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (Linear Acceleration Sensor , com.google.ccc.abuse.droidguard.events.b)
     Final Duration: 00:00:02 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
-22:13:43 - 0x5f726f76 pid= 2700 uid=10235 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (Rotation Vector Sensor     , com.google.ccc.abuse.droidguard.events.b)
+22:54:47 - 0x5f726f76 pid= 2926 uid=10235 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (Rotation Vector Sensor     , com.google.ccc.abuse.droidguard.events.b)
     Final Duration: 00:00:02 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
-22:13:43 + 0x5f726f76 pid= 2700 uid=10235 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (Rotation Vector Sensor     , com.google.ccc.abuse.droidguard.events.b)
-22:13:43 + 0x5f6c696e pid= 2700 uid=10235 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (Linear Acceleration Sensor , com.google.ccc.abuse.droidguard.events.b)
-22:13:42 + 0x00000000 pid= 1476 uid=10235 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (Goldfish 3-axis Accelerometer, com.google.android.location.collectionlib.SensorScanner$SensorEventListenerAdapter)
-22:13:42 + 0x5f726f76 pid= 2700 uid=10235 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (Rotation Vector Sensor     , com.google.ccc.abuse.droidguard.events.b)
-22:13:42 + 0x5f6c696e pid= 2700 uid=10235 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (Linear Acceleration Sensor , com.google.ccc.abuse.droidguard.events.b)
-22:13:40 + 0x5f726f76 pid= 2700 uid=10235 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (Rotation Vector Sensor     , com.google.ccc.abuse.droidguard.events.b)
-22:13:40 + 0x5f6c696e pid= 2700 uid=10235 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (Linear Acceleration Sensor , com.google.ccc.abuse.droidguard.events.b)
-22:13:32 - 0x5f6c696e pid= 2700 uid=10235 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (Linear Acceleration Sensor , com.google.ccc.abuse.droidguard.events.b)
-    Final Duration: 00:00:00 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
-22:13:32 - 0x5f726f76 pid= 2700 uid=10235 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (Rotation Vector Sensor     , com.google.ccc.abuse.droidguard.events.b)
-    Final Duration: 00:00:00 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
-22:13:32 - 0x5f6c696e pid= 2700 uid=10235 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (Linear Acceleration Sensor , com.google.ccc.abuse.droidguard.events.b)
-    Final Duration: 00:00:00 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
-22:13:32 - 0x5f726f76 pid= 2700 uid=10235 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (Rotation Vector Sensor     , com.google.ccc.abuse.droidguard.events.b)
-    Final Duration: 00:00:00 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
-22:13:32 + 0x5f726f76 pid= 2700 uid=10235 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (Rotation Vector Sensor     , com.google.ccc.abuse.droidguard.events.b)
-22:13:32 + 0x5f6c696e pid= 2700 uid=10235 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (Linear Acceleration Sensor , com.google.ccc.abuse.droidguard.events.b)
-22:13:32 + 0x5f726f76 pid= 2700 uid=10235 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (Rotation Vector Sensor     , com.google.ccc.abuse.droidguard.events.b)
-22:13:32 + 0x5f6c696e pid= 2700 uid=10235 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (Linear Acceleration Sensor , com.google.ccc.abuse.droidguard.events.b)
-22:13:31 - 0x5f6c696e pid= 2700 uid=10235 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (Linear Acceleration Sensor , com.google.ccc.abuse.droidguard.events.b)
-    Final Duration: 00:00:00 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
-22:13:31 - 0x5f726f76 pid= 2700 uid=10235 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (Rotation Vector Sensor     , com.google.ccc.abuse.droidguard.events.b)
-    Final Duration: 00:00:00 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
-22:13:31 + 0x5f726f76 pid= 2700 uid=10235 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (Rotation Vector Sensor     , com.google.ccc.abuse.droidguard.events.b)
-22:13:31 + 0x5f6c696e pid= 2700 uid=10235 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (Linear Acceleration Sensor , com.google.ccc.abuse.droidguard.events.b)
-22:13:31 - 0x5f726f76 pid= 2700 uid=10235 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (Rotation Vector Sensor     , com.google.ccc.abuse.droidguard.events.b)
-    Final Duration: 00:00:10 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
-22:13:31 - 0x5f6c696e pid= 2700 uid=10235 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (Linear Acceleration Sensor , com.google.ccc.abuse.droidguard.events.b)
-    Final Duration: 00:00:10 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
-22:13:31 - 0x5f726f76 pid= 2700 uid=10235 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (Rotation Vector Sensor     , com.google.ccc.abuse.droidguard.events.b)
-    Final Duration: 00:00:10 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
-22:13:31 - 0x5f6c696e pid= 2700 uid=10235 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (Linear Acceleration Sensor , com.google.ccc.abuse.droidguard.events.b)
-    Final Duration: 00:00:10 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
-22:13:30 - 0x5f726f76 pid= 2700 uid=10235 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (Rotation Vector Sensor     , com.google.ccc.abuse.droidguard.events.b)
-    Final Duration: 00:00:10 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
-22:13:30 - 0x5f6c696e pid= 2700 uid=10235 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (Linear Acceleration Sensor , com.google.ccc.abuse.droidguard.events.b)
-    Final Duration: 00:00:10 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
-22:13:21 + 0x5f726f76 pid= 2700 uid=10235 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (Rotation Vector Sensor     , com.google.ccc.abuse.droidguard.events.b)
-22:13:21 + 0x5f6c696e pid= 2700 uid=10235 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (Linear Acceleration Sensor , com.google.ccc.abuse.droidguard.events.b)
-22:13:21 + 0x5f726f76 pid= 2700 uid=10235 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (Rotation Vector Sensor     , com.google.ccc.abuse.droidguard.events.b)
-22:13:21 + 0x5f6c696e pid= 2700 uid=10235 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (Linear Acceleration Sensor , com.google.ccc.abuse.droidguard.events.b)
-22:13:20 + 0x5f726f76 pid= 2700 uid=10235 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (Rotation Vector Sensor     , com.google.ccc.abuse.droidguard.events.b)
-22:13:20 + 0x5f6c696e pid= 2700 uid=10235 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (Linear Acceleration Sensor , com.google.ccc.abuse.droidguard.events.b)
-22:13:08 - 0x00000005 pid= 1139 uid=10202 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (Goldfish Proximity sensor  , com.android.systemui.util.sensors.ThresholdSensorImpl$1)
-    Final Duration: 00:00:00 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
-22:13:08 + 0x00000005 pid= 1139 uid=10202 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (Goldfish Proximity sensor  , com.android.systemui.util.sensors.ThresholdSensorImpl$1)
-22:13:01 - 0x00000005 pid= 1139 uid=10202 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (Goldfish Proximity sensor  , com.android.systemui.util.sensors.ThresholdSensorImpl$1)
-    Final Duration: 00:00:00 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
-22:13:01 + 0x00000005 pid= 1139 uid=10202 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (Goldfish Proximity sensor  , com.android.systemui.util.sensors.ThresholdSensorImpl$1)
-22:13:00 + 0x00000000 pid=  658 uid= 1000 samplingPeriod=   66667us batchingPeriod=  100000us result=OK (sensor, package): (Goldfish 3-axis Accelerometer, com.android.server.wm.WindowOrientationListener$AccelSensorJudge)
-22:12:56 - 0x00000000 pid=  658 uid= 1000 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (Goldfish 3-axis Accelerometer, com.android.server.power.FaceDownDetector)
+22:54:46 - 0x5f6c696e pid= 2926 uid=10235 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (Linear Acceleration Sensor , com.google.ccc.abuse.droidguard.events.b)
     Final Duration: 00:00:01 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
-22:12:55 + 0x00000000 pid=  658 uid= 1000 samplingPeriod=  200000us batchingPeriod= 2000000us result=OK (sensor, package): (Goldfish 3-axis Accelerometer, com.android.server.power.FaceDownDetector)
+22:54:46 - 0x5f726f76 pid= 2926 uid=10235 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (Rotation Vector Sensor     , com.google.ccc.abuse.droidguard.events.b)
+    Final Duration: 00:00:01 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+22:54:45 + 0x5f726f76 pid= 2926 uid=10235 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (Rotation Vector Sensor     , com.google.ccc.abuse.droidguard.events.b)
+22:54:45 + 0x5f6c696e pid= 2926 uid=10235 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (Linear Acceleration Sensor , com.google.ccc.abuse.droidguard.events.b)
+22:54:45 + 0x5f726f76 pid= 2926 uid=10235 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (Rotation Vector Sensor     , com.google.ccc.abuse.droidguard.events.b)
+22:54:45 + 0x5f6c696e pid= 2926 uid=10235 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (Linear Acceleration Sensor , com.google.ccc.abuse.droidguard.events.b)
+22:54:44 + 0x00000000 pid= 1465 uid=10235 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (Goldfish 3-axis Accelerometer, com.google.android.location.collectionlib.SensorScanner$SensorEventListenerAdapter)
+22:54:42 - 0x5f6c696e pid= 2926 uid=10235 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (Linear Acceleration Sensor , com.google.ccc.abuse.droidguard.events.b)
+    Final Duration: 00:00:02 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+22:54:42 - 0x5f726f76 pid= 2926 uid=10235 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (Rotation Vector Sensor     , com.google.ccc.abuse.droidguard.events.b)
+    Final Duration: 00:00:02 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+22:54:40 - 0x5f6c696e pid= 2926 uid=10235 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (Linear Acceleration Sensor , com.google.ccc.abuse.droidguard.events.b)
+    Final Duration: 00:00:00 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+22:54:40 - 0x5f726f76 pid= 2926 uid=10235 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (Rotation Vector Sensor     , com.google.ccc.abuse.droidguard.events.b)
+    Final Duration: 00:00:00 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+22:54:40 + 0x5f726f76 pid= 2926 uid=10235 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (Rotation Vector Sensor     , com.google.ccc.abuse.droidguard.events.b)
+22:54:40 + 0x5f6c696e pid= 2926 uid=10235 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (Linear Acceleration Sensor , com.google.ccc.abuse.droidguard.events.b)
+22:54:40 - 0x5f6c696e pid= 2926 uid=10235 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (Linear Acceleration Sensor , com.google.ccc.abuse.droidguard.events.b)
+    Final Duration: 00:00:03 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+22:54:40 - 0x5f726f76 pid= 2926 uid=10235 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (Rotation Vector Sensor     , com.google.ccc.abuse.droidguard.events.b)
+    Final Duration: 00:00:03 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+22:54:39 - 0x5f6c696e pid= 2926 uid=10235 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (Linear Acceleration Sensor , com.google.ccc.abuse.droidguard.events.b)
+    Final Duration: 00:00:07 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+22:54:39 - 0x5f726f76 pid= 2926 uid=10235 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (Rotation Vector Sensor     , com.google.ccc.abuse.droidguard.events.b)
+    Final Duration: 00:00:07 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+22:54:39 + 0x5f726f76 pid= 2926 uid=10235 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (Rotation Vector Sensor     , com.google.ccc.abuse.droidguard.events.b)
+22:54:39 + 0x5f6c696e pid= 2926 uid=10235 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (Linear Acceleration Sensor , com.google.ccc.abuse.droidguard.events.b)
+22:54:39 - 0x00000000 pid= 1465 uid=10235 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (Goldfish 3-axis Accelerometer, com.google.android.location.collectionlib.SensorScanner$SensorEventListenerAdapter)
+    Final Duration: 00:00:03 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+22:54:36 + 0x5f726f76 pid= 2926 uid=10235 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (Rotation Vector Sensor     , com.google.ccc.abuse.droidguard.events.b)
+22:54:36 + 0x5f6c696e pid= 2926 uid=10235 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (Linear Acceleration Sensor , com.google.ccc.abuse.droidguard.events.b)
+22:54:36 + 0x00000000 pid= 1465 uid=10235 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (Goldfish 3-axis Accelerometer, com.google.android.location.collectionlib.SensorScanner$SensorEventListenerAdapter)
+22:54:35 - 0x5f6c696e pid= 2926 uid=10235 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (Linear Acceleration Sensor , com.google.ccc.abuse.droidguard.events.b)
+    Final Duration: 00:00:02 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+22:54:35 - 0x5f726f76 pid= 2926 uid=10235 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (Rotation Vector Sensor     , com.google.ccc.abuse.droidguard.events.b)
+    Final Duration: 00:00:02 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+22:54:32 + 0x5f726f76 pid= 2926 uid=10235 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (Rotation Vector Sensor     , com.google.ccc.abuse.droidguard.events.b)
+22:54:32 + 0x5f6c696e pid= 2926 uid=10235 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (Linear Acceleration Sensor , com.google.ccc.abuse.droidguard.events.b)
+22:54:32 + 0x5f726f76 pid= 2926 uid=10235 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (Rotation Vector Sensor     , com.google.ccc.abuse.droidguard.events.b)
+22:54:32 + 0x5f6c696e pid= 2926 uid=10235 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (Linear Acceleration Sensor , com.google.ccc.abuse.droidguard.events.b)
+22:54:31 - 0x5f6c696e pid= 2926 uid=10235 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (Linear Acceleration Sensor , com.google.ccc.abuse.droidguard.events.b)
+    Final Duration: 00:00:00 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+22:54:31 - 0x5f726f76 pid= 2926 uid=10235 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (Rotation Vector Sensor     , com.google.ccc.abuse.droidguard.events.b)
+    Final Duration: 00:00:00 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+22:54:30 + 0x5f726f76 pid= 2926 uid=10235 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (Rotation Vector Sensor     , com.google.ccc.abuse.droidguard.events.b)
+22:54:30 + 0x5f6c696e pid= 2926 uid=10235 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (Linear Acceleration Sensor , com.google.ccc.abuse.droidguard.events.b)
+22:54:21 - 0x5f6c696e pid= 2926 uid=10235 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (Linear Acceleration Sensor , com.google.ccc.abuse.droidguard.events.b)
+    Final Duration: 00:00:08 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+22:54:21 - 0x5f726f76 pid= 2926 uid=10235 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (Rotation Vector Sensor     , com.google.ccc.abuse.droidguard.events.b)
+    Final Duration: 00:00:08 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+22:54:20 - 0x5f6c696e pid= 2926 uid=10235 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (Linear Acceleration Sensor , com.google.ccc.abuse.droidguard.events.b)
+    Final Duration: 00:00:06 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+22:54:20 - 0x5f726f76 pid= 2926 uid=10235 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (Rotation Vector Sensor     , com.google.ccc.abuse.droidguard.events.b)
+    Final Duration: 00:00:06 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+22:54:20 - 0x5f6c696e pid= 2926 uid=10235 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (Linear Acceleration Sensor , com.google.ccc.abuse.droidguard.events.b)
+    Final Duration: 00:00:06 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+22:54:20 - 0x5f726f76 pid= 2926 uid=10235 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (Rotation Vector Sensor     , com.google.ccc.abuse.droidguard.events.b)
+    Final Duration: 00:00:06 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+22:54:13 + 0x5f726f76 pid= 2926 uid=10235 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (Rotation Vector Sensor     , com.google.ccc.abuse.droidguard.events.b)
+22:54:13 + 0x5f6c696e pid= 2926 uid=10235 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (Linear Acceleration Sensor , com.google.ccc.abuse.droidguard.events.b)
+22:54:13 + 0x5f726f76 pid= 2926 uid=10235 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (Rotation Vector Sensor     , com.google.ccc.abuse.droidguard.events.b)
+22:54:13 + 0x5f6c696e pid= 2926 uid=10235 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (Linear Acceleration Sensor , com.google.ccc.abuse.droidguard.events.b)
+22:54:13 + 0x5f726f76 pid= 2926 uid=10235 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (Rotation Vector Sensor     , com.google.ccc.abuse.droidguard.events.b)
+22:54:13 + 0x5f6c696e pid= 2926 uid=10235 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (Linear Acceleration Sensor , com.google.ccc.abuse.droidguard.events.b)
+22:53:55 - 0x00000006 pid= 1146 uid=10202 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (Goldfish Light sensor      , com.android.systemui.lowlight.AmbientLightModeMonitorImpl$mSensorEventListener$1)
+    Final Duration: 00:00:01 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+22:53:55 - 0x00000005 pid= 1146 uid=10202 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (Goldfish Proximity sensor  , com.android.systemui.util.sensors.ThresholdSensorImpl$1)
+    Final Duration: 00:00:00 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+22:53:55 + 0x00000005 pid= 1146 uid=10202 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (Goldfish Proximity sensor  , com.android.systemui.util.sensors.ThresholdSensorImpl$1)
+22:53:53 + 0x00000006 pid= 1146 uid=10202 samplingPeriod=  200000us batchingPeriod=       0us result=OK (sensor, package): (Goldfish Light sensor      , com.android.systemui.lowlight.AmbientLightModeMonitorImpl$mSensorEventListener$1)
+22:53:52 - 0x00000005 pid= 1146 uid=10202 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (Goldfish Proximity sensor  , com.android.systemui.util.sensors.ThresholdSensorImpl$1)
+    Final Duration: 00:00:00 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+22:53:52 + 0x00000005 pid= 1146 uid=10202 samplingPeriod=   20000us batchingPeriod=       0us result=OK (sensor, package): (Goldfish Proximity sensor  , com.android.systemui.util.sensors.ThresholdSensorImpl$1)
+22:53:52 + 0x00000000 pid=  657 uid= 1000 samplingPeriod=   66667us batchingPeriod=  100000us result=OK (sensor, package): (Goldfish 3-axis Accelerometer, com.android.server.wm.WindowOrientationListener$AccelSensorJudge)
+22:53:50 - 0x00000000 pid=  657 uid= 1000 samplingPeriod=   N/A  us batchingPeriod=   N/A  us result=OK (sensor, package): (Goldfish 3-axis Accelerometer, com.android.server.power.FaceDownDetector)
+    Final Duration: 00:00:01 | Active Time: 100% (Suspended for 00:00:00 due to sensor access restriction)
+22:53:48 + 0x00000000 pid=  657 uid= 1000 samplingPeriod=  200000us batchingPeriod= 2000000us result=OK (sensor, package): (Goldfish 3-axis Accelerometer, com.android.server.power.FaceDownDetector)
