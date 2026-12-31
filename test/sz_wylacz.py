@@ -15,5 +15,5 @@ s.check('otwarcie przywraca pilnowanie', 'WatchService' in s.sh(f'dumpsys activi
 s.t('wylacz'); end = time.time() + 40
 while time.time() < end and pid(): time.sleep(1)
 s.check('bez modułu też się kończy', not pid(), pid()); time.sleep(45); s.check('i nie wraca', not pid(), pid())
-s.reboot(); time.sleep(75); s.check('po restarcie nie pilnuje', 'ServiceRecord' not in s.sh(f'dumpsys activity services {s.P}'), pid())
+s.reboot(); time.sleep(75); s.check('po restarcie nie wraca', not pid() and 'ServiceRecord' not in s.sh(f'dumpsys activity services {s.P}'), pid())
 s.end()

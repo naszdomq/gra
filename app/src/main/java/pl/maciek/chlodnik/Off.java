@@ -48,9 +48,12 @@ final class Off {
             c.getSystemService(NotificationManager.class).cancelAll();
             // Moduł zatrzymuje apkę tak, że Android nie uruchomi jej sam, a potem kończy siebie.
             try { if (Link.ping(c)) Link.call(c, 6000, "zamknij"); } catch (Exception ignored) { }
-            new Handler(Looper.getMainLooper()).postDelayed(() -> Process.killProcess(Process.myPid()), 4000);
+            new Handler(Looper.getMainLooper()).postDelayed(() -> { if (on(c)) Process.killProcess(Process.myPid()); }, 4000); // chyba że już ją znów otwarto
         });
     }
+
+    /** Telefon obudził apkę mimo wyłączenia, np. po restarcie: zamyka się, chyba że użytkownik zdążył ją otworzyć. */
+    static void sleep(Context c) { new Handler(Looper.getMainLooper()).postDelayed(() -> { if (on(c)) Process.killProcess(Process.myPid()); }, 3000); }
 
     /** Użytkownik otworzył apkę, więc wszystko wraca jak przed wyłączeniem. */
     static void wake(Context c) {
