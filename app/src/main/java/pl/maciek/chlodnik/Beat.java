@@ -78,7 +78,7 @@ final class Beat extends Unit {
         int uid;
         try { uid = c.getPackageManager().getApplicationInfo(pkg, 0).uid; } catch (PackageManager.NameNotFoundException e) { return false; }
         double before = Feeds.work(c, pkg).cpu;
-        if (before < 60 || !live.yes()) return false;
+        if (before < p(c).getInt("puls_od", 60) || !live.yes()) return false;
         Pulse a = track(c, uid);
         if (a == null) return false;
         int ms = Pulse.sleep(a.buffer);
