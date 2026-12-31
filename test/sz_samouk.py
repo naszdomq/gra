@@ -22,7 +22,7 @@ for i in range(5):
     c, d = chain(), s.sh('cmd deviceidle get deep'); print('okno', i, c, d, net(), flush=True)
     if 'enabled' in c:
         seen += 1
-        if closed is None: closed = net(); time.sleep(22); opened = net()
+        if closed is None: time.sleep(6); closed = net(); time.sleep(17); opened = net()
     slept.append(d); time.sleep(36); charge -= 20; bat(charge)
     look(); print(end().replace('\n', ' | '), flush=True)
 s.check('zebrał co najmniej 4 okna', sum(int(l.split(': ')[1].split()[0]) for l in end().splitlines() if 'mAh/h,' in l) >= 4, end())
