@@ -36,7 +36,7 @@ Tethering:
     mIsBpfEnabled: true
     Polling not started
     Stats provider registered
-    Upstream quota: {}
+    Upstream quota: {eth0=9223372036854775807}
     Polling interval: 5000 ms
     Bpf: mBpfDownstream6Map{OK}, mBpfUpstream6Map{OK}, mBpfDownstream4Map{OK}, mBpfUpstream4Map{OK}, mBpfStatsMap{OK}, mBpfLimitMap{OK}, mBpfDevMap{OK}, mCurrentConnectionCount=0, mLastMaxConnectionCount=0
     Forwarding stats:
@@ -68,34 +68,34 @@ Tethering:
     
     mSupportActiveSessionsMetrics: false
   Log:
-    2026-12-31T15:44:49.506982 - MARK Tethering.constructed
-    2026-12-31T15:44:49.530921 - [config] TetheringConfiguration{activeDataSubId:-1 tetherableUsbRegexs:[usb\d,rndis\d] tetherableWifiRegexs:[wlan\d] tetherableWifiP2pRegexs:[p2p-wlan\d-.*,p2p\d,p2p-p2p\d-.*] tetherableBluetoothRegexs:[bt-pan] isDunRequired:false chooseUpstreamAutomatically:true offloadPollInterval:5000 preferredUpstreamIfaceTypes:[I@9232140 provisioningApp:[] provisioningAppNoUi: isCarrierSupportTethering:true isCarrierConfigAffirmsEntitlementCheckRequired:true enableBpfOffload:true enableLegacyDhcpServer:false enableWearTethering:false}
-    2026-12-31T15:44:49.835737 - OBSERVED user restrictions changed
-    2026-12-31T15:44:51.436709 - OBSERVED configuration changed
-    2026-12-31T15:44:51.461915 - [config] TetheringConfiguration{activeDataSubId:-1 tetherableUsbRegexs:[usb\d,rndis\d] tetherableWifiRegexs:[wlan\d] tetherableWifiP2pRegexs:[p2p-wlan\d-.*,p2p\d,p2p-p2p\d-.*] tetherableBluetoothRegexs:[bt-pan] isDunRequired:false chooseUpstreamAutomatically:true offloadPollInterval:5000 preferredUpstreamIfaceTypes:[I@5190ae1 provisioningApp:[] provisioningAppNoUi: isCarrierSupportTethering:true isCarrierConfigAffirmsEntitlementCheckRequired:true enableBpfOffload:true enableLegacyDhcpServer:false enableWearTethering:false}
-    2026-12-31T15:44:51.763147 - OBSERVED active data subscription change, from -1 to -1
-    2026-12-31T15:44:51.927675 - OBSERVED active data subscription change, from -1 to -1
-    2026-12-31T15:44:52.664408 - OBSERVED configuration changed
-    2026-12-31T15:44:52.666022 - [config] TetheringConfiguration{activeDataSubId:-1 tetherableUsbRegexs:[usb\d,rndis\d] tetherableWifiRegexs:[wlan\d] tetherableWifiP2pRegexs:[p2p-wlan\d-.*,p2p\d,p2p-p2p\d-.*] tetherableBluetoothRegexs:[bt-pan] isDunRequired:false chooseUpstreamAutomatically:true offloadPollInterval:5000 preferredUpstreamIfaceTypes:[I@6f80e8c provisioningApp:[] provisioningAppNoUi: isCarrierSupportTethering:true isCarrierConfigAffirmsEntitlementCheckRequired:true enableBpfOffload:true enableLegacyDhcpServer:false enableWearTethering:false}
-    2026-12-31T15:44:53.123484 - USB bcast connected:false configured:false rndis:false ncm:false
-    2026-12-31T15:45:01.643330 - InitialState got EVENT_UPSTREAM_CALLBACK
-    2026-12-31T15:45:01.643374 - InitialState got EVENT_UPSTREAM_CALLBACK
-    2026-12-31T15:45:01.793381 - InitialState got EVENT_UPSTREAM_CALLBACK
-    2026-12-31T15:45:02.859477 - OBSERVED configuration changed
-    2026-12-31T15:45:02.861803 - [config] TetheringConfiguration{activeDataSubId:-1 tetherableUsbRegexs:[usb\d,rndis\d] tetherableWifiRegexs:[wlan\d] tetherableWifiP2pRegexs:[p2p-wlan\d-.*,p2p\d,p2p-p2p\d-.*] tetherableBluetoothRegexs:[bt-pan] isDunRequired:false chooseUpstreamAutomatically:true offloadPollInterval:5000 preferredUpstreamIfaceTypes:[I@c3421a6 provisioningApp:[] provisioningAppNoUi: isCarrierSupportTethering:true isCarrierConfigAffirmsEntitlementCheckRequired:true enableBpfOffload:true enableLegacyDhcpServer:false enableWearTethering:false}
-    2026-12-31T15:45:05.726407 - OBSERVED carrier config change
-    2026-12-31T15:45:05.741979 - [config] TetheringConfiguration{activeDataSubId:-1 tetherableUsbRegexs:[usb\d,rndis\d] tetherableWifiRegexs:[wlan\d] tetherableWifiP2pRegexs:[p2p-wlan\d-.*,p2p\d,p2p-p2p\d-.*] tetherableBluetoothRegexs:[bt-pan] isDunRequired:false chooseUpstreamAutomatically:true offloadPollInterval:5000 preferredUpstreamIfaceTypes:[I@bf8dd39 provisioningApp:[] provisioningAppNoUi: isCarrierSupportTethering:true isCarrierConfigAffirmsEntitlementCheckRequired:true enableBpfOffload:true enableLegacyDhcpServer:false enableWearTethering:false}
-    2026-12-31T15:45:06.082118 - [EntitlementManager] reevaluateSimCardProvisioning
-    2026-12-31T15:45:06.082259 - [EntitlementManager] Cellular permission change from true to true
-    2026-12-31T15:45:12.568600 - OBSERVED active data subscription change, from -1 to 1
-    2026-12-31T15:45:12.815504 - [config] TetheringConfiguration{activeDataSubId:1 tetherableUsbRegexs:[usb\d,rndis\d] tetherableWifiRegexs:[wlan\d] tetherableWifiP2pRegexs:[p2p-wlan\d-.*,p2p\d,p2p-p2p\d-.*] tetherableBluetoothRegexs:[bt-pan] isDunRequired:true chooseUpstreamAutomatically:true offloadPollInterval:5000 preferredUpstreamIfaceTypes:[I@9e435c4 provisioningApp:[] provisioningAppNoUi: isCarrierSupportTethering:true isCarrierConfigAffirmsEntitlementCheckRequired:true enableBpfOffload:true enableLegacyDhcpServer:false enableWearTethering:false}
-    2026-12-31T15:45:12.949493 - [EntitlementManager] reevaluateSimCardProvisioning
-    2026-12-31T15:45:12.949543 - [EntitlementManager] Cellular permission change from true to true
-    2026-12-31T15:45:17.944395 - OBSERVED carrier config change
-    2026-12-31T15:45:17.971888 - [config] TetheringConfiguration{activeDataSubId:1 tetherableUsbRegexs:[usb\d,rndis\d] tetherableWifiRegexs:[wlan\d] tetherableWifiP2pRegexs:[p2p-wlan\d-.*,p2p\d,p2p-p2p\d-.*] tetherableBluetoothRegexs:[bt-pan] isDunRequired:true chooseUpstreamAutomatically:true offloadPollInterval:5000 preferredUpstreamIfaceTypes:[I@35d4090 provisioningApp:[] provisioningAppNoUi: isCarrierSupportTethering:true isCarrierConfigAffirmsEntitlementCheckRequired:true enableBpfOffload:true enableLegacyDhcpServer:false enableWearTethering:false}
-    2026-12-31T15:45:17.989141 - [EntitlementManager] reevaluateSimCardProvisioning
-    2026-12-31T15:45:17.989205 - [EntitlementManager] Cellular permission change from true to true
-    2026-12-31T15:45:19.346308 - OBSERVED carrier config change
-    2026-12-31T15:45:19.386665 - [config] TetheringConfiguration{activeDataSubId:1 tetherableUsbRegexs:[usb\d,rndis\d] tetherableWifiRegexs:[wlan\d] tetherableWifiP2pRegexs:[p2p-wlan\d-.*,p2p\d,p2p-p2p\d-.*] tetherableBluetoothRegexs:[bt-pan] isDunRequired:true chooseUpstreamAutomatically:true offloadPollInterval:5000 preferredUpstreamIfaceTypes:[I@3b091a8 provisioningApp:[] provisioningAppNoUi: isCarrierSupportTethering:true isCarrierConfigAffirmsEntitlementCheckRequired:true enableBpfOffload:true enableLegacyDhcpServer:false enableWearTethering:false}
-    2026-12-31T15:45:19.418324 - [EntitlementManager] reevaluateSimCardProvisioning
-    2026-12-31T15:45:19.418918 - [EntitlementManager] Cellular permission change from true to true
+    2026-12-31T17:43:39.138666 - MARK Tethering.constructed
+    2026-12-31T17:43:39.162760 - [config] TetheringConfiguration{activeDataSubId:-1 tetherableUsbRegexs:[usb\d,rndis\d] tetherableWifiRegexs:[wlan\d] tetherableWifiP2pRegexs:[p2p-wlan\d-.*,p2p\d,p2p-p2p\d-.*] tetherableBluetoothRegexs:[bt-pan] isDunRequired:false chooseUpstreamAutomatically:true offloadPollInterval:5000 preferredUpstreamIfaceTypes:[I@e796a78 provisioningApp:[] provisioningAppNoUi: isCarrierSupportTethering:true isCarrierConfigAffirmsEntitlementCheckRequired:true enableBpfOffload:true enableLegacyDhcpServer:false enableWearTethering:false}
+    2026-12-31T17:43:39.678019 - OBSERVED user restrictions changed
+    2026-12-31T17:43:40.540146 - OBSERVED configuration changed
+    2026-12-31T17:43:40.544637 - [config] TetheringConfiguration{activeDataSubId:-1 tetherableUsbRegexs:[usb\d,rndis\d] tetherableWifiRegexs:[wlan\d] tetherableWifiP2pRegexs:[p2p-wlan\d-.*,p2p\d,p2p-p2p\d-.*] tetherableBluetoothRegexs:[bt-pan] isDunRequired:false chooseUpstreamAutomatically:true offloadPollInterval:5000 preferredUpstreamIfaceTypes:[I@45a4f38 provisioningApp:[] provisioningAppNoUi: isCarrierSupportTethering:true isCarrierConfigAffirmsEntitlementCheckRequired:true enableBpfOffload:true enableLegacyDhcpServer:false enableWearTethering:false}
+    2026-12-31T17:43:41.621066 - OBSERVED active data subscription change, from -1 to -1
+    2026-12-31T17:43:41.647455 - OBSERVED active data subscription change, from -1 to -1
+    2026-12-31T17:43:41.872541 - USB bcast connected:false configured:false rndis:false ncm:false
+    2026-12-31T17:43:43.258909 - OBSERVED configuration changed
+    2026-12-31T17:43:43.420335 - [config] TetheringConfiguration{activeDataSubId:-1 tetherableUsbRegexs:[usb\d,rndis\d] tetherableWifiRegexs:[wlan\d] tetherableWifiP2pRegexs:[p2p-wlan\d-.*,p2p\d,p2p-p2p\d-.*] tetherableBluetoothRegexs:[bt-pan] isDunRequired:false chooseUpstreamAutomatically:true offloadPollInterval:5000 preferredUpstreamIfaceTypes:[I@e8ad962 provisioningApp:[] provisioningAppNoUi: isCarrierSupportTethering:true isCarrierConfigAffirmsEntitlementCheckRequired:true enableBpfOffload:true enableLegacyDhcpServer:false enableWearTethering:false}
+    2026-12-31T17:43:50.519917 - InitialState got EVENT_UPSTREAM_CALLBACK
+    2026-12-31T17:43:50.519979 - InitialState got EVENT_UPSTREAM_CALLBACK
+    2026-12-31T17:43:50.947134 - InitialState got EVENT_UPSTREAM_CALLBACK
+    2026-12-31T17:43:52.755918 - OBSERVED configuration changed
+    2026-12-31T17:43:52.759150 - [config] TetheringConfiguration{activeDataSubId:-1 tetherableUsbRegexs:[usb\d,rndis\d] tetherableWifiRegexs:[wlan\d] tetherableWifiP2pRegexs:[p2p-wlan\d-.*,p2p\d,p2p-p2p\d-.*] tetherableBluetoothRegexs:[bt-pan] isDunRequired:false chooseUpstreamAutomatically:true offloadPollInterval:5000 preferredUpstreamIfaceTypes:[I@b9823dd provisioningApp:[] provisioningAppNoUi: isCarrierSupportTethering:true isCarrierConfigAffirmsEntitlementCheckRequired:true enableBpfOffload:true enableLegacyDhcpServer:false enableWearTethering:false}
+    2026-12-31T17:43:58.279793 - OBSERVED carrier config change
+    2026-12-31T17:43:58.296031 - [config] TetheringConfiguration{activeDataSubId:-1 tetherableUsbRegexs:[usb\d,rndis\d] tetherableWifiRegexs:[wlan\d] tetherableWifiP2pRegexs:[p2p-wlan\d-.*,p2p\d,p2p-p2p\d-.*] tetherableBluetoothRegexs:[bt-pan] isDunRequired:false chooseUpstreamAutomatically:true offloadPollInterval:5000 preferredUpstreamIfaceTypes:[I@90072aa provisioningApp:[] provisioningAppNoUi: isCarrierSupportTethering:true isCarrierConfigAffirmsEntitlementCheckRequired:true enableBpfOffload:true enableLegacyDhcpServer:false enableWearTethering:false}
+    2026-12-31T17:43:58.314656 - [EntitlementManager] reevaluateSimCardProvisioning
+    2026-12-31T17:43:58.314728 - [EntitlementManager] Cellular permission change from true to true
+    2026-12-31T17:44:00.402934 - OBSERVED active data subscription change, from -1 to 1
+    2026-12-31T17:44:00.947224 - [config] TetheringConfiguration{activeDataSubId:1 tetherableUsbRegexs:[usb\d,rndis\d] tetherableWifiRegexs:[wlan\d] tetherableWifiP2pRegexs:[p2p-wlan\d-.*,p2p\d,p2p-p2p\d-.*] tetherableBluetoothRegexs:[bt-pan] isDunRequired:true chooseUpstreamAutomatically:true offloadPollInterval:5000 preferredUpstreamIfaceTypes:[I@cca4050 provisioningApp:[] provisioningAppNoUi: isCarrierSupportTethering:true isCarrierConfigAffirmsEntitlementCheckRequired:true enableBpfOffload:true enableLegacyDhcpServer:false enableWearTethering:false}
+    2026-12-31T17:44:01.038912 - [EntitlementManager] reevaluateSimCardProvisioning
+    2026-12-31T17:44:01.040759 - [EntitlementManager] Cellular permission change from true to true
+    2026-12-31T17:44:06.545095 - OBSERVED carrier config change
+    2026-12-31T17:44:06.547779 - [config] TetheringConfiguration{activeDataSubId:1 tetherableUsbRegexs:[usb\d,rndis\d] tetherableWifiRegexs:[wlan\d] tetherableWifiP2pRegexs:[p2p-wlan\d-.*,p2p\d,p2p-p2p\d-.*] tetherableBluetoothRegexs:[bt-pan] isDunRequired:true chooseUpstreamAutomatically:true offloadPollInterval:5000 preferredUpstreamIfaceTypes:[I@915346b provisioningApp:[] provisioningAppNoUi: isCarrierSupportTethering:true isCarrierConfigAffirmsEntitlementCheckRequired:true enableBpfOffload:true enableLegacyDhcpServer:false enableWearTethering:false}
+    2026-12-31T17:44:06.549161 - [EntitlementManager] reevaluateSimCardProvisioning
+    2026-12-31T17:44:06.549211 - [EntitlementManager] Cellular permission change from true to true
+    2026-12-31T17:44:06.816735 - OBSERVED carrier config change
+    2026-12-31T17:44:06.825038 - [config] TetheringConfiguration{activeDataSubId:1 tetherableUsbRegexs:[usb\d,rndis\d] tetherableWifiRegexs:[wlan\d] tetherableWifiP2pRegexs:[p2p-wlan\d-.*,p2p\d,p2p-p2p\d-.*] tetherableBluetoothRegexs:[bt-pan] isDunRequired:true chooseUpstreamAutomatically:true offloadPollInterval:5000 preferredUpstreamIfaceTypes:[I@ec12c74 provisioningApp:[] provisioningAppNoUi: isCarrierSupportTethering:true isCarrierConfigAffirmsEntitlementCheckRequired:true enableBpfOffload:true enableLegacyDhcpServer:false enableWearTethering:false}
+    2026-12-31T17:44:06.826708 - [EntitlementManager] reevaluateSimCardProvisioning
+    2026-12-31T17:44:06.826755 - [EntitlementManager] Cellular permission change from true to true
