@@ -143,7 +143,7 @@ def report():
         if P in resumed(): break
     if P not in resumed(): home()  # o jedno „wstecz" za dużo
     wait(lambda: P in resumed(), 5, 'powrót do apki')
-    find('^Raport skopiowany', tries=12, scroll=True); find('^Udostępnij jeszcze raz$', scroll=True); shot('raport-gotowy')
+    time.sleep(1); shot('raport-gotowy')  # po powrocie apka bywa otwarta od nowa
     r = own('cat files/raport.txt')
     print(r, flush=True)
     assert r.startswith('RAPORT CHŁODNIKA'), r[:300]
