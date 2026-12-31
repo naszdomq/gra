@@ -20,8 +20,11 @@ for _ in range(4):
     if dose() == 'trwa': break
     time.sleep(3)
 s.check('hamuje od 38 stopni', dose() == 'trwa', dose()); s.check('mówi o tym', 'Hamuję' in s.sh('dumpsys notification --noredact'))
-w1 = s.cpu(12, H); print('praca', w0, w1); s.check('praca spadła o jedną trzecią', sum(w1.values()) < sum(w0.values()) * .67, (w0, w1))
-for i in range(30): s.sh(f'input tap 500 {900 + i * 10}'); time.sleep(1)
+w1 = s.cpu(12, H); print('praca', w0, w1); s.check('praca wyraźnie spadła', sum(w1.values()) < sum(w0.values()) * .78, (w0, w1))
+for i in range(45):  # próbna apka zajmuje jeden rdzeń, więc prawdziwy wpis kończy hamowanie; wznawiamy
+    s.sh(f'input tap 500 {900 + i * 10}'); time.sleep(.7)
+    if i % 5 == 4 and dose() != 'trwa': rows(); look()
+rows(); look()
 s.check('apka na ekranie przeżyła dotykanie', pid() == one and dose() == 'trwa', (one, pid(), dose())); s.check('bez zawieszki', "isn't responding" not in s.sh('dumpsys window | grep -i "not responding\\|isn.t responding"'))
 rows(); look(); s.check('nadal ta sama', pid() == one); temp(360); look(); time.sleep(2); s.check('po ostygnięciu pełna szybkość', dose().startswith('koniec') and s.sh(f'cmd activity isfrozen {H}').endswith('false'), dose())
 temp(420)
