@@ -1,28 +1,15 @@
-ZLE sz_rentgen-37.2 kod 1, 166 s
-    1.01 00:09 pl.test.hog, niewidoczna: 42% w 421 wątkach, bateria 25°. Główna przyczyna: obraz wideo (zatrzymać film albo przełączyć na sam dźwięk). bytevc1_dec_0 17% [dekoder wideo ByteDance na procesorze]; pushowy 11% [nieznany, rdzeń 1]; (adres) 6% [połączenie z serwerem, adres ukryty, rdzeń 1]; polowa (a) b 3% [nieznany, rdzeń 2]
-    DANE rentgen_ile=5
-    DANE rentgen_koszt_ms=45.44
-    DANE rentgen_top=pl.test.hog/ekran zgaszony/157/VIDEO
-    OK   zdjęcie 90 s po zgaszeniu ekranu
-    OK   raport bez adresów i krótki
-    top -H: {'bytevc1_dec_0': 85.6, 'polowa (a) b': 29.3, 'www.sekret.com': 11.6} | rentgen: {'bytevc1_dec_0': 83.45, 'polowa (a) b': 28.48, '(adres)': 11.92}
-    ZLE  wątek na pełnych obrotach | {'proc': 'pl.test.hog', 'cpu': 83.45, 'core': 1, 'waits': 0}
-    OK   zgodność z top -H: bytevc1_dec_0 | 83.45 i 85.6
-    OK   zgodność z top -H: polowa (a) b | 28.48 i 29.3
-    TEST NIEZALICZONY: wątek na pełnych obrotach
-    w /data/local/tmp: []
-
-ZLE sz_wyjscie-37.2 kod za długo, 603 s
+OK  sz_rentgen-37.2 kod 0, 156 s
+ZLE sz_wyjscie-37.2 kod za długo, 602 s
     DANE wyjscie_szybki_powrot=0
-    OK   raport: przed i po | 1798762505965|pl.test.hog|40|2|po wyjściu: zatrzymana, teraz 0%
-    OK   sama wstała i została zatrzymana trzeci raz | 1798762581944|pl.test.hog|905|40|-1|-1||1|-1
-    1798761959611|pl.test.hog|900|40|0|0|nie działa|1|6
-    1798761359611|pl.test.hog|900|40|0|0|nie działa|1|16
+    OK   raport: przed i po | 1798764098299|pl.test.hog|40|2|po wyjściu: zatrzymana, teraz 0%
+    OK   sama wstała i została zatrzymana trzeci raz | 1798764174132|pl.test.hog|905|40|-1|-1||1|-1
+    1798763551782|pl.test.hog|900|40|0|0|nie działa|1|6
+    1798762951782|pl.test.hog|900|40|0|0|nie działa|1|16
     OK   po trzech powrotach pytamy | wyjscie_pl.test.hog|Grzałka testowa wraca mimo zatrzymania|Sama się włącza i pracuje w tle. Mogę jej tego zabronić, ale powiadomienia mogą się spóźniać.|Ogranicz|ogranicz pl.test.hog
     OK   ograniczona po zgodzie | RUN_ANY_IN_BACKGROUND: ignore
     OK   cofnięcie | trueRUN_ANY_IN_BACKGROUND: allow
-    OK   zryw zatrzymany | 1798762806827|pl.test.hog|60|5|zatrzymana, teraz 0% (stopień 250, mocniej)
-    1798762590766|pl.test.hog|40|2|po wyjściu: zatrzymana, teraz 0%
-    1798762505965|pl.test.hog|40|2|po wyjściu: zatrzymana, teraz 0%
+    OK   zryw zatrzymany | 1798764398755|pl.test.hog|60|5|zatrzymana, teraz 0% (stopień 250, mocniej)
+    1798764182939|pl.test.hog|40|2|po wyjściu: zatrzymana, teraz 0%
+    1798764098299|pl.test.hog|40|2|po wyjściu: zatrzymana, teraz 0%
     w /data/local/tmp: []
 

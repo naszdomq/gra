@@ -1,29 +1,16 @@
-OK  sz_gra-37.2 kod 0, 387 s
-ZLE sz_karty-37.2 kod 1, 223 s
+OK  sz_gra-37.2 kod 0, 383 s
+ZLE sz_karty-37.2 kod 1, 225 s
     OK   debugowanie wyłączone po sprawdzeniu
-    [  131] stuknięto Ucisz
-    OK   ucisza z powiadomienia | Uciszona: Tajny tytul | 108% → 2% rdzenia. Odświeżenie strony przywraca jej ruch. Następnym razem uciszę ją sam. | Chłodnik sprawdził przeglądarkę
+    [  132] stuknięto Ucisz
+    OK   ucisza z powiadomienia | Uciszona: Tajny tytul | 83% → 6% rdzenia. Odświeżenie strony przywraca jej ruch. Następnym razem uciszę ją sam. | Chłodnik sprawdził przeglądarkę
     OK   debugowanie wyłączone po uciszeniu
-    chrome po {'com.android.chrome': 8}
-    OK   strona żyje: ruch stoi, zegary i przyciski działają | ([84, 401, 1, 'visible'], [84, 421])
+    chrome po {}
+    OK   strona żyje: ruch stoi, zegary i przyciski działają | ([86, 386, 1, 'visible'], [86, 406])
     OK   następna strona w tej karcie działa | 39
-    OK   pamiętaną stronę ucisza sam | 1.01 00:17  Uciszyłem stronę, którą pamiętam: 122% → 1% rdzenia
-    1.01 00:16  Uciszyłem stronę: 108% → 2% rdzenia
-    OK   druga strona | Grzeje strona: Zegarowa | 98% rdzenia. Mogę zatrzymać jej ruch bez zamykania. Może też przestać sama się odświeżać, np. czat albo licznik. | Chłodnik sprawdził przeglądarkę
+    OK   pamiętaną stronę ucisza sam | 1.01 00:44  Uciszyłem stronę, którą pamiętam: 112% → 8% rdzenia
+    1.01 00:43  Uciszyłem stronę: 83% → 6% rdzenia
+    OK   druga strona | Grzeje strona: Zegarowa | 102% rdzenia. Mogę zatrzymać jej ruch bez zamykania. Może też przestać sama się odświeżać, np. czat albo licznik. | Chłodnik sprawdził przeglądarkę
     nie ma na ekranie: ^Ucisz$
     w /data/local/tmp: ['chrome-command-line', 'dalvik-cache']
 
-ZLE sz_puls-37.2 kod 1, 200 s
-    	at pl.maciek.chlodnik.core.Wire.call(Wire.java:75)
-    	at pl.maciek.chlodnik.Link.call(Link.java:65)
-    	at pl.maciek.chlodnik.TestReceiver.run(TestReceiver.java:93)
-    	at pl.maciek.chlodnik.TestReceiver.lambda$onReceive$0(TestReceiver.java:23)
-    	at pl.maciek.chlodnik.TestReceiver$$ExternalSyntheticLambda0.run(D8$$SyntheticClass:0)
-    	at java.lang.Thread.run(Thread.java:1571)
-    Caused by: android.system.ErrnoException: isConnected failed: ECONNREFUSED (Connection refused)
-    	at libcore.io.IoBridge.isConnected(IoBridge.java:330)
-    	... 14 more
-    
-    TEST NIEZALICZONY: powód zamknięcia czytelny
-    w /data/local/tmp: ['chrome-command-line', 'dalvik-cache']
-
+OK  sz_puls-37.2 kod 0, 192 s

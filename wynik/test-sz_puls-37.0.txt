@@ -1,35 +1,16 @@
 OK   domyślnie nic nie robi
-ślad              69    yes   12714/  10237     217      29 A  0x000 00000001 00000001  44100  3   1  2   -33     0     0     0          -33      false 0012CA93  44100   31105 A         0        0      false        false  795.62 t
+ślad              66    yes   12175/  10237     185      26 A  0x000 00000001 00000001  44100  3   1  2   -33     0     0     0          -33      false 0012AB56  44100   39102 A         0        0      false        false  977.03 t
 
 praca bez {'pl.test.hog': 95}
 OK   włączanie
 OK   pulsuje | trwa
-OK   praca spadła co najmniej o połowę | ({'pl.test.hog': 95}, {'pl.test.hog': 29})
-OK   dźwięk bez dziur | ([776736, 789684, 0], [831587, 3207716, 0])
+OK   praca spadła co najmniej o połowę | ({'pl.test.hog': 95}, {'pl.test.hog': 31})
+OK   dźwięk bez dziur | ([717620, 777688, 0], [772870, 3213714, 0])
 OK   trwa dalej
 OK   ekran kończy pulsowanie | koniec 
 OK   dalej gra
-OK   raport | 1.01 00:21 Grzałka testowa: 95% → 30%, sen 330 ms, zapas dźwięku 1000 ms, 1 min, koniec słuchania
+OK   raport | 1.01 00:47 Grzałka testowa: 95% → 42%, sen 330 ms, zapas dźwięku 1000 ms, 1 min, koniec słuchania
+OK   powód zamknięcia czytelny | USER REQUESTED, FORCE STOP
 OK   po śmierci modułu apka obudzona i gra
-ZLE  powód zamknięcia czytelny | BLAD java.net.ConnectException: failed to connect to /127.0.0.1 (port 39871) from /127.0.0.1 (port 57488) after 1500ms: isConnected failed: ECONNREFUSED (Connection refused)
-	at libcore.io.IoBridge.isConnected(IoBridge.java:347)
-	at libcore.io.IoBridge.connectErrno(IoBridge.java:237)
-	at libcore.io.IoBridge.connect(IoBridge.java:179)
-	at java.net.PlainSocketImpl.socketConnect(PlainSocketImpl.java:142)
-	at java.net.AbstractPlainSocketImpl.doConnect(AbstractPlainSocketImpl.java:390)
-	at java.net.AbstractPlainSocketImpl.connectToAddress(AbstractPlainSocketImpl.java:230)
-	at java.net.AbstractPlainSocketImpl.connect(AbstractPlainSocketImpl.java:212)
-	at java.net.SocksSocketImpl.connect(SocksSocketImpl.java:436)
-	at java.net.Socket.connect(Socket.java:646)
-	at pl.maciek.chlodnik.core.Wire.call(Wire.java:75)
-	at pl.maciek.chlodnik.Link.call(Link.java:65)
-	at pl.maciek.chlodnik.TestReceiver.run(TestReceiver.java:93)
-	at pl.maciek.chlodnik.TestReceiver.lambda$onReceive$0(TestReceiver.java:23)
-	at pl.maciek.chlodnik.TestReceiver$$ExternalSyntheticLambda0.run(D8$$SyntheticClass:0)
-	at java.lang.Thread.run(Thread.java:1572)
-Caused by: android.system.ErrnoException: isConnected failed: ECONNREFUSED (Connection refused)
-	at libcore.io.IoBridge.isConnected(IoBridge.java:334)
-	... 14 more
-
-TEST NIEZALICZONY: powód zamknięcia czytelny
+TEST ZALICZONY
 w /data/local/tmp: ['chrome-command-line', 'dalvik-cache']

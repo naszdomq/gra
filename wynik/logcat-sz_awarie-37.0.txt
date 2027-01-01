@@ -1,93 +1,92 @@
-01-01 00:13:25.440   661   661 W PackageSettings: Missing permission state for package pl.maciek.chlodnik on user 0
-01-01 00:13:29.270   949   949 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
-01-01 00:13:29.412   661   661 V StorageManagerService: Package pl.maciek.chlodnik does not have legacy storage
-01-01 00:14:15.023  3842  3842 I Zygote  : Process 3842 created for pl.maciek.chlodnik
-01-01 00:14:15.023  3842  3842 I maciek.chlodnik: Late-enabling -Xcheck:jni
-01-01 00:14:15.051  3842  3842 I maciek.chlodnik: Using generational CollectorTypeCMC GC.
-01-01 00:14:15.052  3842  3842 W maciek.chlodnik: Unexpected CPU variant for x86: x86_64.
-01-01 00:14:15.052  3842  3842 W maciek.chlodnik: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, alderlake, pantherlake, default
-01-01 00:14:15.081   661   692 I ActivityManager: Start proc 3842:pl.maciek.chlodnik/u0a236 for broadcast {pl.maciek.chlodnik/pl.maciek.chlodnik.BootReceiver}
-01-01 00:14:16.053  3842  3842 D nativeloader: Configuring clns-9 for other apk /data/app/~~NAQlxlT-ZWuYv-QOe-aqFQ==/pl.maciek.chlodnik-ygMtXgZ3TdOtd2zL5Zd8xQ==/base.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~NAQlxlT-ZWuYv-QOe-aqFQ==/pl.maciek.chlodnik-ygMtXgZ3TdOtd2zL5Zd8xQ==/lib/x86_64:/data/app/~~NAQlxlT-ZWuYv-QOe-aqFQ==/pl.maciek.chlodnik-ygMtXgZ3TdOtd2zL5Zd8xQ==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/pl.maciek.chlodnik
-01-01 00:14:16.103  3842  3842 V GraphicsEnvironment: pl.maciek.chlodnik is not listed in per-application setting
-01-01 00:14:16.700   661   976 I ActivityManager: Background started FGS: Allowed [callingPackage: pl.maciek.chlodnik; callingUid: 10236; uidState: RCVR; uidBFSL: n/a; BFGS denied: false; intent: Intent { xflg=0x4 cmp=pl.maciek.chlodnik/.WatchService }; code:BOOT_COMPLETED; tempAllowListReason:<46e91f8 android.intent.action.BOOT_COMPLETED/u0/0x20c1,reasonCode:BOOT_COMPLETED,duration:20000,callingUid:1000>; allowWiu:-1; targetSdkVersion:34; callerTargetSdkVersion:34; startForegroundCount:0; bindFromPackage:null; isBindService:false]
-01-01 00:14:16.727  3842  3842 V ActivityThread: getPackageInfo() caused update to cached ApplicationInfo for package pl.maciek.chlodnik
-01-01 00:14:16.811   661   995 W ActivityManager: Foreground service started from background can not have location/camera/microphone access: service pl.maciek.chlodnik/.WatchService
-01-01 00:14:16.865   661  2182 W ActivityManager: Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10236, TargetPkg: pl.maciek.chlodnik
-01-01 00:14:16.889   661   976 D ConnectivityService: requestNetwork for uid/pid:10236/3842 activeRequest: null callbackRequest: 137 [NetworkRequest [ REQUEST id=138, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10236 RequestorUid: 10236 RequestorPkg: pl.maciek.chlodnik UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647 isUidTracked: false declaredMethods: AVAIL|LOST|NC
-01-01 00:14:16.892   661   819 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=138, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10236 RequestorUid: 10236 RequestorPkg: pl.maciek.chlodnik UnderlyingNetworks: Null] ]
-01-01 00:14:16.893   661   819 V WifiNetworkFactory: Accepted network request NetworkRequest [ REQUEST id=138, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10236 RequestorUid: 10236 RequestorPkg: pl.maciek.chlodnik UnderlyingNetworks: Null] ]
-01-01 00:14:16.893   661   819 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=138, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10236 RequestorUid: 10236 RequestorPkg: pl.maciek.chlodnik UnderlyingNetworks: Null] ]
-01-01 00:14:16.893   661   819 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=138, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10236 RequestorUid: 10236 RequestorPkg: pl.maciek.chlodnik UnderlyingNetworks: Null] ]
-01-01 00:14:16.900   661   819 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=138, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10236 RequestorUid: 10236 RequestorPkg: pl.maciek.chlodnik UnderlyingNetworks: Null] ]
-01-01 00:14:17.430   661   691 W ActivityManager: Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10236, TargetPkg: pl.maciek.chlodnik
-01-01 00:14:18.532   514   514 I adbd    : adbd service requested 'shell,v2,raw:dumpsys package pl.maciek.chlodnik | grep -m1 stopped='
-01-01 00:14:19.478  4076  4076 I artd    : GetBestInfo: /data/app/~~NAQlxlT-ZWuYv-QOe-aqFQ==/pl.maciek.chlodnik-ygMtXgZ3TdOtd2zL5Zd8xQ==/base.apk has no usable artifacts
-01-01 00:14:19.530   514   514 I adbd    : adbd service requested 'shell,v2,raw:ps -A -o PID,ARGS | grep -E "chlodnik_modul|chlodnik_cofnij" | grep -v grep'
-01-01 00:14:19.614   514   514 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'pamiec' --es plik 'chwilowe''
-01-01 00:14:19.656   661  2183 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
-01-01 00:14:19.658   661  2183 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
-01-01 00:14:19.695   514   514 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'pamiec' --es plik 'chwilowe''
-01-01 00:14:19.731   661  1921 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
-01-01 00:14:19.734   661  1921 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
-01-01 00:14:19.818   514   514 I adbd    : adbd service requested 'shell,v2,raw:pm uninstall pl.maciek.chlodnik'
-01-01 00:14:19.905   661   719 I AppsFilter: interaction: PackageSetting{19090c3 com.android.microdroid.empty_payload/10212} -> PackageSetting{475ca66 pl.maciek.chlodnik/10236} BLOCKED
-01-01 00:14:19.905   661   719 I AppsFilter: interaction: PackageSetting{45cbc24 pl.test.hog/10235} -> PackageSetting{475ca66 pl.maciek.chlodnik/10236} BLOCKED
-01-01 00:14:19.908   661   691 I ActivityManager: Force stopping pl.maciek.chlodnik appid=10236 user=-1: deletePackageX
-01-01 00:14:19.914   661   691 I ActivityManager: Killing 3842:pl.maciek.chlodnik/u0a236 (adj 200): stop pl.maciek.chlodnik due to deletePackageX
-01-01 00:14:19.985   661   825 D ConnectivityService: releasing NetworkRequest [ REQUEST id=138, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10236 RequestorUid: 10236 RequestorPkg: pl.maciek.chlodnik UnderlyingNetworks: Null] ] (release request)
-01-01 00:14:20.106   661  2144 V ActivityManager: Got obituary of 3842:pl.maciek.chlodnik
-01-01 00:14:20.109   661   691 W NotificationService: pl.maciek.chlodnik:10236 trying to cancel notification for nonexistent pkg pl.maciek.chlodnik in user 0
-01-01 00:14:20.126   661   872 D BicService: handlePackageRemove: removing pl.maciek.chlodnik from 0
-01-01 00:14:20.128   661   719 I ActivityManager: Force stopping pl.maciek.chlodnik appid=10236 user=0: pkg removed
-01-01 00:14:20.210   661   865 I MR2ServiceImpl: PackageMonitor: onPackageRemoved for package: pl.maciek.chlodnik, userId: 0
-01-01 00:14:20.214  1057  1210 I SatelliteAppTracker: onPackageRemoved : pl.maciek.chlodnik
-01-01 00:14:20.218   661   786 V StorageManagerService: Package pl.maciek.chlodnik does not have legacy storage
-01-01 00:14:20.227   661   751 I RollbackManager: broadcast=ACTION_PACKAGE_FULLY_REMOVED pkg=pl.maciek.chlodnik
-01-01 00:14:20.227   661   855 I AppWidgetServiceImpl: removeHostsAndProvidersForPackageLocked() pkg=pl.maciek.chlodnik userId=0
-01-01 00:14:20.227   661   855 I AppWidgetServiceImpl: deleteWidgetsLocked() provider=Provider{ProviderId{uid:10236, app:10236, cmp:ComponentInfo{pl.maciek.chlodnik/pl.maciek.chlodnik.CoolWidget}, profile:UserHandle{0}}} userId=-1
-01-01 00:14:20.228   661   855 I AppWidgetServiceImpl: cancelBroadcastsLocked() for Provider{ProviderId{uid:10236, app:10236, cmp:ComponentInfo{pl.maciek.chlodnik/pl.maciek.chlodnik.CoolWidget}, profile:UserHandle{0}}}
-01-01 00:14:20.228   661   819 W WifiService: Couldn't get PackageInfo for package:pl.maciek.chlodnik
-01-01 00:14:20.228   661   819 D WifiService: Remove settings for package:pl.maciek.chlodnik
-01-01 00:14:20.228   661   819 D WifiConfigManager: Remove all networks for app ApplicationInfo{e33d193 pl.maciek.chlodnik}
-01-01 00:14:20.228   661   819 V WifiScanRequestProxy: Clearing scan request timestamps for uid=10236, packageName=pl.maciek.chlodnik
-01-01 00:14:20.228   661   819 I PasspointManager: No app ops listener found for pl.maciek.chlodnik
-01-01 00:14:20.229   661   819 W WifiService: Couldn't get PackageInfo for package:pl.maciek.chlodnik
-01-01 00:14:20.231   661   819 D WifiService: Remove settings for package:pl.maciek.chlodnik
-01-01 00:14:20.231   661   819 D WifiConfigManager: Remove all networks for app ApplicationInfo{8936739 pl.maciek.chlodnik}
-01-01 00:14:20.231   661   819 V WifiScanRequestProxy: Clearing scan request timestamps for uid=10236, packageName=pl.maciek.chlodnik
-01-01 00:14:20.231   661   819 I PasspointManager: No app ops listener found for pl.maciek.chlodnik
-01-01 00:14:20.233   661   682 I CDM_CompanionExemptionProcessor: Removing package pl.maciek.chlodnik from exemption store.
-01-01 00:14:20.237   661  1145 I PackageRemovedReceiver: Package pl.maciek.chlodnik (UID: 10236) fully removed for user UserHandle{0}
-01-01 00:14:20.241   661   871 D ShortcutService: removing package: pl.maciek.chlodnik userId=0
-01-01 00:14:20.347   661   661 I Telecom : CarModeTracker: Package pl.maciek.chlodnik is not tracked.: SSH.oR@AJQ🔒
-01-01 00:14:20.386  1057  1057 D CarrierSvcBindHelper: onPackageRemoved: pl.maciek.chlodnik
-01-01 00:14:20.423   661   661 I AppSearchManagerService: Handling android.intent.action.PACKAGE_FULLY_REMOVED broadcast on package: pl.maciek.chlodnik
-01-01 00:14:20.436   661   690 D LauncherAppsService: onPackageRemoved: Skipping - appId not allowed for user=UserHandle{0}, packageName=pl.maciek.chlodnik
-01-01 00:14:20.436   661   690 D LauncherAppsService: onPackageRemoved: triggering onPackageRemoved for user=UserHandle{0}, packageName=pl.maciek.chlodnik
-01-01 00:14:20.436   661   690 D LauncherAppsService: onPackageRemoved: triggering onPackageRemoved for user=UserHandle{0}, packageName=pl.maciek.chlodnik
-01-01 00:14:20.436   661   690 D LauncherAppsService: onPackageRemoved: triggering onPackageRemoved for user=UserHandle{0}, packageName=pl.maciek.chlodnik
-01-01 00:14:20.453  1620  1620 I AiAiEcho: AppFetcherImplV2 onPackageRemoved pl.maciek.chlodnik.
-01-01 00:14:20.505   926   964 D Bubbles : BubbleData.removeBubblesWithPackageName() package=pl.maciek.chlodnik
-01-01 00:14:20.514   661   661 I ConditionProviders: Disallowing condition provider pl.maciek.chlodnik (userSet: true)
-01-01 00:14:20.831  1568  4221 D MediaProvider: Deleted 0 Android/media items belonging to pl.maciek.chlodnik on /data/user/0/com.google.android.providers.media.module/databases/external.db
-01-01 00:14:20.833  1568  4221 I FuseDaemon: Successfully deleted rows in leveldb for owner_id:  and ownerPackageIdentifier: pl.maciek.chlodnik::0
-01-01 00:14:20.848  1568  4221 D MediaGrants: Removed 0 media_grants for 0 user for [pl.maciek.chlodnik]. Reason: Package orphaned
-01-01 00:14:20.850  1305  1305 D PersistedStoragePackageUninstalledReceiver: Received android.intent.action.PACKAGE_FULLY_REMOVED for pl.maciek.chlodnik for u0
-01-01 00:14:20.858  1547  3573 W RWIPackageIntentOps: Registries cleared for package: pl.maciek.chlodnik
-01-01 00:14:20.937  1547  4127 I Blockstore: [PackageIntentOperation] Deleted restore credential for package pl.maciek.chlodnik is successful: true [CONTEXT service_id=258 ]
-01-01 00:14:20.983  1067  1142 D LauncherAppsCallbackImpl: onPackageRemoved triggered for packageName=pl.maciek.chlodnik, user=UserHandle{0}
-01-01 00:14:20.993  1067  1142 D ModelWriter: removing items from db []. Reason: [removed because the corresponding package is removed. removedPackages=[pl.maciek.chlodnik]]
-01-01 00:14:21.003  1547  2772 E WorkSourceUtil: Could not find package: pl.maciek.chlodnik
-01-01 00:14:21.009  1547  3051 W SQLiteLog: (28) double-quoted string literal: "pl.maciek.chlodnik"
-01-01 00:14:21.010  1547  4127 I Blockstore: [DataStoreImpl] Clearing all the Blockstore Data for package pl.maciek.chlodnik [CONTEXT service_id=258 ]
-01-01 00:14:21.041  1547  4127 I Blockstore: [DataStoreImpl] Removing Blockstore data for packages [pl.maciek.chlodnik] [CONTEXT service_id=258 ]
-01-01 00:14:21.050  1547  4219 I Icing   : doRemovePackageData pl.maciek.chlodnik
-01-01 00:14:21.144   661  1673 E HCPackageInfoUtils: NameNotFoundException for pl.maciek.chlodnik
-01-01 00:14:21.145   661  1673 E HCPackageInfoUtils: NameNotFoundException for pl.maciek.chlodnik
-01-01 00:14:21.145   661  1673 E HCPackageInfoUtils: NameNotFoundException for pl.maciek.chlodnik
-01-01 00:14:21.145   661  1673 E HCPackageInfoUtils: NameNotFoundException for pl.maciek.chlodnik
-01-01 00:14:21.145   661  1673 E HCPackageInfoUtils: NameNotFoundException for pl.maciek.chlodnik
-01-01 00:14:21.147   661  1673 E HCPackageInfoUtils: NameNotFoundException for pl.maciek.chlodnik
-01-01 00:14:21.148   661  1673 E HCPackageInfoUtils: NameNotFoundException for pl.maciek.chlodnik
-01-01 00:14:21.150   661  1673 E HCPackageInfoUtils: NameNotFoundException for pl.maciek.chlodnik
-01-01 00:14:21.184  1217  3615 I ProximityAuth: [RecentAppsMediator] Package removed: (user=UserHandle{0}) pl.maciek.chlodnik
+01-01 00:40:12.819   660   660 W PackageSettings: Missing permission state for package pl.maciek.chlodnik on user 0
+01-01 00:40:15.521   945   945 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+01-01 00:40:15.540   660   660 V StorageManagerService: Package pl.maciek.chlodnik does not have legacy storage
+01-01 00:40:46.438   660   693 I ActivityManager: Start proc 3713:pl.maciek.chlodnik/u0a236 for broadcast {pl.maciek.chlodnik/pl.maciek.chlodnik.BootReceiver}
+01-01 00:40:46.551  3713  3713 I Zygote  : Process 3713 created for pl.maciek.chlodnik
+01-01 00:40:46.551  3713  3713 I maciek.chlodnik: Late-enabling -Xcheck:jni
+01-01 00:40:46.564  3713  3713 I maciek.chlodnik: Using generational CollectorTypeCMC GC.
+01-01 00:40:46.565  3713  3713 W maciek.chlodnik: Unexpected CPU variant for x86: x86_64.
+01-01 00:40:46.565  3713  3713 W maciek.chlodnik: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, alderlake, pantherlake, default
+01-01 00:40:47.347  3713  3713 D nativeloader: Configuring clns-9 for other apk /data/app/~~KyzJK74ssOI5dzAH2M_3Hg==/pl.maciek.chlodnik-hCPShp6cuF4dzqRKbouw6w==/base.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~KyzJK74ssOI5dzAH2M_3Hg==/pl.maciek.chlodnik-hCPShp6cuF4dzqRKbouw6w==/lib/x86_64:/data/app/~~KyzJK74ssOI5dzAH2M_3Hg==/pl.maciek.chlodnik-hCPShp6cuF4dzqRKbouw6w==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/pl.maciek.chlodnik
+01-01 00:40:47.502  3713  3713 V GraphicsEnvironment: pl.maciek.chlodnik is not listed in per-application setting
+01-01 00:40:47.689   660   975 I ActivityManager: Background started FGS: Allowed [callingPackage: pl.maciek.chlodnik; callingUid: 10236; uidState: RCVR; uidBFSL: n/a; BFGS denied: false; intent: Intent { xflg=0x4 cmp=pl.maciek.chlodnik/.WatchService }; code:BOOT_COMPLETED; tempAllowListReason:<be29573 android.intent.action.BOOT_COMPLETED/u0/0x20c1,reasonCode:BOOT_COMPLETED,duration:20000,callingUid:1000>; allowWiu:-1; targetSdkVersion:34; callerTargetSdkVersion:34; startForegroundCount:0; bindFromPackage:null; isBindService:false]
+01-01 00:40:47.702  3713  3713 V ActivityThread: getPackageInfo() caused update to cached ApplicationInfo for package pl.maciek.chlodnik
+01-01 00:40:47.728   660   894 W ActivityManager: Foreground service started from background can not have location/camera/microphone access: service pl.maciek.chlodnik/.WatchService
+01-01 00:40:47.743   660   894 W ActivityManager: Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10236, TargetPkg: pl.maciek.chlodnik
+01-01 00:40:47.767   660   894 D ConnectivityService: requestNetwork for uid/pid:10236/3713 activeRequest: null callbackRequest: 144 [NetworkRequest [ REQUEST id=145, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10236 RequestorUid: 10236 RequestorPkg: pl.maciek.chlodnik UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647 isUidTracked: false declaredMethods: AVAIL|LOST|NC
+01-01 00:40:47.771   660   817 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=145, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10236 RequestorUid: 10236 RequestorPkg: pl.maciek.chlodnik UnderlyingNetworks: Null] ]
+01-01 00:40:47.772   660   817 V WifiNetworkFactory: Accepted network request NetworkRequest [ REQUEST id=145, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10236 RequestorUid: 10236 RequestorPkg: pl.maciek.chlodnik UnderlyingNetworks: Null] ]
+01-01 00:40:47.772   660   817 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=145, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10236 RequestorUid: 10236 RequestorPkg: pl.maciek.chlodnik UnderlyingNetworks: Null] ]
+01-01 00:40:47.772   660   817 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=145, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10236 RequestorUid: 10236 RequestorPkg: pl.maciek.chlodnik UnderlyingNetworks: Null] ]
+01-01 00:40:47.772   660   817 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=145, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10236 RequestorUid: 10236 RequestorPkg: pl.maciek.chlodnik UnderlyingNetworks: Null] ]
+01-01 00:40:47.893   660   986 W ActivityManager: Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10236, TargetPkg: pl.maciek.chlodnik
+01-01 00:40:50.194   512   512 I adbd    : adbd service requested 'shell,v2,raw:dumpsys package pl.maciek.chlodnik | grep -m1 stopped='
+01-01 00:40:50.577  4024  4024 I artd    : GetBestInfo: /data/app/~~KyzJK74ssOI5dzAH2M_3Hg==/pl.maciek.chlodnik-hCPShp6cuF4dzqRKbouw6w==/base.apk has no usable artifacts
+01-01 00:40:50.666   512   512 I adbd    : adbd service requested 'shell,v2,raw:ps -A -o PID,ARGS | grep -E "chlodnik_modul|chlodnik_cofnij" | grep -v grep'
+01-01 00:40:50.737   512   512 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'pamiec' --es plik 'chwilowe''
+01-01 00:40:50.766   660   675 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
+01-01 00:40:50.779   660   675 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
+01-01 00:40:50.817   512   512 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'pamiec' --es plik 'chwilowe''
+01-01 00:40:50.860   660  2222 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
+01-01 00:40:50.862   660  2222 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
+01-01 00:40:50.936   512   512 I adbd    : adbd service requested 'shell,v2,raw:pm uninstall pl.maciek.chlodnik'
+01-01 00:40:50.984   660   719 I AppsFilter: interaction: PackageSetting{af64017 com.android.microdroid.empty_payload/10225} -> PackageSetting{790104a pl.maciek.chlodnik/10236} BLOCKED
+01-01 00:40:50.985   660   692 I ActivityManager: Force stopping pl.maciek.chlodnik appid=10236 user=-1: deletePackageX
+01-01 00:40:50.985   660   719 I AppsFilter: interaction: PackageSetting{e7725a8 pl.test.hog/10235} -> PackageSetting{790104a pl.maciek.chlodnik/10236} BLOCKED
+01-01 00:40:50.985   660   692 I ActivityManager: Killing 3713:pl.maciek.chlodnik/u0a236 (adj 200): stop pl.maciek.chlodnik due to deletePackageX
+01-01 00:40:51.021   660   740 V ActivityManager: Got obituary of 3713:pl.maciek.chlodnik
+01-01 00:40:51.025   660   823 D ConnectivityService: releasing NetworkRequest [ REQUEST id=145, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10236 RequestorUid: 10236 RequestorPkg: pl.maciek.chlodnik UnderlyingNetworks: Null] ] (release request)
+01-01 00:40:51.229   660   872 D BicService: handlePackageRemove: removing pl.maciek.chlodnik from 0
+01-01 00:40:51.248   660   719 I ActivityManager: Force stopping pl.maciek.chlodnik appid=10236 user=0: pkg removed
+01-01 00:40:51.297  1035  1035 D CarrierSvcBindHelper: onPackageRemoved: pl.maciek.chlodnik
+01-01 00:40:51.303   660   852 I AppWidgetServiceImpl: removeHostsAndProvidersForPackageLocked() pkg=pl.maciek.chlodnik userId=0
+01-01 00:40:51.303   660   852 I AppWidgetServiceImpl: deleteWidgetsLocked() provider=Provider{ProviderId{uid:10236, app:10236, cmp:ComponentInfo{pl.maciek.chlodnik/pl.maciek.chlodnik.CoolWidget}, profile:UserHandle{0}}} userId=-1
+01-01 00:40:51.303   660   852 I AppWidgetServiceImpl: cancelBroadcastsLocked() for Provider{ProviderId{uid:10236, app:10236, cmp:ComponentInfo{pl.maciek.chlodnik/pl.maciek.chlodnik.CoolWidget}, profile:UserHandle{0}}}
+01-01 00:40:51.303  1035  1186 I SatelliteAppTracker: onPackageRemoved : pl.maciek.chlodnik
+01-01 00:40:51.311   660   817 W WifiService: Couldn't get PackageInfo for package:pl.maciek.chlodnik
+01-01 00:40:51.311   660   817 D WifiService: Remove settings for package:pl.maciek.chlodnik
+01-01 00:40:51.311   660   817 D WifiConfigManager: Remove all networks for app ApplicationInfo{8ba00ce pl.maciek.chlodnik}
+01-01 00:40:51.311   660   817 V WifiScanRequestProxy: Clearing scan request timestamps for uid=10236, packageName=pl.maciek.chlodnik
+01-01 00:40:51.313   660   817 I PasspointManager: No app ops listener found for pl.maciek.chlodnik
+01-01 00:40:51.313   660   817 W WifiService: Couldn't get PackageInfo for package:pl.maciek.chlodnik
+01-01 00:40:51.313   660   817 D WifiService: Remove settings for package:pl.maciek.chlodnik
+01-01 00:40:51.313   660   817 D WifiConfigManager: Remove all networks for app ApplicationInfo{cae5c71 pl.maciek.chlodnik}
+01-01 00:40:51.313   660   817 V WifiScanRequestProxy: Clearing scan request timestamps for uid=10236, packageName=pl.maciek.chlodnik
+01-01 00:40:51.313   660   817 I PasspointManager: No app ops listener found for pl.maciek.chlodnik
+01-01 00:40:51.313   660   752 I RollbackManager: broadcast=ACTION_PACKAGE_FULLY_REMOVED pkg=pl.maciek.chlodnik
+01-01 00:40:51.323   660  1118 I PackageRemovedReceiver: Package pl.maciek.chlodnik (UID: 10236) fully removed for user UserHandle{0}
+01-01 00:40:51.339   660   863 I MR2ServiceImpl: PackageMonitor: onPackageRemoved for package: pl.maciek.chlodnik, userId: 0
+01-01 00:40:51.340   660   784 V StorageManagerService: Package pl.maciek.chlodnik does not have legacy storage
+01-01 00:40:51.341   660   683 I CDM_CompanionExemptionProcessor: Removing package pl.maciek.chlodnik from exemption store.
+01-01 00:40:51.344   660   869 D ShortcutService: removing package: pl.maciek.chlodnik userId=0
+01-01 00:40:51.456   660   660 I Telecom : CarModeTracker: Package pl.maciek.chlodnik is not tracked.: SSH.oR@AJg🔒
+01-01 00:40:51.495   660   660 I AppSearchManagerService: Handling android.intent.action.PACKAGE_FULLY_REMOVED broadcast on package: pl.maciek.chlodnik
+01-01 00:40:51.546   660   660 I ConditionProviders: Disallowing condition provider pl.maciek.chlodnik (userSet: true)
+01-01 00:40:51.618   660   691 D LauncherAppsService: onPackageRemoved: triggering onPackageRemoved for user=UserHandle{0}, packageName=pl.maciek.chlodnik
+01-01 00:40:51.618   660   691 D LauncherAppsService: onPackageRemoved: triggering onPackageRemoved for user=UserHandle{0}, packageName=pl.maciek.chlodnik
+01-01 00:40:51.618   923   977 D Bubbles : BubbleData.removeBubblesWithPackageName() package=pl.maciek.chlodnik
+01-01 00:40:51.619   660   691 D LauncherAppsService: onPackageRemoved: triggering onPackageRemoved for user=UserHandle{0}, packageName=pl.maciek.chlodnik
+01-01 00:40:51.621  1061  1114 D LauncherAppsCallbackImpl: onPackageRemoved triggered for packageName=pl.maciek.chlodnik, user=UserHandle{0}
+01-01 00:40:51.634  1061  1114 D ModelWriter: removing items from db []. Reason: [removed because the corresponding package is removed. removedPackages=[pl.maciek.chlodnik]]
+01-01 00:40:51.641   660   691 D LauncherAppsService: onPackageRemoved: Skipping - appId not allowed for user=UserHandle{0}, packageName=pl.maciek.chlodnik
+01-01 00:40:51.643  1605  1605 I AiAiEcho: AppFetcherImplV2 onPackageRemoved pl.maciek.chlodnik.
+01-01 00:40:51.759   660  1686 E HCPackageInfoUtils: NameNotFoundException for pl.maciek.chlodnik
+01-01 00:40:51.759   660  1686 E HCPackageInfoUtils: NameNotFoundException for pl.maciek.chlodnik
+01-01 00:40:51.759   660  1686 E HCPackageInfoUtils: NameNotFoundException for pl.maciek.chlodnik
+01-01 00:40:51.759   660  1686 E HCPackageInfoUtils: NameNotFoundException for pl.maciek.chlodnik
+01-01 00:40:51.759   660  1686 E HCPackageInfoUtils: NameNotFoundException for pl.maciek.chlodnik
+01-01 00:40:51.759   660  1686 E HCPackageInfoUtils: NameNotFoundException for pl.maciek.chlodnik
+01-01 00:40:51.759   660  1686 E HCPackageInfoUtils: NameNotFoundException for pl.maciek.chlodnik
+01-01 00:40:51.759   660  1686 E HCPackageInfoUtils: NameNotFoundException for pl.maciek.chlodnik
+01-01 00:40:51.884  1298  1298 D PersistedStoragePackageUninstalledReceiver: Received android.intent.action.PACKAGE_FULLY_REMOVED for pl.maciek.chlodnik for u0
+01-01 00:40:51.897  1529  3042 W RWIPackageIntentOps: Registries cleared for package: pl.maciek.chlodnik
+01-01 00:40:51.903  1195  2732 I ProximityAuth: [RecentAppsMediator] Package removed: (user=UserHandle{0}) pl.maciek.chlodnik
+01-01 00:40:52.032  1529  3874 W SQLiteLog: (28) double-quoted string literal: "pl.maciek.chlodnik"
+01-01 00:40:52.054  1529  3558 E WorkSourceUtil: Could not find package: pl.maciek.chlodnik
+01-01 00:40:52.226  1529  1675 I Icing   : doRemovePackageData pl.maciek.chlodnik
+01-01 00:40:52.328  1529  3871 I Blockstore: [PackageIntentOperation] Deleted restore credential for package pl.maciek.chlodnik is successful: true [CONTEXT service_id=258 ]
+01-01 00:40:52.336  1529  3871 I Blockstore: [DataStoreImpl] Clearing all the Blockstore Data for package pl.maciek.chlodnik [CONTEXT service_id=258 ]
+01-01 00:40:52.337  1529  3871 I Blockstore: [DataStoreImpl] Removing Blockstore data for packages [pl.maciek.chlodnik] [CONTEXT service_id=258 ]
+01-01 00:40:52.337  1515  4237 D MediaProvider: Deleted 0 Android/media items belonging to pl.maciek.chlodnik on /data/user/0/com.google.android.providers.media.module/databases/external.db
+01-01 00:40:52.345  1515  4237 I FuseDaemon: Successfully deleted rows in leveldb for owner_id:  and ownerPackageIdentifier: pl.maciek.chlodnik::0
+01-01 00:40:52.356  1515  4237 D MediaGrants: Removed 0 media_grants for 0 user for [pl.maciek.chlodnik]. Reason: Package orphaned

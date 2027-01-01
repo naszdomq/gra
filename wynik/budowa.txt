@@ -142,7 +142,7 @@ OK   blok danych: śmieci
 OK   porównanie [bateria teraz 33,1° → 28,4°; procesor poza ekranem 121% → brak, Nowe uwagi: radio:ZLE, Zniknęły uwagi: bgcpu:ZLE]
 OK   pierwszy raport i liczby surowe
 OK   4000 uszkodzonych zrzutów bez wyjątku
-OK   3 MB w 198 ms
+OK   3 MB w 289 ms
 WSZYSTKO OK
 == test/HeatT.java
 OK ciężka praca
@@ -446,11 +446,11 @@ OK   nic z: 9,5,l,nt,0x1p3,1
 OK   gra na wierzchu przy zgaszonym ekranie nie jest na ekranie = 308.0 (ma być 308.0)
 OK   uciety w kazdym miejscu, z obu stron
 OK   20000 uszkodzonych zrzutow
-OK   3 MB w 17 ms
-OK   3 MB w jednej linii w 7 ms
+OK   3 MB w 18 ms
+OK   3 MB w jednej linii w 20 ms
 WSZYSTKO OK
 == test/T.java
-OK   pomiar petli 1 rdzen = 101.3%
+OK   pomiar petli 1 rdzen = 101.9%
 OK   winny w tle przed przegladarka
 OK   ciezka strona, bez auto
 OK   muzyki nie zamyka sam
@@ -651,35 +651,35 @@ Daemon will be stopped at the end of the build
 > Task :app:preReleaseBuild UP-TO-DATE
 > Task :hog:mergeDebugNativeDebugMetadata NO-SOURCE
 > Task :hog:javaPreCompileDebug FROM-CACHE
-> Task :hog:generateDebugResValues FROM-CACHE
 > Task :hog:checkDebugAarMetadata
+> Task :hog:generateDebugResValues FROM-CACHE
 > Task :hog:mapDebugSourceSetPaths
+> Task :app:mergeReleaseJniLibFolders
 > Task :hog:generateDebugResources FROM-CACHE
 > Task :hog:mergeDebugResources FROM-CACHE
-> Task :app:mergeReleaseJniLibFolders
 > Task :hog:packageDebugResources FROM-CACHE
-> Task :app:mergeReleaseNativeLibs
 > Task :hog:parseDebugLocalResources FROM-CACHE
 > Task :hog:createDebugCompatibleScreenManifests
-> Task :hog:extractDeepLinksDebug FROM-CACHE
-> Task :hog:processDebugMainManifest FROM-CACHE
-> Task :app:checkReleaseDuplicateClasses
-> Task :hog:processDebugManifest FROM-CACHE
-> Task :hog:processDebugManifestForPackage FROM-CACHE
 > Task :app:javaPreCompileRelease FROM-CACHE
-> Task :hog:processDebugResources FROM-CACHE
-> Task :app:generateReleaseResValues FROM-CACHE
+> Task :hog:extractDeepLinksDebug FROM-CACHE
+> Task :app:mergeReleaseNativeLibs
+> Task :hog:processDebugMainManifest FROM-CACHE
+> Task :hog:processDebugManifest FROM-CACHE
+> Task :app:checkReleaseDuplicateClasses
+> Task :hog:processDebugManifestForPackage FROM-CACHE
 > Task :app:checkReleaseAarMetadata
+> Task :app:generateReleaseResValues FROM-CACHE
+> Task :hog:processDebugResources FROM-CACHE
+> Task :app:mapReleaseSourceSetPaths
+> Task :app:generateReleaseResources FROM-CACHE
+> Task :app:mergeReleaseResources FROM-CACHE
 
 > Task :app:stripReleaseDebugSymbols
 Unable to strip the following libraries, packaging them as they are: libconscrypt_jni.so, libspake2.so.
 
-> Task :app:mapReleaseSourceSetPaths
+> Task :app:packageReleaseResources FROM-CACHE
 > Task :app:extractReleaseNativeSymbolTables FROM-CACHE
 > Task :app:mergeReleaseNativeDebugMetadata NO-SOURCE
-> Task :app:generateReleaseResources FROM-CACHE
-> Task :app:mergeReleaseResources FROM-CACHE
-> Task :app:packageReleaseResources FROM-CACHE
 > Task :app:parseReleaseLocalResources FROM-CACHE
 > Task :app:createReleaseCompatibleScreenManifests
 > Task :app:extractDeepLinksRelease FROM-CACHE
@@ -700,18 +700,18 @@ Unable to strip the following libraries, packaging them as they are: libconscryp
 > Task :hog:mergeLibDexDebug FROM-CACHE
 > Task :hog:dexBuilderDebug FROM-CACHE
 > Task :hog:mergeProjectDexDebug FROM-CACHE
+> Task :hog:mergeDebugJavaResource
 > Task :hog:mergeDebugJniLibFolders
 > Task :hog:mergeDebugNativeLibs NO-SOURCE
 > Task :hog:stripDebugDebugSymbols NO-SOURCE
-> Task :hog:mergeDebugJavaResource
 > Task :hog:validateSigningDebug
 > Task :hog:writeDebugAppMetadata
 > Task :hog:writeDebugSigningConfigVersions
 > Task :hog:preGraBuild UP-TO-DATE
 > Task :hog:mergeGraNativeDebugMetadata NO-SOURCE
 > Task :hog:javaPreCompileGra FROM-CACHE
-> Task :hog:checkGraAarMetadata
 > Task :hog:generateGraResValues FROM-CACHE
+> Task :hog:checkGraAarMetadata
 > Task :hog:mapGraSourceSetPaths
 > Task :hog:generateGraResources FROM-CACHE
 > Task :hog:mergeGraResources FROM-CACHE
@@ -726,12 +726,12 @@ Unable to strip the following libraries, packaging them as they are: libconscryp
 > Task :hog:compileGraJavaWithJavac FROM-CACHE
 > Task :hog:mergeGraShaders
 > Task :hog:compileGraShaders NO-SOURCE
-> Task :hog:generateGraAssets UP-TO-DATE
-> Task :hog:mergeGraAssets
-> Task :hog:compressGraAssets FROM-CACHE
 > Task :hog:packageDebug
 > Task :hog:createDebugApkListingFileRedirect
 > Task :hog:assembleDebug
+> Task :hog:generateGraAssets UP-TO-DATE
+> Task :hog:mergeGraAssets
+> Task :hog:compressGraAssets FROM-CACHE
 > Task :hog:checkGraDuplicateClasses
 > Task :hog:desugarGraFileDependencies FROM-CACHE
 > Task :hog:mergeExtDexGra FROM-CACHE
@@ -782,6 +782,7 @@ Note: Recompile with -Xlint:deprecation for details.
 > Task :app:generateDebugResources FROM-CACHE
 > Task :app:mergeDebugResources FROM-CACHE
 > Task :app:packageDebugResources FROM-CACHE
+> Task :app:mergeReleaseJavaResource
 > Task :app:parseDebugLocalResources FROM-CACHE
 > Task :app:createDebugCompatibleScreenManifests
 > Task :app:extractDeepLinksDebug FROM-CACHE
@@ -789,7 +790,6 @@ Note: Recompile with -Xlint:deprecation for details.
 > Task :app:processDebugManifest FROM-CACHE
 > Task :app:processDebugManifestForPackage FROM-CACHE
 > Task :app:processDebugResources FROM-CACHE
-> Task :app:mergeReleaseJavaResource
 
 > Task :app:compileDebugJavaWithJavac
 Note: Some input files use or override a deprecated API.
@@ -808,6 +808,7 @@ Note: Recompile with -Xlint:deprecation for details.
 > Task :app:processDebugJavaRes NO-SOURCE
 > Task :app:mergeDebugJniLibFolders
 > Task :app:checkDebugDuplicateClasses
+> Task :app:mergeDebugNativeLibs
 > Task :app:mergeExtDexDebug FROM-CACHE
 > Task :app:mergeLibDexDebug FROM-CACHE
 > Task :app:packageRelease
@@ -816,19 +817,18 @@ Note: Recompile with -Xlint:deprecation for details.
 > Task :app:validateSigningDebug
 > Task :app:writeDebugAppMetadata
 > Task :app:writeDebugSigningConfigVersions
-> Task :app:mergeDebugNativeLibs
-> Task :app:mergeDebugJavaResource
 
 > Task :app:stripDebugDebugSymbols
 Unable to strip the following libraries, packaging them as they are: libconscrypt_jni.so, libspake2.so.
 
+> Task :app:mergeDebugJavaResource
 > Task :app:mergeProjectDexDebug
 > Task :app:packageDebug
 > Task :app:createDebugApkListingFileRedirect
 > Task :app:assembleDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798761940933.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798763551358.json
 
-BUILD SUCCESSFUL in 19s
+BUILD SUCCESSFUL in 23s
 137 actionable tasks: 68 executed, 69 from cache
 TestReceiver w wersji dla użytkownika: [] | w testowej: ['classes3.dex', 'AndroidManifest.xml']
 wersja dla użytkownika nie jest debug
