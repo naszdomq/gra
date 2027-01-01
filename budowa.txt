@@ -1,0 +1,143 @@
+
+Welcome to Gradle 8.10.2!
+
+Here are the highlights of this release:
+ - Support for Java 23
+ - Faster configuration cache
+ - Better configuration cache reports
+
+For more details see https://docs.gradle.org/8.10.2/release-notes.html
+
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.10.2/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :hog:preBuild UP-TO-DATE
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :hog:preDebugBuild UP-TO-DATE
+> Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
+> Task :hog:mergeDebugNativeDebugMetadata NO-SOURCE
+> Task :hog:javaPreCompileDebug
+> Task :hog:generateDebugResValues
+> Task :hog:mapDebugSourceSetPaths
+> Task :hog:generateDebugResources
+> Task :app:javaPreCompileDebug
+> Task :hog:checkDebugAarMetadata
+> Task :hog:packageDebugResources
+> Task :hog:mergeDebugResources
+> Task :hog:createDebugCompatibleScreenManifests
+> Task :hog:extractDeepLinksDebug
+> Task :hog:parseDebugLocalResources
+> Task :hog:processDebugMainManifest
+> Task :hog:processDebugManifest
+> Task :hog:mergeDebugShaders
+> Task :hog:processDebugManifestForPackage
+> Task :app:generateDebugResValues FROM-CACHE
+> Task :app:checkDebugAarMetadata
+> Task :app:mapDebugSourceSetPaths
+> Task :app:generateDebugResources
+> Task :app:packageDebugResources
+> Task :app:createDebugCompatibleScreenManifests
+> Task :app:extractDeepLinksDebug
+> Task :app:parseDebugLocalResources
+> Task :app:mergeDebugResources
+> Task :app:processDebugMainManifest
+> Task :app:processDebugManifest
+> Task :app:mergeDebugShaders
+> Task :app:compileDebugShaders NO-SOURCE
+> Task :app:generateDebugAssets UP-TO-DATE
+> Task :app:processDebugManifestForPackage
+> Task :hog:compileDebugShaders NO-SOURCE
+> Task :hog:generateDebugAssets UP-TO-DATE
+> Task :hog:mergeDebugAssets
+> Task :hog:compressDebugAssets
+> Task :hog:processDebugJavaRes NO-SOURCE
+> Task :hog:checkDebugDuplicateClasses
+> Task :hog:desugarDebugFileDependencies
+> Task :hog:mergeExtDexDebug
+> Task :app:mergeDebugAssets
+> Task :hog:mergeDebugJavaResource
+> Task :app:compressDebugAssets FROM-CACHE
+> Task :app:desugarDebugFileDependencies
+> Task :app:processDebugJavaRes NO-SOURCE
+> Task :hog:mergeLibDexDebug
+> Task :hog:mergeDebugJniLibFolders
+> Task :hog:mergeDebugNativeLibs NO-SOURCE
+> Task :hog:stripDebugDebugSymbols NO-SOURCE
+> Task :hog:processDebugResources
+> Task :app:processDebugResources
+> Task :app:mergeDebugJavaResource
+> Task :hog:validateSigningDebug
+> Task :hog:compileDebugJavaWithJavac
+> Task :hog:dexBuilderDebug
+> Task :hog:writeDebugAppMetadata
+> Task :hog:writeDebugSigningConfigVersions
+> Task :hog:preGraBuild UP-TO-DATE
+> Task :hog:mergeGraNativeDebugMetadata NO-SOURCE
+> Task :hog:javaPreCompileGra FROM-CACHE
+> Task :hog:generateGraResValues FROM-CACHE
+> Task :hog:checkGraAarMetadata
+> Task :hog:mapGraSourceSetPaths
+> Task :hog:generateGraResources
+> Task :hog:mergeProjectDexDebug
+> Task :hog:mergeGraResources
+> Task :hog:packageGraResources
+> Task :hog:parseGraLocalResources FROM-CACHE
+> Task :hog:createGraCompatibleScreenManifests
+> Task :hog:extractDeepLinksGra
+> Task :hog:processGraMainManifest
+> Task :hog:processGraManifest
+> Task :hog:mergeGraShaders
+> Task :hog:compileGraShaders NO-SOURCE
+> Task :hog:generateGraAssets UP-TO-DATE
+> Task :hog:mergeGraAssets
+> Task :hog:processGraManifestForPackage
+> Task :hog:compressGraAssets FROM-CACHE
+> Task :hog:checkGraDuplicateClasses
+> Task :hog:desugarGraFileDependencies FROM-CACHE
+> Task :hog:mergeExtDexGra FROM-CACHE
+> Task :hog:processGraJavaRes NO-SOURCE
+> Task :hog:mergeGraJavaResource
+> Task :hog:mergeLibDexGra FROM-CACHE
+> Task :hog:mergeGraJniLibFolders
+> Task :hog:packageDebug
+> Task :hog:createDebugApkListingFileRedirect
+> Task :hog:assembleDebug
+> Task :hog:mergeGraNativeLibs NO-SOURCE
+> Task :hog:stripGraDebugSymbols NO-SOURCE
+> Task :hog:validateSigningGra
+> Task :hog:writeGraAppMetadata
+> Task :hog:writeGraSigningConfigVersions
+> Task :hog:processGraResources
+> Task :hog:compileGraJavaWithJavac FROM-CACHE
+> Task :hog:dexBuilderGra
+> Task :hog:mergeProjectDexGra FROM-CACHE
+> Task :hog:packageGra
+> Task :hog:createGraApkListingFileRedirect
+> Task :hog:assembleGra
+
+> Task :app:compileDebugJavaWithJavac
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :app:dexBuilderDebug
+> Task :app:mergeDebugGlobalSynthetics
+> Task :app:mergeDebugJniLibFolders
+> Task :app:checkDebugDuplicateClasses
+> Task :app:mergeLibDexDebug FROM-CACHE
+> Task :app:validateSigningDebug
+> Task :app:mergeDebugNativeLibs
+> Task :app:writeDebugAppMetadata
+> Task :app:writeDebugSigningConfigVersions
+
+> Task :app:stripDebugDebugSymbols
+Unable to strip the following libraries, packaging them as they are: libconscrypt_jni.so, libspake2.so.
+
+> Task :app:mergeProjectDexDebug
+> Task :app:mergeExtDexDebug
+> Task :app:packageDebug
+> Task :app:createDebugApkListingFileRedirect
+> Task :app:assembleDebug
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1798760645685.json
+
+BUILD SUCCESSFUL in 1m 13s
+96 actionable tasks: 84 executed, 12 from cache
