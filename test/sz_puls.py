@@ -17,8 +17,8 @@ s.check('praca spadła co najmniej o połowę', sum(w1.values()) < sum(w0.values
 s.check('dźwięk bez dziur', b[2] == a[2] and (b[1] - a[1]) / 44.1 / (b[0] - a[0]) > .99, (a, b)); s.check('trwa dalej', state() == 'trwa')
 s.sh('input keyevent 224'); time.sleep(3); s.check('ekran kończy pulsowanie', state().startswith('koniec') and s.sh(f'cmd activity isfrozen {H}').endswith('false'), state()); c = sound(); time.sleep(2); s.check('dalej gra', sound()[1] > c[1])
 time.sleep(18); s.check('raport', '%' in s.t('report', id='puls'), s.t('report', id='puls'))
+p = s.t('modul', polecenie=f'puls|powod|{H}'); s.check('powód zamknięcia czytelny', len(p) > 3 and 'BLAD' not in p, p)
 play(); end = time.time() + 60
 while time.time() < end and state() != 'trwa': time.sleep(2)
 s.sh('pkill -9 -f chlodnik_modul'); time.sleep(25); s.check('po śmierci modułu apka obudzona i gra', s.sh(f'cmd activity isfrozen {H}').endswith('false') and s.sh(f'pidof {H}') != '')
-p = s.t('modul', polecenie=f'puls|powod|{H}'); s.check('powód zamknięcia czytelny', len(p) > 3 and 'BLAD' not in p, p)
 s.end()

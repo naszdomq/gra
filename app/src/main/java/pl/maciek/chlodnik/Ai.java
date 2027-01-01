@@ -19,7 +19,7 @@ final class Ai extends Unit {
     private static final Map<String, Boolean> KNOWN = new ConcurrentHashMap<>();
     private static volatile boolean pulsing;
 
-    Ai() { super("ai", "Tryb lokalnego AI", "Gdy PocketPal albo podobna apka liczy, hamuję ją już od 37°, zanim telefon będzie gorący. TikTok w tle gra dalej, ale mniej pracuje.", true, true); }
+    Ai() { super("ai", "Tryb lokalnego AI", "Gdy PocketPal albo podobna apka liczy, hamuję ją już od 37°, zanim telefon będzie gorący. TikTok w tle gra dalej. Mniej pracuje tylko wtedy, gdy włączysz też Pulsowanie w tajnym menu.", true, true); }
 
     /** Czy apka liczy model na telefonie: poznaję po jej bibliotekach. */
     static boolean app(Context c, String pkg) {
@@ -51,7 +51,7 @@ final class Ai extends Unit {
     }
 
     @Override void look(Context c, boolean screen, long now) throws Exception {
-        if (!screen || pulsing || !Link.ready || RecordService.running || !front(c)) return;
+        if (!screen || pulsing || !Units.get("puls").on(c) || !Link.ready || RecordService.running || !front(c)) return;
         pulsing = true;
         Link.POOL.execute(() -> { try { Beat.under(c); } catch (Exception e) { android.util.Log.w("Chlodnik", "TikTok pod AI: " + e); } finally { pulsing = false; } });
     }

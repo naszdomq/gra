@@ -20,7 +20,7 @@ final class Beat extends Unit {
     private static final AtomicInteger TURN = new AtomicInteger();
     private static volatile boolean working;
 
-    Beat() { super("puls", "Pulsowanie", "Próba. Gdy słuchasz TikToka ze zgaszonym ekranem, usypiam go wiele razy na sekundę, a dźwięk ma grać dalej. Jeśli zacznie przerywać, przestaję.", false, true); }
+    Beat() { super("puls", "Pulsowanie", "Próba. Gdy słuchasz TikToka ze zgaszonym ekranem albo pod lokalnym AI, usypiam go wiele razy na sekundę, a dźwięk ma grać dalej. Android może czasem zamknąć przez to TikToka. Wtedy daję mu spokój na 7 dni.", false, true); }
 
     @Override boolean restore(Context c) {
         TURN.incrementAndGet();
@@ -63,7 +63,7 @@ final class Beat extends Unit {
         int[] miss = new int[1]; // pod obciążeniem odczyt ekranu czasem się nie udaje
         for (String pkg : Silent.playing(Link.call(c, 8000, "raport", "dzwiek")))
             if (Feeds.feed(c, pkg) && !banned(c, pkg) && Feeds.work(c, pkg).adj < 1001)
-                ((Beat) Units.get("puls")).guard(c, pkg, () -> pm.isInteractive() && !RecordService.running && Units.get("ai").on(c) && ai(c, miss));
+                ((Beat) Units.get("puls")).guard(c, pkg, () -> pm.isInteractive() && !RecordService.running && Units.get("ai").on(c) && Units.get("puls").on(c) && ai(c, miss));
     }
 
     private static boolean ai(Context c, int[] miss) {

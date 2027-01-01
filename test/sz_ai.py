@@ -15,7 +15,8 @@ def rows(): [s.t('wpis', app=G, cpu=f'{G}=420,{H}=180', temu=m, temp=37.5) for m
 def ai(): s.sh(f'am start -W -n {G}/pl.test.hog.Tlo --es tryb zwykla --ei ile 90')
 temp(300); s.sh(f'am start -W -n {H}/.Tlo --es tryb dzwiek --ei ile 95'); time.sleep(4); ai(); time.sleep(4)
 hp, gp = s.sh(f'pidof {H}'), s.sh(f'pidof {G}'); h0, g0 = cpu(H), cpu(G); print('przed', h0, g0, 'stopień', s.sh(f'cat /proc/{hp}/oom_score_adj'))
-s.t('look', id='ai', ekran=True); end = time.time() + 40
+s.t('look', id='ai', ekran=True); time.sleep(8); s.check('bez zgody na Pulsowanie TikTok nietknięty', puls().startswith('koniec'), puls())
+s.t('apply', id='puls'); s.t('look', id='ai', ekran=True); end = time.time() + 40
 while time.time() < end and puls() != 'trwa': time.sleep(2)
 s.check('TikTok w tle pulsuje przy włączonym ekranie', puls() == 'trwa', (puls(), front(), s.sh('dumpsys power | grep -m1 mWakefulness='))); a = sound(); h1 = cpu(H); time.sleep(20); b = sound()
 s.check('pracuje mniej', h1 < max(h0 * .8, 45), (h0, h1)); s.check('gra bez dziur', b[2] == a[2] and (b[1] - a[1]) / 44.1 / (b[0] - a[0]) > .98, (a, b))
