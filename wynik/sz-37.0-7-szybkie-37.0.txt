@@ -1,16 +1,16 @@
-OK  sz_gra-37.0 kod 0, 386 s
-ZLE sz_karty-37.0 kod 1, 377 s
-    DANE karty_ile=3
-    DANE karty_sprawdzen=5
-    DANE karty_bledy=0
-    OK   nazw stron nie ma poza ekranem
-    OK   raport ma liczby
-    OK   bez Wi-Fi czeka | ON|Czeka na domowe Wi-Fi. Bez niego Android nie pozwala zajrzeć do przeglądarki.||false
-    OK   wyłączenie zapomina strony | {pytanie=true, zgoda=true, ile=5, ostatnia=com.android.chrome, wyniki=75|0|skrypty i zegary|0
-    110|24|skrypty, animacje|1
-    96|4|skrypty, animacje|0, opis=karta 1 widoczna 113%, karta 2 schowana 0%. Otwartych kart 2, zbadanych 2, Chrome/145.0.7632.218}
-    OK   apka się nie wywróciła
-    TEST NIEZALICZONY: widzi kartę wczytaną po restarcie
+OK  sz_gra-37.0 kod 0, 387 s
+OK  sz_karty-37.0 kod 0, 274 s
+ZLE sz_puls-37.0 kod 1, 189 s
+    	at pl.maciek.chlodnik.core.Wire.call(Wire.java:75)
+    	at pl.maciek.chlodnik.Link.call(Link.java:65)
+    	at pl.maciek.chlodnik.TestReceiver.run(TestReceiver.java:93)
+    	at pl.maciek.chlodnik.TestReceiver.lambda$onReceive$0(TestReceiver.java:23)
+    	at pl.maciek.chlodnik.TestReceiver$$ExternalSyntheticLambda0.run(D8$$SyntheticClass:0)
+    	at java.lang.Thread.run(Thread.java:1572)
+    Caused by: android.system.ErrnoException: isConnected failed: ECONNREFUSED (Connection refused)
+    	at libcore.io.IoBridge.isConnected(IoBridge.java:334)
+    	... 14 more
+    
+    TEST NIEZALICZONY: powód zamknięcia czytelny
     w /data/local/tmp: ['chrome-command-line', 'dalvik-cache']
 
-OK  sz_puls-37.0 kod 0, 190 s
