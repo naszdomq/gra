@@ -27,6 +27,10 @@ final class PulseCmd {
                 loop.start();
                 return "ok";
             }
+            case "powod": { // dlaczego Android ostatnio zamknął apkę
+                java.util.regex.Matcher m = java.util.regex.Pattern.compile("reason=\\d+ \\(([^)]*)\\) subreason=\\d+ \\(([^)]*)\\)").matcher(Daemon.exec("dumpsys", "activity", "exit-info", Daemon.pkg(c[2])));
+                return m.find() ? m.group(1) + ", " + m.group(2) : "nieznany";
+            }
             case "stan": return loop != null && loop.isAlive() ? "trwa" : "koniec " + end;
             case "stop": {
                 until = 0;

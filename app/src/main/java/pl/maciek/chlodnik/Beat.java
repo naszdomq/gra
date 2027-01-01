@@ -96,7 +96,12 @@ final class Beat extends Unit {
                 if (!live.yes()) break;
                 String state = Link.call(c, 5000, "puls", "stan");
                 if (state.contains("na ekranie")) { end = "wróciła na ekran"; break; }
-                if (state.contains("zniknela")) { end = "telefon zamknął apkę"; ban = true; break; }
+                if (state.contains("zniknela")) {
+                    String why = Link.call(c, 8000, "puls", "powod", pkg).trim();
+                    ban = !why.startsWith("LOW"); // brak pamięci to nie wina pulsowania
+                    end = "telefon zamknął apkę (" + why + ")";
+                    break;
+                }
                 Pulse b = track(c, uid);
                 if (b == null || b.pid != a.pid) break;
                 if (b.gaps - gaps > 2 || b.gaps < gaps) {

@@ -20,4 +20,5 @@ time.sleep(18); s.check('raport', '%' in s.t('report', id='puls'), s.t('report',
 play(); end = time.time() + 60
 while time.time() < end and state() != 'trwa': time.sleep(2)
 s.sh('pkill -9 -f chlodnik_modul'); time.sleep(25); s.check('po śmierci modułu apka obudzona i gra', s.sh(f'cmd activity isfrozen {H}').endswith('false') and s.sh(f'pidof {H}') != '')
+p = s.t('modul', polecenie=f'puls|powod|{H}'); s.check('powód zamknięcia czytelny', len(p) > 3 and 'BLAD' not in p, p)
 s.end()
