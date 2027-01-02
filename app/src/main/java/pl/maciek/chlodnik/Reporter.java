@@ -218,7 +218,7 @@ final class Reporter {
         Health.Section verdict = new Health.Section("OCENA", 0, 99), change = new Health.Section("ZMIANA: poprzednio → teraz", 1, 5),
                 cpu = new Health.Section("PROCESOR TERAZ", 4, 10), power = new Health.Section("ZUŻYCIE OD OSTATNIEGO NAŁADOWANIA", 6, 10),
                 heat = new Health.Section("NAGRZANIA 48 H", 3, 16), patch = new Health.Section("ŁATKA", 7, 19),
-                prevent = new Health.Section("ZAPOBIEGANIE", 2, 17), hidden = new Health.Section("UKRYTE OBCIĄŻENIE", 1, 9), log = new Health.Section("BŁĘDY I DZIENNIK", 2, 12);
+                prevent = new Health.Section("ZAPOBIEGANIE", 2, 24), hidden = new Health.Section("UKRYTE OBCIĄŻENIE", 1, 9), log = new Health.Section("BŁĘDY I DZIENNIK", 2, 12);
 
         in.skin = Health.heat(thermal, 3);
         // Zapis patrzy, czy sieć jest komórkowa; przy Wi-Fi rodzaj komórkowej nie ma znaczenia.

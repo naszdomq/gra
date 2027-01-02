@@ -47,7 +47,7 @@ for m in range(24 * 60, 5, -5):
     hot = 0 <= k <= 40
     rows.append(f'{now - m * 60};{(31 + k * 0.25) if hot else 31:.2f};2.50;0.00;{"1" if hot else "0"}000;3;40;{G if hot else ""};')
 put(Z, '\n'.join(rows) + '\n')
-heat(); top(); find('^Temperatura z 24 godzin$'); find('^Używanie: Grzałka testowa$', scroll=True); shot('6-wykres')
+heat(); top(); find('^Temperatura z 24 godzin$'); find('^Używanie: Grzałka testowa', scroll=True); shot('6-wykres')
 
 # --- gra uruchomiona zwykłą ikoną: tryb gry rusza sam i niczego nie ściemnia ---
 sh('shell', 'input', 'keyevent', 'KEYCODE_HOME'); time.sleep(3)

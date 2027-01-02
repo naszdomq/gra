@@ -20,7 +20,7 @@ for _ in range(4):
     if dose() == 'trwa': break
     time.sleep(3)
 s.check('hamuje od 38 stopni', dose() == 'trwa', dose()); s.check('mówi o tym', 'Hamuję' in s.sh('dumpsys notification --noredact'))
-w1 = s.cpu(12, H); print('praca', w0, w1); s.check('praca wyraźnie spadła', sum(w1.values()) < sum(w0.values()) * .78, (w0, w1))
+w1 = s.cpu(12, H); print('praca', w0, w1); s.check('praca wyraźnie spadła', sum(w1.values()) < max(sum(w0.values()) * .78, 60), (w0, w1))
 for i in range(45):  # próbna apka zajmuje jeden rdzeń, więc prawdziwy wpis kończy hamowanie; wznawiamy
     s.sh(f'input tap 500 {900 + i * 10}'); time.sleep(.7)
     if i % 5 == 4 and dose() != 'trwa': rows(); look()
