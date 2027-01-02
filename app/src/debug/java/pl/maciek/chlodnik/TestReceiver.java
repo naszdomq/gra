@@ -66,7 +66,7 @@ public class TestReceiver extends BroadcastReceiver {
                 Detective.Row r = new Detective.Row();
                 r.t = System.currentTimeMillis() - (long) (i.getFloatExtra("temu", 0) * 60_000L);
                 r.temp = i.getFloatExtra("temp", 35); r.screen = i.getBooleanExtra("ekran", true); r.app = i.hasExtra("app") ? i.getStringExtra("app") : "";
-                r.level = 60; r.net = "Wi-Fi";
+                r.level = 60; r.net = i.hasExtra("siec") ? i.getStringExtra("siec") : "Wi-Fi"; r.mobile = i.hasExtra("siec"); r.signal = i.getIntExtra("zasieg", -1);
                 for (String s : String.valueOf(i.getStringExtra("cpu")).split(",")) if (s.contains("=")) r.cpu.put(s.split("=")[0], Double.parseDouble(s.split("=")[1]));
                 BlackBox.keep(r);
                 try (java.io.FileOutputStream o = new java.io.FileOutputStream(new java.io.File(c.getFilesDir(), "zapis.csv"), true)) { o.write((r.line() + "\n").getBytes("UTF-8")); }
