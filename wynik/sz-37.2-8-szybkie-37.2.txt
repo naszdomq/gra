@@ -1,15 +1,16 @@
-OK  sz_rentgen-37.2 kod 0, 156 s
-ZLE sz_wyjscie-37.2 kod za długo, 602 s
-    DANE wyjscie_szybki_powrot=0
-    OK   raport: przed i po | 1798764098299|pl.test.hog|40|2|po wyjściu: zatrzymana, teraz 0%
-    OK   sama wstała i została zatrzymana trzeci raz | 1798764174132|pl.test.hog|905|40|-1|-1||1|-1
-    1798763551782|pl.test.hog|900|40|0|0|nie działa|1|6
-    1798762951782|pl.test.hog|900|40|0|0|nie działa|1|16
-    OK   po trzech powrotach pytamy | wyjscie_pl.test.hog|Grzałka testowa wraca mimo zatrzymania|Sama się włącza i pracuje w tle. Mogę jej tego zabronić, ale powiadomienia mogą się spóźniać.|Ogranicz|ogranicz pl.test.hog
-    OK   ograniczona po zgodzie | RUN_ANY_IN_BACKGROUND: ignore
-    OK   cofnięcie | trueRUN_ANY_IN_BACKGROUND: allow
-    OK   zryw zatrzymany | 1798764398755|pl.test.hog|60|5|zatrzymana, teraz 0% (stopień 250, mocniej)
-    1798764182939|pl.test.hog|40|2|po wyjściu: zatrzymana, teraz 0%
-    1798764098299|pl.test.hog|40|2|po wyjściu: zatrzymana, teraz 0%
-    w /data/local/tmp: []
+OK  sz_gra-37.2 kod 0, 389 s
+ZLE sz_karty-37.2 kod 1, 291 s
+    DANE karty_sprawdzen=5
+    DANE karty_bledy=0
+    OK   nazw stron nie ma poza ekranem
+    OK   raport ma liczby
+    OK   bez Wi-Fi czeka | ON|Czeka na domowe Wi-Fi. Bez niego Android nie pozwala zajrzeć do przeglądarki.||false
+    OK   wyłączenie zapomina strony | {pytanie=true, zgoda=true, ile=5, ostatnia=com.android.chrome, wyniki=116|31|skrypty, animacje|1
+    91|2|skrypty i zegary|0
+    117|3|skrypty, animacje|1
+    81|5|skrypty, animacje|0, opis=karta 1 widoczna 116%, karta 2 schowana 0%. Otwartych kart 2, zbadanych 2, Chrome/149.0.7827.5}
+    OK   apka się nie wywróciła
+    TEST NIEZALICZONY: jest moduł
+    w /data/local/tmp: ['chrome-command-line', 'dalvik-cache']
 
+OK  sz_puls-37.2 kod 0, 203 s

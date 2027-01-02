@@ -1,26 +1,103 @@
 8123
 paruj ok
 [   23] stuknięto Wireless debugging
-[   29] stuknięto Use wireless debugging
+[   30] stuknięto Use wireless debugging
 [   36] stuknięto OK
 [   43] stuknięto Always allow on this network
 [   47] stuknięto Allow
 [   50] stuknięto Pair device with pairing code
 [   63] stuknięto Wpisz kod
-OK   jest moduł
+ZLE  jest moduł
 OK   gniazda
-chrome przed {'com.android.chrome': 5, 'com.android.chrome:privileged_process0': 125, 'com.android.chrome:sandboxed_process0:org.chromium.content.app.Sandbox': 6}
+chrome przed {'com.android.chrome': 6, 'com.android.chrome:privileged_process0': 113, 'com.android.chrome:sandboxed_process0:org.chromium.content.app.Sandbox': 5}
 OK   bez zgody tylko pyta | Przeglądarka grzeje telefon | Mogę sprawdzić, która strona to robi, i uciszyć tylko ją. Zobaczę wtedy tytuły otwartych stron. Zostaną w tym telefonie. | Chłodnik sprawdził przeglądarkę
-OK   nazywa grzejącą stronę | Grzeje strona: Tajny tytul | 118% rdzenia. Mogę zatrzymać jej ruch bez zamykania. Może też przestać sama się odświeżać, np. czat albo licznik. | Chłodnik sprawdził przeglądarkę
+OK   nazywa grzejącą stronę | Grzeje strona: Tajny tytul | 130% rdzenia. Mogę zatrzymać jej ruch bez zamykania. Może też przestać sama się odświeżać, np. czat albo licznik. | Chłodnik sprawdził przeglądarkę
 OK   debugowanie wyłączone po sprawdzeniu
-[  132] stuknięto Ucisz
-OK   ucisza z powiadomienia | Uciszona: Tajny tytul | 83% → 6% rdzenia. Odświeżenie strony przywraca jej ruch. Następnym razem uciszę ją sam. | Chłodnik sprawdził przeglądarkę
+[  130] stuknięto Ucisz
+OK   ucisza z powiadomienia | Uciszona: Tajny tytul | 81% → 5% rdzenia. Odświeżenie strony przywraca jej ruch. Następnym razem uciszę ją sam. | Chłodnik sprawdził przeglądarkę
 OK   debugowanie wyłączone po uciszeniu
 chrome po {}
-OK   strona żyje: ruch stoi, zegary i przyciski działają | ([86, 386, 1, 'visible'], [86, 406])
+OK   strona żyje: ruch stoi, zegary i przyciski działają | ([78, 386, 1, 'visible'], [78, 406])
 OK   następna strona w tej karcie działa | 39
-OK   pamiętaną stronę ucisza sam | 1.01 00:44  Uciszyłem stronę, którą pamiętam: 112% → 8% rdzenia
-1.01 00:43  Uciszyłem stronę: 83% → 6% rdzenia
-OK   druga strona | Grzeje strona: Zegarowa | 102% rdzenia. Mogę zatrzymać jej ruch bez zamykania. Może też przestać sama się odświeżać, np. czat albo licznik. | Chłodnik sprawdził przeglądarkę
-nie ma na ekranie: ^Ucisz$
+OK   pamiętaną stronę ucisza sam | 2.01 12:28  Uciszyłem stronę, którą pamiętam: 117% → 3% rdzenia
+2.01 12:28  Uciszyłem stronę: 81% → 5% rdzenia
+OK   druga strona | Grzeje strona: Zegarowa | 88% rdzenia. Mogę zatrzymać jej ruch bez zamykania. Może też przestać sama się odświeżać, np. czat albo licznik. | Chłodnik sprawdził przeglądarkę
+[  181] stuknięto Ucisz
+zegar: Uciszona: Zegarowa | 91% → 2% rdzenia. Strona nie odświeża się już sama, np. czat albo licznik. Przywróci to jej odświeżenie. Następnym razem uciszę ją sam. | Chłodnik sprawdził przeglądarkę
+OK   ucisza stronę na zegarach i mówi, co to znaczy | Uciszona: Zegarowa | 91% → 2% rdzenia. Strona nie odświeża się już sama, np. czat albo licznik. Przywróci to jej odświeżenie. Następnym razem uciszę ją sam. | Chłodnik sprawdził przeglądarkę
+OK   przycisk na niej działa
+[  201] stuknięto Zamknij kartę
+OK   zamyka tylko tę kartę | ('Karta zamknięta | Znajdziesz ją w ostatnio zamkniętych kartach przeglądarki. | Chłodnik sprawdził przeglądarkę', 3, 2)
+OK   spokojna karta bez oskarżenia | 2.01 12:30  Żadna strona teraz nie grzeje. Najwięcej: Spokojna, 42% rdzenia.
+OK   nie wczytuje wyładowanych kart | ('1', '1')
+b'Target activated'
+OK   widzi kartę wczytaną po restarcie | 2.01 12:30  Tajny tytul: 116% → 31% rdzenia. | uciszenia od najnowszego: 116% → 31% (skrypty, animacje, sama); 91% → 2% (skrypty i zegary); 117% → 3% (skrypty, animacje, sama); 81% → 5% (skrypty, animacje)
+sprawdzeń 5, ostatnie: karta 1 widoczna 116%, karta 2 schowana 0%. Otwartych kart 2, zbadanych 2, Chrome/149.0.7827.5
+zgoda: tak, zapamiętanych stron 2, znane Wi-Fi: tak
+DANE karty_przed=101
+DANE karty_po=10
+DANE karty_ile=4
+DANE karty_sprawdzen=5
+DANE karty_bledy=0
+01-02 12:26:46.618 12390 12390 D AndroidRuntime: Shutting down VM
+01-02 12:26:49.534 12430 12430 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 12:26:49.537 12430 12430 I AndroidRuntime: Using default boot image
+01-02 12:26:49.537 12430 12430 I AndroidRuntime: Leaving lock profiling enabled
+01-02 12:26:49.604 12430 12430 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 12:26:50.791 12430 12430 D AndroidRuntime: Shutting down VM
+01-02 12:26:52.837 12474 12474 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 12:26:52.877 12474 12474 I AndroidRuntime: Using default boot image
+01-02 12:26:52.877 12474 12474 I AndroidRuntime: Leaving lock profiling enabled
+01-02 12:26:53.344 12474 12474 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 12:26:54.632 12474 12474 D AndroidRuntime: Shutting down VM
+01-02 12:26:59.667 12546 12546 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 12:26:59.671 12546 12546 I AndroidRuntime: Using default boot image
+01-02 12:26:59.671 12546 12546 I AndroidRuntime: Leaving lock profiling enabled
+01-02 12:26:59.798 12546 12546 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 12:27:01.910 12546 12546 D AndroidRuntime: Shutting down VM
+01-02 12:27:10.482 12744 12744 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 12:27:10.487 12744 12744 I AndroidRuntime: Using default boot image
+01-02 12:27:10.487 12744 12744 I AndroidRuntime: Leaving lock profiling enabled
+01-02 12:27:10.618 12744 12744 D AndroidRuntime: Calling main entry pl.maciek.chlodnik.core.Daemon
+01-02 12:28:05.778 13775 13775 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 12:28:05.784 13775 13775 I AndroidRuntime: Using default boot image
+01-02 12:28:05.784 13775 13775 I AndroidRuntime: Leaving lock profiling enabled
+01-02 12:28:05.898 13775 13775 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 12:28:06.937 13775 13775 D AndroidRuntime: Shutting down VM
+01-02 12:28:08.990 13811 13811 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 12:28:08.993 13811 13811 I AndroidRuntime: Using default boot image
+01-02 12:28:08.993 13811 13811 I AndroidRuntime: Leaving lock profiling enabled
+01-02 12:28:09.114 13811 13811 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 12:28:10.284 13811 13811 D AndroidRuntime: Shutting down VM
+01-02 12:28:58.012 14825 14825 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 12:28:58.016 14825 14825 I AndroidRuntime: Using default boot image
+01-02 12:28:58.017 14825 14825 I AndroidRuntime: Leaving lock profiling enabled
+01-02 12:28:58.179 14825 14825 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 12:29:01.672 14825 14825 D AndroidRuntime: Shutting down VM
+01-02 12:29:19.196 15100 15100 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 12:29:19.201 15100 15100 I AndroidRuntime: Using default boot image
+01-02 12:29:19.201 15100 15100 I AndroidRuntime: Leaving lock profiling enabled
+01-02 12:29:19.347 15100 15100 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 12:29:21.402 15100 15100 D AndroidRuntime: Shutting down VM ACTIVITY MANAGER SERVICES (dumpsys activity services)
+  User 0 active services:
+  * ServiceRecord{6d9c774 u0 pl.maciek.chlodnik/.WatchService c:pl.maciek.chlodnik}
+    intent={cmp=pl.maciek.chlodnik/.WatchService}
+    packageName=pl.maciek.chlodnik
+uciszenia od najnowszego: 116% → 31% (skrypty, animacje, sama); 91% → 2% (skrypty i zegary); 117% → 3% (skrypty, animacje, sama); 81% → 5% (skrypty, animacje)
+sprawdzeń 5, ostatnie: karta 1 widoczna 116%, karta 2 schowana 0%. Otwartych kart 2, zbadanych 2, Chrome/149.0.7827.5
+zgoda: tak, zapamiętanych stron 2, znane Wi-Fi: tak
+DANE karty_przed=101
+DANE karty_po=10
+DANE karty_ile=4
+DANE karty_sprawdzen=5
+DANE karty_bledy=0
+OK   nazw stron nie ma poza ekranem
+OK   raport ma liczby
+OK   bez Wi-Fi czeka | ON|Czeka na domowe Wi-Fi. Bez niego Android nie pozwala zajrzeć do przeglądarki.||false
+OK   wyłączenie zapomina strony | {pytanie=true, zgoda=true, ile=5, ostatnia=com.android.chrome, wyniki=116|31|skrypty, animacje|1
+91|2|skrypty i zegary|0
+117|3|skrypty, animacje|1
+81|5|skrypty, animacje|0, opis=karta 1 widoczna 116%, karta 2 schowana 0%. Otwartych kart 2, zbadanych 2, Chrome/149.0.7827.5}
+OK   apka się nie wywróciła
+TEST NIEZALICZONY: jest moduł
 w /data/local/tmp: ['chrome-command-line', 'dalvik-cache']

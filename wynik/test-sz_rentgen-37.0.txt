@@ -1,38 +1,38 @@
-@	0	pl.test.hog				107.73	421	2	0	38.56
-W	pl.test.hog	bytevc1_dec_0	54.65	3.45	0			0	0
-W	pl.test.hog	polowa (a) b	29.05	2.46	3			10	0
-W	pl.test.hog:push	pushowy	17.64	0.00	0			10	0
-W	pl.test.hog	(adres)	6.40	0.98	2			10	0
+@	0	pl.test.hog				134.79	419	2	0	46.63
+W	pl.test.hog	bytevc1_dec_0	72.88	3.97	3			0	0
+W	pl.test.hog	polowa (a) b	32.72	0.50	-1			10	0
+W	pl.test.hog:push	pushowy	19.28	0.49	1			10	0
+W	pl.test.hog	(adres)	9.92	0.50	1			10	0
 
 OK   nazwa z nawiasami i osobny proces
 OK   adres serwera ukryty
-OK   liczba wątków i koszt poniżej 60 ms | 421 wątków, 38.56 ms
-OK   rdzeń znany | {'proc': 'pl.test.hog', 'cpu': 54.65, 'core': 0, 'waits': 0}
-OK   proces systemu: system_server | (289, 22.25, ['NetworkWatchlis', 'SettingsProvide', 'SensorService', 'binder:670_9'])
-OK   proces systemu: surfaceflinger | (21, 9.43, ['binder:518_3'])
-OK   proces systemu: audioserver | (16, 10.98, [])
-OK   proces systemu: media-swcodec | (20, 9.32, [])
-OK   proces systemu: jądro systemu | (188, 37.36, ['khvcd', 'kworker/3:0+events', 'ksoftirqd/3', 'jbd2/dm-6-8'])
+OK   liczba wątków i koszt poniżej 60 ms | 419 wątków, 46.63 ms
+OK   rdzeń znany | {'proc': 'pl.test.hog', 'cpu': 72.88, 'core': 3, 'waits': 0}
+OK   proces systemu: system_server | (283, 39.25, ['NetworkWatchlis', 'system_server', 'HeapTaskDaemon', 'RoleControllerS'])
+OK   proces systemu: surfaceflinger | (21, 13.55, [])
+OK   proces systemu: audioserver | (16, 15.14, [])
+OK   proces systemu: media-swcodec | (23, 11.71, [])
+OK   proces systemu: jądro systemu | (183, 48.09, ['kcompactd0', 'ksoftirqd/3', 'kworker/3:2-events', 'kworker/u16:7-events_unb'])
 OK   złe argumenty odrzucone
-1.01 00:35 pl.test.hog, na ekranie: 126% w 421 wątkach, bateria 25°. Główna przyczyna: obraz wideo. bytevc1_dec_0 69% [dekoder wideo ByteDance na procesorze, rdzeń 0, bez czekania (pętla)]; polowa (a) b 28% [nieznany, rdzeń 3]; pushowy 20% [nieznany, rdzeń 1]; (adres) 8% [połączenie z serwerem, adres ukryty, rdzeń 2]
+2.01 12:20 pl.test.hog, na ekranie: 93% w 419 wątkach, bateria 25°. Główna przyczyna: obraz wideo. bytevc1_dec_0 52% [dekoder wideo ByteDance na procesorze, rdzeń 1, bez czekania (pętla)]; polowa (a) b 18% [nieznany, rdzeń 0]; pushowy 15% [nieznany, rdzeń 2]; (adres) 8% [połączenie z serwerem, adres ukryty, rdzeń 0]
 DANE rentgen_ile=1
-DANE rentgen_koszt_ms=31.74
-DANE rentgen_top=pl.test.hog/na ekranie/126/VIDEO
+DANE rentgen_koszt_ms=45.71
+DANE rentgen_top=pl.test.hog/na ekranie/93/VIDEO
 OK   zdjęcie na ekranie
 OK   drugie zdjęcie dopiero po 20 minutach
-OK   zdjęcie niewidocznej | 1.01 00:35 pl.test.hog, na ekranie: 126% w 421 wątkach, bateria 25°. Główna przyczyna: obraz wideo. bytevc1_dec_0 69% [dekoder wideo ByteDance na procesorze, rdzeń 0, bez czekania (pętla)]; polowa (a) b 28% [nieznany, rdzeń 3]; pushowy 20% [nieznany, rdzeń 1]; (adres) 8% [połączenie z serwerem, adre
+OK   zdjęcie niewidocznej | 2.01 12:20 pl.test.hog, na ekranie: 93% w 419 wątkach, bateria 25°. Główna przyczyna: obraz wideo. bytevc1_dec_0 52% [dekoder wideo ByteDance na procesorze, rdzeń 1, bez czekania (pętla)]; polowa (a) b 18% [nieznany, rdzeń 0]; pushowy 15% [nieznany, rdzeń 2]; (adres) 8% [połączenie z serwerem, adres
 OK   słaba praca bez zdjęcia
-1.01 00:37 pl.test.hog, ekran zgaszony: 169% w 421 wątkach, bateria 25°, przy procesorze 30,1°. Główna przyczyna: obraz wideo (zatrzymać film albo przełączyć na sam dźwięk). bytevc1_dec_0 100% [dekoder wideo ByteDance na procesorze, rdzeń 2, pełne obroty bez czekania (pętla)]; polowa (a) b 49% [nieznany, rdzeń 0]; reszta 20%
-1.01 00:35 pl.test.hog, na ekranie: 126% w 421 wątkach, bateria 25°. Główna przyczyna: obraz wideo. bytevc1_dec_0 69% [dekoder wideo ByteDance na procesorze, rdzeń 0, bez czekania (pętla)]; polowa (a) b 28% [nieznany, rdzeń 3]; pushowy 20% [nieznany, rdzeń 1]; (adres) 8% [połączenie z serwerem, adres ukryty, rdzeń 2]
-1.01 00:35 pl.test.hog, niewidoczna: 81% w 421 wątkach, bateria 25°. Główna przyczyna: obraz wideo (zatrzymać film albo przełączyć na sam dźwięk). bytevc1_dec_0 46% [dekoder wideo ByteDance na procesorze, rdzeń 1]; polowa (a) b 14% [nieznany, rdzeń 2]; pushowy 9% [nieznany, rdzeń 0]; (adres) 5% [połączenie z serwerem, adres ukryty, rdzeń 2]
+2.01 12:21 pl.test.hog, ekran zgaszony: 168% w 419 wątkach, bateria 25°, przy procesorze 30,1°. Główna przyczyna: obraz wideo (zatrzymać film albo przełączyć na sam dźwięk). bytevc1_dec_0 99% [dekoder wideo ByteDance na procesorze, rdzeń 2, pełne obroty bez czekania (pętla)]; polowa (a) b 49% [nieznany, rdzeń 0]; reszta 20%
+2.01 12:20 pl.test.hog, na ekranie: 93% w 419 wątkach, bateria 25°. Główna przyczyna: obraz wideo. bytevc1_dec_0 52% [dekoder wideo ByteDance na procesorze, rdzeń 1, bez czekania (pętla)]; polowa (a) b 18% [nieznany, rdzeń 0]; pushowy 15% [nieznany, rdzeń 2]; (adres) 8% [połączenie z serwerem, adres ukryty, rdzeń 0]
+2.01 12:20 pl.test.hog, niewidoczna: 69% w 419 wątkach, bateria 25°. Główna przyczyna: obraz wideo (zatrzymać film albo przełączyć na sam dźwięk). bytevc1_dec_0 32% [dekoder wideo ByteDance na procesorze, rdzeń 1]; pushowy 12% [nieznany, rdzeń 3]; RenderThread 12% [rysowanie okien apki, rdzeń 0, głównie w jądrze]; polowa (a) b 6% [nieznany, rdzeń 0]
 DANE rentgen_ile=3
-DANE rentgen_koszt_ms=31.74
-DANE rentgen_top=pl.test.hog/ekran zgaszony/169/VIDEO
+DANE rentgen_koszt_ms=50.23
+DANE rentgen_top=pl.test.hog/ekran zgaszony/168/VIDEO
 OK   zdjęcie 90 s po zgaszeniu ekranu
 OK   raport bez adresów i krótki
-top -H: {'bytevc1_dec_0': 99.3, 'polowa (a) b': 49.6, 'www.sekret.com': 19.6} | rentgen: {'bytevc1_dec_0': 99.72, 'polowa (a) b': 49.53, '(adres)': 19.61}
-OK   wątek na pełnych obrotach | {'proc': 'pl.test.hog', 'cpu': 99.72, 'core': 2, 'waits': 0}
-OK   zgodność z top -H: bytevc1_dec_0 | 99.72 i 99.3
-OK   zgodność z top -H: polowa (a) b | 49.53 i 49.6
+top -H: {'bytevc1_dec_0': 99.3, 'polowa (a) b': 50.0, 'www.sekret.com': 19.6} | rentgen: {'bytevc1_dec_0': 99.24, 'polowa (a) b': 50.45, '(adres)': 19.92}
+OK   wątek na pełnych obrotach | {'proc': 'pl.test.hog', 'cpu': 99.24, 'core': 2, 'waits': 0}
+OK   zgodność z top -H: bytevc1_dec_0 | 99.24 i 99.3
+OK   zgodność z top -H: polowa (a) b | 50.45 i 50.0
 TEST ZALICZONY
 w /data/local/tmp: []
