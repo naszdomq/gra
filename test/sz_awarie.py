@@ -33,8 +33,8 @@ def speed():
 
 def change():
     a = [s.t('chwilowe', klucz='animator_duration_scale', wartosc='0'), s.t('chwilowe', klucz=LIMIT, wartosc='1000000')]
-    out = [s.t('modul', polecenie=x) for x in ('tw|goraczka|on', 'idle|1', f'cisza|1|{H}')]
-    w = wrong(); s.check('zmiany naprawdę weszły', a == ['true', 'true'] and {'animator_duration_scale', LIMIT, 'cieplo', 'uspienie', 'siec'} <= set(w), f'{a} {out} {w}')
+    out = [s.t('modul', polecenie=x) for x in ('idle|1', f'cisza|1|{H}')]
+    w = wrong(); s.check('zmiany naprawdę weszły', a == ['true', 'true'] and {'animator_duration_scale', LIMIT, 'uspienie', 'siec'} <= set(w), f'{a} {out} {w}')
 
 
 def back(what, sec, t0=None):
@@ -61,7 +61,7 @@ s.check('na początku telefon jest w normie', not wrong(), wrong())
 time.sleep(8)  # start strażnika sam cofa zmiany na chwilę
 change(); slow = speed()
 s.check('apka cofa sama', s.t('cofnij') == 'true')
-for x in ('tw|goraczka|off', 'idle|0', f'cisza|0|{H}'): s.t('modul', polecenie=x)
+for x in ('idle|0', f'cisza|0|{H}'): s.t('modul', polecenie=x)
 back('zwykły koniec', 5); fast = speed()
 s.check('limit internetu działał i zniknął', slow < 0.8 and fast > 1, f'{slow} -> {fast} MB/s')
 s.check('po cofnięciu nie ma obietnic', 'No such file' in s.sh('ls /data/local/tmp/chlodnik_cofnij'))
@@ -83,7 +83,7 @@ s.check('strażnik wstał po awarii', pid() and pid() != old, f'{old} -> {pid()}
 # --- apka bez zgody na ustawienia nie umiałaby nic cofnąć po restarcie, więc niczego nie zmienia ---
 s.sh(f'am start -n {P}/.HomeActivity; sleep 2'); change(); s.sh(f'pm revoke {P} android.permission.WRITE_SECURE_SETTINGS; sleep 2')
 s.check('bez zgody cofa przez moduł', s.t('cofnij') == 'true')
-for x in ('tw|goraczka|off', 'idle|0', f'cisza|0|{H}'): s.t('modul', polecenie=x)
+for x in ('idle|0', f'cisza|0|{H}'): s.t('modul', polecenie=x)
 back('odebrana zgoda', 5); r = s.t('chwilowe', klucz=LIMIT, wartosc='1000000')
 s.check('bez zgody apka odmawia', r == 'false' and not wrong(), f'{r} {wrong()}'); s.sh(f'pm grant {P} android.permission.WRITE_SECURE_SETTINGS')
 

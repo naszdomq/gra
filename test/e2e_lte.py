@@ -8,11 +8,11 @@ sh('shell', 'svc', 'wifi', 'disable')
 # --- ekrany bez żadnych zgód ---
 home(); find('^Telefon się grzeje\\?$', tries=15); shot('1-start'); t = texts(); print('start:', t, flush=True)
 for x in ['Ulecz telefon', 'Wyślij raport', 'Co grzało', 'Ustawienia']: assert x in t, (x, t)
-assert 'Schłodź teraz' not in t and 'Co jest nie tak' not in t, t
+assert 'Napraw przyczynę' not in t and 'Co jest nie tak' not in t, t
 heat(); find('^Bez pełnego dostępu Android tego nie pokazuje', tries=12, scroll=True); find('^Włącz pełny dostęp$', scroll=True); shot('2-co-grzalo')
 back(); find('^Wyślij raport$')
 options(); shot('3-ustawienia'); find('^Apki, których nie ruszać$', tries=25, scroll=True); find('^Chłodnik \\d', scroll=True)
-assert 'Cofnij wszystkie zmiany' not in texts(), 'nie ma jeszcze czego cofać'
+assert 'Przywróć wszystko' not in texts(), 'nie ma jeszcze czego cofać'
 no_crash()
 ready()
 

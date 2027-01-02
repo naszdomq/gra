@@ -113,7 +113,7 @@ final class Dex extends Unit {
                     }
                 }
                 if (now != null && !DexState.raw(now)) done++; else no++;
-                s(c).edit().putString("zmiana_" + p, was.get(p) + " → " + (now == null ? "brak odpowiedzi" : now)).putInt("czeka", todo.size()).putInt("odmowy", no).commit();
+                s(c).edit().putString("zmiana_" + p, was.get(p) + " → " + (now == null ? "brak odpowiedzi" : now)).putLong("kiedy_" + p, System.currentTimeMillis()).putInt("czeka", todo.size()).putInt("odmowy", no).commit();
             }
             if (done > 0) Engine.log(c, "Przygotowałem po aktualizacji apki: " + done);
         } catch (Exception e) {
@@ -167,6 +167,14 @@ final class Dex extends Unit {
         List<String> ch = new ArrayList<>();
         s(c).getAll().forEach((k, v) -> { if (k.startsWith("zmiana_")) ch.add(k.substring(7) + " " + v); });
         if (!ch.isEmpty()) l.add("przed → po: " + String.join("; ", ch));
+        List<Detective.Row> rows = BlackBox.rows(c);
+        s(c).getAll().forEach((k, v) -> {
+            if (!k.startsWith("kiedy_")) return;
+            String p = k.substring(6);
+            double[] sum = new double[2]; int[] n = new int[2];
+            for (Detective.Row r : rows) if (r.screen && p.equals(r.app) && r.cpu.containsKey(p)) { int i = r.t < (Long) v ? 0 : 1; sum[i] += r.cpu.get(p); n[i]++; }
+            if (n[0] >= 15 && n[1] >= 15) l.add(String.format(new java.util.Locale("pl"), "%s na ekranie: %.0f%% → %.0f%% rdzenia (%d i %d min)", p, sum[0] / n[0], sum[1] / n[1], n[0], n[1]));
+        });
         return l;
     }
 

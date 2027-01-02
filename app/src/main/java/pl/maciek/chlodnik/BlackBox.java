@@ -23,6 +23,7 @@ import pl.maciek.chlodnik.core.Detective;
 import pl.maciek.chlodnik.core.Dumps;
 import pl.maciek.chlodnik.core.Diagnoser;
 import pl.maciek.chlodnik.core.Health;
+import pl.maciek.chlodnik.core.Outlook;
 
 /**
  * Czarna skrzynka: mały wpis przy zmianie stanu baterii, najwyżej raz na minutę. Sama nie budzi telefonu.
@@ -46,7 +47,7 @@ final class BlackBox {
 
     private static File file(Context c) { return new File(c.getFilesDir(), "zapis.csv"); }
 
-    /** Wołać z wątku roboczego. Zwraca true, gdy telefon szybko zbliża się do 43°. */
+    /** Wołać z wątku roboczego. Zwraca true, gdy za 10 minut byłoby 40° albo Android zapowiada zwalnianie. */
     static boolean record(Context c) {
         long now = System.currentTimeMillis();
         if (now - lastT < 55_000 && now >= lastT) return false;
@@ -77,7 +78,7 @@ final class BlackBox {
         } catch (Exception ignored) { }
         if (file(c).length() > 1_500_000) trim(c);
         keep(r);
-        return Detective.willReach(RECENT, 43, 8);
+        return Outlook.act(r.temp, Outlook.slope(recent(), now), Engine.headroom(c, r.temp));
     }
 
     static synchronized void keep(Detective.Row r) {

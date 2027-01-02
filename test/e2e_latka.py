@@ -101,7 +101,7 @@ def run():
     sh('shell', 'am', 'force-stop', P); time.sleep(5); patched(crit, 'po zatrzymaniu apki:')
 
     # --- cofnięcie ---
-    options(); shot('6-ustawienia'); tap('^Cofnij wszystkie zmiany$', tries=25, scroll=True, after=1.5); shot('7-potwierdzenie')
+    options(); shot('6-ustawienia'); tap('^Przywróć wszystko$', tries=25, scroll=True, after=1.5); shot('7-potwierdzenie')
     x = ui(); t = texts(x); print('potwierdzenie:', t, flush=True)
     assert any(re.search(r'(?i)^zostaw$', s) for s in t), ('brak pytania o potwierdzenie', t)
     yes = [b for s, b in nodes(x) if re.search(r'(?i)^cofnij$', s)]

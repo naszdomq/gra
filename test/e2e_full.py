@@ -14,7 +14,7 @@ begin('full-'); ready()
 pair(); home(); heal(); shot('5-gotowe')
 
 # --- ekran główny po leczeniu ---
-home(); find('^Schłodź teraz$', tries=15); find('^Pilnuję telefonu$', tries=15); shot('6-glowny')
+home(); find('^Napraw przyczynę$', tries=15); find('^Pilnuję telefonu$', tries=15); shot('6-glowny')
 t = texts(); print('ekran główny:', t, flush=True)
 assert 'Co jest nie tak' not in t and 'Pomiń' not in t, t
 assert 'name="watch" value="true"' in prefs(), prefs()

@@ -36,6 +36,7 @@ import pl.maciek.chlodnik.core.Dumps;
 import pl.maciek.chlodnik.core.Frost;
 import pl.maciek.chlodnik.core.Health;
 import pl.maciek.chlodnik.core.Lab;
+import pl.maciek.chlodnik.core.Outlook;
 import pl.maciek.chlodnik.core.ProcSampler;
 import pl.maciek.chlodnik.core.Stats;
 
@@ -242,6 +243,16 @@ final class Reporter {
             for (String x : get(u.id, 6, new ArrayList<String>(), () -> u.report(c))) fresh9.add(u.id + ": " + x);
             for (String[] x : get(u.id + " dane", 3, new ArrayList<String[]>(), () -> u.data(c))) data.put(x[0], x[1]);
         }
+        section(verdict, () -> {
+            double t = Engine.temp(c), sl = Outlook.slope(BlackBox.recent(), System.currentTimeMillis()), hr = Engine.headroom(c, t);
+            verdict.add(String.format(new java.util.Locale("pl"), "Prognoza: %s; tempo %s; za 10 min %.1f°; zapas wg Androida %s (1,0 = mocne zwalnianie)", Outlook.NAME[Engine.outlook(c, t)].toLowerCase(),
+                    Double.isNaN(sl) ? "brak danych" : String.format(new java.util.Locale("pl"), "%+.2f°/min", sl), Outlook.ahead(t, sl), Double.isNaN(hr) ? "brak danych" : String.format(new java.util.Locale("pl"), "%.2f", hr)));
+            Detective.Report d = BlackBox.report(c);
+            List<String> w = new ArrayList<>();
+            for (Detective.Suspect x : d.suspects) if (w.size() < 4) w.add(x.title + " [" + x.sure() + "]");
+            verdict.add("Przyczyny z 7 dni: " + (w.isEmpty() ? "nie wiem, nic się nie powtarza" : String.join("; ", w)));
+            verdict.add(own());
+        });
         section(verdict, () -> {
             in.capacity = capacity(bat);
             in.guardOn = Engine.prefs(c).getBoolean("watch", false);
@@ -583,6 +594,20 @@ final class Reporter {
         try { dns = android.provider.Settings.Global.getString(c.getContentResolver(), "private_dns_mode"); } catch (SecurityException ignored) { }
         s.add("Prywatny DNS: " + (dns == null ? "brak odczytu" : dns) + ". Ustawienia producenta związane z wydajnością: "
                 + (keys.trim().isEmpty() ? "brak" : keys.trim().replace("\n", ", ")));
+    }
+
+    /** Ile pracuje sam Chłodnik. Procenty doby są szacunkiem, bo Android nie mierzy prądu pojedynczej apki. */
+    private String own() {
+        double app = android.os.Process.getElapsedCpuTime() / 1000.0, h = (SystemClock.elapsedRealtime() - android.os.Process.getStartElapsedRealtime()) / 3600_000.0, mod = 0, mh = 0;
+        if (Link.ready) try {
+            String[] s = Link.call(c, 5000, "raport", "wlasne").trim().split(" ");
+            mod = Double.parseDouble(s[0]) / 100; mh = Double.parseDouble(s[1]) / 3600;
+        } catch (Exception ignored) { }
+        if (h < 1) return "Własne zużycie: za krótko działam, żeby to uczciwie policzyć.";
+        double day = app / h * 24 + (mh > 0.5 ? mod / mh * 24 : 0);
+        data.put("own_cpu_day", Health.raw(day));
+        // Założenie: 0,5 W za pracę jednego rdzenia przy lekkich zadaniach i bateria około 18 Wh.
+        return String.format(new java.util.Locale("pl"), "Własne zużycie: %.0f s procesora na dobę razem z modułem, czyli szacunkowo %.2f%% baterii (cel poniżej 1%%)", day, day * 0.5 / 3600 / 18 * 100);
     }
 
     private static String raw2(double w) { return Health.raw(Math.abs(w)).replace('.', ','); }

@@ -422,6 +422,21 @@ final class Prevent {
         }
     }
 
+    /** Zmiana na chwilę, bez zapisywania jej jako wyboru użytkownika. */
+    static synchronized boolean modem(Context c, boolean lte) {
+        busy = true;
+        try {
+            return lte ? refusal(c, "lte").isEmpty() && lteOn(c) : lteOff(c);
+        } catch (Exception e) {
+            if (trying(c, "lte")) lteOff(c);
+            return fail(c, "lte", "brak odpowiedzi telefonu");
+        } finally {
+            busy = false;
+        }
+    }
+
+    static boolean fixedLte(Context c) { return p(c).contains("lte"); }
+
     private static NetworkCapabilities net(Context c) {
         ConnectivityManager cm = c.getSystemService(ConnectivityManager.class);
         return cm.getNetworkCapabilities(cm.getActiveNetwork());

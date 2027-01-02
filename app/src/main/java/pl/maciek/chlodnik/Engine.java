@@ -82,6 +82,25 @@ final class Engine {
         return b == null ? 0 : b.getIntExtra(BatteryManager.EXTRA_TEMPERATURE, 0) / 10.0;
     }
 
+    private static long roomT;
+    private static float room = Float.NaN;
+
+    /** Prognoza Androida na 10 s naprzód, 1,0 = mocne zwalnianie. Najwyżej raz na minutę i tylko na ciepłym telefonie. NaN = nie wiadomo. */
+    static synchronized double headroom(Context c, double temp) {
+        long now = android.os.SystemClock.elapsedRealtime();
+        if (roomT > 0 && now - roomT < 60_000) return room;
+        if (temp < 33) return Double.NaN;
+        roomT = now;
+        room = c.getSystemService(PowerManager.class).getThermalHeadroom(10);
+        return room;
+    }
+
+    /** Stan na ekran główny: Outlook.COOL, SOON albo HOT. */
+    static int outlook(Context c, double temp) {
+        return pl.maciek.chlodnik.core.Outlook.of(temp, pl.maciek.chlodnik.core.Outlook.slope(BlackBox.recent(), System.currentTimeMillis()), headroom(c, temp),
+                c.getSystemService(PowerManager.class).getCurrentThermalStatus());
+    }
+
     static Diagnoser.Env env(Context c) {
         Diagnoser.Env e = new Diagnoser.Env();
         Intent b = c.registerReceiver(null, new IntentFilter(Intent.ACTION_BATTERY_CHANGED));

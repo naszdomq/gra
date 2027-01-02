@@ -99,7 +99,7 @@ public class SettingsActivity extends Activity {
         guard.addView(k.line());
         guard.addView(needsGuard("Sam zamykaj winne apki", "Nie ruszam apki, której używasz, ani muzyki i nawigacji.", "autofix", true, on));
         guard.addView(k.line());
-        guard.addView(needsGuard("Chłodź sam od 41°", "Robię to samo co „Schłodź teraz”, a potem wszystko przywracam.", "autocool", false, on));
+        guard.addView(needsGuard("Chłodź sam od 41°", "Robię to samo co „Napraw przyczynę”, a potem wszystko przywracam.", "autocool", false, on));
         guard.addView(k.line());
         guard.addView(needsGuard("Wyłącznik do snu", "Godzinę po zgaszeniu ekranu wciskam pauzę, żeby TikTok albo muzyka nie grały do rana.", "sen", false, on));
     }
@@ -256,7 +256,7 @@ public class SettingsActivity extends Activity {
         boolean any = Patch.applied(this) || !Engine.prefs(this).getStringSet("restricted", new HashSet<>()).isEmpty();
         for (Prevent.Rule r : l) any |= r.ours;
         if (Patch.applied(this)) end.addView(k.button("Ulecz jeszcze raz", false, v -> HomeActivity.connect(this, true)), k.gap(12));
-        if (any) end.addView(k.button("Cofnij wszystkie zmiany", false, v -> open(new Intent(this, HealActivity.class).putExtra("undo", true))), k.gap(12));
+        if (any) end.addView(k.button("Przywróć wszystko", false, v -> open(new Intent(this, HealActivity.class).putExtra("undo", true))), k.gap(12));
     }
 
     // --- drobiazgi ---

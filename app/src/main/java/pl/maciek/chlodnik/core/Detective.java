@@ -72,6 +72,8 @@ public final class Detective {
         public int confidence;
         public Diagnoser.Fix fix = Diagnoser.Fix.NONE;
         double score;
+        /** Jak bardzo jesteśmy tego pewni. */
+        public String sure() { return confidence >= 3 ? "pewne" : confidence == 2 ? "prawdopodobne" : "nie wiem na pewno"; }
     }
 
     public static final class Report {
@@ -200,7 +202,7 @@ public final class Detective {
             case "#lad": s.title = "Samo ładowanie"; s.advice = "Sprawdź inny kabel i ładowarkę, zdejmij etui. Jeśli bez zmian, pokaż baterię w serwisie."; return;
             case "#zasieg": s.title = "Słaby zasięg"; s.advice = "W takich miejscach używaj Wi-Fi albo ustaw LTE zamiast 5G."; s.fix = Diagnoser.Fix.NETWORK; return;
             case "#dane": s.title = "Duże pobieranie lub wysyłanie"; s.advice = "Sprawdź kopię zdjęć, aktualizacje i wideo. Ustaw je tylko na Wi-Fi."; return;
-            case "#jasno": s.title = "Bardzo jasny ekran"; s.advice = "Zmniejsz jasność, na słońcu szukaj cienia."; s.fix = Diagnoser.Fix.BRIGHTNESS; return;
+            case "#jasno": s.title = "Bardzo jasny ekran"; s.advice = "Telefon sam rozjaśnia ekran na słońcu. Poszukaj cienia."; return;
             case "#otoczenie": s.title = "Ciepło z zewnątrz"; s.advice = "Telefon brał mało prądu, a mimo to się grzał. Zwykle to słońce, kieszeń, etui albo nawiew w aucie."; return;
             case "#uspiony": s.title = "Grzeje się ze zgaszonym ekranem"; s.advice = "Coś pracuje, gdy nie używasz telefonu. Z pełnym dostępem pokażę, która to apka."; return;
             default:
@@ -210,7 +212,7 @@ public final class Detective {
                 String name = n.label(p);
                 if (k.startsWith("a:")) {
                     s.title = "Używanie: " + name;
-                    s.advice = "Grzeje, gdy jest na ekranie. Zmniejsz jakość lub liczbę klatek w tej apce albo rób przerwy.";
+                    s.advice = "Grzeje, gdy jest na ekranie. Nie ładuj wtedy telefonu i sprawdź, czy apka nie ma aktualizacji.";
                 } else {
                     s.title = name + " pracuje w tle";
                     s.advice = pkg ? "Zatrzymaj ją albo ogranicz w tle." : "To część systemu. Pomaga restart i aktualizacja telefonu.";
@@ -224,7 +226,7 @@ public final class Detective {
         if (last.size() < 3) return false;
         Row b = last.get(last.size() - 1), a = null;
         for (Row r : last) if (b.t - r.t <= 10 * 60_000L && b.t - r.t >= 3 * 60_000L) { a = r; break; }
-        if (a == null || b.temp < 37.5) return false;
+        if (a == null || b.temp < 36) return false;
         double slope = (b.temp - a.temp) / ((b.t - a.t) / 60_000.0);
         return slope > 0.15 && b.temp + slope * minutes >= limit;
     }

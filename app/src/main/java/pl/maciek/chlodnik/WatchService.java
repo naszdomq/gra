@@ -123,7 +123,7 @@ public class WatchService extends Service {
             ui.removeCallbacks(this);
             if (!Engine.prefs(WatchService.this).getBoolean("watch", false) || !Engine.prefs(WatchService.this).getBoolean("autogame", true)
                     || !getSystemService(PowerManager.class).isInteractive()) return;
-            ui.postDelayed(this, 30_000);
+            ui.postDelayed(this, 60_000);
             if (RecordService.running || !Usage.able(WatchService.this)) return;
             Link.POOL.execute(() -> {
                 String f = Usage.foreground(WatchService.this);
@@ -274,7 +274,7 @@ public class WatchService extends Service {
         warned = now;
         if (Cool.rested(this) && Engine.prefs(this).getBoolean("autocool", false)) { Cool.start(this, null); return; }
         Notification.Builder b = Notification.Builder.recoverBuilder(this, note("alert", "Telefon szybko się nagrzewa",
-                "Za kilka minut może przekroczyć 43°. Mogę zatrzymać to, co grzeje w tle.", null));
+                "Za kilka minut może dojść do 40°. Mogę zatrzymać to, co grzeje w tle.", null));
         b.addAction(new Notification.Action.Builder(null, "Schłodź teraz", PendingIntent.getService(this, 9,
                 new Intent(this, WatchService.class).putExtra("cool", true), PendingIntent.FLAG_IMMUTABLE)).build());
         getSystemService(NotificationManager.class).notify(2, b.build());

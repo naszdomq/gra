@@ -34,7 +34,7 @@ public class RecordService extends Service {
     private String label = "Gra";
     private int tick, level;
     private long away = -1, minute;
-    private boolean gone, measuring;
+    private boolean gone, measuring, prepared;
     private final java.util.List<pl.maciek.chlodnik.core.Fps.Min> fps = new java.util.ArrayList<>();
     private volatile boolean done;
     /** Gra, przy której użytkownik sam zakończył pilnowanie. Nie zaczynamy od nowa, dopóki z niej nie wyjdzie. */
@@ -95,6 +95,7 @@ public class RecordService extends Service {
 
     private void prepare() {
         Game.release(this);
+        prepared = Game.prepare(this);
         if (!Game.measure(this) || !Link.ping(this)) return;
         try {
             Link.call(this, 6000, "gra", "start");
@@ -165,6 +166,10 @@ public class RecordService extends Service {
         clean();
         if (measuring) try { Link.call(this, 6000, "gra", "koniec"); } catch (Exception ignored) { }
         if (!fps.isEmpty()) Game.save(this, label, fps);
+        pl.maciek.chlodnik.core.Trial.Run t = new pl.maciek.chlodnik.core.Trial.Run();
+        t.t = System.currentTimeMillis() / 1000; t.on = prepared; t.game = game == null ? "" : game; t.min = rec.minutes();
+        t.charging = rec.charging > rec.samples * 0.2; t.mobile = rec.mobile > rec.samples / 2; t.from = rec.startTemp; t.rise = rec.peak - rec.startTemp;
+        if (rec.samples > 0) Game.done(this, t);
         List<String> v = rec.verdict(label);
         String when = new SimpleDateFormat("d.MM HH:mm", Locale.ROOT).format(new Date());
         boolean enough = rec.samples >= 12; // gra otwarta na chwilę nie zasługuje na wynik ani powiadomienie

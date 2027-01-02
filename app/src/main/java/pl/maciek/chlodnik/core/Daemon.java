@@ -20,7 +20,7 @@ import java.util.regex.Pattern;
  * Przyjmuje wyłącznie polecenia z listy poniżej, nie dowolne komendy.
  */
 public final class Daemon {
-    public static final String VERSION = "9.8";
+    public static final String VERSION = "10.0";
     private static final Pattern PKG = Pattern.compile("[A-Za-z]\\w*(\\.\\w+)+");
     private static final Set<String> DUMPS = new HashSet<>(Arrays.asList(
             "activity activities", "thermalservice", "power", "location", "jobscheduler", "media.camera",
@@ -49,6 +49,7 @@ public final class Daemon {
         }
     }
 
+    private static final long BORN = System.currentTimeMillis();
     private static volatile long lastCall = System.nanoTime();
 
     /** Gdy apka zniknie w połowie zmiany, moduł najdalej po pół minuty sam wszystko przywraca. */
@@ -188,10 +189,7 @@ public final class Daemon {
                 return act.equals("check") ? zero ? "1" : "0" : s.toString();
             }
             case "ukryty":
-                if (on) {
-                    for (String[] q : QUIET) exec("device_config", "put", "battery_saver", q[0], q[1]);
-                    return exec("cmd", "power", "set-adaptive-power-saver-enabled", "true");
-                }
+                if (on) throw new Exception("usunięte");
                 if (off) {
                     exec("cmd", "power", "set-adaptive-power-saver-enabled", "false");
                     for (String[] q : QUIET) exec("device_config", "delete", "battery_saver", q[0]);
@@ -202,11 +200,7 @@ public final class Daemon {
                 return exec("dumpsys", "power").matches("(?s).*(mAdaptiveEnabled=true|ADAPTIVE_ENABLED|mState=OFF_ADAPTIVE|adaptive=true).*") ? "1" : "0";
             case "goraczka": {
                 String d = exec("dumpsys", "thermalservice");
-                if (on) {
-                    if (d.matches("(?s).*Thermal Status: [2-9].*")) throw new Exception("telefon już jest naprawdę gorący");
-                    promise("goraczka", "cmd thermalservice reset");
-                    return exec("cmd", "thermalservice", "override-status", "2");
-                }
+                if (on) throw new Exception("usunięte"); // nie udajemy innej temperatury; zostało samo cofnięcie po starych wersjach
                 if (off) { String r = exec("cmd", "thermalservice", "reset"); kept("goraczka"); return r; }
                 return d.contains("IsStatusOverride: true") ? "1" : "0";
             }
@@ -269,6 +263,11 @@ public final class Daemon {
                     case "bateria": return exec("sh", "-c", "dumpsys -t 20 batterystats -c | grep -E '^[0-9]+,[0-9]+,l,(bt|m|dc|pwi|cpu|st|fg|awl|wl|wua|jb|kwl|wr|sgt|dct),|DUMP TIMEOUT'");
                     // Tylko nazwy apek i stan odtwarzania, bez tytułów.
                     case "dzwiek": return exec("sh", "-c", "dumpsys power | grep \"'Audio\"; echo ==; dumpsys media_session | grep -oE 'package=[A-Za-z0-9_.]+|PlaybackState .state=[A-Z_]*[(]?[0-9]+'");
+                    // Praca samego modułu i poleceń, które uruchomił: setne sekundy oraz ile sekund żyje.
+                    case "wlasne": {
+                        String[] f = read("/proc/self/stat").replaceFirst("^.*\\) ", "").split(" ");
+                        return (Long.parseLong(f[11]) + Long.parseLong(f[12]) + Long.parseLong(f[13]) + Long.parseLong(f[14])) + " " + (System.currentTimeMillis() - BORN) / 1000;
+                    }
                     case "przod": return exec("sh", "-c", "dumpsys activity activities | grep -m1 -iE 'ResumedActivity[:=]'");
                     case "zamrazanie": return exec("sh", "-c", "echo cached_apps_freezer=$(settings get global cached_apps_freezer); echo flaga=$(device_config get activity_manager_native_boot use_freezer); dumpsys activity | grep -iE 'use_freezer|freeze_debounce|Apps frozen' | sort -u | head -8");
                     // Kto zmusza system do pracy: nakładki na ekran, ułatwienia dostępu, okienka, czujniki, szukanie Bluetooth. Same nazwy apek.

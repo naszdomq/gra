@@ -35,6 +35,7 @@ import java.util.List;
 import java.util.Set;
 
 import pl.maciek.chlodnik.core.Diagnoser;
+import pl.maciek.chlodnik.core.Outlook;
 
 /** Ekran główny: temperatura, jeden duży przycisk, lista spraw do załatwienia i raport. */
 public class HomeActivity extends Activity {
@@ -58,10 +59,10 @@ public class HomeActivity extends Activity {
 
     private final Handler ui = new Handler(Looper.getMainLooper());
     private Ui k;
-    private TextView temp, state, step, title, text, again, sent;
+    private TextView temp, state, step, title, text, again, sent, cause, did;
     private ProgressBar spinner;
-    private Button main, second, report, resend;
-    private LinearLayout todo;
+    private Button main, second, report, resend, undo;
+    private LinearLayout todo, info;
     private String todoShown;
     private List<Prevent.Rule> needs = new ArrayList<>();
     private List<Unit.Tip> tips = new ArrayList<>();
@@ -120,6 +121,12 @@ public class HomeActivity extends Activity {
         state.setGravity(Gravity.CENTER);
         page.addView(state, k.gap(0));
 
+        info = k.card(0);
+        cause = k.text("Sprawdzam przyczynę…", 18, Ui.TEXT, true);
+        did = k.text("", 16, Ui.DIM, false);
+        info.addView(cause);
+        info.addView(did, k.gap(6));
+        page.addView(info, k.gap(16));
         page.addView(new View(this), new LinearLayout.LayoutParams(1, 0, 1));
 
         step = k.text("", 16, Ui.PINK, true);
@@ -159,12 +166,14 @@ public class HomeActivity extends Activity {
 
         report = k.button("Wyślij raport", false, v -> report());
         page.addView(report, k.gap(20));
+        undo = k.button("Przywróć wszystko", false, v -> open(new Intent(this, HealActivity.class).putExtra("undo", true)));
         sent = k.text("", 17, Ui.COLD, false);
         sent.setGravity(Gravity.CENTER);
         sent.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
         page.addView(sent, k.gap(10));
         resend = k.button("Udostępnij jeszcze raz", false, v -> share(latest != null ? latest : Reporter.last(this)));
         page.addView(resend, k.gap(10));
+        page.addView(undo, k.gap(12));
 
         LinearLayout links = new LinearLayout(this);
         links.setBaselineAligned(false);
@@ -247,6 +256,7 @@ public class HomeActivity extends Activity {
         });
         Link.auto(this, () -> { if (!isDestroyed()) update(); });
         loadNeeds();
+        facts();
         update();
         ui.postDelayed(tick, 1000);
     }
@@ -276,7 +286,25 @@ public class HomeActivity extends Activity {
         set(temp, Ui.deg(t));
         temp.setTextColor(Ui.heat(t));
         temp.setContentDescription("Bateria ma " + Ui.deg(t));
-        set(state, t >= Diagnoser.HOT ? "Bateria jest gorąca" : t >= Diagnoser.WARM ? "Bateria jest za ciepła" : "Temperatura baterii w normie");
+        outlook();
+    }
+
+    private void outlook() {
+        int o = Engine.outlook(this, degrees);
+        set(state, Outlook.NAME[o]);
+        state.setTextColor(o == Outlook.HOT ? Ui.HOT : o == Outlook.SOON ? Ui.WARM : Ui.COLD);
+    }
+
+    /** Przyczyna jednym zdaniem i ostatnia rzecz, którą apka zrobiła sama. */
+    private void facts() {
+        BlackBox.load(this, r -> {
+            if (isDestroyed()) return;
+            pl.maciek.chlodnik.core.Detective.Suspect x = r.suspects.isEmpty() ? null : r.suspects.get(0);
+            set(cause, x != null ? "Przyczyna: " + x.title + " (" + x.sure() + ")"
+                    : r.hours < 1 ? "Przyczyna: jeszcze nie wiem, zbieram zapis" : r.episodes == 0 ? "Telefon ostatnio się nie nagrzał" : "Przyczyna: nie wiem, nic się nie powtarza");
+            String log = Engine.prefs(this).getString("log", "").split("\n")[0].trim();
+            set(did, log.isEmpty() ? "Jeszcze nic nie zmieniłem" : "Ostatnio: " + log);
+        });
     }
 
     /** Wstecz w trakcie łączenia wraca na ekran główny, zamiast zamykać apkę. */
@@ -328,6 +356,9 @@ public class HomeActivity extends Activity {
             if (now) open(new Intent(this, HealActivity.class));
         } else if (resumed && HealActivity.waiting(this)) open(new Intent(this, HealActivity.class).putExtra("show", true)); // skończyło się, gdy ekran był zamknięty
         draw(s, note);
+        info.setVisibility(s == DONE ? View.VISIBLE : View.GONE);
+        undo.setVisibility(s == DONE && !Patch.running() ? View.VISIBLE : View.GONE);
+        outlook();
         todo(s);
         drawReport();
     }
@@ -395,7 +426,7 @@ public class HomeActivity extends Activity {
                 break;
             default:
                 show("", coolBusy ? "Chwila…" : cooling ? Cool.steps(this).isEmpty() ? "Chwila…" : Cool.changed(this) ? "Chłodzę telefon" : "Tylko mierzę" : "", coolBusy ? "" : cooling ? progress() : summary(), coolBusy);
-                button(coolBusy ? null : cooling ? "Zakończ chłodzenie" : "Schłodź teraz", v -> cool(!cooling));
+                button(coolBusy ? null : cooling ? "Zakończ chłodzenie" : "Napraw przyczynę", v -> cool(!cooling));
         }
         if (s == START && !startError.isEmpty() && !cooling) {
             side("Otwórz debugowanie", v -> { // błąd każe je włączyć, więc musi być jak tam wejść

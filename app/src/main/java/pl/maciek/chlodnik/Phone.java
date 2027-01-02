@@ -92,6 +92,12 @@ final class Phone extends Unit {
             l.add(new Tip("telefon_gra", "Tryb gry działa poza grą", "Procesor pracuje wtedy szybciej i mocniej grzeje. Wyłącz ten tryb.", "Otwórz", i != null ? i : new Intent(Intent.ACTION_POWER_USAGE_SUMMARY), null));
         }
         long from = System.currentTimeMillis() - 48 * 3600_000L;
+        int plugged = 0;
+        for (pl.maciek.chlodnik.core.Detective.Row r : BlackBox.rows(c)) if (r.t > from && r.charging && r.screen && r.temp >= 37) plugged++;
+        if (plugged >= 10) l.add(new Tip("telefon_kabel", "Telefon grzeje się na kablu", "Używasz go podczas ładowania. W ustawieniach ładowania włącz zasilanie z pominięciem baterii, jeśli telefon je pokazuje.", "Otwórz",
+                new Intent(Intent.ACTION_POWER_USAGE_SUMMARY), null));
+        int odd = pl.maciek.chlodnik.core.Outlook.faults(BlackBox.rows(c));
+        if (odd >= 3) l.add(new Tip("telefon_usterka", "Telefon grzeje się, choć nic nie robi", "Zdarzyło się to " + odd + " razy w tygodniu. Jeśli nie leżał na słońcu ani w ciasnej kieszeni, to może być bateria lub inna część. Pokaż go w serwisie.", null, null, null));
         for (pl.maciek.chlodnik.core.Detective.Row r : BlackBox.rows(c)) {
             Double x = r.cpu.get(TIKTOK);
             if (r.t < from || r.screen || x == null || x < 60) continue;
@@ -114,6 +120,7 @@ final class Phone extends Unit {
 
     @Override List<String> report(Context c) throws Exception {
         List<String> l = new ArrayList<>();
+        l.add("nagrzania bez żadnej pracy w 7 dni (podejrzenie baterii lub sprzętu od 3): " + pl.maciek.chlodnik.core.Outlook.faults(BlackBox.rows(c)));
         Vendor.Pack[] d = Vendor.change(packs(c));
         if (d != null) l.add((d[1].average() < d[0].average() * 0.7 ? "" : "NIE ZADZIAŁAŁO: ") + "pakowanie pamięci po wyłączeniu rozszerzenia RAM " + pct(d[0]) + " → " + pct(d[1])
                 + " rdzenia (" + Math.round(d[0].hours()) + " h i " + Math.round(d[1].hours()) + " h pracy)");

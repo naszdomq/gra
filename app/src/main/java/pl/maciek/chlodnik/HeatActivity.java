@@ -82,7 +82,7 @@ public class HeatActivity extends Activity {
             Detective.Suspect s = r.suspects.get(i);
             LinearLayout row = k.column();
             row.setPadding(0, k.dp(12), 0, k.dp(12));
-            row.addView(k.text(s.title, i == 0 ? 22 : 18, i == 0 ? Ui.PINK : Ui.TEXT, true));
+            row.addView(k.text(s.title + " (" + s.sure() + ")", i == 0 ? 22 : 18, i == 0 ? Ui.PINK : Ui.TEXT, true));
             int end = s.why.indexOf("°. ");
             row.addView(k.text(end < 0 ? s.why : s.why.substring(0, end + 2), 17, Ui.DIM, false), k.gap(2));
             String what = s.pkg == null ? "" : Xray.say(this, s.pkg);

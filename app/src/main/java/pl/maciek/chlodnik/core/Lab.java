@@ -86,7 +86,7 @@ public final class Lab {
                     + (warmAt >= 0 && startTemp < 39 ? " 39° po " + Math.max(1, Math.round((warmAt - start) / 60_000.0)) + " min." : ""));
             if (charging > samples * 0.2) o.add("!Telefon był ładowany podczas używania. To jedna z najmocniejszych przyczyn, więc graj bez kabla.");
             if (mobile > 0 && weak > mobile * 0.3) o.add("!Słaby zasięg przez " + Math.round(100.0 * weak / mobile) + "% czasu z siecią komórkową. Modem grzeje wtedy dodatkowo. Zmień miejsce albo użyj Wi-Fi.");
-            if (brightN > 0 && bright / brightN >= 75) o.add("!Jasność była wysoka, średnio " + bright / brightN + "%. Zmniejsz ją.");
+            if (brightN > 0 && bright / brightN >= 75) o.add(" Jasność była wysoka, średnio " + bright / brightN + "%.");
             double others = 0, own = 0;
             String worst = null;
             if (cpuRounds > 0) {
