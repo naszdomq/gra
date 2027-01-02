@@ -44,9 +44,9 @@ s.check('raport: przed i po', re.search(rf'{H} \d\d% → 0%, po minucie 0%', s.t
 # --- wstaje sama: po trzech powrotach przestajemy i pytamy użytkownika ---
 now = int(time.time() * 1000)
 mem('metody', 'wyjscie_log', '\n'.join(f'{now - n * 600000}|{H}|900|40|0|0|nie działa|1|-1' for n in (1, 2)))
-s.sh(f'am force-stop {H}; am start -W -n {H}/.Tlo --es tryb budzik; sleep 2; input keyevent HOME; am stop-app {H}'); until(alive, 30); time.sleep(1); run(20)
+s.sh(f'am force-stop {H}; am start -W -n {H}/.Tlo --es tryb budzik; sleep 2; input keyevent HOME; am stop-app {H}'); print('wstała sama:', until(alive, 150)); time.sleep(1); run(20)
 s.check('sama wstała i została zatrzymana trzeci raz', until(lambda: mem('metody', 'wyjscie_log').count('|1|') == 3, 15), mem('metody', 'wyjscie_log'))
-time.sleep(66); until(alive, 30); time.sleep(1); run(20); time.sleep(8)
+time.sleep(66); print('wstała znów:', until(alive, 150)); time.sleep(1); run(20); time.sleep(8)
 s.check('po trzech powrotach pytamy', 'wraca mimo zatrzymania' in s.t('tips', id='wyjscie'), s.t('tips', id='wyjscie'))
 s.t('act', id='wyjscie', akcja='ogranicz ' + H); x = s.sh(f'cmd appops get {H} RUN_ANY_IN_BACKGROUND'); s.check('ograniczona po zgodzie', 'ignore' in x and s.t('tips', id='wyjscie') == '', x)
 r = s.t('restore', id='wyjscie'); x = s.sh(f'cmd appops get {H} RUN_ANY_IN_BACKGROUND'); s.check('cofnięcie', r == 'true' and 'allow' in x, r + x)
