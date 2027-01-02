@@ -54,7 +54,7 @@ Settings:
     fc_fallback_flexibility_deadline_scores={100=1, 200=2, 300=3, 400=4, 500=5} 
     fc_fallback_flexibility_deadline_additional_score_time_factors={100=60000, 200=60000, 300=120000, 400=180000, 500=0} 
     fc_min_time_between_flexibility_alarms_ms=60000 
-    fc_percents_to_drop_flexible_constraints={100=[I@ed95807, 200=[I@7c6cd34, 300=[I@c63675d, 400=[I@ebf88d2, 500=[I@7a96da3} 
+    fc_percents_to_drop_flexible_constraints={100=[I@1c2db4, 200=[I@f247ddd, 300=[I@6d11d52, 400=[I@d64a823, 500=[I@d287120} 
     fc_rescheduled_job_deadline_ms=3600000 
     fc_max_rescheduled_deadline_ms=86400000 
     fc_unseen_constraint_grace_period_ms=259200000 
@@ -132,7 +132,7 @@ CountQuotaTracker:
   QuotaTracker:
     Is enabled: true
     Is global quota free: false
-    Current elapsed time: 287537
+    Current elapsed time: 280570
     
     
     In quota alarms:
@@ -142,263 +142,265 @@ CountQuotaTracker:
   
   Instantaneous events:
     <0>com.google.android.ext.services::.schedulePersisted():
-      58388
+      57984
     <0>com.google.android.googlequicksearchbox::.schedulePersisted():
-      45404, 53266, 56528
+      49234, 51483, 55195
     <0>android::.schedulePersisted():
-      25617, 31932, 38303, 40225, 54011
+      26869, 31048, 34668, 35000, 43121
     <0>com.google.android.as::.schedulePersisted():
-      41763, 41768, 43593, 44252, 44480, 45537, 46186, 56748, 56839, 58644, 59569, 59571, 59645, 71752, 81589, 81590, 81655, 81910, 81917, 81942, 81945, 96821
+      38477, 38517, 38838, 39237, 39352, 39433, 40610, 51304, 51324, 54882, 55844, 55867, 56106, 64998, 83042, 83052, 83201, 83523, 83529, 83546, 83547, 83581, 90970
     <0>com.google.android.permissioncontroller::.schedulePersisted():
-      60477, 60628, 60725
+      60345, 60620, 60649
     <0>com.android.providers.settings::.schedulePersisted():
-      25613
+      26887
     <0>com.google.android.as.oss::.schedulePersisted():
-      41293
+      38694
     <0>com.google.android.dialer::.schedulePersisted():
-      56240
+      53910
     <0>com.google.android.apps.photos::.schedulePersisted():
-      48086, 48094, 57023, 57030
+      53307, 53337, 57113, 57127
     <0>com.android.settings::.schedulePersisted():
-      30958
+      30279
     <0>com.google.android.settings.intelligence::.schedulePersisted():
-      61796, 61806
+      62109, 62116
     <0>com.google.android.inputmethod.latin::.schedulePersisted():
-      35715, 35887, 40488, 47357, 47359, 85067, 85076, 85216, 85259, 85289, 163192, 163299, 164123, 164124, 164124, 164161, 164162, 164188, 164197, 164292, 164293, 164880
+      33494, 33934, 34694, 47250, 47648, 79257, 79262, 79298, 79347, 158286, 158288, 158413, 158739, 158743, 158743, 159139, 159142, 159196, 159203, 159292, 159293, 159962
   
   Cached execution stats:
     <0>com.google.android.ext.services::timeout-reg:
-      expirationTime=86458394, windowSizeMs=86400000, countLimit=3, countInWindow=0, inQuotaTime=0
+      expirationTime=86457995, windowSizeMs=86400000, countLimit=3, countInWindow=0, inQuotaTime=0
     <0>com.google.android.ext.services::.schedulePersisted():
       expirationTime=9223372036854775807, windowSizeMs=60000, countLimit=250, countInWindow=0, inQuotaTime=0
     <0>com.google.android.ext.services::anr:
-      expirationTime=86458391, windowSizeMs=21600000, countLimit=3, countInWindow=0, inQuotaTime=0
+      expirationTime=86457990, windowSizeMs=21600000, countLimit=3, countInWindow=0, inQuotaTime=0
     <0>com.google.android.ext.services::timeout-total:
-      expirationTime=86458391, windowSizeMs=86400000, countLimit=10, countInWindow=0, inQuotaTime=0
+      expirationTime=86457990, windowSizeMs=86400000, countLimit=10, countInWindow=0, inQuotaTime=0
     <0>com.google.android.googlequicksearchbox::timeout-reg:
-      expirationTime=86444011, windowSizeMs=86400000, countLimit=3, countInWindow=0, inQuotaTime=0
+      expirationTime=86442916, windowSizeMs=86400000, countLimit=3, countInWindow=0, inQuotaTime=0
     <0>com.google.android.googlequicksearchbox::.schedulePersisted():
       expirationTime=9223372036854775807, windowSizeMs=60000, countLimit=250, countInWindow=0, inQuotaTime=0
     <0>com.google.android.googlequicksearchbox::anr:
-      expirationTime=86444011, windowSizeMs=21600000, countLimit=3, countInWindow=0, inQuotaTime=0
+      expirationTime=86442908, windowSizeMs=21600000, countLimit=3, countInWindow=0, inQuotaTime=0
     <0>com.google.android.googlequicksearchbox::timeout-total:
-      expirationTime=86444011, windowSizeMs=86400000, countLimit=10, countInWindow=0, inQuotaTime=0
+      expirationTime=86442908, windowSizeMs=86400000, countLimit=10, countInWindow=0, inQuotaTime=0
     <0>com.android.providers.calendar::.schedulePersisted():
-      expirationTime=86461946, windowSizeMs=60000, countLimit=250, countInWindow=0, inQuotaTime=0
+      expirationTime=86462083, windowSizeMs=60000, countLimit=250, countInWindow=0, inQuotaTime=0
     <0>com.android.providers.calendar::anr:
-      expirationTime=86461946, windowSizeMs=21600000, countLimit=3, countInWindow=0, inQuotaTime=0
+      expirationTime=86462083, windowSizeMs=21600000, countLimit=3, countInWindow=0, inQuotaTime=0
     <0>com.android.providers.calendar::timeout-total:
-      expirationTime=86461946, windowSizeMs=86400000, countLimit=10, countInWindow=0, inQuotaTime=0
+      expirationTime=86462083, windowSizeMs=86400000, countLimit=10, countInWindow=0, inQuotaTime=0
     <0>com.android.providers.calendar::timeout-ej:
-      expirationTime=86462525, windowSizeMs=86400000, countLimit=5, countInWindow=0, inQuotaTime=0
+      expirationTime=86462083, windowSizeMs=86400000, countLimit=5, countInWindow=0, inQuotaTime=0
     <0>com.android.providers.downloads::timeout-reg:
-      expirationTime=86446123, windowSizeMs=86400000, countLimit=3, countInWindow=0, inQuotaTime=0
+      expirationTime=86447657, windowSizeMs=86400000, countLimit=3, countInWindow=0, inQuotaTime=0
     <0>com.android.providers.downloads::.schedulePersisted():
-      expirationTime=86445663, windowSizeMs=60000, countLimit=250, countInWindow=0, inQuotaTime=0
+      expirationTime=86446884, windowSizeMs=60000, countLimit=250, countInWindow=0, inQuotaTime=0
     <0>com.android.providers.downloads::anr:
-      expirationTime=86445663, windowSizeMs=21600000, countLimit=3, countInWindow=0, inQuotaTime=0
+      expirationTime=86446884, windowSizeMs=21600000, countLimit=3, countInWindow=0, inQuotaTime=0
     <0>com.android.providers.downloads::timeout-total:
-      expirationTime=86445663, windowSizeMs=86400000, countLimit=10, countInWindow=0, inQuotaTime=0
+      expirationTime=86446884, windowSizeMs=86400000, countLimit=10, countInWindow=0, inQuotaTime=0
     <0>com.google.android.configupdater::timeout-reg:
-      expirationTime=86460374, windowSizeMs=86400000, countLimit=3, countInWindow=0, inQuotaTime=0
+      expirationTime=86467344, windowSizeMs=86400000, countLimit=3, countInWindow=0, inQuotaTime=0
     <0>com.google.android.configupdater::.schedulePersisted():
-      expirationTime=86460374, windowSizeMs=60000, countLimit=250, countInWindow=0, inQuotaTime=0
+      expirationTime=86467344, windowSizeMs=60000, countLimit=250, countInWindow=0, inQuotaTime=0
     <0>com.google.android.configupdater::anr:
-      expirationTime=86460374, windowSizeMs=21600000, countLimit=3, countInWindow=0, inQuotaTime=0
+      expirationTime=86467344, windowSizeMs=21600000, countLimit=3, countInWindow=0, inQuotaTime=0
     <0>com.google.android.configupdater::timeout-total:
-      expirationTime=86460374, windowSizeMs=86400000, countLimit=10, countInWindow=0, inQuotaTime=0
+      expirationTime=86467344, windowSizeMs=86400000, countLimit=10, countInWindow=0, inQuotaTime=0
     <0>com.google.android.providers.media.module::.schedulePersisted():
-      expirationTime=86437037, windowSizeMs=60000, countLimit=250, countInWindow=0, inQuotaTime=0
+      expirationTime=86435520, windowSizeMs=60000, countLimit=250, countInWindow=0, inQuotaTime=0
     <0>com.google.android.providers.media.module::anr:
-      expirationTime=86437037, windowSizeMs=21600000, countLimit=3, countInWindow=0, inQuotaTime=0
+      expirationTime=86435520, windowSizeMs=21600000, countLimit=3, countInWindow=0, inQuotaTime=0
     <0>com.google.android.providers.media.module::timeout-total:
-      expirationTime=86437037, windowSizeMs=86400000, countLimit=10, countInWindow=0, inQuotaTime=0
+      expirationTime=86435520, windowSizeMs=86400000, countLimit=10, countInWindow=0, inQuotaTime=0
     <0>com.google.android.providers.media.module::timeout-ej:
-      expirationTime=86437057, windowSizeMs=86400000, countLimit=5, countInWindow=0, inQuotaTime=0
+      expirationTime=86435819, windowSizeMs=86400000, countLimit=5, countInWindow=0, inQuotaTime=0
     <0>com.android.vending::timeout-reg:
-      expirationTime=86444846, windowSizeMs=86400000, countLimit=3, countInWindow=0, inQuotaTime=0
+      expirationTime=86451394, windowSizeMs=86400000, countLimit=3, countInWindow=0, inQuotaTime=0
     <0>com.android.vending::.schedulePersisted():
-      expirationTime=86444846, windowSizeMs=60000, countLimit=250, countInWindow=0, inQuotaTime=0
+      expirationTime=86451205, windowSizeMs=60000, countLimit=250, countInWindow=0, inQuotaTime=0
     <0>com.android.vending::anr:
-      expirationTime=86444846, windowSizeMs=21600000, countLimit=3, countInWindow=0, inQuotaTime=0
+      expirationTime=86451205, windowSizeMs=21600000, countLimit=3, countInWindow=0, inQuotaTime=0
     <0>com.android.vending::timeout-total:
-      expirationTime=86444846, windowSizeMs=86400000, countLimit=10, countInWindow=0, inQuotaTime=0
+      expirationTime=86451205, windowSizeMs=86400000, countLimit=10, countInWindow=0, inQuotaTime=0
     <0>com.android.vending::timeout-ej:
-      expirationTime=86445158, windowSizeMs=86400000, countLimit=5, countInWindow=0, inQuotaTime=0
+      expirationTime=86451274, windowSizeMs=86400000, countLimit=5, countInWindow=0, inQuotaTime=0
     <0>android::timeout-reg:
-      expirationTime=86426491, windowSizeMs=86400000, countLimit=3, countInWindow=0, inQuotaTime=0
+      expirationTime=86427777, windowSizeMs=86400000, countLimit=3, countInWindow=0, inQuotaTime=0
     <0>android::.schedulePersisted():
       expirationTime=9223372036854775807, windowSizeMs=60000, countLimit=250, countInWindow=0, inQuotaTime=0
     <0>android::anr:
-      expirationTime=86426113, windowSizeMs=21600000, countLimit=3, countInWindow=0, inQuotaTime=0
+      expirationTime=86427327, windowSizeMs=21600000, countLimit=3, countInWindow=0, inQuotaTime=0
     <0>android::timeout-total:
-      expirationTime=86426113, windowSizeMs=86400000, countLimit=10, countInWindow=0, inQuotaTime=0
+      expirationTime=86427327, windowSizeMs=86400000, countLimit=10, countInWindow=0, inQuotaTime=0
     <0>com.google.android.as::timeout-reg:
-      expirationTime=86437292, windowSizeMs=86400000, countLimit=3, countInWindow=0, inQuotaTime=0
+      expirationTime=86434227, windowSizeMs=86400000, countLimit=3, countInWindow=0, inQuotaTime=0
     <0>com.google.android.as::.schedulePersisted():
       expirationTime=9223372036854775807, windowSizeMs=60000, countLimit=250, countInWindow=0, inQuotaTime=0
     <0>com.google.android.as::anr:
-      expirationTime=86437292, windowSizeMs=21600000, countLimit=3, countInWindow=0, inQuotaTime=0
+      expirationTime=86434222, windowSizeMs=21600000, countLimit=3, countInWindow=0, inQuotaTime=0
     <0>com.google.android.as::timeout-total:
-      expirationTime=86437292, windowSizeMs=86400000, countLimit=10, countInWindow=0, inQuotaTime=0
+      expirationTime=86434222, windowSizeMs=86400000, countLimit=10, countInWindow=0, inQuotaTime=0
     <0>com.google.android.permissioncontroller::timeout-reg:
-      expirationTime=86461572, windowSizeMs=86400000, countLimit=3, countInWindow=0, inQuotaTime=0
+      expirationTime=86465551, windowSizeMs=86400000, countLimit=3, countInWindow=0, inQuotaTime=0
     <0>com.google.android.permissioncontroller::.schedulePersisted():
       expirationTime=9223372036854775807, windowSizeMs=60000, countLimit=250, countInWindow=0, inQuotaTime=0
     <0>com.google.android.permissioncontroller::anr:
-      expirationTime=86460315, windowSizeMs=21600000, countLimit=3, countInWindow=0, inQuotaTime=0
+      expirationTime=86460248, windowSizeMs=21600000, countLimit=3, countInWindow=0, inQuotaTime=0
     <0>com.google.android.permissioncontroller::timeout-total:
-      expirationTime=86460315, windowSizeMs=86400000, countLimit=10, countInWindow=0, inQuotaTime=0
+      expirationTime=86460248, windowSizeMs=86400000, countLimit=10, countInWindow=0, inQuotaTime=0
     <0>com.android.providers.settings::timeout-reg:
-      expirationTime=86426468, windowSizeMs=86400000, countLimit=3, countInWindow=0, inQuotaTime=0
+      expirationTime=86427805, windowSizeMs=86400000, countLimit=3, countInWindow=0, inQuotaTime=0
     <0>com.android.providers.settings::.schedulePersisted():
       expirationTime=9223372036854775807, windowSizeMs=60000, countLimit=250, countInWindow=0, inQuotaTime=0
     <0>com.android.providers.settings::anr:
-      expirationTime=86426113, windowSizeMs=21600000, countLimit=3, countInWindow=0, inQuotaTime=0
+      expirationTime=86427327, windowSizeMs=21600000, countLimit=3, countInWindow=0, inQuotaTime=0
     <0>com.android.providers.settings::timeout-total:
-      expirationTime=86426113, windowSizeMs=86400000, countLimit=10, countInWindow=0, inQuotaTime=0
+      expirationTime=86427327, windowSizeMs=86400000, countLimit=10, countInWindow=0, inQuotaTime=0
     <0>com.google.android.as.oss::timeout-reg:
-      expirationTime=86442014, windowSizeMs=86400000, countLimit=3, countInWindow=0, inQuotaTime=0
+      expirationTime=86438763, windowSizeMs=86400000, countLimit=3, countInWindow=0, inQuotaTime=0
     <0>com.google.android.as.oss::.schedulePersisted():
       expirationTime=9223372036854775807, windowSizeMs=60000, countLimit=250, countInWindow=0, inQuotaTime=0
     <0>com.google.android.as.oss::anr:
-      expirationTime=86440745, windowSizeMs=21600000, countLimit=3, countInWindow=0, inQuotaTime=0
+      expirationTime=86438132, windowSizeMs=21600000, countLimit=3, countInWindow=0, inQuotaTime=0
     <0>com.google.android.as.oss::timeout-total:
-      expirationTime=86440745, windowSizeMs=86400000, countLimit=10, countInWindow=0, inQuotaTime=0
+      expirationTime=86438132, windowSizeMs=86400000, countLimit=10, countInWindow=0, inQuotaTime=0
     <0>com.google.android.apps.wellbeing::timeout-reg:
-      expirationTime=86436330, windowSizeMs=86400000, countLimit=3, countInWindow=0, inQuotaTime=0
+      expirationTime=86436868, windowSizeMs=86400000, countLimit=3, countInWindow=0, inQuotaTime=0
     <0>com.google.android.apps.wellbeing::.schedulePersisted():
-      expirationTime=86434370, windowSizeMs=60000, countLimit=250, countInWindow=0, inQuotaTime=0
+      expirationTime=86436011, windowSizeMs=60000, countLimit=250, countInWindow=0, inQuotaTime=0
     <0>com.google.android.apps.wellbeing::anr:
-      expirationTime=86434370, windowSizeMs=21600000, countLimit=3, countInWindow=0, inQuotaTime=0
+      expirationTime=86436011, windowSizeMs=21600000, countLimit=3, countInWindow=0, inQuotaTime=0
     <0>com.google.android.apps.wellbeing::timeout-total:
-      expirationTime=86434370, windowSizeMs=86400000, countLimit=10, countInWindow=0, inQuotaTime=0
+      expirationTime=86436011, windowSizeMs=86400000, countLimit=10, countInWindow=0, inQuotaTime=0
     <0>com.google.android.dialer::timeout-reg:
-      expirationTime=86456466, windowSizeMs=86400000, countLimit=3, countInWindow=0, inQuotaTime=0
+      expirationTime=86455160, windowSizeMs=86400000, countLimit=3, countInWindow=0, inQuotaTime=0
     <0>com.google.android.dialer::.schedulePersisted():
       expirationTime=9223372036854775807, windowSizeMs=60000, countLimit=250, countInWindow=0, inQuotaTime=0
     <0>com.google.android.dialer::anr:
-      expirationTime=86456241, windowSizeMs=21600000, countLimit=3, countInWindow=0, inQuotaTime=0
+      expirationTime=86454226, windowSizeMs=21600000, countLimit=3, countInWindow=0, inQuotaTime=0
     <0>com.google.android.dialer::timeout-total:
-      expirationTime=86456241, windowSizeMs=86400000, countLimit=10, countInWindow=0, inQuotaTime=0
+      expirationTime=86454226, windowSizeMs=86400000, countLimit=10, countInWindow=0, inQuotaTime=0
     <0>com.google.android.dialer::timeout-ej:
-      expirationTime=86460549, windowSizeMs=86400000, countLimit=5, countInWindow=0, inQuotaTime=0
+      expirationTime=86457309, windowSizeMs=86400000, countLimit=5, countInWindow=0, inQuotaTime=0
     <0>com.google.android.networkstack::.schedulePersisted():
-      expirationTime=86426382, windowSizeMs=60000, countLimit=250, countInWindow=0, inQuotaTime=0
+      expirationTime=86427537, windowSizeMs=60000, countLimit=250, countInWindow=0, inQuotaTime=0
     <0>com.google.android.networkstack::anr:
-      expirationTime=86426382, windowSizeMs=21600000, countLimit=3, countInWindow=0, inQuotaTime=0
+      expirationTime=86427537, windowSizeMs=21600000, countLimit=3, countInWindow=0, inQuotaTime=0
     <0>com.google.android.networkstack::timeout-total:
-      expirationTime=86426382, windowSizeMs=86400000, countLimit=10, countInWindow=0, inQuotaTime=0
+      expirationTime=86427537, windowSizeMs=86400000, countLimit=10, countInWindow=0, inQuotaTime=0
     <0>com.google.android.rkpdapp::timeout-reg:
-      expirationTime=86460746, windowSizeMs=86400000, countLimit=3, countInWindow=0, inQuotaTime=0
+      expirationTime=86460720, windowSizeMs=86400000, countLimit=3, countInWindow=0, inQuotaTime=0
     <0>com.google.android.rkpdapp::.schedulePersisted():
-      expirationTime=86460746, windowSizeMs=60000, countLimit=250, countInWindow=0, inQuotaTime=0
+      expirationTime=86460720, windowSizeMs=60000, countLimit=250, countInWindow=0, inQuotaTime=0
     <0>com.google.android.rkpdapp::anr:
-      expirationTime=86460746, windowSizeMs=21600000, countLimit=3, countInWindow=0, inQuotaTime=0
+      expirationTime=86460720, windowSizeMs=21600000, countLimit=3, countInWindow=0, inQuotaTime=0
     <0>com.google.android.rkpdapp::timeout-total:
-      expirationTime=86460746, windowSizeMs=86400000, countLimit=10, countInWindow=0, inQuotaTime=0
+      expirationTime=86460720, windowSizeMs=86400000, countLimit=10, countInWindow=0, inQuotaTime=0
     <0>com.google.android.gms::timeout-reg:
-      expirationTime=86457814, windowSizeMs=86400000, countLimit=3, countInWindow=0, inQuotaTime=0
+      expirationTime=86457476, windowSizeMs=86400000, countLimit=3, countInWindow=0, inQuotaTime=0
     <0>com.google.android.gms::.schedulePersisted():
-      expirationTime=86457800, windowSizeMs=60000, countLimit=250, countInWindow=0, inQuotaTime=0
+      expirationTime=86457475, windowSizeMs=60000, countLimit=250, countInWindow=0, inQuotaTime=0
     <0>com.google.android.gms::anr:
-      expirationTime=86457799, windowSizeMs=21600000, countLimit=3, countInWindow=0, inQuotaTime=0
+      expirationTime=86457475, windowSizeMs=21600000, countLimit=3, countInWindow=0, inQuotaTime=0
     <0>com.google.android.gms::timeout-total:
-      expirationTime=86457800, windowSizeMs=86400000, countLimit=10, countInWindow=0, inQuotaTime=0
+      expirationTime=86457475, windowSizeMs=86400000, countLimit=10, countInWindow=0, inQuotaTime=0
     <0>com.google.android.tts::timeout-reg:
-      expirationTime=86451719, windowSizeMs=86400000, countLimit=3, countInWindow=0, inQuotaTime=0
+      expirationTime=86444039, windowSizeMs=86400000, countLimit=3, countInWindow=0, inQuotaTime=0
     <0>com.google.android.tts::.schedulePersisted():
-      expirationTime=86450400, windowSizeMs=60000, countLimit=250, countInWindow=0, inQuotaTime=0
+      expirationTime=86442757, windowSizeMs=60000, countLimit=250, countInWindow=0, inQuotaTime=0
     <0>com.google.android.tts::anr:
-      expirationTime=86450400, windowSizeMs=21600000, countLimit=3, countInWindow=0, inQuotaTime=0
+      expirationTime=86442757, windowSizeMs=21600000, countLimit=3, countInWindow=0, inQuotaTime=0
     <0>com.google.android.tts::timeout-total:
-      expirationTime=86450400, windowSizeMs=86400000, countLimit=10, countInWindow=0, inQuotaTime=0
+      expirationTime=86442757, windowSizeMs=86400000, countLimit=10, countInWindow=0, inQuotaTime=0
     <0>com.google.android.partnersetup::timeout-reg:
-      expirationTime=86441903, windowSizeMs=86400000, countLimit=3, countInWindow=0, inQuotaTime=0
+      expirationTime=86442691, windowSizeMs=86400000, countLimit=3, countInWindow=0, inQuotaTime=0
     <0>com.google.android.partnersetup::.schedulePersisted():
-      expirationTime=86441681, windowSizeMs=60000, countLimit=250, countInWindow=0, inQuotaTime=0
+      expirationTime=86442586, windowSizeMs=60000, countLimit=250, countInWindow=0, inQuotaTime=0
     <0>com.google.android.partnersetup::anr:
-      expirationTime=86441681, windowSizeMs=21600000, countLimit=3, countInWindow=0, inQuotaTime=0
+      expirationTime=86442586, windowSizeMs=21600000, countLimit=3, countInWindow=0, inQuotaTime=0
     <0>com.google.android.partnersetup::timeout-total:
-      expirationTime=86441681, windowSizeMs=86400000, countLimit=10, countInWindow=0, inQuotaTime=0
+      expirationTime=86442586, windowSizeMs=86400000, countLimit=10, countInWindow=0, inQuotaTime=0
     <0>com.google.android.apps.photos::timeout-reg:
-      expirationTime=86447786, windowSizeMs=86400000, countLimit=3, countInWindow=0, inQuotaTime=0
+      expirationTime=86452578, windowSizeMs=86400000, countLimit=3, countInWindow=0, inQuotaTime=0
     <0>com.google.android.apps.photos::.schedulePersisted():
       expirationTime=9223372036854775807, windowSizeMs=60000, countLimit=250, countInWindow=0, inQuotaTime=0
     <0>com.google.android.apps.photos::anr:
-      expirationTime=86447786, windowSizeMs=21600000, countLimit=3, countInWindow=0, inQuotaTime=0
+      expirationTime=86452577, windowSizeMs=21600000, countLimit=3, countInWindow=0, inQuotaTime=0
     <0>com.google.android.apps.photos::timeout-total:
-      expirationTime=86447786, windowSizeMs=86400000, countLimit=10, countInWindow=0, inQuotaTime=0
+      expirationTime=86452577, windowSizeMs=86400000, countLimit=10, countInWindow=0, inQuotaTime=0
     <0>com.android.imsserviceentitlement::timeout-reg:
-      expirationTime=86452553, windowSizeMs=86400000, countLimit=3, countInWindow=0, inQuotaTime=0
+      expirationTime=86456152, windowSizeMs=86400000, countLimit=3, countInWindow=0, inQuotaTime=0
     <0>com.android.imsserviceentitlement::.schedulePersisted():
-      expirationTime=86452553, windowSizeMs=60000, countLimit=250, countInWindow=0, inQuotaTime=0
+      expirationTime=86456147, windowSizeMs=60000, countLimit=250, countInWindow=0, inQuotaTime=0
     <0>com.android.imsserviceentitlement::anr:
-      expirationTime=86452553, windowSizeMs=21600000, countLimit=3, countInWindow=0, inQuotaTime=0
+      expirationTime=86456147, windowSizeMs=21600000, countLimit=3, countInWindow=0, inQuotaTime=0
     <0>com.android.imsserviceentitlement::timeout-total:
-      expirationTime=86452553, windowSizeMs=86400000, countLimit=10, countInWindow=0, inQuotaTime=0
+      expirationTime=86456147, windowSizeMs=86400000, countLimit=10, countInWindow=0, inQuotaTime=0
     <0>com.android.settings::timeout-reg:
-      expirationTime=86429704, windowSizeMs=86400000, countLimit=3, countInWindow=0, inQuotaTime=0
+      expirationTime=86429988, windowSizeMs=86400000, countLimit=3, countInWindow=0, inQuotaTime=0
     <0>com.android.settings::.schedulePersisted():
       expirationTime=9223372036854775807, windowSizeMs=60000, countLimit=250, countInWindow=0, inQuotaTime=0
     <0>com.android.settings::anr:
-      expirationTime=86429703, windowSizeMs=21600000, countLimit=3, countInWindow=0, inQuotaTime=0
+      expirationTime=86429987, windowSizeMs=21600000, countLimit=3, countInWindow=0, inQuotaTime=0
     <0>com.android.settings::timeout-total:
-      expirationTime=86429703, windowSizeMs=86400000, countLimit=10, countInWindow=0, inQuotaTime=0
+      expirationTime=86429987, windowSizeMs=86400000, countLimit=10, countInWindow=0, inQuotaTime=0
     <0>com.google.android.settings.intelligence::timeout-reg:
-      expirationTime=86461819, windowSizeMs=86400000, countLimit=3, countInWindow=0, inQuotaTime=0
+      expirationTime=86462511, windowSizeMs=86400000, countLimit=3, countInWindow=0, inQuotaTime=0
     <0>com.google.android.settings.intelligence::.schedulePersisted():
       expirationTime=9223372036854775807, windowSizeMs=60000, countLimit=250, countInWindow=0, inQuotaTime=0
     <0>com.google.android.settings.intelligence::anr:
-      expirationTime=86461723, windowSizeMs=21600000, countLimit=3, countInWindow=0, inQuotaTime=0
+      expirationTime=86462082, windowSizeMs=21600000, countLimit=3, countInWindow=0, inQuotaTime=0
     <0>com.google.android.settings.intelligence::timeout-total:
-      expirationTime=86461723, windowSizeMs=86400000, countLimit=10, countInWindow=0, inQuotaTime=0
+      expirationTime=86462082, windowSizeMs=86400000, countLimit=10, countInWindow=0, inQuotaTime=0
     <0>com.google.android.apps.pulse::timeout-reg:
-      expirationTime=86458489, windowSizeMs=86400000, countLimit=3, countInWindow=0, inQuotaTime=0
+      expirationTime=86458433, windowSizeMs=86400000, countLimit=3, countInWindow=0, inQuotaTime=0
     <0>com.google.android.apps.pulse::.schedulePersisted():
-      expirationTime=86458489, windowSizeMs=60000, countLimit=250, countInWindow=0, inQuotaTime=0
+      expirationTime=86458433, windowSizeMs=60000, countLimit=250, countInWindow=0, inQuotaTime=0
     <0>com.google.android.apps.pulse::anr:
-      expirationTime=86458489, windowSizeMs=21600000, countLimit=3, countInWindow=0, inQuotaTime=0
+      expirationTime=86458433, windowSizeMs=21600000, countLimit=3, countInWindow=0, inQuotaTime=0
     <0>com.google.android.apps.pulse::timeout-total:
-      expirationTime=86458489, windowSizeMs=86400000, countLimit=10, countInWindow=0, inQuotaTime=0
+      expirationTime=86458433, windowSizeMs=86400000, countLimit=10, countInWindow=0, inQuotaTime=0
     <0>com.google.android.apps.wallpaper::timeout-reg:
-      expirationTime=86461777, windowSizeMs=86400000, countLimit=3, countInWindow=0, inQuotaTime=0
+      expirationTime=86464176, windowSizeMs=86400000, countLimit=3, countInWindow=0, inQuotaTime=0
     <0>com.google.android.apps.wallpaper::.schedulePersisted():
-      expirationTime=86460889, windowSizeMs=60000, countLimit=250, countInWindow=0, inQuotaTime=0
+      expirationTime=86461015, windowSizeMs=60000, countLimit=250, countInWindow=0, inQuotaTime=0
     <0>com.google.android.apps.wallpaper::anr:
-      expirationTime=86460889, windowSizeMs=21600000, countLimit=3, countInWindow=0, inQuotaTime=0
+      expirationTime=86461015, windowSizeMs=21600000, countLimit=3, countInWindow=0, inQuotaTime=0
     <0>com.google.android.apps.wallpaper::timeout-total:
-      expirationTime=86460889, windowSizeMs=86400000, countLimit=10, countInWindow=0, inQuotaTime=0
+      expirationTime=86461015, windowSizeMs=86400000, countLimit=10, countInWindow=0, inQuotaTime=0
     <0>com.android.providers.contacts::.schedulePersisted():
-      expirationTime=86437302, windowSizeMs=60000, countLimit=250, countInWindow=0, inQuotaTime=0
+      expirationTime=86436775, windowSizeMs=60000, countLimit=250, countInWindow=0, inQuotaTime=0
     <0>com.android.providers.contacts::anr:
-      expirationTime=86437302, windowSizeMs=21600000, countLimit=3, countInWindow=0, inQuotaTime=0
+      expirationTime=86436775, windowSizeMs=21600000, countLimit=3, countInWindow=0, inQuotaTime=0
     <0>com.android.providers.contacts::timeout-total:
-      expirationTime=86437302, windowSizeMs=86400000, countLimit=10, countInWindow=0, inQuotaTime=0
+      expirationTime=86436775, windowSizeMs=86400000, countLimit=10, countInWindow=0, inQuotaTime=0
     <0>com.android.devicelockcontroller::.schedulePersisted():
-      expirationTime=86455409, windowSizeMs=60000, countLimit=250, countInWindow=0, inQuotaTime=0
+      expirationTime=86456665, windowSizeMs=60000, countLimit=250, countInWindow=0, inQuotaTime=0
     <0>com.android.devicelockcontroller::anr:
-      expirationTime=86455409, windowSizeMs=21600000, countLimit=3, countInWindow=0, inQuotaTime=0
+      expirationTime=86456665, windowSizeMs=21600000, countLimit=3, countInWindow=0, inQuotaTime=0
     <0>com.android.devicelockcontroller::timeout-total:
-      expirationTime=86455409, windowSizeMs=86400000, countLimit=10, countInWindow=0, inQuotaTime=0
+      expirationTime=86456665, windowSizeMs=86400000, countLimit=10, countInWindow=0, inQuotaTime=0
     <0>com.android.devicelockcontroller::timeout-ej:
-      expirationTime=86455409, windowSizeMs=86400000, countLimit=5, countInWindow=0, inQuotaTime=0
+      expirationTime=86456665, windowSizeMs=86400000, countLimit=5, countInWindow=0, inQuotaTime=0
     <0>com.google.android.inputmethod.latin::timeout-reg:
-      expirationTime=86438277, windowSizeMs=86400000, countLimit=3, countInWindow=0, inQuotaTime=0
+      expirationTime=86434607, windowSizeMs=86400000, countLimit=3, countInWindow=0, inQuotaTime=0
     <0>com.google.android.inputmethod.latin::.schedulePersisted():
       expirationTime=9223372036854775807, windowSizeMs=60000, countLimit=250, countInWindow=0, inQuotaTime=0
     <0>com.google.android.inputmethod.latin::anr:
-      expirationTime=86435883, windowSizeMs=21600000, countLimit=3, countInWindow=0, inQuotaTime=0
+      expirationTime=86433577, windowSizeMs=21600000, countLimit=3, countInWindow=0, inQuotaTime=0
     <0>com.google.android.inputmethod.latin::timeout-total:
-      expirationTime=86435883, windowSizeMs=86400000, countLimit=10, countInWindow=0, inQuotaTime=0
+      expirationTime=86433577, windowSizeMs=86400000, countLimit=10, countInWindow=0, inQuotaTime=0
     <0>com.google.android.inputmethod.latin::timeout-ej:
-      expirationTime=86448912, windowSizeMs=86400000, countLimit=5, countInWindow=0, inQuotaTime=0
+      expirationTime=86442189, windowSizeMs=86400000, countLimit=5, countInWindow=0, inQuotaTime=0
+    <0>com.google.android.apps.restore::timeout-reg:
+      expirationTime=86457502, windowSizeMs=86400000, countLimit=3, countInWindow=0, inQuotaTime=0
     <0>com.google.android.apps.restore::.schedulePersisted():
-      expirationTime=86443514, windowSizeMs=60000, countLimit=250, countInWindow=0, inQuotaTime=0
+      expirationTime=86441272, windowSizeMs=60000, countLimit=250, countInWindow=0, inQuotaTime=0
     <0>com.google.android.apps.restore::anr:
-      expirationTime=86443514, windowSizeMs=21600000, countLimit=3, countInWindow=0, inQuotaTime=0
+      expirationTime=86441272, windowSizeMs=21600000, countLimit=3, countInWindow=0, inQuotaTime=0
     <0>com.google.android.apps.restore::timeout-total:
-      expirationTime=86443514, windowSizeMs=86400000, countLimit=10, countInWindow=0, inQuotaTime=0
+      expirationTime=86441272, windowSizeMs=86400000, countLimit=10, countInWindow=0, inQuotaTime=0
   
   Limits:
     Category{timeout-reg}: 3 events in +1d0h0m0s0ms
@@ -420,8 +422,8 @@ Started users: [0]
 
 Media Cloud Providers: {0=com.google.android.apps.photos}
 
-Registered 169 jobs:
-  JOB usagestats_mapping:1000/0: 19620bb @usagestats_mapping@android/com.android.server.usage.UsageStatsIdleService
+Registered 166 jobs:
+  JOB usagestats_mapping:1000/0: 7324c11 @usagestats_mapping@android/com.android.server.usage.UsageStatsIdleService
     1000 tag=*job*r/@usagestats_mapping@android/com.android.server.usage.UsageStatsIdleService
     Source: uid=1000 user=0 pkg=android
     JobInfo:
@@ -443,10 +445,10 @@ Registered 169 jobs:
     Num Required Flexible constraints: 0
     Num Dropped Flexible constraints: 0
     Constraint history:
-      -4m15s605ms = FLEXIBILITY [0x200000]
-      -4m15s605ms = FLEXIBILITY BACKGROUND_NOT_RESTRICTED [0x600000]
-      -4m15s605ms = FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED [0x2600000]
-      -4m15s605ms = FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x3600000]
+      -4m9s522ms = FLEXIBILITY [0x200000]
+      -4m9s522ms = FLEXIBILITY BACKGROUND_NOT_RESTRICTED [0x600000]
+      -4m9s522ms = FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED [0x2600000]
+      -4m9s522ms = FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x3600000]
       -22s82ms = FLEXIBILITY BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x1600000]
     Uid: active
     Tracking: TIME QUOTA
@@ -457,11 +459,48 @@ Registered 169 jobs:
       readyComponentEnabled: true
     Started with foreground flag: false
     Standby bucket: EXEMPTED
-    Enqueue time: -4m15s605ms
-    Run time: earliest=+23h55m44s395ms, latest=+1d23h55m44s395ms, original latest=+1d23h55m44s395ms
+    Enqueue time: -4m9s522ms
+    Run time: earliest=+23h55m50s478ms, latest=+1d23h55m50s478ms, original latest=+1d23h55m50s478ms
     Restricted due to: none.
     Ready: false (job=false user=true !restricted=true !pending=true !active=true !backingup=true comp=true)
-  JOB SettingsProviderJobsNamespace:1000/1: e9690f2 @SettingsProviderJobsNamespace@com.android.providers.settings/.WriteFallbackSettingsFilesJobService
+  JOB com.android.server.appwidget.AppWidgetServiceImpl.ReportWidgetEventsJob:1000/1: e7510d8 @com.android.server.appwidget.AppWidgetServiceImpl.ReportWidgetEventsJob@android/com.android.server.appwidget.ReportWidgetEventsJob
+    1000 tag=*job*r/@com.android.server.appwidget.AppWidgetServiceImpl.ReportWidgetEventsJob@android/com.android.server.appwidget.ReportWidgetEventsJob
+    Source: uid=1000 user=0 pkg=android
+    JobInfo:
+      Service: android/com.android.server.appwidget.ReportWidgetEventsJob
+      PERIODIC: interval=+1h0m0s0ms flex=+1h0m0s0ms
+      Priority: 300 [DEFAULT]
+      Requires: charging=false batteryNotLow=false deviceIdle=false
+      Has media backup exemption=false 
+      Backoff: policy=1 initial=+30s0ms
+      Has early constraint
+      Has late constraint
+    Required constraints: TIMING_DELAY DEADLINE FLEXIBILITY [0xc0200000]
+    Dynamic constraints:
+    Satisfied constraints: FLEXIBILITY BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x1600000]
+    Unsatisfied constraints: TIMING_DELAY DEADLINE DEVICE_NOT_DOZING [0xc2000000]
+    Num Required Flexible constraints: 0
+    Num Dropped Flexible constraints: 0
+    Constraint history:
+      -4m12s492ms = FLEXIBILITY [0x200000]
+      -4m12s492ms = FLEXIBILITY BACKGROUND_NOT_RESTRICTED [0x600000]
+      -4m12s492ms = FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED [0x2600000]
+      -4m12s492ms = FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x3600000]
+      -22s82ms = FLEXIBILITY BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x1600000]
+    Uid: active
+    Tracking: TIME QUOTA
+    Implicit constraints:
+      readyNotDozing: false
+      readyNotRestrictedInBg: true
+      readyComponentEnabled: true
+    Started with foreground flag: false
+    Standby bucket: EXEMPTED
+    Enqueue time: -4m12s492ms
+    Run time: earliest=+55m46s642ms, latest=+1h55m46s642ms, original latest=+1h55m46s642ms
+    Last successful run: 2027-01-02 13:21:15
+    Restricted due to: none.
+    Ready: false (job=false user=true !restricted=true !pending=true !active=true !backingup=true comp=true)
+  JOB SettingsProviderJobsNamespace:1000/1: 29d8ef7 @SettingsProviderJobsNamespace@com.android.providers.settings/.WriteFallbackSettingsFilesJobService
     1000 tag=*job*r/@SettingsProviderJobsNamespace@com.android.providers.settings/.WriteFallbackSettingsFilesJobService
     Source: uid=1000 user=0 pkg=com.android.providers.settings
     JobInfo:
@@ -482,13 +521,13 @@ Registered 169 jobs:
     Num Required Flexible constraints: 0
     Num Dropped Flexible constraints: 0
     Constraint history:
-      -4m20s829ms = FLEXIBILITY [0x200000]
-      -4m20s829ms = CHARGING FLEXIBILITY [0x200001]
-      -4m20s829ms = CHARGING BATTERY_NOT_LOW FLEXIBILITY [0x200003]
-      -4m20s829ms = CHARGING BATTERY_NOT_LOW FLEXIBILITY BACKGROUND_NOT_RESTRICTED [0x600003]
-      -4m20s829ms = CHARGING BATTERY_NOT_LOW FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED [0x2600003]
-      -4m20s829ms = CHARGING BATTERY_NOT_LOW FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x3600003]
-      -3m4s448ms = BATTERY_NOT_LOW FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x3600002]
+      -4m12s548ms = FLEXIBILITY [0x200000]
+      -4m12s548ms = CHARGING FLEXIBILITY [0x200001]
+      -4m12s548ms = CHARGING BATTERY_NOT_LOW FLEXIBILITY [0x200003]
+      -4m12s548ms = CHARGING BATTERY_NOT_LOW FLEXIBILITY BACKGROUND_NOT_RESTRICTED [0x600003]
+      -4m12s548ms = CHARGING BATTERY_NOT_LOW FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED [0x2600003]
+      -4m12s548ms = CHARGING BATTERY_NOT_LOW FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x3600003]
+      -3m1s822ms = BATTERY_NOT_LOW FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x3600002]
       -22s82ms = BATTERY_NOT_LOW FLEXIBILITY BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x1600002]
     Uid: active
     Tracking: BATTERY TIME QUOTA
@@ -498,49 +537,12 @@ Registered 169 jobs:
       readyComponentEnabled: true
     Started with foreground flag: false
     Standby bucket: EXEMPTED
-    Enqueue time: -4m20s829ms
-    Run time: earliest=+23h55m38s77ms, latest=+1d23h55m38s77ms, original latest=+1d23h55m38s77ms
-    Last successful run: 2027-01-02 12:43:14
+    Enqueue time: -4m12s548ms
+    Run time: earliest=+23h55m46s317ms, latest=+1d23h55m46s317ms, original latest=+1d23h55m46s317ms
+    Last successful run: 2027-01-02 13:21:15
     Restricted due to: none.
     Ready: false (job=false user=true !restricted=true !pending=true !active=true !backingup=true comp=true)
-  JOB com.android.server.appwidget.AppWidgetServiceImpl.ReportWidgetEventsJob:1000/1: 7e0db49 @com.android.server.appwidget.AppWidgetServiceImpl.ReportWidgetEventsJob@android/com.android.server.appwidget.ReportWidgetEventsJob
-    1000 tag=*job*r/@com.android.server.appwidget.AppWidgetServiceImpl.ReportWidgetEventsJob@android/com.android.server.appwidget.ReportWidgetEventsJob
-    Source: uid=1000 user=0 pkg=android
-    JobInfo:
-      Service: android/com.android.server.appwidget.ReportWidgetEventsJob
-      PERIODIC: interval=+1h0m0s0ms flex=+1h0m0s0ms
-      Priority: 300 [DEFAULT]
-      Requires: charging=false batteryNotLow=false deviceIdle=false
-      Has media backup exemption=false 
-      Backoff: policy=1 initial=+30s0ms
-      Has early constraint
-      Has late constraint
-    Required constraints: TIMING_DELAY DEADLINE FLEXIBILITY [0xc0200000]
-    Dynamic constraints:
-    Satisfied constraints: FLEXIBILITY BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x1600000]
-    Unsatisfied constraints: TIMING_DELAY DEADLINE DEVICE_NOT_DOZING [0xc2000000]
-    Num Required Flexible constraints: 0
-    Num Dropped Flexible constraints: 0
-    Constraint history:
-      -4m20s794ms = FLEXIBILITY [0x200000]
-      -4m20s794ms = FLEXIBILITY BACKGROUND_NOT_RESTRICTED [0x600000]
-      -4m20s794ms = FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED [0x2600000]
-      -4m20s794ms = FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x3600000]
-      -22s82ms = FLEXIBILITY BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x1600000]
-    Uid: active
-    Tracking: TIME QUOTA
-    Implicit constraints:
-      readyNotDozing: false
-      readyNotRestrictedInBg: true
-      readyComponentEnabled: true
-    Started with foreground flag: false
-    Standby bucket: EXEMPTED
-    Enqueue time: -4m20s794ms
-    Run time: earliest=+55m38s437ms, latest=+1h55m38s437ms, original latest=+1h55m38s437ms
-    Last successful run: 2027-01-02 12:43:14
-    Restricted due to: none.
-    Ready: false (job=false user=true !restricted=true !pending=true !active=true !backingup=true comp=true)
-  JOB com.android.server.privatecompute.egress_validation:1000/1: 7144f53 @com.android.server.privatecompute.egress_validation@android/com.android.server.privatecompute.PccEgressPeriodicService
+  JOB com.android.server.privatecompute.egress_validation:1000/1: 1eb04e7 @com.android.server.privatecompute.egress_validation@android/com.android.server.privatecompute.PccEgressPeriodicService
     1000 tag=*job*r/@com.android.server.privatecompute.egress_validation@android/com.android.server.privatecompute.PccEgressPeriodicService
     Source: uid=1000 user=0 pkg=android
     JobInfo:
@@ -559,14 +561,14 @@ Registered 169 jobs:
     Num Required Flexible constraints: 0
     Num Dropped Flexible constraints: 0
     Constraint history:
-      -4m21s926ms = TIMING_DELAY [0x80000000]
-      -4m21s424ms = TIMING_DELAY FLEXIBILITY [0x80200000]
-      -4m21s424ms = CHARGING TIMING_DELAY FLEXIBILITY [0x80200001]
-      -4m21s424ms = CHARGING BATTERY_NOT_LOW TIMING_DELAY FLEXIBILITY [0x80200003]
-      -4m21s424ms = CHARGING BATTERY_NOT_LOW TIMING_DELAY FLEXIBILITY BACKGROUND_NOT_RESTRICTED [0x80600003]
-      -4m21s424ms = CHARGING BATTERY_NOT_LOW TIMING_DELAY FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED [0x82600003]
-      -4m21s424ms = CHARGING BATTERY_NOT_LOW TIMING_DELAY FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x83600003]
-      -3m4s448ms = BATTERY_NOT_LOW TIMING_DELAY FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x83600002]
+      -4m13s713ms = TIMING_DELAY [0x80000000]
+      -4m13s243ms = TIMING_DELAY FLEXIBILITY [0x80200000]
+      -4m13s243ms = CHARGING TIMING_DELAY FLEXIBILITY [0x80200001]
+      -4m13s243ms = CHARGING BATTERY_NOT_LOW TIMING_DELAY FLEXIBILITY [0x80200003]
+      -4m13s243ms = CHARGING BATTERY_NOT_LOW TIMING_DELAY FLEXIBILITY BACKGROUND_NOT_RESTRICTED [0x80600003]
+      -4m13s243ms = CHARGING BATTERY_NOT_LOW TIMING_DELAY FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED [0x82600003]
+      -4m13s243ms = CHARGING BATTERY_NOT_LOW TIMING_DELAY FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x83600003]
+      -3m1s822ms = BATTERY_NOT_LOW TIMING_DELAY FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x83600002]
       -22s82ms = BATTERY_NOT_LOW TIMING_DELAY FLEXIBILITY BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x81600002]
     Uid: active
     Tracking: BATTERY IDLE TIME QUOTA
@@ -576,11 +578,11 @@ Registered 169 jobs:
       readyComponentEnabled: true
     Started with foreground flag: false
     Standby bucket: EXEMPTED
-    Enqueue time: -4m21s926ms
-    Run time: earliest=-4m21s933ms, latest=+11h55m38s67ms, original latest=+11h55m38s67ms
+    Enqueue time: -4m13s713ms
+    Run time: earliest=-4m13s713ms, latest=+11h55m46s287ms, original latest=+11h55m46s287ms
     Restricted due to: none.
     Ready: false (job=false user=true !restricted=true !pending=true !active=true !backingup=true comp=true)
-  JOB companion:1000/1: 4a644ef @companion@android/com.android.server.companion.association.InactiveAssociationsRemovalService
+  JOB companion:1000/1: 1852509 @companion@android/com.android.server.companion.association.InactiveAssociationsRemovalService
     1000 tag=*job*r/@companion@android/com.android.server.companion.association.InactiveAssociationsRemovalService
     Source: uid=1000 user=0 pkg=android
     JobInfo:
@@ -599,14 +601,14 @@ Registered 169 jobs:
     Num Required Flexible constraints: 0
     Num Dropped Flexible constraints: 0
     Constraint history:
-      -4m17s230ms = FLEXIBILITY [0x200000]
-      -4m17s230ms = TIMING_DELAY FLEXIBILITY [0x80200000]
-      -4m17s230ms = CHARGING TIMING_DELAY FLEXIBILITY [0x80200001]
-      -4m17s230ms = CHARGING BATTERY_NOT_LOW TIMING_DELAY FLEXIBILITY [0x80200003]
-      -4m17s230ms = CHARGING BATTERY_NOT_LOW TIMING_DELAY FLEXIBILITY BACKGROUND_NOT_RESTRICTED [0x80600003]
-      -4m17s230ms = CHARGING BATTERY_NOT_LOW TIMING_DELAY FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED [0x82600003]
-      -4m17s230ms = CHARGING BATTERY_NOT_LOW TIMING_DELAY FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x83600003]
-      -3m4s448ms = BATTERY_NOT_LOW TIMING_DELAY FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x83600002]
+      -4m10s488ms = FLEXIBILITY [0x200000]
+      -4m10s488ms = TIMING_DELAY FLEXIBILITY [0x80200000]
+      -4m10s488ms = CHARGING TIMING_DELAY FLEXIBILITY [0x80200001]
+      -4m10s488ms = CHARGING BATTERY_NOT_LOW TIMING_DELAY FLEXIBILITY [0x80200003]
+      -4m10s488ms = CHARGING BATTERY_NOT_LOW TIMING_DELAY FLEXIBILITY BACKGROUND_NOT_RESTRICTED [0x80600003]
+      -4m10s488ms = CHARGING BATTERY_NOT_LOW TIMING_DELAY FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED [0x82600003]
+      -4m10s488ms = CHARGING BATTERY_NOT_LOW TIMING_DELAY FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x83600003]
+      -3m1s822ms = BATTERY_NOT_LOW TIMING_DELAY FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x83600002]
       -22s82ms = BATTERY_NOT_LOW TIMING_DELAY FLEXIBILITY BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x81600002]
     Uid: active
     Tracking: BATTERY IDLE TIME QUOTA
@@ -616,11 +618,11 @@ Registered 169 jobs:
       readyComponentEnabled: true
     Started with foreground flag: false
     Standby bucket: EXEMPTED
-    Enqueue time: -4m17s230ms
-    Run time: earliest=-4m17s231ms, latest=+23h55m42s769ms, original latest=+23h55m42s769ms
+    Enqueue time: -4m10s488ms
+    Run time: earliest=-4m10s488ms, latest=+23h55m49s512ms, original latest=+23h55m49s512ms
     Restricted due to: none.
     Ready: false (job=false user=true !restricted=true !pending=true !active=true !backingup=true comp=true)
-  JOB VirtualizationSystemService:1000/1: 11d2d7c @VirtualizationSystemService@android/com.android.system.virtualmachine.SecretkeeperJobService
+  JOB VirtualizationSystemService:1000/1: 14b1be8 @VirtualizationSystemService@android/com.android.system.virtualmachine.SecretkeeperJobService
     1000 tag=*job*r/@VirtualizationSystemService@android/com.android.system.virtualmachine.SecretkeeperJobService
     Source: uid=1000 user=0 pkg=android
     JobInfo:
@@ -639,14 +641,14 @@ Registered 169 jobs:
     Num Required Flexible constraints: 0
     Num Dropped Flexible constraints: 0
     Constraint history:
-      -4m17s65ms = FLEXIBILITY [0x200000]
-      -4m17s65ms = TIMING_DELAY FLEXIBILITY [0x80200000]
-      -4m17s65ms = CHARGING TIMING_DELAY FLEXIBILITY [0x80200001]
-      -4m17s65ms = CHARGING BATTERY_NOT_LOW TIMING_DELAY FLEXIBILITY [0x80200003]
-      -4m17s65ms = CHARGING BATTERY_NOT_LOW TIMING_DELAY FLEXIBILITY BACKGROUND_NOT_RESTRICTED [0x80600003]
-      -4m17s65ms = CHARGING BATTERY_NOT_LOW TIMING_DELAY FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED [0x82600003]
-      -4m17s65ms = CHARGING BATTERY_NOT_LOW TIMING_DELAY FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x83600003]
-      -3m4s448ms = BATTERY_NOT_LOW TIMING_DELAY FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x83600002]
+      -4m10s464ms = FLEXIBILITY [0x200000]
+      -4m10s464ms = TIMING_DELAY FLEXIBILITY [0x80200000]
+      -4m10s464ms = CHARGING TIMING_DELAY FLEXIBILITY [0x80200001]
+      -4m10s464ms = CHARGING BATTERY_NOT_LOW TIMING_DELAY FLEXIBILITY [0x80200003]
+      -4m10s464ms = CHARGING BATTERY_NOT_LOW TIMING_DELAY FLEXIBILITY BACKGROUND_NOT_RESTRICTED [0x80600003]
+      -4m10s464ms = CHARGING BATTERY_NOT_LOW TIMING_DELAY FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED [0x82600003]
+      -4m10s464ms = CHARGING BATTERY_NOT_LOW TIMING_DELAY FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x83600003]
+      -3m1s822ms = BATTERY_NOT_LOW TIMING_DELAY FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x83600002]
       -22s82ms = BATTERY_NOT_LOW TIMING_DELAY FLEXIBILITY BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x81600002]
     Uid: active
     Tracking: BATTERY IDLE TIME QUOTA
@@ -656,11 +658,11 @@ Registered 169 jobs:
       readyComponentEnabled: true
     Started with foreground flag: false
     Standby bucket: EXEMPTED
-    Enqueue time: -4m17s65ms
-    Run time: earliest=-4m17s65ms, latest=+23h55m42s935ms, original latest=+23h55m42s935ms
+    Enqueue time: -4m10s464ms
+    Run time: earliest=-4m10s464ms, latest=+23h55m49s536ms, original latest=+23h55m49s536ms
     Restricted due to: none.
     Ready: false (job=false user=true !restricted=true !pending=true !active=true !backingup=true comp=true)
-  JOB #1000/808: e45b3a1 android/com.android.server.MountServiceIdler
+  JOB #1000/808: 9c181fe android/com.android.server.MountServiceIdler
     1000 tag=*job*r/android/com.android.server.MountServiceIdler
     Source: uid=1000 user=0 pkg=android
     JobInfo:
@@ -668,7 +670,7 @@ Registered 169 jobs:
       Priority: 300 [DEFAULT]
       Requires: charging=true batteryNotLow=true deviceIdle=true
       Has media backup exemption=false 
-      Minimum latency: +14h16m46s733ms
+      Minimum latency: +13h38m45s651ms
       Backoff: policy=1 initial=+30s0ms
       Has early constraint
     Required constraints: CHARGING BATTERY_NOT_LOW TIMING_DELAY IDLE [0x80000007]
@@ -676,12 +678,12 @@ Registered 169 jobs:
     Satisfied constraints: BATTERY_NOT_LOW BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x1400002]
     Unsatisfied constraints: CHARGING TIMING_DELAY IDLE FLEXIBILITY DEVICE_NOT_DOZING [0x82200005]
     Constraint history:
-      -4m21s424ms = CHARGING [0x1]
-      -4m21s424ms = CHARGING BATTERY_NOT_LOW [0x3]
-      -4m21s424ms = CHARGING BATTERY_NOT_LOW BACKGROUND_NOT_RESTRICTED [0x400003]
-      -4m21s424ms = CHARGING BATTERY_NOT_LOW DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED [0x2400003]
-      -4m21s424ms = CHARGING BATTERY_NOT_LOW DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x3400003]
-      -3m4s448ms = BATTERY_NOT_LOW DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x3400002]
+      -4m13s243ms = CHARGING [0x1]
+      -4m13s243ms = CHARGING BATTERY_NOT_LOW [0x3]
+      -4m13s243ms = CHARGING BATTERY_NOT_LOW BACKGROUND_NOT_RESTRICTED [0x400003]
+      -4m13s243ms = CHARGING BATTERY_NOT_LOW DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED [0x2400003]
+      -4m13s243ms = CHARGING BATTERY_NOT_LOW DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x3400003]
+      -3m1s822ms = BATTERY_NOT_LOW DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x3400002]
       -22s82ms = BATTERY_NOT_LOW BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x1400002]
     Uid: active
     Tracking: BATTERY IDLE TIME QUOTA
@@ -691,11 +693,11 @@ Registered 169 jobs:
       readyComponentEnabled: true
     Started with foreground flag: false
     Standby bucket: EXEMPTED
-    Enqueue time: -4m21s590ms
-    Run time: earliest=+14h12m25s143ms, latest=none, original latest=none
+    Enqueue time: -4m13s382ms
+    Run time: earliest=+13h34m32s269ms, latest=none, original latest=none
     Restricted due to: none.
     Ready: false (job=false user=true !restricted=true !pending=true !active=true !backingup=true comp=true)
-  JOB #1000/1000: 9790d33 com.android.settings/com.google.android.settings.dawn.CleanupJobService
+  JOB #1000/1000: 3c30bfe com.android.settings/com.google.android.settings.dawn.CleanupJobService
     1000 tag=*job*r/com.android.settings/com.google.android.settings.dawn.CleanupJobService
     Source: uid=1000 user=0 pkg=com.android.settings
     JobInfo:
@@ -713,10 +715,10 @@ Registered 169 jobs:
     Num Required Flexible constraints: 0
     Num Dropped Flexible constraints: 0
     Constraint history:
-      -4m16s578ms = FLEXIBILITY [0x200000]
-      -4m16s578ms = FLEXIBILITY BACKGROUND_NOT_RESTRICTED [0x600000]
-      -4m16s578ms = FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED [0x2600000]
-      -4m16s578ms = FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x3600000]
+      -4m10s291ms = FLEXIBILITY [0x200000]
+      -4m10s291ms = FLEXIBILITY BACKGROUND_NOT_RESTRICTED [0x600000]
+      -4m10s291ms = FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED [0x2600000]
+      -4m10s291ms = FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x3600000]
       -22s82ms = FLEXIBILITY BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x1600000]
     Uid: active
     Tracking: IDLE QUOTA
@@ -726,11 +728,11 @@ Registered 169 jobs:
       readyComponentEnabled: true
     Started with foreground flag: false
     Standby bucket: EXEMPTED
-    Enqueue time: -4m16s579ms
+    Enqueue time: -4m10s291ms
     Run time: earliest=none, latest=none, original latest=none
     Restricted due to: none.
     Ready: false (job=false user=true !restricted=true !pending=true !active=true !backingup=true comp=true)
-  JOB #1000/63077: c7a9202 android/com.android.server.timezonedetector.HomeTimeZoneDetectorJobService
+  JOB #1000/63077: a7ba9b5 android/com.android.server.timezonedetector.HomeTimeZoneDetectorJobService
     1000 tag=*job*r/android/com.android.server.timezonedetector.HomeTimeZoneDetectorJobService
     Source: uid=1000 user=0 pkg=android
     JobInfo:
@@ -750,10 +752,10 @@ Registered 169 jobs:
     Num Required Flexible constraints: 0
     Num Dropped Flexible constraints: 0
     Constraint history:
-      -4m20s794ms = FLEXIBILITY [0x200000]
-      -4m20s794ms = FLEXIBILITY BACKGROUND_NOT_RESTRICTED [0x600000]
-      -4m20s794ms = FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED [0x2600000]
-      -4m20s794ms = FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x3600000]
+      -4m12s492ms = FLEXIBILITY [0x200000]
+      -4m12s492ms = FLEXIBILITY BACKGROUND_NOT_RESTRICTED [0x600000]
+      -4m12s492ms = FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED [0x2600000]
+      -4m12s492ms = FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x3600000]
       -22s82ms = FLEXIBILITY BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x1600000]
     Uid: active
     Tracking: TIME QUOTA
@@ -763,12 +765,12 @@ Registered 169 jobs:
       readyComponentEnabled: true
     Started with foreground flag: false
     Standby bucket: EXEMPTED
-    Enqueue time: -4m20s794ms
-    Run time: earliest=+23h55m38s80ms, latest=+1d23h55m38s80ms, original latest=+1d23h55m38s80ms
-    Last successful run: 2027-01-02 12:43:14
+    Enqueue time: -4m12s492ms
+    Run time: earliest=+23h55m46s299ms, latest=+1d23h55m46s299ms, original latest=+1d23h55m46s299ms
+    Last successful run: 2027-01-02 13:21:15
     Restricted due to: none.
     Ready: false (job=false user=true !restricted=true !pending=true !active=true !backingup=true comp=true)
-  JOB #1000/765123: 394b82b android/com.android.server.PruneInstantAppsJobService
+  JOB #1000/765123: bfcf087 android/com.android.server.PruneInstantAppsJobService
     1000 tag=*job*r/android/com.android.server.PruneInstantAppsJobService
     Source: uid=1000 user=0 pkg=android
     JobInfo:
@@ -787,11 +789,11 @@ Registered 169 jobs:
     Num Required Flexible constraints: 0
     Num Dropped Flexible constraints: 0
     Constraint history:
-      -4m22s27ms = TIMING_DELAY [0x80000000]
-      -4m21s424ms = TIMING_DELAY FLEXIBILITY [0x80200000]
-      -4m21s424ms = TIMING_DELAY FLEXIBILITY BACKGROUND_NOT_RESTRICTED [0x80600000]
-      -4m21s424ms = TIMING_DELAY FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED [0x82600000]
-      -4m21s424ms = TIMING_DELAY FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x83600000]
+      -4m13s797ms = TIMING_DELAY [0x80000000]
+      -4m13s243ms = TIMING_DELAY FLEXIBILITY [0x80200000]
+      -4m13s243ms = TIMING_DELAY FLEXIBILITY BACKGROUND_NOT_RESTRICTED [0x80600000]
+      -4m13s243ms = TIMING_DELAY FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED [0x82600000]
+      -4m13s243ms = TIMING_DELAY FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x83600000]
       -22s82ms = TIMING_DELAY FLEXIBILITY BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x81600000]
     Uid: active
     Tracking: IDLE TIME QUOTA
@@ -801,11 +803,11 @@ Registered 169 jobs:
       readyComponentEnabled: true
     Started with foreground flag: false
     Standby bucket: EXEMPTED
-    Enqueue time: -4m22s27ms
-    Run time: earliest=-4m22s27ms, latest=+23h55m37s973ms, original latest=+23h55m37s973ms
+    Enqueue time: -4m13s797ms
+    Run time: earliest=-4m13s797ms, latest=+23h55m46s203ms, original latest=+23h55m46s203ms
     Restricted due to: none.
     Ready: false (job=false user=true !restricted=true !pending=true !active=true !backingup=true comp=true)
-  JOB #1000/882313: 32ebde1 android/com.android.server.net.watchlist.ReportWatchlistJobService
+  JOB #1000/882313: cd23ad9 android/com.android.server.net.watchlist.ReportWatchlistJobService
     1000 tag=*job*r/android/com.android.server.net.watchlist.ReportWatchlistJobService
     Source: uid=1000 user=0 pkg=android
     JobInfo:
@@ -824,12 +826,12 @@ Registered 169 jobs:
     Num Required Flexible constraints: 0
     Num Dropped Flexible constraints: 0
     Constraint history:
-      -4m21s593ms = TIMING_DELAY [0x80000000]
-      -4m21s424ms = TIMING_DELAY FLEXIBILITY [0x80200000]
-      -4m21s424ms = BATTERY_NOT_LOW TIMING_DELAY FLEXIBILITY [0x80200002]
-      -4m21s424ms = BATTERY_NOT_LOW TIMING_DELAY FLEXIBILITY BACKGROUND_NOT_RESTRICTED [0x80600002]
-      -4m21s424ms = BATTERY_NOT_LOW TIMING_DELAY FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED [0x82600002]
-      -4m21s424ms = BATTERY_NOT_LOW TIMING_DELAY FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x83600002]
+      -4m13s386ms = TIMING_DELAY [0x80000000]
+      -4m13s243ms = TIMING_DELAY FLEXIBILITY [0x80200000]
+      -4m13s243ms = BATTERY_NOT_LOW TIMING_DELAY FLEXIBILITY [0x80200002]
+      -4m13s243ms = BATTERY_NOT_LOW TIMING_DELAY FLEXIBILITY BACKGROUND_NOT_RESTRICTED [0x80600002]
+      -4m13s243ms = BATTERY_NOT_LOW TIMING_DELAY FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED [0x82600002]
+      -4m13s243ms = BATTERY_NOT_LOW TIMING_DELAY FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x83600002]
       -22s82ms = BATTERY_NOT_LOW TIMING_DELAY FLEXIBILITY BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x81600002]
     Uid: active
     Tracking: BATTERY IDLE TIME QUOTA
@@ -839,11 +841,11 @@ Registered 169 jobs:
       readyComponentEnabled: true
     Started with foreground flag: false
     Standby bucket: EXEMPTED
-    Enqueue time: -4m21s594ms
-    Run time: earliest=-4m21s594ms, latest=+11h55m38s406ms, original latest=+11h55m38s406ms
+    Enqueue time: -4m13s386ms
+    Run time: earliest=-4m13s386ms, latest=+11h55m46s614ms, original latest=+11h55m46s614ms
     Restricted due to: none.
     Ready: false (job=false user=true !restricted=true !pending=true !active=true !backingup=true comp=true)
-  JOB #1000/13254266: 2836c70 android/com.android.server.camera.CameraStatsJobService
+  JOB #1000/13254266: 6cc4315 android/com.android.server.camera.CameraStatsJobService
     1000 tag=*job*r/android/com.android.server.camera.CameraStatsJobService
     Source: uid=1000 user=0 pkg=android
     JobInfo:
@@ -861,10 +863,10 @@ Registered 169 jobs:
     Num Required Flexible constraints: 0
     Num Dropped Flexible constraints: 0
     Constraint history:
-      -4m17s264ms = FLEXIBILITY [0x200000]
-      -4m17s264ms = FLEXIBILITY BACKGROUND_NOT_RESTRICTED [0x600000]
-      -4m17s263ms = FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED [0x2600000]
-      -4m17s263ms = FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x3600000]
+      -4m10s537ms = FLEXIBILITY [0x200000]
+      -4m10s537ms = FLEXIBILITY BACKGROUND_NOT_RESTRICTED [0x600000]
+      -4m10s537ms = FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED [0x2600000]
+      -4m10s537ms = FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x3600000]
       -22s82ms = FLEXIBILITY BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x1600000]
     Uid: active
     Tracking: IDLE TIME QUOTA
@@ -874,11 +876,11 @@ Registered 169 jobs:
       readyComponentEnabled: true
     Started with foreground flag: false
     Standby bucket: EXEMPTED
-    Enqueue time: -4m17s264ms
-    Run time: earliest=+23h55m42s736ms, latest=none, original latest=none
+    Enqueue time: -4m10s537ms
+    Run time: earliest=+23h55m49s463ms, latest=none, original latest=none
     Restricted due to: none.
     Ready: false (job=false user=true !restricted=true !pending=true !active=true !backingup=true comp=true)
-  JOB #1000/16942831: 36325aa android/com.android.server.appsearch.contactsindexer.ContactsIndexerMaintenanceService
+  JOB #1000/16942831: 99711a1 android/com.android.server.appsearch.contactsindexer.ContactsIndexerMaintenanceService
     1000 tag=*job*r/android/com.android.server.appsearch.contactsindexer.ContactsIndexerMaintenanceService
     Source: uid=1000 user=0 pkg=android
     JobInfo:
@@ -897,11 +899,11 @@ Registered 169 jobs:
     Num Required Flexible constraints: 0
     Num Dropped Flexible constraints: 0
     Constraint history:
-      -4m7s52ms = FLEXIBILITY [0x200000]
-      -4m7s52ms = BATTERY_NOT_LOW FLEXIBILITY [0x200002]
-      -4m7s52ms = BATTERY_NOT_LOW FLEXIBILITY BACKGROUND_NOT_RESTRICTED [0x600002]
-      -4m7s52ms = BATTERY_NOT_LOW FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED [0x2600002]
-      -4m7s52ms = BATTERY_NOT_LOW FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x3600002]
+      -4m5s570ms = FLEXIBILITY [0x200000]
+      -4m5s570ms = BATTERY_NOT_LOW FLEXIBILITY [0x200002]
+      -4m5s570ms = BATTERY_NOT_LOW FLEXIBILITY BACKGROUND_NOT_RESTRICTED [0x600002]
+      -4m5s570ms = BATTERY_NOT_LOW FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED [0x2600002]
+      -4m5s570ms = BATTERY_NOT_LOW FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x3600002]
       -22s82ms = BATTERY_NOT_LOW FLEXIBILITY BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x1600002]
     Uid: active
     Tracking: BATTERY IDLE QUOTA
@@ -911,11 +913,11 @@ Registered 169 jobs:
       readyComponentEnabled: true
     Started with foreground flag: false
     Standby bucket: EXEMPTED
-    Enqueue time: -4m7s52ms
+    Enqueue time: -4m5s570ms
     Run time: earliest=none, latest=none, original latest=none
     Restricted due to: none.
     Ready: false (job=false user=true !restricted=true !pending=true !active=true !backingup=true comp=true)
-  JOB #1000/16964307: f211862 android/com.android.server.appsearch.contactsindexer.ContactsIndexerMaintenanceService
+  JOB #1000/16964307: 7168ac4 android/com.android.server.appsearch.contactsindexer.ContactsIndexerMaintenanceService
     1000 tag=*job*r/android/com.android.server.appsearch.contactsindexer.ContactsIndexerMaintenanceService
     Source: uid=1000 user=0 pkg=android
     JobInfo:
@@ -936,11 +938,11 @@ Registered 169 jobs:
     Num Required Flexible constraints: 0
     Num Dropped Flexible constraints: 0
     Constraint history:
-      -3m53s476ms = FLEXIBILITY [0x200000]
-      -3m53s476ms = BATTERY_NOT_LOW FLEXIBILITY [0x200002]
-      -3m53s476ms = BATTERY_NOT_LOW FLEXIBILITY BACKGROUND_NOT_RESTRICTED [0x600002]
-      -3m53s476ms = BATTERY_NOT_LOW FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED [0x2600002]
-      -3m53s476ms = BATTERY_NOT_LOW FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x3600002]
+      -3m57s448ms = FLEXIBILITY [0x200000]
+      -3m57s448ms = BATTERY_NOT_LOW FLEXIBILITY [0x200002]
+      -3m57s448ms = BATTERY_NOT_LOW FLEXIBILITY BACKGROUND_NOT_RESTRICTED [0x600002]
+      -3m57s448ms = BATTERY_NOT_LOW FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED [0x2600002]
+      -3m57s448ms = BATTERY_NOT_LOW FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x3600002]
       -22s82ms = BATTERY_NOT_LOW FLEXIBILITY BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x1600002]
     Uid: active
     Tracking: BATTERY IDLE TIME QUOTA
@@ -950,11 +952,11 @@ Registered 169 jobs:
       readyComponentEnabled: true
     Started with foreground flag: false
     Standby bucket: EXEMPTED
-    Enqueue time: -3m53s476ms
-    Run time: earliest=+14d23h56m6s523ms, latest=+29d23h56m6s523ms, original latest=+29d23h56m6s523ms
+    Enqueue time: -3m57s448ms
+    Run time: earliest=+14d23h56m2s552ms, latest=+29d23h56m2s552ms, original latest=+29d23h56m2s552ms
     Restricted due to: none.
     Ready: false (job=false user=true !restricted=true !pending=true !active=true !backingup=true comp=true)
-  JOB #1000/27873780: 8a80063 android/com.android.server.art.BackgroundDexoptJobService
+  JOB #1000/27873780: 737f23a android/com.android.server.art.BackgroundDexoptJobService
     1000 tag=*job*r/android/com.android.server.art.BackgroundDexoptJobService
     Source: uid=1000 user=0 pkg=android
     JobInfo:
@@ -971,13 +973,13 @@ Registered 169 jobs:
     Satisfied constraints: BATTERY_NOT_LOW TIMING_DELAY BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x81400002]
     Unsatisfied constraints: CHARGING DEADLINE IDLE FLEXIBILITY DEVICE_NOT_DOZING [0x42200005]
     Constraint history:
-      -4m15s684ms = TIMING_DELAY [0x80000000]
-      -4m15s684ms = CHARGING TIMING_DELAY [0x80000001]
-      -4m15s684ms = CHARGING BATTERY_NOT_LOW TIMING_DELAY [0x80000003]
-      -4m15s684ms = CHARGING BATTERY_NOT_LOW TIMING_DELAY BACKGROUND_NOT_RESTRICTED [0x80400003]
-      -4m15s684ms = CHARGING BATTERY_NOT_LOW TIMING_DELAY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED [0x82400003]
-      -4m15s684ms = CHARGING BATTERY_NOT_LOW TIMING_DELAY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x83400003]
-      -3m4s448ms = BATTERY_NOT_LOW TIMING_DELAY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x83400002]
+      -4m9s558ms = TIMING_DELAY [0x80000000]
+      -4m9s558ms = CHARGING TIMING_DELAY [0x80000001]
+      -4m9s558ms = CHARGING BATTERY_NOT_LOW TIMING_DELAY [0x80000003]
+      -4m9s558ms = CHARGING BATTERY_NOT_LOW TIMING_DELAY BACKGROUND_NOT_RESTRICTED [0x80400003]
+      -4m9s558ms = CHARGING BATTERY_NOT_LOW TIMING_DELAY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED [0x82400003]
+      -4m9s558ms = CHARGING BATTERY_NOT_LOW TIMING_DELAY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x83400003]
+      -3m1s822ms = BATTERY_NOT_LOW TIMING_DELAY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x83400002]
       -22s82ms = BATTERY_NOT_LOW TIMING_DELAY BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x81400002]
     Uid: active
     Tracking: BATTERY IDLE TIME QUOTA
@@ -987,11 +989,11 @@ Registered 169 jobs:
       readyComponentEnabled: true
     Started with foreground flag: false
     Standby bucket: EXEMPTED
-    Enqueue time: -4m15s684ms
-    Run time: earliest=-4m15s684ms, latest=+23h55m44s316ms, original latest=+23h55m44s316ms
+    Enqueue time: -4m9s558ms
+    Run time: earliest=-4m9s558ms, latest=+23h55m50s442ms, original latest=+23h55m50s442ms
     Restricted due to: none.
     Ready: false (job=false user=true !restricted=true !pending=true !active=true !backingup=true comp=true)
-  JOB class com.android.server.healthconnect.migration.MigrationStateChangeJob:1000/30815841: c4504d7 @class com.android.server.healthconnect.migration.MigrationStateChangeJob@android/com.android.server.healthconnect.HealthConnectDailyService
+  JOB class com.android.server.healthconnect.migration.MigrationStateChangeJob:1000/41886039: 349d7d8 @class com.android.server.healthconnect.migration.MigrationStateChangeJob@android/com.android.server.healthconnect.HealthConnectDailyService
     1000 tag=*job*r/@class com.android.server.healthconnect.migration.MigrationStateChangeJob@android/com.android.server.healthconnect.HealthConnectDailyService
     Source: uid=1000 user=0 pkg=android
     JobInfo:
@@ -1011,10 +1013,10 @@ Registered 169 jobs:
     Num Required Flexible constraints: 0
     Num Dropped Flexible constraints: 0
     Constraint history:
-      -3m51s125ms = FLEXIBILITY [0x200000]
-      -3m51s125ms = FLEXIBILITY BACKGROUND_NOT_RESTRICTED [0x600000]
-      -3m51s125ms = FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED [0x2600000]
-      -3m51s125ms = FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x3600000]
+      -3m44s121ms = FLEXIBILITY [0x200000]
+      -3m44s121ms = FLEXIBILITY BACKGROUND_NOT_RESTRICTED [0x600000]
+      -3m44s121ms = FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED [0x2600000]
+      -3m44s121ms = FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x3600000]
       -22s82ms = FLEXIBILITY BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x1600000]
     Uid: active
     Tracking: TIME QUOTA
@@ -1024,138 +1026,12 @@ Registered 169 jobs:
       readyComponentEnabled: true
     Started with foreground flag: false
     Standby bucket: EXEMPTED
-    Enqueue time: -3m51s125ms
-    Run time: earliest=+23h56m7s496ms, latest=+1d23h56m7s496ms, original latest=+1d23h56m7s496ms
-    Last successful run: 2027-01-02 12:43:43
+    Enqueue time: -3m44s121ms
+    Run time: earliest=+23h56m15s169ms, latest=+1d23h56m15s169ms, original latest=+1d23h56m15s169ms
+    Last successful run: 2027-01-02 13:21:43
     Restricted due to: none.
     Ready: false (job=false user=true !restricted=true !pending=true !active=true !backingup=true comp=true)
-  JOB HEALTH_CONNECT_DAILY_JOB:1000/49293435: d607ba @HEALTH_CONNECT_DAILY_JOB@android/com.android.server.healthconnect.HealthConnectDailyService
-    1000 tag=*job*r/@HEALTH_CONNECT_DAILY_JOB@android/com.android.server.healthconnect.HealthConnectDailyService
-    Source: uid=1000 user=0 pkg=android
-    JobInfo:
-      Service: android/com.android.server.healthconnect.HealthConnectDailyService
-      PERIODIC: interval=+1d0h0m0s0ms flex=+12h0m0s0ms
-      Priority: 300 [DEFAULT]
-      Requires: charging=true batteryNotLow=false deviceIdle=true
-      Has media backup exemption=false 
-      Extras: {job_name=hc_daily_job, user_id=0}
-      Backoff: policy=1 initial=+30s0ms
-      Has early constraint
-      Has late constraint
-    Required constraints: CHARGING TIMING_DELAY DEADLINE IDLE FLEXIBILITY [0xc0200005]
-    Dynamic constraints:
-    Satisfied constraints: BATTERY_NOT_LOW FLEXIBILITY BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x1600002]
-    Unsatisfied constraints: CHARGING TIMING_DELAY DEADLINE IDLE DEVICE_NOT_DOZING [0xc2000005]
-    Num Required Flexible constraints: 0
-    Num Dropped Flexible constraints: 0
-    Constraint history:
-      -3m52s562ms = FLEXIBILITY [0x200000]
-      -3m52s562ms = CHARGING FLEXIBILITY [0x200001]
-      -3m52s562ms = CHARGING BATTERY_NOT_LOW FLEXIBILITY [0x200003]
-      -3m52s562ms = CHARGING BATTERY_NOT_LOW FLEXIBILITY BACKGROUND_NOT_RESTRICTED [0x600003]
-      -3m52s562ms = CHARGING BATTERY_NOT_LOW FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED [0x2600003]
-      -3m52s562ms = CHARGING BATTERY_NOT_LOW FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x3600003]
-      -3m4s448ms = BATTERY_NOT_LOW FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x3600002]
-      -22s82ms = BATTERY_NOT_LOW FLEXIBILITY BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x1600002]
-    Uid: active
-    Tracking: BATTERY IDLE TIME QUOTA
-    Implicit constraints:
-      readyNotDozing: false
-      readyNotRestrictedInBg: true
-      readyComponentEnabled: true
-    Started with foreground flag: false
-    Standby bucket: EXEMPTED
-    Enqueue time: -3m52s562ms
-    Run time: earliest=+11h56m7s438ms, latest=+23h56m7s438ms, original latest=+23h56m7s438ms
-    Restricted due to: none.
-    Ready: false (job=false user=true !restricted=true !pending=true !active=true !backingup=true comp=true)
-  JOB #1000/52417896: becc645 android/com.android.server.backup.KeyValueBackupJob
-    1000 tag=*job*r/android/com.android.server.backup.KeyValueBackupJob
-    Source: uid=1000 user=0 pkg=android
-    JobInfo:
-      Service: android/com.android.server.backup.KeyValueBackupJob
-      Priority: 300 [DEFAULT]
-      Requires: charging=true batteryNotLow=false deviceIdle=false
-      Has media backup exemption=false 
-      Transient extras: {userId=0}
-      Network type: NetworkRequest [ NONE id=0, [ Capabilities: INTERNET&TRUSTED&VALIDATED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 1000 UnderlyingNetworks: Null] ]
-      Minimum latency: +4h6m18s698ms
-      Max execution delay: +1d0h0m0s0ms
-      Backoff: policy=1 initial=+30s0ms
-      Has early constraint
-      Has late constraint
-    Required constraints: CHARGING TIMING_DELAY DEADLINE CONNECTIVITY FLEXIBILITY [0xd0200001]
-    Dynamic constraints:
-    Satisfied constraints: BATTERY_NOT_LOW CONNECTIVITY FLEXIBILITY BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x11600002]
-    Unsatisfied constraints: CHARGING TIMING_DELAY DEADLINE DEVICE_NOT_DOZING [0xc2000001]
-    Num Required Flexible constraints: 0
-    Num Dropped Flexible constraints: 0
-    Constraint history:
-      -4m14s156ms = FLEXIBILITY [0x200000]
-      -4m14s156ms = CHARGING FLEXIBILITY [0x200001]
-      -4m14s156ms = CHARGING BATTERY_NOT_LOW FLEXIBILITY [0x200003]
-      -4m14s156ms = CHARGING BATTERY_NOT_LOW FLEXIBILITY BACKGROUND_NOT_RESTRICTED [0x600003]
-      -4m14s156ms = CHARGING BATTERY_NOT_LOW FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED [0x2600003]
-      -4m14s156ms = CHARGING BATTERY_NOT_LOW FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x3600003]
-      -4m5s503ms = CHARGING BATTERY_NOT_LOW CONNECTIVITY FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x13600003]
-      -3m4s448ms = BATTERY_NOT_LOW CONNECTIVITY FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x13600002]
-      -22s82ms = BATTERY_NOT_LOW CONNECTIVITY FLEXIBILITY BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x11600002]
-    Uid: active
-    Tracking: BATTERY CONNECTIVITY TIME QUOTA
-    Implicit constraints:
-      readyNotDozing: false
-      readyNotRestrictedInBg: true
-      readyDeadlineSatisfied: false
-      readyComponentEnabled: true
-    Started with foreground flag: false
-    Network: 100
-    Standby bucket: EXEMPTED
-    Enqueue time: -4m14s156ms
-    Run time: earliest=+4h2m4s542ms, latest=+23h55m45s844ms, original latest=+23h55m45s844ms
-    Restricted due to: none.
-    Ready: false (job=false user=true !restricted=true !pending=true !active=true !backingup=true comp=true)
-  JOB #1000/52418896: b1bd82b android/com.android.server.backup.FullBackupJob
-    1000 tag=*job*r/android/com.android.server.backup.FullBackupJob
-    Source: uid=1000 user=0 pkg=android
-    JobInfo:
-      Service: android/com.android.server.backup.FullBackupJob
-      Priority: 300 [DEFAULT]
-      Internal flags: 1 HAS_FOREGROUND_EXEMPTION
-      Requires: charging=true batteryNotLow=false deviceIdle=true
-      Has media backup exemption=false 
-      Transient extras: {userId=0}
-      Network type: NetworkRequest [ NONE id=0, [ Capabilities: NOT_METERED&INTERNET&TRUSTED&VALIDATED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 1000 UnderlyingNetworks: Null] ]
-      Backoff: policy=1 initial=+30s0ms
-    Required constraints: CHARGING IDLE CONNECTIVITY FLEXIBILITY [0x10200005]
-    Dynamic constraints:
-    Satisfied constraints: BATTERY_NOT_LOW CONNECTIVITY FLEXIBILITY BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x11600002]
-    Unsatisfied constraints: CHARGING IDLE DEVICE_NOT_DOZING [0x2000005]
-    Num Required Flexible constraints: 0
-    Num Dropped Flexible constraints: 0
-    Constraint history:
-      -3m4s784ms = FLEXIBILITY [0x200000]
-      -3m4s784ms = CONNECTIVITY FLEXIBILITY [0x10200000]
-      -3m4s784ms = CHARGING CONNECTIVITY FLEXIBILITY [0x10200001]
-      -3m4s784ms = CHARGING BATTERY_NOT_LOW CONNECTIVITY FLEXIBILITY [0x10200003]
-      -3m4s784ms = CHARGING BATTERY_NOT_LOW CONNECTIVITY FLEXIBILITY BACKGROUND_NOT_RESTRICTED [0x10600003]
-      -3m4s784ms = CHARGING BATTERY_NOT_LOW CONNECTIVITY FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED [0x12600003]
-      -3m4s784ms = CHARGING BATTERY_NOT_LOW CONNECTIVITY FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x13600003]
-      -3m4s448ms = BATTERY_NOT_LOW CONNECTIVITY FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x13600002]
-      -22s82ms = BATTERY_NOT_LOW CONNECTIVITY FLEXIBILITY BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x11600002]
-    Uid: active
-    Tracking: BATTERY CONNECTIVITY IDLE QUOTA
-    Implicit constraints:
-      readyNotDozing: false
-      readyNotRestrictedInBg: true
-      readyComponentEnabled: true
-    Started with foreground flag: false
-    Network: 100
-    Standby bucket: EXEMPTED
-    Enqueue time: -3m4s784ms
-    Run time: earliest=none, latest=none, original latest=none
-    Restricted due to: none.
-    Ready: false (job=false user=true !restricted=true !pending=true !active=true !backingup=true comp=true)
-  JOB HC_DATA_QUALITY_TELEMETRY_JOBS_NAMESPACE:1000/89663083: 3ff25c8 @HC_DATA_QUALITY_TELEMETRY_JOBS_NAMESPACE@android/com.android.server.healthconnect.telemetry.TelemetryJobService
+  JOB HC_DATA_QUALITY_TELEMETRY_JOBS_NAMESPACE:1000/44693144: d107ef1 @HC_DATA_QUALITY_TELEMETRY_JOBS_NAMESPACE@android/com.android.server.healthconnect.telemetry.TelemetryJobService
     1000 tag=*job*r/@HC_DATA_QUALITY_TELEMETRY_JOBS_NAMESPACE@android/com.android.server.healthconnect.telemetry.TelemetryJobService
     Source: uid=1000 user=0 pkg=android
     JobInfo:
@@ -1175,13 +1051,13 @@ Registered 169 jobs:
     Num Required Flexible constraints: 0
     Num Dropped Flexible constraints: 0
     Constraint history:
-      -3m52s562ms = FLEXIBILITY [0x200000]
-      -3m52s562ms = CHARGING FLEXIBILITY [0x200001]
-      -3m52s562ms = CHARGING BATTERY_NOT_LOW FLEXIBILITY [0x200003]
-      -3m52s562ms = CHARGING BATTERY_NOT_LOW FLEXIBILITY BACKGROUND_NOT_RESTRICTED [0x600003]
-      -3m52s562ms = CHARGING BATTERY_NOT_LOW FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED [0x2600003]
-      -3m52s562ms = CHARGING BATTERY_NOT_LOW FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x3600003]
-      -3m4s448ms = BATTERY_NOT_LOW FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x3600002]
+      -3m44s844ms = FLEXIBILITY [0x200000]
+      -3m44s844ms = CHARGING FLEXIBILITY [0x200001]
+      -3m44s844ms = CHARGING BATTERY_NOT_LOW FLEXIBILITY [0x200003]
+      -3m44s844ms = CHARGING BATTERY_NOT_LOW FLEXIBILITY BACKGROUND_NOT_RESTRICTED [0x600003]
+      -3m44s844ms = CHARGING BATTERY_NOT_LOW FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED [0x2600003]
+      -3m44s844ms = CHARGING BATTERY_NOT_LOW FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x3600003]
+      -3m1s822ms = BATTERY_NOT_LOW FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x3600002]
       -22s82ms = BATTERY_NOT_LOW FLEXIBILITY BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x1600002]
     Uid: active
     Tracking: BATTERY IDLE TIME QUOTA
@@ -1191,38 +1067,38 @@ Registered 169 jobs:
       readyComponentEnabled: true
     Started with foreground flag: false
     Standby bucket: EXEMPTED
-    Enqueue time: -3m52s562ms
-    Run time: earliest=+5d23h56m7s438ms, latest=+6d23h56m7s438ms, original latest=+6d23h56m7s438ms
+    Enqueue time: -3m44s844ms
+    Run time: earliest=+5d23h56m15s156ms, latest=+6d23h56m15s156ms, original latest=+6d23h56m15s156ms
     Restricted due to: none.
     Ready: false (job=false user=true !restricted=true !pending=true !active=true !backingup=true comp=true)
-  JOB #1000/191934935: c2f5039 android/com.android.server.blob.BlobStoreIdleJobService
-    1000 tag=*job*r/android/com.android.server.blob.BlobStoreIdleJobService
+  JOB HEALTH_CONNECT_DAILY_JOB:1000/48896010: 2bb787b @HEALTH_CONNECT_DAILY_JOB@android/com.android.server.healthconnect.HealthConnectDailyService
+    1000 tag=*job*r/@HEALTH_CONNECT_DAILY_JOB@android/com.android.server.healthconnect.HealthConnectDailyService
     Source: uid=1000 user=0 pkg=android
     JobInfo:
-      Service: android/com.android.server.blob.BlobStoreIdleJobService
-      PERIODIC: interval=+1d0h0m0s0ms flex=+1d0h0m0s0ms
+      Service: android/com.android.server.healthconnect.HealthConnectDailyService
+      PERIODIC: interval=+1d0h0m0s0ms flex=+12h0m0s0ms
       Priority: 300 [DEFAULT]
       Requires: charging=true batteryNotLow=false deviceIdle=true
       Has media backup exemption=false 
+      Extras: {job_name=hc_daily_job, user_id=0}
       Backoff: policy=1 initial=+30s0ms
       Has early constraint
       Has late constraint
     Required constraints: CHARGING TIMING_DELAY DEADLINE IDLE FLEXIBILITY [0xc0200005]
     Dynamic constraints:
-    Satisfied constraints: BATTERY_NOT_LOW TIMING_DELAY FLEXIBILITY BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x81600002]
-    Unsatisfied constraints: CHARGING DEADLINE IDLE DEVICE_NOT_DOZING [0x42000005]
+    Satisfied constraints: BATTERY_NOT_LOW FLEXIBILITY BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x1600002]
+    Unsatisfied constraints: CHARGING TIMING_DELAY DEADLINE IDLE DEVICE_NOT_DOZING [0xc2000005]
     Num Required Flexible constraints: 0
     Num Dropped Flexible constraints: 0
     Constraint history:
-      -4m17s227ms = FLEXIBILITY [0x200000]
-      -4m17s227ms = TIMING_DELAY FLEXIBILITY [0x80200000]
-      -4m17s227ms = CHARGING TIMING_DELAY FLEXIBILITY [0x80200001]
-      -4m17s227ms = CHARGING BATTERY_NOT_LOW TIMING_DELAY FLEXIBILITY [0x80200003]
-      -4m17s227ms = CHARGING BATTERY_NOT_LOW TIMING_DELAY FLEXIBILITY BACKGROUND_NOT_RESTRICTED [0x80600003]
-      -4m17s227ms = CHARGING BATTERY_NOT_LOW TIMING_DELAY FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED [0x82600003]
-      -4m17s227ms = CHARGING BATTERY_NOT_LOW TIMING_DELAY FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x83600003]
-      -3m4s448ms = BATTERY_NOT_LOW TIMING_DELAY FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x83600002]
-      -22s82ms = BATTERY_NOT_LOW TIMING_DELAY FLEXIBILITY BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x81600002]
+      -3m44s845ms = FLEXIBILITY [0x200000]
+      -3m44s845ms = CHARGING FLEXIBILITY [0x200001]
+      -3m44s845ms = CHARGING BATTERY_NOT_LOW FLEXIBILITY [0x200003]
+      -3m44s845ms = CHARGING BATTERY_NOT_LOW FLEXIBILITY BACKGROUND_NOT_RESTRICTED [0x600003]
+      -3m44s845ms = CHARGING BATTERY_NOT_LOW FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED [0x2600003]
+      -3m44s845ms = CHARGING BATTERY_NOT_LOW FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x3600003]
+      -3m1s822ms = BATTERY_NOT_LOW FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x3600002]
+      -22s82ms = BATTERY_NOT_LOW FLEXIBILITY BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x1600002]
     Uid: active
     Tracking: BATTERY IDLE TIME QUOTA
     Implicit constraints:
@@ -1231,48 +1107,97 @@ Registered 169 jobs:
       readyComponentEnabled: true
     Started with foreground flag: false
     Standby bucket: EXEMPTED
-    Enqueue time: -4m17s227ms
-    Run time: earliest=-4m17s227ms, latest=+23h55m42s773ms, original latest=+23h55m42s773ms
+    Enqueue time: -3m44s845ms
+    Run time: earliest=+11h56m15s154ms, latest=+23h56m15s154ms, original latest=+23h56m15s154ms
     Restricted due to: none.
     Ready: false (job=false user=true !restricted=true !pending=true !active=true !backingup=true comp=true)
-  JOB #1000/204561367: 4134ddd android/com.android.server.people.data.DataMaintenanceService
-    1000 tag=*job*r/android/com.android.server.people.data.DataMaintenanceService
+  JOB #1000/52417896: 395101 android/com.android.server.backup.KeyValueBackupJob
+    1000 tag=*job*r/android/com.android.server.backup.KeyValueBackupJob
     Source: uid=1000 user=0 pkg=android
     JobInfo:
-      Service: android/com.android.server.people.data.DataMaintenanceService
-      PERIODIC: interval=+1d0h0m0s0ms flex=+1d0h0m0s0ms
+      Service: android/com.android.server.backup.KeyValueBackupJob
       Priority: 300 [DEFAULT]
-      Requires: charging=false batteryNotLow=false deviceIdle=true
+      Requires: charging=true batteryNotLow=false deviceIdle=false
       Has media backup exemption=false 
+      Transient extras: {userId=0}
+      Network type: NetworkRequest [ NONE id=0, [ Capabilities: INTERNET&TRUSTED&VALIDATED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 1000 UnderlyingNetworks: Null] ]
+      Minimum latency: +4h6m45s798ms
+      Max execution delay: +1d0h0m0s0ms
       Backoff: policy=1 initial=+30s0ms
       Has early constraint
       Has late constraint
-    Required constraints: TIMING_DELAY DEADLINE IDLE FLEXIBILITY [0xc0200004]
+    Required constraints: CHARGING TIMING_DELAY DEADLINE CONNECTIVITY FLEXIBILITY [0xd0200001]
     Dynamic constraints:
-    Satisfied constraints: TIMING_DELAY FLEXIBILITY BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x81600000]
-    Unsatisfied constraints: DEADLINE IDLE DEVICE_NOT_DOZING [0x42000004]
+    Satisfied constraints: BATTERY_NOT_LOW CONNECTIVITY FLEXIBILITY BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x11600002]
+    Unsatisfied constraints: CHARGING TIMING_DELAY DEADLINE DEVICE_NOT_DOZING [0xc2000001]
     Num Required Flexible constraints: 0
     Num Dropped Flexible constraints: 0
     Constraint history:
-      -3m54s530ms = FLEXIBILITY [0x200000]
-      -3m54s530ms = TIMING_DELAY FLEXIBILITY [0x80200000]
-      -3m54s530ms = TIMING_DELAY FLEXIBILITY BACKGROUND_NOT_RESTRICTED [0x80600000]
-      -3m54s530ms = TIMING_DELAY FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED [0x82600000]
-      -3m54s530ms = TIMING_DELAY FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x83600000]
-      -22s82ms = TIMING_DELAY FLEXIBILITY BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x81600000]
+      -4m7s991ms = FLEXIBILITY [0x200000]
+      -4m7s991ms = CHARGING FLEXIBILITY [0x200001]
+      -4m7s991ms = CHARGING BATTERY_NOT_LOW FLEXIBILITY [0x200003]
+      -4m7s991ms = CHARGING BATTERY_NOT_LOW FLEXIBILITY BACKGROUND_NOT_RESTRICTED [0x600003]
+      -4m7s991ms = CHARGING BATTERY_NOT_LOW FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED [0x2600003]
+      -4m7s991ms = CHARGING BATTERY_NOT_LOW FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x3600003]
+      -4m1s88ms = CHARGING BATTERY_NOT_LOW CONNECTIVITY FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x13600003]
+      -3m1s822ms = BATTERY_NOT_LOW CONNECTIVITY FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x13600002]
+      -22s82ms = BATTERY_NOT_LOW CONNECTIVITY FLEXIBILITY BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x11600002]
     Uid: active
-    Tracking: IDLE TIME QUOTA
+    Tracking: BATTERY CONNECTIVITY TIME QUOTA
+    Implicit constraints:
+      readyNotDozing: false
+      readyNotRestrictedInBg: true
+      readyDeadlineSatisfied: false
+      readyComponentEnabled: true
+    Started with foreground flag: false
+    Network: 100
+    Standby bucket: EXEMPTED
+    Enqueue time: -4m7s991ms
+    Run time: earliest=+4h2m37s807ms, latest=+23h55m52s9ms, original latest=+23h55m52s9ms
+    Restricted due to: none.
+    Ready: false (job=false user=true !restricted=true !pending=true !active=true !backingup=true comp=true)
+  JOB #1000/52418896: 653f598 android/com.android.server.backup.FullBackupJob
+    1000 tag=*job*r/android/com.android.server.backup.FullBackupJob
+    Source: uid=1000 user=0 pkg=android
+    JobInfo:
+      Service: android/com.android.server.backup.FullBackupJob
+      Priority: 300 [DEFAULT]
+      Internal flags: 1 HAS_FOREGROUND_EXEMPTION
+      Requires: charging=true batteryNotLow=false deviceIdle=true
+      Has media backup exemption=false 
+      Transient extras: {userId=0}
+      Network type: NetworkRequest [ NONE id=0, [ Capabilities: NOT_METERED&INTERNET&TRUSTED&VALIDATED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 1000 UnderlyingNetworks: Null] ]
+      Backoff: policy=1 initial=+30s0ms
+    Required constraints: CHARGING IDLE CONNECTIVITY FLEXIBILITY [0x10200005]
+    Dynamic constraints:
+    Satisfied constraints: BATTERY_NOT_LOW CONNECTIVITY FLEXIBILITY BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x11600002]
+    Unsatisfied constraints: CHARGING IDLE DEVICE_NOT_DOZING [0x2000005]
+    Num Required Flexible constraints: 0
+    Num Dropped Flexible constraints: 0
+    Constraint history:
+      -3m2s129ms = FLEXIBILITY [0x200000]
+      -3m2s126ms = CONNECTIVITY FLEXIBILITY [0x10200000]
+      -3m2s126ms = CHARGING CONNECTIVITY FLEXIBILITY [0x10200001]
+      -3m2s126ms = CHARGING BATTERY_NOT_LOW CONNECTIVITY FLEXIBILITY [0x10200003]
+      -3m2s126ms = CHARGING BATTERY_NOT_LOW CONNECTIVITY FLEXIBILITY BACKGROUND_NOT_RESTRICTED [0x10600003]
+      -3m2s126ms = CHARGING BATTERY_NOT_LOW CONNECTIVITY FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED [0x12600003]
+      -3m2s126ms = CHARGING BATTERY_NOT_LOW CONNECTIVITY FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x13600003]
+      -3m1s822ms = BATTERY_NOT_LOW CONNECTIVITY FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x13600002]
+      -22s82ms = BATTERY_NOT_LOW CONNECTIVITY FLEXIBILITY BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x11600002]
+    Uid: active
+    Tracking: BATTERY CONNECTIVITY IDLE QUOTA
     Implicit constraints:
       readyNotDozing: false
       readyNotRestrictedInBg: true
       readyComponentEnabled: true
     Started with foreground flag: false
+    Network: 100
     Standby bucket: EXEMPTED
-    Enqueue time: -3m54s530ms
-    Run time: earliest=-3m54s530ms, latest=+23h56m5s470ms, original latest=+23h56m5s470ms
+    Enqueue time: -3m2s129ms
+    Run time: earliest=none, latest=none, original latest=none
     Restricted due to: none.
     Ready: false (job=false user=true !restricted=true !pending=true !active=true !backingup=true comp=true)
-  JOB HEALTH_CONNECT_ONBOARDING_NOTIFICATION_JOB:1000/217358036: 5385a1e @HEALTH_CONNECT_ONBOARDING_NOTIFICATION_JOB@android/com.android.server.healthconnect.HealthConnectDailyService
+  JOB HEALTH_CONNECT_ONBOARDING_NOTIFICATION_JOB:1000/152706269: 6fe9f9e @HEALTH_CONNECT_ONBOARDING_NOTIFICATION_JOB@android/com.android.server.healthconnect.HealthConnectDailyService
     1000 tag=*job*r/@HEALTH_CONNECT_ONBOARDING_NOTIFICATION_JOB@android/com.android.server.healthconnect.HealthConnectDailyService
     Source: uid=1000 user=0 pkg=android
     JobInfo:
@@ -1292,10 +1217,10 @@ Registered 169 jobs:
     Num Required Flexible constraints: 0
     Num Dropped Flexible constraints: 0
     Constraint history:
-      -3m52s434ms = FLEXIBILITY [0x200000]
-      -3m52s434ms = FLEXIBILITY BACKGROUND_NOT_RESTRICTED [0x600000]
-      -3m52s434ms = FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED [0x2600000]
-      -3m52s434ms = FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x3600000]
+      -3m44s560ms = FLEXIBILITY [0x200000]
+      -3m44s560ms = FLEXIBILITY BACKGROUND_NOT_RESTRICTED [0x600000]
+      -3m44s560ms = FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED [0x2600000]
+      -3m44s560ms = FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x3600000]
       -22s82ms = FLEXIBILITY BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x1600000]
     Uid: active
     Tracking: TIME QUOTA
@@ -1305,11 +1230,88 @@ Registered 169 jobs:
       readyComponentEnabled: true
     Started with foreground flag: false
     Standby bucket: EXEMPTED
-    Enqueue time: -3m52s434ms
-    Run time: earliest=+17h56m7s564ms, latest=+23h56m7s564ms, original latest=+23h56m7s564ms
+    Enqueue time: -3m44s560ms
+    Run time: earliest=+17h56m15s440ms, latest=+23h56m15s440ms, original latest=+23h56m15s440ms
     Restricted due to: none.
     Ready: false (job=false user=true !restricted=true !pending=true !active=true !backingup=true comp=true)
-  JOB #1000/237039804: 8af6e25 android/com.android.server.notification.NotificationHistoryJobService
+  JOB #1000/191934935: 7a5a961 android/com.android.server.blob.BlobStoreIdleJobService
+    1000 tag=*job*r/android/com.android.server.blob.BlobStoreIdleJobService
+    Source: uid=1000 user=0 pkg=android
+    JobInfo:
+      Service: android/com.android.server.blob.BlobStoreIdleJobService
+      PERIODIC: interval=+1d0h0m0s0ms flex=+1d0h0m0s0ms
+      Priority: 300 [DEFAULT]
+      Requires: charging=true batteryNotLow=false deviceIdle=true
+      Has media backup exemption=false 
+      Backoff: policy=1 initial=+30s0ms
+      Has early constraint
+      Has late constraint
+    Required constraints: CHARGING TIMING_DELAY DEADLINE IDLE FLEXIBILITY [0xc0200005]
+    Dynamic constraints:
+    Satisfied constraints: BATTERY_NOT_LOW TIMING_DELAY FLEXIBILITY BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x81600002]
+    Unsatisfied constraints: CHARGING DEADLINE IDLE DEVICE_NOT_DOZING [0x42000005]
+    Num Required Flexible constraints: 0
+    Num Dropped Flexible constraints: 0
+    Constraint history:
+      -4m10s493ms = FLEXIBILITY [0x200000]
+      -4m10s493ms = TIMING_DELAY FLEXIBILITY [0x80200000]
+      -4m10s493ms = CHARGING TIMING_DELAY FLEXIBILITY [0x80200001]
+      -4m10s493ms = CHARGING BATTERY_NOT_LOW TIMING_DELAY FLEXIBILITY [0x80200003]
+      -4m10s493ms = CHARGING BATTERY_NOT_LOW TIMING_DELAY FLEXIBILITY BACKGROUND_NOT_RESTRICTED [0x80600003]
+      -4m10s493ms = CHARGING BATTERY_NOT_LOW TIMING_DELAY FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED [0x82600003]
+      -4m10s493ms = CHARGING BATTERY_NOT_LOW TIMING_DELAY FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x83600003]
+      -3m1s822ms = BATTERY_NOT_LOW TIMING_DELAY FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x83600002]
+      -22s82ms = BATTERY_NOT_LOW TIMING_DELAY FLEXIBILITY BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x81600002]
+    Uid: active
+    Tracking: BATTERY IDLE TIME QUOTA
+    Implicit constraints:
+      readyNotDozing: false
+      readyNotRestrictedInBg: true
+      readyComponentEnabled: true
+    Started with foreground flag: false
+    Standby bucket: EXEMPTED
+    Enqueue time: -4m10s493ms
+    Run time: earliest=-4m10s493ms, latest=+23h55m49s507ms, original latest=+23h55m49s507ms
+    Restricted due to: none.
+    Ready: false (job=false user=true !restricted=true !pending=true !active=true !backingup=true comp=true)
+  JOB #1000/204561367: 95fa123 android/com.android.server.people.data.DataMaintenanceService
+    1000 tag=*job*r/android/com.android.server.people.data.DataMaintenanceService
+    Source: uid=1000 user=0 pkg=android
+    JobInfo:
+      Service: android/com.android.server.people.data.DataMaintenanceService
+      PERIODIC: interval=+1d0h0m0s0ms flex=+1d0h0m0s0ms
+      Priority: 300 [DEFAULT]
+      Requires: charging=false batteryNotLow=false deviceIdle=true
+      Has media backup exemption=false 
+      Backoff: policy=1 initial=+30s0ms
+      Has early constraint
+      Has late constraint
+    Required constraints: TIMING_DELAY DEADLINE IDLE FLEXIBILITY [0xc0200004]
+    Dynamic constraints:
+    Satisfied constraints: TIMING_DELAY FLEXIBILITY BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x81600000]
+    Unsatisfied constraints: DEADLINE IDLE DEVICE_NOT_DOZING [0x42000004]
+    Num Required Flexible constraints: 0
+    Num Dropped Flexible constraints: 0
+    Constraint history:
+      -3m45s396ms = FLEXIBILITY [0x200000]
+      -3m45s396ms = TIMING_DELAY FLEXIBILITY [0x80200000]
+      -3m45s396ms = TIMING_DELAY FLEXIBILITY BACKGROUND_NOT_RESTRICTED [0x80600000]
+      -3m45s396ms = TIMING_DELAY FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED [0x82600000]
+      -3m45s396ms = TIMING_DELAY FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x83600000]
+      -22s82ms = TIMING_DELAY FLEXIBILITY BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x81600000]
+    Uid: active
+    Tracking: IDLE TIME QUOTA
+    Implicit constraints:
+      readyNotDozing: false
+      readyNotRestrictedInBg: true
+      readyComponentEnabled: true
+    Started with foreground flag: false
+    Standby bucket: EXEMPTED
+    Enqueue time: -3m45s396ms
+    Run time: earliest=-3m45s396ms, latest=+23h56m14s604ms, original latest=+23h56m14s604ms
+    Restricted due to: none.
+    Ready: false (job=false user=true !restricted=true !pending=true !active=true !backingup=true comp=true)
+  JOB #1000/237039804: dd7c1ec android/com.android.server.notification.NotificationHistoryJobService
     1000 tag=*job*r/android/com.android.server.notification.NotificationHistoryJobService
     Source: uid=1000 user=0 pkg=android
     JobInfo:
@@ -1328,10 +1330,10 @@ Registered 169 jobs:
     Num Required Flexible constraints: 0
     Num Dropped Flexible constraints: 0
     Constraint history:
-      -4m20s822ms = FLEXIBILITY [0x200000]
-      -4m20s822ms = FLEXIBILITY BACKGROUND_NOT_RESTRICTED [0x600000]
-      -4m20s822ms = FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED [0x2600000]
-      -4m20s822ms = FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x3600000]
+      -4m12s493ms = FLEXIBILITY [0x200000]
+      -4m12s493ms = FLEXIBILITY BACKGROUND_NOT_RESTRICTED [0x600000]
+      -4m12s493ms = FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED [0x2600000]
+      -4m12s493ms = FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x3600000]
       -22s82ms = FLEXIBILITY BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x1600000]
     Uid: active
     Tracking: TIME QUOTA
@@ -1341,12 +1343,12 @@ Registered 169 jobs:
       readyComponentEnabled: true
     Started with foreground flag: false
     Standby bucket: EXEMPTED
-    Enqueue time: -4m20s822ms
-    Run time: earliest=+15m38s574ms, latest=+35m38s574ms, original latest=+35m38s574ms
-    Last successful run: 2027-01-02 12:43:14
+    Enqueue time: -4m12s493ms
+    Run time: earliest=+15m46s754ms, latest=+35m46s754ms, original latest=+35m46s754ms
+    Last successful run: 2027-01-02 13:21:15
     Restricted due to: none.
     Ready: false (job=false user=true !restricted=true !pending=true !active=true !backingup=true comp=true)
-  JOB NotificationBitmapJob:1000/290381858: 3798634 @NotificationBitmapJob@android/com.android.server.notification.NotificationBitmapJobService
+  JOB NotificationBitmapJob:1000/290381858: 724fbdb @NotificationBitmapJob@android/com.android.server.notification.NotificationBitmapJobService
     1000 tag=*job*r/@NotificationBitmapJob@android/com.android.server.notification.NotificationBitmapJobService
     Source: uid=1000 user=0 pkg=android
     JobInfo:
@@ -1354,7 +1356,7 @@ Registered 169 jobs:
       Priority: 300 [DEFAULT]
       Requires: charging=false batteryNotLow=false deviceIdle=true
       Has media backup exemption=false 
-      Minimum latency: +13h16m42s404ms
+      Minimum latency: +12h38m42s774ms
       Backoff: policy=1 initial=+30s0ms
       Has early constraint
     Required constraints: TIMING_DELAY IDLE FLEXIBILITY [0x80200004]
@@ -1364,10 +1366,10 @@ Registered 169 jobs:
     Num Required Flexible constraints: 0
     Num Dropped Flexible constraints: 0
     Constraint history:
-      -4m17s251ms = FLEXIBILITY [0x200000]
-      -4m17s251ms = FLEXIBILITY BACKGROUND_NOT_RESTRICTED [0x600000]
-      -4m17s251ms = FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED [0x2600000]
-      -4m17s251ms = FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x3600000]
+      -4m10s503ms = FLEXIBILITY [0x200000]
+      -4m10s503ms = FLEXIBILITY BACKGROUND_NOT_RESTRICTED [0x600000]
+      -4m10s503ms = FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED [0x2600000]
+      -4m10s503ms = FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x3600000]
       -22s82ms = FLEXIBILITY BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x1600000]
     Uid: active
     Tracking: IDLE TIME QUOTA
@@ -1377,11 +1379,11 @@ Registered 169 jobs:
       readyComponentEnabled: true
     Started with foreground flag: false
     Standby bucket: EXEMPTED
-    Enqueue time: -4m17s251ms
-    Run time: earliest=+13h12m25s153ms, latest=none, original latest=none
+    Enqueue time: -4m10s503ms
+    Run time: earliest=+12h34m32s270ms, latest=none, original latest=none
     Restricted due to: none.
     Ready: false (job=false user=true !restricted=true !pending=true !active=true !backingup=true comp=true)
-  JOB #1000/461234957: 35678e4 android/com.android.server.appsearch.AppSearchMaintenanceService
+  JOB #1000/461234957: a764707 android/com.android.server.appsearch.AppSearchMaintenanceService
     1000 tag=*job*r/android/com.android.server.appsearch.AppSearchMaintenanceService
     Source: uid=1000 user=0 pkg=android
     JobInfo:
@@ -1400,13 +1402,13 @@ Registered 169 jobs:
     Satisfied constraints: BATTERY_NOT_LOW TIMING_DELAY BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x81400002]
     Unsatisfied constraints: CHARGING DEADLINE IDLE FLEXIBILITY DEVICE_NOT_DOZING [0x42200005]
     Constraint history:
-      -4m9s221ms = TIMING_DELAY [0x80000000]
-      -4m9s221ms = CHARGING TIMING_DELAY [0x80000001]
-      -4m9s221ms = CHARGING BATTERY_NOT_LOW TIMING_DELAY [0x80000003]
-      -4m9s221ms = CHARGING BATTERY_NOT_LOW TIMING_DELAY BACKGROUND_NOT_RESTRICTED [0x80400003]
-      -4m9s221ms = CHARGING BATTERY_NOT_LOW TIMING_DELAY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED [0x82400003]
-      -4m9s221ms = CHARGING BATTERY_NOT_LOW TIMING_DELAY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x83400003]
-      -3m4s448ms = BATTERY_NOT_LOW TIMING_DELAY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x83400002]
+      -4m5s902ms = TIMING_DELAY [0x80000000]
+      -4m5s902ms = CHARGING TIMING_DELAY [0x80000001]
+      -4m5s902ms = CHARGING BATTERY_NOT_LOW TIMING_DELAY [0x80000003]
+      -4m5s902ms = CHARGING BATTERY_NOT_LOW TIMING_DELAY BACKGROUND_NOT_RESTRICTED [0x80400003]
+      -4m5s902ms = CHARGING BATTERY_NOT_LOW TIMING_DELAY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED [0x82400003]
+      -4m5s902ms = CHARGING BATTERY_NOT_LOW TIMING_DELAY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x83400003]
+      -3m1s822ms = BATTERY_NOT_LOW TIMING_DELAY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x83400002]
       -22s82ms = BATTERY_NOT_LOW TIMING_DELAY BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x81400002]
     Uid: active
     Tracking: BATTERY IDLE TIME QUOTA
@@ -1416,11 +1418,11 @@ Registered 169 jobs:
       readyComponentEnabled: true
     Started with foreground flag: false
     Standby bucket: EXEMPTED
-    Enqueue time: -4m9s221ms
-    Run time: earliest=-4m9s221ms, latest=+23h55m50s779ms, original latest=+23h55m50s779ms
+    Enqueue time: -4m5s902ms
+    Run time: earliest=-4m5s902ms, latest=+23h55m54s98ms, original latest=+23h55m54s98ms
     Restricted due to: none.
     Ready: false (job=false user=true !restricted=true !pending=true !active=true !backingup=true comp=true)
-  JOB #1000/1145656139: ce1ae2 android/com.android.server.storage.DiskStatsLoggingService
+  JOB #1000/1145656139: bbc302d android/com.android.server.storage.DiskStatsLoggingService
     1000 tag=*job*r/android/com.android.server.storage.DiskStatsLoggingService
     Source: uid=1000 user=0 pkg=android
     JobInfo:
@@ -1439,14 +1441,14 @@ Registered 169 jobs:
     Num Required Flexible constraints: 0
     Num Dropped Flexible constraints: 0
     Constraint history:
-      -4m22s67ms = TIMING_DELAY [0x80000000]
-      -4m21s424ms = TIMING_DELAY FLEXIBILITY [0x80200000]
-      -4m21s424ms = CHARGING TIMING_DELAY FLEXIBILITY [0x80200001]
-      -4m21s424ms = CHARGING BATTERY_NOT_LOW TIMING_DELAY FLEXIBILITY [0x80200003]
-      -4m21s424ms = CHARGING BATTERY_NOT_LOW TIMING_DELAY FLEXIBILITY BACKGROUND_NOT_RESTRICTED [0x80600003]
-      -4m21s424ms = CHARGING BATTERY_NOT_LOW TIMING_DELAY FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED [0x82600003]
-      -4m21s424ms = CHARGING BATTERY_NOT_LOW TIMING_DELAY FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x83600003]
-      -3m4s448ms = BATTERY_NOT_LOW TIMING_DELAY FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x83600002]
+      -4m13s837ms = TIMING_DELAY [0x80000000]
+      -4m13s243ms = TIMING_DELAY FLEXIBILITY [0x80200000]
+      -4m13s243ms = CHARGING TIMING_DELAY FLEXIBILITY [0x80200001]
+      -4m13s243ms = CHARGING BATTERY_NOT_LOW TIMING_DELAY FLEXIBILITY [0x80200003]
+      -4m13s243ms = CHARGING BATTERY_NOT_LOW TIMING_DELAY FLEXIBILITY BACKGROUND_NOT_RESTRICTED [0x80600003]
+      -4m13s243ms = CHARGING BATTERY_NOT_LOW TIMING_DELAY FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED [0x82600003]
+      -4m13s243ms = CHARGING BATTERY_NOT_LOW TIMING_DELAY FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x83600003]
+      -3m1s822ms = BATTERY_NOT_LOW TIMING_DELAY FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x83600002]
       -22s82ms = BATTERY_NOT_LOW TIMING_DELAY FLEXIBILITY BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x81600002]
     Uid: active
     Tracking: BATTERY IDLE TIME QUOTA
@@ -1456,11 +1458,11 @@ Registered 169 jobs:
       readyComponentEnabled: true
     Started with foreground flag: false
     Standby bucket: EXEMPTED
-    Enqueue time: -4m22s67ms
-    Run time: earliest=-4m22s67ms, latest=+23h55m37s933ms, original latest=+23h55m37s933ms
+    Enqueue time: -4m13s837ms
+    Run time: earliest=-4m13s837ms, latest=+23h55m46s163ms, original latest=+23h55m46s163ms
     Restricted due to: none.
     Ready: false (job=false user=true !restricted=true !pending=true !active=true !backingup=true comp=true)
-  JOB #1000/1740526926: 555a8c5 android/com.android.server.BinaryTransparencyService$UpdateMeasurementsJobService
+  JOB #1000/1740526926: 1e95a59 android/com.android.server.BinaryTransparencyService$UpdateMeasurementsJobService
     1000 tag=*job*r/android/com.android.server.BinaryTransparencyService$UpdateMeasurementsJobService
     Source: uid=1000 user=0 pkg=android
     JobInfo:
@@ -1477,14 +1479,14 @@ Registered 169 jobs:
     Num Required Flexible constraints: 0
     Num Dropped Flexible constraints: 0
     Constraint history:
-      -4m17s287ms = FLEXIBILITY [0x200000]
-      -4m17s287ms = TIMING_DELAY FLEXIBILITY [0x80200000]
-      -4m17s287ms = CHARGING TIMING_DELAY FLEXIBILITY [0x80200001]
-      -4m17s287ms = CHARGING BATTERY_NOT_LOW TIMING_DELAY FLEXIBILITY [0x80200003]
-      -4m17s287ms = CHARGING BATTERY_NOT_LOW TIMING_DELAY FLEXIBILITY BACKGROUND_NOT_RESTRICTED [0x80600003]
-      -4m17s287ms = CHARGING BATTERY_NOT_LOW TIMING_DELAY FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED [0x82600003]
-      -4m17s287ms = CHARGING BATTERY_NOT_LOW TIMING_DELAY FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x83600003]
-      -3m4s448ms = BATTERY_NOT_LOW TIMING_DELAY FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x83600002]
+      -4m10s541ms = FLEXIBILITY [0x200000]
+      -4m10s541ms = TIMING_DELAY FLEXIBILITY [0x80200000]
+      -4m10s541ms = CHARGING TIMING_DELAY FLEXIBILITY [0x80200001]
+      -4m10s541ms = CHARGING BATTERY_NOT_LOW TIMING_DELAY FLEXIBILITY [0x80200003]
+      -4m10s541ms = CHARGING BATTERY_NOT_LOW TIMING_DELAY FLEXIBILITY BACKGROUND_NOT_RESTRICTED [0x80600003]
+      -4m10s541ms = CHARGING BATTERY_NOT_LOW TIMING_DELAY FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED [0x82600003]
+      -4m10s541ms = CHARGING BATTERY_NOT_LOW TIMING_DELAY FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x83600003]
+      -3m1s822ms = BATTERY_NOT_LOW TIMING_DELAY FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x83600002]
       -22s82ms = BATTERY_NOT_LOW TIMING_DELAY FLEXIBILITY BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x81600002]
     Uid: active
     Tracking: BATTERY IDLE QUOTA
@@ -1494,11 +1496,11 @@ Registered 169 jobs:
       readyComponentEnabled: true
     Started with foreground flag: false
     Standby bucket: EXEMPTED
-    Enqueue time: -4m17s287ms
-    Run time: earliest=-4m17s287ms, latest=none, original latest=none
+    Enqueue time: -4m10s541ms
+    Run time: earliest=-4m10s541ms, latest=none, original latest=none
     Restricted due to: none.
     Ready: false (job=false user=true !restricted=true !pending=true !active=true !backingup=true comp=true)
-  JOB #1073/3345678: 3d3a623 com.google.android.networkstack/com.android.networkstack.ipmemorystore.RegularMaintenanceJobService
+  JOB #1073/3345678: a418e3d com.google.android.networkstack/com.android.networkstack.ipmemorystore.RegularMaintenanceJobService
     1073 tag=*job*r/com.google.android.networkstack/com.android.networkstack.ipmemorystore.RegularMaintenanceJobService
     Source: uid=1073 user=0 pkg=com.google.android.networkstack
     JobInfo:
@@ -1515,13 +1517,13 @@ Registered 169 jobs:
     Satisfied constraints: BATTERY_NOT_LOW TIMING_DELAY BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x81400002]
     Unsatisfied constraints: CHARGING DEADLINE IDLE FLEXIBILITY DEVICE_NOT_DOZING [0x42200005]
     Constraint history:
-      -4m21s155ms = TIMING_DELAY [0x80000000]
-      -4m21s155ms = CHARGING TIMING_DELAY [0x80000001]
-      -4m21s155ms = CHARGING BATTERY_NOT_LOW TIMING_DELAY [0x80000003]
-      -4m21s155ms = CHARGING BATTERY_NOT_LOW TIMING_DELAY BACKGROUND_NOT_RESTRICTED [0x80400003]
-      -4m21s155ms = CHARGING BATTERY_NOT_LOW TIMING_DELAY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED [0x82400003]
-      -4m21s155ms = CHARGING BATTERY_NOT_LOW TIMING_DELAY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x83400003]
-      -3m4s448ms = BATTERY_NOT_LOW TIMING_DELAY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x83400002]
+      -4m13s33ms = TIMING_DELAY [0x80000000]
+      -4m13s33ms = CHARGING TIMING_DELAY [0x80000001]
+      -4m13s33ms = CHARGING BATTERY_NOT_LOW TIMING_DELAY [0x80000003]
+      -4m13s33ms = CHARGING BATTERY_NOT_LOW TIMING_DELAY BACKGROUND_NOT_RESTRICTED [0x80400003]
+      -4m13s33ms = CHARGING BATTERY_NOT_LOW TIMING_DELAY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED [0x82400003]
+      -4m13s33ms = CHARGING BATTERY_NOT_LOW TIMING_DELAY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x83400003]
+      -3m1s822ms = BATTERY_NOT_LOW TIMING_DELAY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x83400002]
       -22s82ms = BATTERY_NOT_LOW TIMING_DELAY BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x81400002]
     Uid: active
     Tracking: BATTERY IDLE TIME QUOTA
@@ -1531,11 +1533,11 @@ Registered 169 jobs:
       readyComponentEnabled: true
     Started with foreground flag: false
     Standby bucket: EXEMPTED
-    Enqueue time: -4m21s155ms
-    Run time: earliest=-4m21s155ms, latest=+23h55m38s845ms, original latest=+23h55m38s845ms
+    Enqueue time: -4m13s33ms
+    Run time: earliest=-4m13s33ms, latest=+23h55m46s967ms, original latest=+23h55m46s967ms
     Restricted due to: none.
     Ready: false (job=false user=true !restricted=true !pending=true !active=true !backingup=true comp=true)
-  JOB #u0a110/-101: 6e576ce com.android.providers.downloads/.MediaScanTriggerJob
+  JOB #u0a110/-101: dc386b5 com.android.providers.downloads/.MediaScanTriggerJob
     u0a110 tag=*job*r/com.android.providers.downloads/.MediaScanTriggerJob
     Source: uid=u0a110 user=0 pkg=com.android.providers.downloads
     JobInfo:
@@ -1551,13 +1553,13 @@ Registered 169 jobs:
     Num Required Flexible constraints: 0
     Num Dropped Flexible constraints: 0
     Constraint history:
-      -4m1s872ms = FLEXIBILITY [0x200000]
-      -4m1s872ms = CHARGING FLEXIBILITY [0x200001]
-      -4m1s872ms = CHARGING BATTERY_NOT_LOW FLEXIBILITY [0x200003]
-      -4m1s872ms = CHARGING BATTERY_NOT_LOW FLEXIBILITY BACKGROUND_NOT_RESTRICTED [0x600003]
-      -4m1s872ms = CHARGING BATTERY_NOT_LOW FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED [0x2600003]
-      -4m1s872ms = CHARGING BATTERY_NOT_LOW FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x3600003]
-      -3m4s448ms = BATTERY_NOT_LOW FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x3600002]
+      -3m53s548ms = FLEXIBILITY [0x200000]
+      -3m53s548ms = CHARGING FLEXIBILITY [0x200001]
+      -3m53s548ms = CHARGING BATTERY_NOT_LOW FLEXIBILITY [0x200003]
+      -3m53s548ms = CHARGING BATTERY_NOT_LOW FLEXIBILITY BACKGROUND_NOT_RESTRICTED [0x600003]
+      -3m53s548ms = CHARGING BATTERY_NOT_LOW FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED [0x2600003]
+      -3m53s548ms = CHARGING BATTERY_NOT_LOW FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x3600003]
+      -3m1s822ms = BATTERY_NOT_LOW FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x3600002]
       -22s82ms = BATTERY_NOT_LOW FLEXIBILITY BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x1600002]
     Tracking: BATTERY IDLE QUOTA
     Implicit constraints:
@@ -1566,11 +1568,11 @@ Registered 169 jobs:
       readyComponentEnabled: true
     Started with foreground flag: false
     Standby bucket: EXEMPTED
-    Enqueue time: -4m1s872ms
+    Enqueue time: -3m53s548ms
     Run time: earliest=none, latest=none, original latest=none
     Restricted due to: none.
     Ready: false (job=false user=true !restricted=true !pending=true !active=true !backingup=true comp=true)
-  JOB #u0a110/-100: 250763b com.android.providers.downloads/.DownloadIdleService
+  JOB #u0a110/-100: b49634b com.android.providers.downloads/.DownloadIdleService
     u0a110 tag=*job*r/com.android.providers.downloads/.DownloadIdleService
     Source: uid=u0a110 user=0 pkg=com.android.providers.downloads
     JobInfo:
@@ -1589,14 +1591,14 @@ Registered 169 jobs:
     Num Required Flexible constraints: 0
     Num Dropped Flexible constraints: 0
     Constraint history:
-      -4m1s394ms = FLEXIBILITY [0x200000]
-      -4m1s394ms = TIMING_DELAY FLEXIBILITY [0x80200000]
-      -4m1s394ms = CHARGING TIMING_DELAY FLEXIBILITY [0x80200001]
-      -4m1s394ms = CHARGING BATTERY_NOT_LOW TIMING_DELAY FLEXIBILITY [0x80200003]
-      -4m1s394ms = CHARGING BATTERY_NOT_LOW TIMING_DELAY FLEXIBILITY BACKGROUND_NOT_RESTRICTED [0x80600003]
-      -4m1s394ms = CHARGING BATTERY_NOT_LOW TIMING_DELAY FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED [0x82600003]
-      -4m1s394ms = CHARGING BATTERY_NOT_LOW TIMING_DELAY FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x83600003]
-      -3m4s448ms = BATTERY_NOT_LOW TIMING_DELAY FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x83600002]
+      -3m52s785ms = FLEXIBILITY [0x200000]
+      -3m52s785ms = TIMING_DELAY FLEXIBILITY [0x80200000]
+      -3m52s785ms = CHARGING TIMING_DELAY FLEXIBILITY [0x80200001]
+      -3m52s785ms = CHARGING BATTERY_NOT_LOW TIMING_DELAY FLEXIBILITY [0x80200003]
+      -3m52s785ms = CHARGING BATTERY_NOT_LOW TIMING_DELAY FLEXIBILITY BACKGROUND_NOT_RESTRICTED [0x80600003]
+      -3m52s785ms = CHARGING BATTERY_NOT_LOW TIMING_DELAY FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED [0x82600003]
+      -3m52s785ms = CHARGING BATTERY_NOT_LOW TIMING_DELAY FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x83600003]
+      -3m1s822ms = BATTERY_NOT_LOW TIMING_DELAY FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x83600002]
       -22s82ms = BATTERY_NOT_LOW TIMING_DELAY FLEXIBILITY BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x81600002]
     Tracking: BATTERY IDLE TIME QUOTA
     Implicit constraints:
@@ -1605,54 +1607,11 @@ Registered 169 jobs:
       readyComponentEnabled: true
     Started with foreground flag: false
     Standby bucket: EXEMPTED
-    Enqueue time: -4m1s394ms
-    Run time: earliest=-4m1s394ms, latest=+11h55m58s606ms, original latest=+11h55m58s606ms
+    Enqueue time: -3m52s785ms
+    Run time: earliest=-3m52s785ms, latest=+11h56m7s215ms, original latest=+11h56m7s215ms
     Restricted due to: none.
     Ready: false (job=false user=true !restricted=true !pending=true !active=true !backingup=true comp=true)
-  JOB #u0a110/2: dc5bc6e DownloadManager:com.android.providers.downloads
-    u0a110 tag=*job*r/DownloadManager:com.android.providers.downloads
-    Source: uid=1000 user=0 pkg=android
-    JobInfo:
-      Service: com.android.providers.downloads/.DownloadJobService
-      Priority: 300 [DEFAULT]
-      Requires: charging=true batteryNotLow=false deviceIdle=false
-      Has media backup exemption=false 
-      Network type: NetworkRequest [ NONE id=0, [ Capabilities: INTERNET&TRUSTED&VALIDATED&NOT_ROAMING&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 1000 UnderlyingNetworks: Null] ]
-      Network download bytes: 684
-      Minimum latency: +1m17s262ms
-      Backoff: policy=1 initial=+30s0ms
-      Has early constraint
-    Required constraints: CHARGING TIMING_DELAY CONNECTIVITY FLEXIBILITY [0x90200001]
-    Dynamic constraints:
-    Satisfied constraints: BATTERY_NOT_LOW TIMING_DELAY CONNECTIVITY FLEXIBILITY BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x91600002]
-    Unsatisfied constraints: CHARGING DEVICE_NOT_DOZING [0x2000001]
-    Num Required Flexible constraints: 0
-    Num Dropped Flexible constraints: 0
-    Constraint history:
-      -3m49s212ms = FLEXIBILITY [0x200000]
-      -3m49s212ms = CONNECTIVITY FLEXIBILITY [0x10200000]
-      -3m49s212ms = CHARGING CONNECTIVITY FLEXIBILITY [0x10200001]
-      -3m49s212ms = CHARGING BATTERY_NOT_LOW CONNECTIVITY FLEXIBILITY [0x10200003]
-      -3m49s212ms = CHARGING BATTERY_NOT_LOW CONNECTIVITY FLEXIBILITY BACKGROUND_NOT_RESTRICTED [0x10600003]
-      -3m49s212ms = CHARGING BATTERY_NOT_LOW CONNECTIVITY FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED [0x12600003]
-      -3m49s212ms = CHARGING BATTERY_NOT_LOW CONNECTIVITY FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x13600003]
-      -3m4s448ms = BATTERY_NOT_LOW CONNECTIVITY FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x13600002]
-      -2m27s940ms = BATTERY_NOT_LOW TIMING_DELAY CONNECTIVITY FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x93600002]
-      -22s82ms = BATTERY_NOT_LOW TIMING_DELAY CONNECTIVITY FLEXIBILITY BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x91600002]
-    Uid: active
-    Tracking: BATTERY CONNECTIVITY TIME QUOTA
-    Implicit constraints:
-      readyNotDozing: false
-      readyNotRestrictedInBg: true
-      readyComponentEnabled: true
-    Started with foreground flag: false
-    Network: 100
-    Standby bucket: EXEMPTED
-    Enqueue time: -3m49s212ms
-    Run time: earliest=-2m31s950ms, latest=none, original latest=none
-    Restricted due to: none.
-    Ready: false (job=false user=true !restricted=true !pending=true !active=true !backingup=true comp=true)
-  JOB #u0a111/1: 9d1ce0d com.android.providers.contacts/.picker.ContactsPickerJobService
+  JOB #u0a111/1: 2309d1f com.android.providers.contacts/.picker.ContactsPickerJobService
     u0a111 tag=*job*r/com.android.providers.contacts/.picker.ContactsPickerJobService
     Source: uid=u0a111 user=0 pkg=com.android.providers.contacts
     JobInfo:
@@ -1671,11 +1630,11 @@ Registered 169 jobs:
     Num Required Flexible constraints: 0
     Num Dropped Flexible constraints: 0
     Constraint history:
-      -4m10s235ms = FLEXIBILITY [0x200000]
-      -4m10s235ms = TIMING_DELAY FLEXIBILITY [0x80200000]
-      -4m10s235ms = TIMING_DELAY FLEXIBILITY BACKGROUND_NOT_RESTRICTED [0x80600000]
-      -4m10s235ms = TIMING_DELAY FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED [0x82600000]
-      -4m10s235ms = TIMING_DELAY FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x83600000]
+      -4m3s795ms = FLEXIBILITY [0x200000]
+      -4m3s795ms = TIMING_DELAY FLEXIBILITY [0x80200000]
+      -4m3s795ms = TIMING_DELAY FLEXIBILITY BACKGROUND_NOT_RESTRICTED [0x80600000]
+      -4m3s795ms = TIMING_DELAY FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED [0x82600000]
+      -4m3s795ms = TIMING_DELAY FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x83600000]
       -22s82ms = TIMING_DELAY FLEXIBILITY BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x81600000]
     Tracking: IDLE TIME QUOTA
     Implicit constraints:
@@ -1684,11 +1643,11 @@ Registered 169 jobs:
       readyComponentEnabled: true
     Started with foreground flag: false
     Standby bucket: EXEMPTED
-    Enqueue time: -4m10s235ms
-    Run time: earliest=-4m10s235ms, latest=+23h55m49s765ms, original latest=+23h55m49s765ms
+    Enqueue time: -4m3s795ms
+    Run time: earliest=-4m3s795ms, latest=+23h55m56s205ms, original latest=+23h55m56s205ms
     Restricted due to: none.
     Ready: false (job=false user=true !restricted=true !pending=true !active=true !backingup=true comp=true)
-  JOB #u0a111/201: 4fa9802 com.android.providers.contacts/.people.maintenance.PeopleMaintenanceJobService
+  JOB #u0a111/201: 992dad2 com.android.providers.contacts/.people.maintenance.PeopleMaintenanceJobService
     u0a111 tag=*job*r/com.android.providers.contacts/.people.maintenance.PeopleMaintenanceJobService
     Source: uid=u0a111 user=0 pkg=com.android.providers.contacts
     JobInfo:
@@ -1705,13 +1664,13 @@ Registered 169 jobs:
     Num Required Flexible constraints: 0
     Num Dropped Flexible constraints: 0
     Constraint history:
-      -4m4s418ms = FLEXIBILITY [0x200000]
-      -4m4s418ms = CHARGING FLEXIBILITY [0x200001]
-      -4m4s418ms = CHARGING BATTERY_NOT_LOW FLEXIBILITY [0x200003]
-      -4m4s418ms = CHARGING BATTERY_NOT_LOW FLEXIBILITY BACKGROUND_NOT_RESTRICTED [0x600003]
-      -4m4s418ms = CHARGING BATTERY_NOT_LOW FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED [0x2600003]
-      -4m4s418ms = CHARGING BATTERY_NOT_LOW FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x3600003]
-      -3m4s448ms = BATTERY_NOT_LOW FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x3600002]
+      -4m1s477ms = FLEXIBILITY [0x200000]
+      -4m1s477ms = CHARGING FLEXIBILITY [0x200001]
+      -4m1s477ms = CHARGING BATTERY_NOT_LOW FLEXIBILITY [0x200003]
+      -4m1s477ms = CHARGING BATTERY_NOT_LOW FLEXIBILITY BACKGROUND_NOT_RESTRICTED [0x600003]
+      -4m1s477ms = CHARGING BATTERY_NOT_LOW FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED [0x2600003]
+      -4m1s477ms = CHARGING BATTERY_NOT_LOW FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x3600003]
+      -3m1s822ms = BATTERY_NOT_LOW FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x3600002]
       -22s82ms = BATTERY_NOT_LOW FLEXIBILITY BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x1600002]
     Tracking: BATTERY IDLE QUOTA
     Implicit constraints:
@@ -1720,11 +1679,11 @@ Registered 169 jobs:
       readyComponentEnabled: true
     Started with foreground flag: false
     Standby bucket: EXEMPTED
-    Enqueue time: -4m4s418ms
+    Enqueue time: -4m1s477ms
     Run time: earliest=none, latest=none, original latest=none
     Restricted due to: none.
     Ready: false (job=false user=true !restricted=true !pending=true !active=true !backingup=true comp=true)
-  JOB androidx.work.systemjobscheduler:u0a150/0: 663f289 #TikTokWorker#com.android.dialer.eligibilityexpansion.EligibilityExpansionDatabaseWorker#@androidx.work.systemjobscheduler@com.google.android.dialer/androidx.work.impl.background.systemjob.SystemJobService
+  JOB androidx.work.systemjobscheduler:u0a150/0: 5bf0ede #TikTokWorker#com.android.dialer.eligibilityexpansion.EligibilityExpansionDatabaseWorker#@androidx.work.systemjobscheduler@com.google.android.dialer/androidx.work.impl.background.systemjob.SystemJobService
     u0a150 tag=*job*r/#TikTokWorker#com.android.dialer.eligibilityexpansion.EligibilityExpansionDatabaseWorker#@androidx.work.systemjobscheduler@com.google.android.dialer/androidx.work.impl.background.systemjob.SystemJobService
     Source: uid=u0a150 user=0 pkg=com.google.android.dialer
     JobInfo:
@@ -1734,7 +1693,7 @@ Registered 169 jobs:
       Has media backup exemption=false 
       Extras: mParcelledData.dataSize=248
       Network type: NetworkRequest [ NONE id=0, [ Capabilities: INTERNET&TRUSTED&VALIDATED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10150 UnderlyingNetworks: Null] ]
-      Minimum latency: +4m59s955ms
+      Minimum latency: +4m59s964ms
       Backoff: policy=1 initial=+30s0ms
       Has early constraint
       Trace tag: TikTokWorker#com.android.dialer.eligibilityexpansion.EligibilityExpansionDatabaseWorker
@@ -1745,12 +1704,12 @@ Registered 169 jobs:
     Num Required Flexible constraints: 0
     Num Dropped Flexible constraints: 0
     Constraint history:
-      -3m51s296ms = FLEXIBILITY [0x200000]
-      -3m51s296ms = FLEXIBILITY BACKGROUND_NOT_RESTRICTED [0x600000]
-      -3m51s296ms = FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED [0x2600000]
-      -3m51s296ms = FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x3600000]
-      -3m51s71ms = CONNECTIVITY FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x13600000]
-      -22s82ms = FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x3600000]
+      -3m45s416ms = FLEXIBILITY [0x200000]
+      -3m45s414ms = FLEXIBILITY BACKGROUND_NOT_RESTRICTED [0x600000]
+      -3m45s414ms = FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED [0x2600000]
+      -3m45s414ms = FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x3600000]
+      -3m45s410ms = CONNECTIVITY FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x13600000]
+      -22s85ms = FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x3600000]
       -22s82ms = FLEXIBILITY BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x1600000]
     Tracking: CONNECTIVITY IDLE TIME QUOTA
     Implicit constraints:
@@ -1759,11 +1718,11 @@ Registered 169 jobs:
       readyComponentEnabled: true
     Started with foreground flag: false
     Standby bucket: ACTIVE
-    Enqueue time: -3m51s296ms
-    Run time: earliest=+1m8s658ms, latest=none, original latest=none
+    Enqueue time: -3m45s416ms
+    Run time: earliest=+1m14s547ms, latest=none, original latest=none
     Restricted due to: none.
     Ready: false (job=false user=true !restricted=true !pending=true !active=true !backingup=true comp=true)
-  JOB androidx.work.systemjobscheduler:u0a150/1: 7de7df #TikTokWorker#com.android.dialer.calllog.datasources.systemcalllog.iccidcleanup.IccIdCleanupWorker#@androidx.work.systemjobscheduler@com.google.android.dialer/androidx.work.impl.background.systemjob.SystemJobService
+  JOB androidx.work.systemjobscheduler:u0a150/1: e0addc1 #TikTokWorker#com.android.dialer.calllog.datasources.systemcalllog.iccidcleanup.IccIdCleanupWorker#@androidx.work.systemjobscheduler@com.google.android.dialer/androidx.work.impl.background.systemjob.SystemJobService
     u0a150 tag=*job*r/#TikTokWorker#com.android.dialer.calllog.datasources.systemcalllog.iccidcleanup.IccIdCleanupWorker#@androidx.work.systemjobscheduler@com.google.android.dialer/androidx.work.impl.background.systemjob.SystemJobService
     Source: uid=u0a150 user=0 pkg=com.google.android.dialer
     JobInfo:
@@ -1782,13 +1741,13 @@ Registered 169 jobs:
     Num Required Flexible constraints: 0
     Num Dropped Flexible constraints: 0
     Constraint history:
-      -3m50s701ms = FLEXIBILITY [0x200000]
-      -3m50s697ms = CHARGING FLEXIBILITY [0x200001]
-      -3m50s697ms = CHARGING BATTERY_NOT_LOW FLEXIBILITY [0x200003]
-      -3m50s697ms = CHARGING BATTERY_NOT_LOW FLEXIBILITY BACKGROUND_NOT_RESTRICTED [0x600003]
-      -3m50s697ms = CHARGING BATTERY_NOT_LOW FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED [0x2600003]
-      -3m50s697ms = CHARGING BATTERY_NOT_LOW FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x3600003]
-      -3m4s448ms = BATTERY_NOT_LOW FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x3600002]
+      -3m45s56ms = FLEXIBILITY [0x200000]
+      -3m45s56ms = CHARGING FLEXIBILITY [0x200001]
+      -3m45s56ms = CHARGING BATTERY_NOT_LOW FLEXIBILITY [0x200003]
+      -3m45s56ms = CHARGING BATTERY_NOT_LOW FLEXIBILITY BACKGROUND_NOT_RESTRICTED [0x600003]
+      -3m45s56ms = CHARGING BATTERY_NOT_LOW FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED [0x2600003]
+      -3m45s56ms = CHARGING BATTERY_NOT_LOW FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x3600003]
+      -3m1s822ms = BATTERY_NOT_LOW FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x3600002]
       -22s82ms = BATTERY_NOT_LOW FLEXIBILITY BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x1600002]
     Tracking: BATTERY IDLE QUOTA
     Implicit constraints:
@@ -1797,11 +1756,11 @@ Registered 169 jobs:
       readyComponentEnabled: true
     Started with foreground flag: false
     Standby bucket: ACTIVE
-    Enqueue time: -3m50s701ms
+    Enqueue time: -3m45s56ms
     Run time: earliest=none, latest=none, original latest=none
     Restricted due to: none.
     Ready: false (job=false user=true !restricted=true !pending=true !active=true !backingup=true comp=true)
-  JOB androidx.work.systemjobscheduler:u0a150/2: 2bc4bfe #TikTokWorker#com.android.dialer.timekeeper.impl.worker.TimeKeeperDbRefreshingWorker#@androidx.work.systemjobscheduler@com.google.android.dialer/androidx.work.impl.background.systemjob.SystemJobService
+  JOB androidx.work.systemjobscheduler:u0a150/2: e96443 #TikTokWorker#com.android.dialer.timekeeper.impl.worker.TimeKeeperDbRefreshingWorker#@androidx.work.systemjobscheduler@com.google.android.dialer/androidx.work.impl.background.systemjob.SystemJobService
     u0a150 tag=*job*r/#TikTokWorker#com.android.dialer.timekeeper.impl.worker.TimeKeeperDbRefreshingWorker#@androidx.work.systemjobscheduler@com.google.android.dialer/androidx.work.impl.background.systemjob.SystemJobService
     Source: uid=u0a150 user=0 pkg=com.google.android.dialer
     JobInfo:
@@ -1810,7 +1769,7 @@ Registered 169 jobs:
       Requires: charging=false batteryNotLow=false deviceIdle=false
       Has media backup exemption=false 
       Extras: mParcelledData.dataSize=248
-      Minimum latency: +19m59s833ms
+      Minimum latency: +19m59s996ms
       Backoff: policy=1 initial=+30s0ms
       Has early constraint
       Trace tag: TikTokWorker#com.android.dialer.timekeeper.impl.worker.TimeKeeperDbRefreshingWorker
@@ -1821,10 +1780,10 @@ Registered 169 jobs:
     Num Required Flexible constraints: 0
     Num Dropped Flexible constraints: 0
     Constraint history:
-      -3m50s483ms = FLEXIBILITY [0x200000]
-      -3m50s483ms = FLEXIBILITY BACKGROUND_NOT_RESTRICTED [0x600000]
-      -3m50s483ms = FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED [0x2600000]
-      -3m50s483ms = FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x3600000]
+      -3m45s43ms = FLEXIBILITY [0x200000]
+      -3m45s43ms = FLEXIBILITY BACKGROUND_NOT_RESTRICTED [0x600000]
+      -3m45s43ms = FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED [0x2600000]
+      -3m45s43ms = FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x3600000]
       -22s82ms = FLEXIBILITY BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x1600000]
     Tracking: TIME QUOTA
     Implicit constraints:
@@ -1833,11 +1792,11 @@ Registered 169 jobs:
       readyComponentEnabled: true
     Started with foreground flag: false
     Standby bucket: ACTIVE
-    Enqueue time: -3m50s483ms
-    Run time: earliest=+16m9s350ms, latest=none, original latest=none
+    Enqueue time: -3m45s43ms
+    Run time: earliest=+16m14s953ms, latest=none, original latest=none
     Restricted due to: none.
     Ready: false (job=false user=true !restricted=true !pending=true !active=true !backingup=true comp=true)
-  JOB androidx.work.systemjobscheduler:u0a150/3: 632f112 #TikTokWorker#com.android.dialer.callscreen.impl.donation.scotty.CallScreenMetricsWorker#@androidx.work.systemjobscheduler@com.google.android.dialer/androidx.work.impl.background.systemjob.SystemJobService
+  JOB androidx.work.systemjobscheduler:u0a150/3: 65d891f #TikTokWorker#com.android.dialer.callscreen.impl.donation.scotty.CallScreenMetricsWorker#@androidx.work.systemjobscheduler@com.google.android.dialer/androidx.work.impl.background.systemjob.SystemJobService
     u0a150 tag=*job*r/#TikTokWorker#com.android.dialer.callscreen.impl.donation.scotty.CallScreenMetricsWorker#@androidx.work.systemjobscheduler@com.google.android.dialer/androidx.work.impl.background.systemjob.SystemJobService
     Source: uid=u0a150 user=0 pkg=com.google.android.dialer
     JobInfo:
@@ -1846,7 +1805,7 @@ Registered 169 jobs:
       Requires: charging=false batteryNotLow=false deviceIdle=false
       Has media backup exemption=false 
       Extras: mParcelledData.dataSize=248
-      Minimum latency: +4m59s792ms
+      Minimum latency: +4m59s834ms
       Backoff: policy=1 initial=+30s0ms
       Has early constraint
       Trace tag: TikTokWorker#com.android.dialer.callscreen.impl.donation.scotty.CallScreenMetricsWorker
@@ -1857,10 +1816,10 @@ Registered 169 jobs:
     Num Required Flexible constraints: 0
     Num Dropped Flexible constraints: 0
     Constraint history:
-      -3m49s939ms = FLEXIBILITY [0x200000]
-      -3m49s939ms = FLEXIBILITY BACKGROUND_NOT_RESTRICTED [0x600000]
-      -3m49s939ms = FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED [0x2600000]
-      -3m49s939ms = FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x3600000]
+      -3m44s705ms = FLEXIBILITY [0x200000]
+      -3m44s705ms = FLEXIBILITY BACKGROUND_NOT_RESTRICTED [0x600000]
+      -3m44s705ms = FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED [0x2600000]
+      -3m44s705ms = FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x3600000]
       -22s82ms = FLEXIBILITY BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x1600000]
     Tracking: TIME QUOTA
     Implicit constraints:
@@ -1869,83 +1828,11 @@ Registered 169 jobs:
       readyComponentEnabled: true
     Started with foreground flag: false
     Standby bucket: ACTIVE
-    Enqueue time: -3m49s939ms
-    Run time: earliest=+1m9s853ms, latest=none, original latest=none
+    Enqueue time: -3m44s705ms
+    Run time: earliest=+1m15s129ms, latest=none, original latest=none
     Restricted due to: none.
     Ready: false (job=false user=true !restricted=true !pending=true !active=true !backingup=true comp=true)
-  JOB androidx.work.systemjobscheduler:u0a150/4: 29a15f8 #TikTokWorker#com.android.dialer.xatu.impl.storage.postcall.XatuMetricsWorker#@androidx.work.systemjobscheduler@com.google.android.dialer/androidx.work.impl.background.systemjob.SystemJobService
-    u0a150 tag=*job*r/#TikTokWorker#com.android.dialer.xatu.impl.storage.postcall.XatuMetricsWorker#@androidx.work.systemjobscheduler@com.google.android.dialer/androidx.work.impl.background.systemjob.SystemJobService
-    Source: uid=u0a150 user=0 pkg=com.google.android.dialer
-    JobInfo:
-      Service: com.google.android.dialer/androidx.work.impl.background.systemjob.SystemJobService
-      Priority: 300 [DEFAULT]
-      Requires: charging=false batteryNotLow=false deviceIdle=false
-      Has media backup exemption=false 
-      Extras: mParcelledData.dataSize=248
-      Minimum latency: +4m59s994ms
-      Backoff: policy=1 initial=+30s0ms
-      Has early constraint
-      Trace tag: TikTokWorker#com.android.dialer.xatu.impl.storage.postcall.XatuMetricsWorker
-    Required constraints: TIMING_DELAY FLEXIBILITY [0x80200000]
-    Dynamic constraints:
-    Satisfied constraints: FLEXIBILITY BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x1600000]
-    Unsatisfied constraints: TIMING_DELAY DEVICE_NOT_DOZING [0x82000000]
-    Num Required Flexible constraints: 0
-    Num Dropped Flexible constraints: 0
-    Constraint history:
-      -3m49s916ms = FLEXIBILITY [0x200000]
-      -3m49s916ms = FLEXIBILITY BACKGROUND_NOT_RESTRICTED [0x600000]
-      -3m49s916ms = FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED [0x2600000]
-      -3m49s916ms = FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x3600000]
-      -22s82ms = FLEXIBILITY BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x1600000]
-    Tracking: TIME QUOTA
-    Implicit constraints:
-      readyNotDozing: false
-      readyNotRestrictedInBg: true
-      readyComponentEnabled: true
-    Started with foreground flag: false
-    Standby bucket: ACTIVE
-    Enqueue time: -3m49s916ms
-    Run time: earliest=+1m10s78ms, latest=none, original latest=none
-    Restricted due to: none.
-    Ready: false (job=false user=true !restricted=true !pending=true !active=true !backingup=true comp=true)
-  JOB androidx.work.systemjobscheduler:u0a150/5: 4cd5ba5 #TikTokWorker#com.android.incallui.atlas.ui.impl.database.retention.AtlasMetricsDeletionWorker#@androidx.work.systemjobscheduler@com.google.android.dialer/androidx.work.impl.background.systemjob.SystemJobService
-    u0a150 tag=*job*r/#TikTokWorker#com.android.incallui.atlas.ui.impl.database.retention.AtlasMetricsDeletionWorker#@androidx.work.systemjobscheduler@com.google.android.dialer/androidx.work.impl.background.systemjob.SystemJobService
-    Source: uid=u0a150 user=0 pkg=com.google.android.dialer
-    JobInfo:
-      Service: com.google.android.dialer/androidx.work.impl.background.systemjob.SystemJobService
-      Priority: 300 [DEFAULT]
-      Requires: charging=false batteryNotLow=false deviceIdle=true
-      Has media backup exemption=false 
-      Extras: mParcelledData.dataSize=248
-      Minimum latency: +4m59s961ms
-      Backoff: policy=1 initial=+30s0ms
-      Has early constraint
-      Trace tag: TikTokWorker#com.android.incallui.atlas.ui.impl.database.retention.AtlasMetricsDeletionWorker
-    Required constraints: TIMING_DELAY IDLE FLEXIBILITY [0x80200004]
-    Dynamic constraints:
-    Satisfied constraints: FLEXIBILITY BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x1600000]
-    Unsatisfied constraints: TIMING_DELAY IDLE DEVICE_NOT_DOZING [0x82000004]
-    Num Required Flexible constraints: 0
-    Num Dropped Flexible constraints: 0
-    Constraint history:
-      -3m49s797ms = FLEXIBILITY [0x200000]
-      -3m49s797ms = FLEXIBILITY BACKGROUND_NOT_RESTRICTED [0x600000]
-      -3m49s797ms = FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED [0x2600000]
-      -3m49s797ms = FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x3600000]
-      -22s82ms = FLEXIBILITY BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x1600000]
-    Tracking: IDLE TIME QUOTA
-    Implicit constraints:
-      readyNotDozing: false
-      readyNotRestrictedInBg: true
-      readyComponentEnabled: true
-    Started with foreground flag: false
-    Standby bucket: ACTIVE
-    Enqueue time: -3m49s797ms
-    Run time: earliest=+1m10s164ms, latest=none, original latest=none
-    Restricted due to: none.
-    Ready: false (job=false user=true !restricted=true !pending=true !active=true !backingup=true comp=true)
-  JOB androidx.work.systemjobscheduler:u0a150/6: e4d7e98 #TikTokWorker#com.android.dialer.dobby.impl.storage.postcall.DobbyMetricsWorker#@androidx.work.systemjobscheduler@com.google.android.dialer/androidx.work.impl.background.systemjob.SystemJobService
+  JOB androidx.work.systemjobscheduler:u0a150/4: 1d87822 #TikTokWorker#com.android.dialer.dobby.impl.storage.postcall.DobbyMetricsWorker#@androidx.work.systemjobscheduler@com.google.android.dialer/androidx.work.impl.background.systemjob.SystemJobService
     u0a150 tag=*job*r/#TikTokWorker#com.android.dialer.dobby.impl.storage.postcall.DobbyMetricsWorker#@androidx.work.systemjobscheduler@com.google.android.dialer/androidx.work.impl.background.systemjob.SystemJobService
     Source: uid=u0a150 user=0 pkg=com.google.android.dialer
     JobInfo:
@@ -1955,7 +1842,7 @@ Registered 169 jobs:
       Has media backup exemption=false 
       Extras: mParcelledData.dataSize=248
       Network type: NetworkRequest [ NONE id=0, [ Capabilities: INTERNET&TRUSTED&VALIDATED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10150 UnderlyingNetworks: Null] ]
-      Minimum latency: +4m59s774ms
+      Minimum latency: +4m59s864ms
       Backoff: policy=1 initial=+30s0ms
       Has early constraint
       Trace tag: TikTokWorker#com.android.dialer.dobby.impl.storage.postcall.DobbyMetricsWorker
@@ -1966,12 +1853,12 @@ Registered 169 jobs:
     Num Required Flexible constraints: 0
     Num Dropped Flexible constraints: 0
     Constraint history:
-      -3m49s566ms = FLEXIBILITY [0x200000]
-      -3m49s566ms = CONNECTIVITY FLEXIBILITY [0x10200000]
-      -3m49s566ms = CONNECTIVITY FLEXIBILITY BACKGROUND_NOT_RESTRICTED [0x10600000]
-      -3m49s566ms = CONNECTIVITY FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED [0x12600000]
-      -3m49s566ms = CONNECTIVITY FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x13600000]
-      -22s82ms = FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x3600000]
+      -3m44s284ms = FLEXIBILITY [0x200000]
+      -3m44s284ms = CONNECTIVITY FLEXIBILITY [0x10200000]
+      -3m44s284ms = CONNECTIVITY FLEXIBILITY BACKGROUND_NOT_RESTRICTED [0x10600000]
+      -3m44s284ms = CONNECTIVITY FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED [0x12600000]
+      -3m44s284ms = CONNECTIVITY FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x13600000]
+      -22s85ms = FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x3600000]
       -22s82ms = FLEXIBILITY BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x1600000]
     Tracking: CONNECTIVITY TIME QUOTA
     Implicit constraints:
@@ -1980,11 +1867,83 @@ Registered 169 jobs:
       readyComponentEnabled: true
     Started with foreground flag: false
     Standby bucket: ACTIVE
-    Enqueue time: -3m49s566ms
-    Run time: earliest=+1m10s208ms, latest=none, original latest=none
+    Enqueue time: -3m44s284ms
+    Run time: earliest=+1m15s580ms, latest=none, original latest=none
     Restricted due to: none.
     Ready: false (job=false user=true !restricted=true !pending=true !active=true !backingup=true comp=true)
-  JOB androidx.work.systemjobscheduler:u0a150/7: 5109acc #TikTokWorker#com.android.incallui.callscreen.impl.recording.retention.CallScreenRecordingsDeletionWorker#@androidx.work.systemjobscheduler@com.google.android.dialer/androidx.work.impl.background.systemjob.SystemJobService
+  JOB androidx.work.systemjobscheduler:u0a150/5: 2d94da3 #TikTokWorker#com.android.dialer.xatu.impl.storage.postcall.XatuMetricsWorker#@androidx.work.systemjobscheduler@com.google.android.dialer/androidx.work.impl.background.systemjob.SystemJobService
+    u0a150 tag=*job*r/#TikTokWorker#com.android.dialer.xatu.impl.storage.postcall.XatuMetricsWorker#@androidx.work.systemjobscheduler@com.google.android.dialer/androidx.work.impl.background.systemjob.SystemJobService
+    Source: uid=u0a150 user=0 pkg=com.google.android.dialer
+    JobInfo:
+      Service: com.google.android.dialer/androidx.work.impl.background.systemjob.SystemJobService
+      Priority: 300 [DEFAULT]
+      Requires: charging=false batteryNotLow=false deviceIdle=false
+      Has media backup exemption=false 
+      Extras: mParcelledData.dataSize=248
+      Minimum latency: +4m59s849ms
+      Backoff: policy=1 initial=+30s0ms
+      Has early constraint
+      Trace tag: TikTokWorker#com.android.dialer.xatu.impl.storage.postcall.XatuMetricsWorker
+    Required constraints: TIMING_DELAY FLEXIBILITY [0x80200000]
+    Dynamic constraints:
+    Satisfied constraints: FLEXIBILITY BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x1600000]
+    Unsatisfied constraints: TIMING_DELAY DEVICE_NOT_DOZING [0x82000000]
+    Num Required Flexible constraints: 0
+    Num Dropped Flexible constraints: 0
+    Constraint history:
+      -3m44s27ms = FLEXIBILITY [0x200000]
+      -3m44s27ms = FLEXIBILITY BACKGROUND_NOT_RESTRICTED [0x600000]
+      -3m44s27ms = FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED [0x2600000]
+      -3m44s27ms = FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x3600000]
+      -22s82ms = FLEXIBILITY BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x1600000]
+    Tracking: TIME QUOTA
+    Implicit constraints:
+      readyNotDozing: false
+      readyNotRestrictedInBg: true
+      readyComponentEnabled: true
+    Started with foreground flag: false
+    Standby bucket: ACTIVE
+    Enqueue time: -3m44s27ms
+    Run time: earliest=+1m15s822ms, latest=none, original latest=none
+    Restricted due to: none.
+    Ready: false (job=false user=true !restricted=true !pending=true !active=true !backingup=true comp=true)
+  JOB androidx.work.systemjobscheduler:u0a150/6: 568755a #TikTokWorker#com.android.incallui.atlas.ui.impl.database.retention.AtlasMetricsDeletionWorker#@androidx.work.systemjobscheduler@com.google.android.dialer/androidx.work.impl.background.systemjob.SystemJobService
+    u0a150 tag=*job*r/#TikTokWorker#com.android.incallui.atlas.ui.impl.database.retention.AtlasMetricsDeletionWorker#@androidx.work.systemjobscheduler@com.google.android.dialer/androidx.work.impl.background.systemjob.SystemJobService
+    Source: uid=u0a150 user=0 pkg=com.google.android.dialer
+    JobInfo:
+      Service: com.google.android.dialer/androidx.work.impl.background.systemjob.SystemJobService
+      Priority: 300 [DEFAULT]
+      Requires: charging=false batteryNotLow=false deviceIdle=true
+      Has media backup exemption=false 
+      Extras: mParcelledData.dataSize=248
+      Minimum latency: +4m59s878ms
+      Backoff: policy=1 initial=+30s0ms
+      Has early constraint
+      Trace tag: TikTokWorker#com.android.incallui.atlas.ui.impl.database.retention.AtlasMetricsDeletionWorker
+    Required constraints: TIMING_DELAY IDLE FLEXIBILITY [0x80200004]
+    Dynamic constraints:
+    Satisfied constraints: FLEXIBILITY BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x1600000]
+    Unsatisfied constraints: TIMING_DELAY IDLE DEVICE_NOT_DOZING [0x82000004]
+    Num Required Flexible constraints: 0
+    Num Dropped Flexible constraints: 0
+    Constraint history:
+      -3m43s749ms = FLEXIBILITY [0x200000]
+      -3m43s749ms = FLEXIBILITY BACKGROUND_NOT_RESTRICTED [0x600000]
+      -3m43s749ms = FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED [0x2600000]
+      -3m43s749ms = FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x3600000]
+      -22s82ms = FLEXIBILITY BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x1600000]
+    Tracking: IDLE TIME QUOTA
+    Implicit constraints:
+      readyNotDozing: false
+      readyNotRestrictedInBg: true
+      readyComponentEnabled: true
+    Started with foreground flag: false
+    Standby bucket: ACTIVE
+    Enqueue time: -3m43s749ms
+    Run time: earliest=+1m16s129ms, latest=none, original latest=none
+    Restricted due to: none.
+    Ready: false (job=false user=true !restricted=true !pending=true !active=true !backingup=true comp=true)
+  JOB androidx.work.systemjobscheduler:u0a150/8: 9b4de95 #TikTokWorker#com.android.incallui.callscreen.impl.recording.retention.CallScreenRecordingsDeletionWorker#@androidx.work.systemjobscheduler@com.google.android.dialer/androidx.work.impl.background.systemjob.SystemJobService
     u0a150 tag=*job*r/#TikTokWorker#com.android.incallui.callscreen.impl.recording.retention.CallScreenRecordingsDeletionWorker#@androidx.work.systemjobscheduler@com.google.android.dialer/androidx.work.impl.background.systemjob.SystemJobService
     Source: uid=u0a150 user=0 pkg=com.google.android.dialer
     JobInfo:
@@ -1993,7 +1952,7 @@ Registered 169 jobs:
       Requires: charging=false batteryNotLow=false deviceIdle=false
       Has media backup exemption=false 
       Extras: mParcelledData.dataSize=248
-      Minimum latency: +23h59m59s962ms
+      Minimum latency: +23h59m59s230ms
       Backoff: policy=1 initial=+30s0ms
       Has early constraint
       Trace tag: TikTokWorker#com.android.incallui.callscreen.impl.recording.retention.CallScreenRecordingsDeletionWorker
@@ -2004,10 +1963,10 @@ Registered 169 jobs:
     Num Required Flexible constraints: 0
     Num Dropped Flexible constraints: 0
     Constraint history:
-      -3m46s949ms = FLEXIBILITY [0x200000]
-      -3m46s949ms = FLEXIBILITY BACKGROUND_NOT_RESTRICTED [0x600000]
-      -3m46s949ms = FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED [0x2600000]
-      -3m46s949ms = FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x3600000]
+      -3m39s928ms = FLEXIBILITY [0x200000]
+      -3m39s928ms = FLEXIBILITY BACKGROUND_NOT_RESTRICTED [0x600000]
+      -3m39s928ms = FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED [0x2600000]
+      -3m39s928ms = FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x3600000]
       -22s82ms = FLEXIBILITY BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x1600000]
     Tracking: TIME QUOTA
     Implicit constraints:
@@ -2016,11 +1975,11 @@ Registered 169 jobs:
       readyComponentEnabled: true
     Started with foreground flag: false
     Standby bucket: ACTIVE
-    Enqueue time: -3m46s949ms
-    Run time: earliest=+23h56m13s13ms, latest=none, original latest=none
+    Enqueue time: -3m39s928ms
+    Run time: earliest=+23h56m19s302ms, latest=none, original latest=none
     Restricted due to: none.
     Ready: false (job=false user=true !restricted=true !pending=true !active=true !backingup=true comp=true)
-  JOB androidx.work.systemjobscheduler:u0a150/8: ddd1f15 #TikTokWorker#com.android.dialer.calleridfeeback.impl.database.retention.CallerIdFeedbackDeletionWorker#@androidx.work.systemjobscheduler@com.google.android.dialer/androidx.work.impl.background.systemjob.SystemJobService
+  JOB androidx.work.systemjobscheduler:u0a150/9: 7716545 #TikTokWorker#com.android.dialer.calleridfeeback.impl.database.retention.CallerIdFeedbackDeletionWorker#@androidx.work.systemjobscheduler@com.google.android.dialer/androidx.work.impl.background.systemjob.SystemJobService
     u0a150 tag=*job*r/#TikTokWorker#com.android.dialer.calleridfeeback.impl.database.retention.CallerIdFeedbackDeletionWorker#@androidx.work.systemjobscheduler@com.google.android.dialer/androidx.work.impl.background.systemjob.SystemJobService
     Source: uid=u0a150 user=0 pkg=com.google.android.dialer
     JobInfo:
@@ -2029,7 +1988,7 @@ Registered 169 jobs:
       Requires: charging=false batteryNotLow=false deviceIdle=false
       Has media backup exemption=false 
       Extras: mParcelledData.dataSize=248
-      Minimum latency: +4m59s997ms
+      Minimum latency: +4m59s834ms
       Backoff: policy=1 initial=+30s0ms
       Has early constraint
       Trace tag: TikTokWorker#com.android.dialer.calleridfeeback.impl.database.retention.CallerIdFeedbackDeletionWorker
@@ -2040,10 +1999,10 @@ Registered 169 jobs:
     Num Required Flexible constraints: 0
     Num Dropped Flexible constraints: 0
     Constraint history:
-      -3m49s382ms = FLEXIBILITY [0x200000]
-      -3m49s382ms = FLEXIBILITY BACKGROUND_NOT_RESTRICTED [0x600000]
-      -3m49s382ms = FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED [0x2600000]
-      -3m49s382ms = FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x3600000]
+      -3m42s910ms = FLEXIBILITY [0x200000]
+      -3m42s910ms = FLEXIBILITY BACKGROUND_NOT_RESTRICTED [0x600000]
+      -3m42s909ms = FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED [0x2600000]
+      -3m42s909ms = FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x3600000]
       -22s82ms = FLEXIBILITY BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x1600000]
     Tracking: TIME QUOTA
     Implicit constraints:
@@ -2052,11 +2011,11 @@ Registered 169 jobs:
       readyComponentEnabled: true
     Started with foreground flag: false
     Standby bucket: ACTIVE
-    Enqueue time: -3m49s382ms
-    Run time: earliest=+1m10s614ms, latest=none, original latest=none
+    Enqueue time: -3m42s910ms
+    Run time: earliest=+1m16s924ms, latest=none, original latest=none
     Restricted due to: none.
     Ready: false (job=false user=true !restricted=true !pending=true !active=true !backingup=true comp=true)
-  JOB androidx.work.systemjobscheduler:u0a150/9: ef1f7e9 #TikTokWorker#com.android.dialer.darpa.impl.worker.DarpaDataUpdateWorker#@androidx.work.systemjobscheduler@com.google.android.dialer/androidx.work.impl.background.systemjob.SystemJobService
+  JOB androidx.work.systemjobscheduler:u0a150/10: 69c66a4 #TikTokWorker#com.android.dialer.darpa.impl.worker.DarpaDataUpdateWorker#@androidx.work.systemjobscheduler@com.google.android.dialer/androidx.work.impl.background.systemjob.SystemJobService
     u0a150 tag=*job*r/#TikTokWorker#com.android.dialer.darpa.impl.worker.DarpaDataUpdateWorker#@androidx.work.systemjobscheduler@com.google.android.dialer/androidx.work.impl.background.systemjob.SystemJobService
     Source: uid=u0a150 user=0 pkg=com.google.android.dialer
     JobInfo:
@@ -2075,10 +2034,10 @@ Registered 169 jobs:
     Num Required Flexible constraints: 0
     Num Dropped Flexible constraints: 0
     Constraint history:
-      -3m49s213ms = FLEXIBILITY [0x200000]
-      -3m49s213ms = FLEXIBILITY BACKGROUND_NOT_RESTRICTED [0x600000]
-      -3m49s213ms = FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED [0x2600000]
-      -3m49s213ms = FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x3600000]
+      -3m42s456ms = FLEXIBILITY [0x200000]
+      -3m42s456ms = FLEXIBILITY BACKGROUND_NOT_RESTRICTED [0x600000]
+      -3m42s456ms = FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED [0x2600000]
+      -3m42s456ms = FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x3600000]
       -22s82ms = FLEXIBILITY BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x1600000]
     Tracking: IDLE QUOTA
     Implicit constraints:
@@ -2087,11 +2046,11 @@ Registered 169 jobs:
       readyComponentEnabled: true
     Started with foreground flag: false
     Standby bucket: ACTIVE
-    Enqueue time: -3m49s213ms
+    Enqueue time: -3m42s456ms
     Run time: earliest=none, latest=none, original latest=none
     Restricted due to: none.
     Ready: false (job=false user=true !restricted=true !pending=true !active=true !backingup=true comp=true)
-  JOB androidx.work.systemjobscheduler:u0a150/10: 146f42c #TikTokWorker#com.google.android.libraries.mdi.download.workmanager.tiktok.TikTokPeriodicWorker#@androidx.work.systemjobscheduler@com.google.android.dialer/androidx.work.impl.background.systemjob.SystemJobService
+  JOB androidx.work.systemjobscheduler:u0a150/11: eb3c120 #TikTokWorker#com.google.android.libraries.mdi.download.workmanager.tiktok.TikTokPeriodicWorker#@androidx.work.systemjobscheduler@com.google.android.dialer/androidx.work.impl.background.systemjob.SystemJobService
     u0a150 tag=*job*r/#TikTokWorker#com.google.android.libraries.mdi.download.workmanager.tiktok.TikTokPeriodicWorker#@androidx.work.systemjobscheduler@com.google.android.dialer/androidx.work.impl.background.systemjob.SystemJobService
     Source: uid=u0a150 user=0 pkg=com.google.android.dialer
     JobInfo:
@@ -2110,13 +2069,13 @@ Registered 169 jobs:
     Num Required Flexible constraints: 0
     Num Dropped Flexible constraints: 0
     Constraint history:
-      -3m48s750ms = FLEXIBILITY [0x200000]
-      -3m48s750ms = CHARGING FLEXIBILITY [0x200001]
-      -3m48s750ms = CHARGING BATTERY_NOT_LOW FLEXIBILITY [0x200003]
-      -3m48s750ms = CHARGING BATTERY_NOT_LOW FLEXIBILITY BACKGROUND_NOT_RESTRICTED [0x600003]
-      -3m48s750ms = CHARGING BATTERY_NOT_LOW FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED [0x2600003]
-      -3m48s750ms = CHARGING BATTERY_NOT_LOW FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x3600003]
-      -3m4s448ms = BATTERY_NOT_LOW FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x3600002]
+      -3m42s89ms = FLEXIBILITY [0x200000]
+      -3m42s89ms = CHARGING FLEXIBILITY [0x200001]
+      -3m42s89ms = CHARGING BATTERY_NOT_LOW FLEXIBILITY [0x200003]
+      -3m42s89ms = CHARGING BATTERY_NOT_LOW FLEXIBILITY BACKGROUND_NOT_RESTRICTED [0x600003]
+      -3m42s89ms = CHARGING BATTERY_NOT_LOW FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED [0x2600003]
+      -3m42s89ms = CHARGING BATTERY_NOT_LOW FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x3600003]
+      -3m1s822ms = BATTERY_NOT_LOW FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x3600002]
       -22s82ms = BATTERY_NOT_LOW FLEXIBILITY BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x1600002]
     Tracking: BATTERY IDLE QUOTA
     Implicit constraints:
@@ -2125,11 +2084,11 @@ Registered 169 jobs:
       readyComponentEnabled: true
     Started with foreground flag: false
     Standby bucket: ACTIVE
-    Enqueue time: -3m48s750ms
+    Enqueue time: -3m42s89ms
     Run time: earliest=none, latest=none, original latest=none
     Restricted due to: none.
     Ready: false (job=false user=true !restricted=true !pending=true !active=true !backingup=true comp=true)
-  JOB androidx.work.systemjobscheduler:u0a150/11: aa60e08 #TikTokWorker#com.google.android.libraries.mdi.download.workmanager.tiktok.TikTokPeriodicWorker#@androidx.work.systemjobscheduler@com.google.android.dialer/androidx.work.impl.background.systemjob.SystemJobService
+  JOB androidx.work.systemjobscheduler:u0a150/12: c2c5d5f #TikTokWorker#com.google.android.libraries.mdi.download.workmanager.tiktok.TikTokPeriodicWorker#@androidx.work.systemjobscheduler@com.google.android.dialer/androidx.work.impl.background.systemjob.SystemJobService
     u0a150 tag=*job*r/#TikTokWorker#com.google.android.libraries.mdi.download.workmanager.tiktok.TikTokPeriodicWorker#@androidx.work.systemjobscheduler@com.google.android.dialer/androidx.work.impl.background.systemjob.SystemJobService
     Source: uid=u0a150 user=0 pkg=com.google.android.dialer
     JobInfo:
@@ -2148,13 +2107,13 @@ Registered 169 jobs:
     Num Required Flexible constraints: 0
     Num Dropped Flexible constraints: 0
     Constraint history:
-      -3m48s365ms = FLEXIBILITY [0x200000]
-      -3m48s365ms = CHARGING FLEXIBILITY [0x200001]
-      -3m48s365ms = CHARGING BATTERY_NOT_LOW FLEXIBILITY [0x200003]
-      -3m48s365ms = CHARGING BATTERY_NOT_LOW FLEXIBILITY BACKGROUND_NOT_RESTRICTED [0x600003]
-      -3m48s365ms = CHARGING BATTERY_NOT_LOW FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED [0x2600003]
-      -3m48s365ms = CHARGING BATTERY_NOT_LOW FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x3600003]
-      -3m4s448ms = BATTERY_NOT_LOW FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x3600002]
+      -3m41s975ms = FLEXIBILITY [0x200000]
+      -3m41s975ms = CHARGING FLEXIBILITY [0x200001]
+      -3m41s975ms = CHARGING BATTERY_NOT_LOW FLEXIBILITY [0x200003]
+      -3m41s975ms = CHARGING BATTERY_NOT_LOW FLEXIBILITY BACKGROUND_NOT_RESTRICTED [0x600003]
+      -3m41s975ms = CHARGING BATTERY_NOT_LOW FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED [0x2600003]
+      -3m41s975ms = CHARGING BATTERY_NOT_LOW FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x3600003]
+      -3m1s822ms = BATTERY_NOT_LOW FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x3600002]
       -22s82ms = BATTERY_NOT_LOW FLEXIBILITY BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x1600002]
     Tracking: BATTERY IDLE QUOTA
     Implicit constraints:
@@ -2163,11 +2122,11 @@ Registered 169 jobs:
       readyComponentEnabled: true
     Started with foreground flag: false
     Standby bucket: ACTIVE
-    Enqueue time: -3m48s365ms
+    Enqueue time: -3m41s975ms
     Run time: earliest=none, latest=none, original latest=none
     Restricted due to: none.
     Ready: false (job=false user=true !restricted=true !pending=true !active=true !backingup=true comp=true)
-  JOB androidx.work.systemjobscheduler:u0a150/12: ea79505 #TikTokWorker#com.google.android.libraries.mdi.download.workmanager.tiktok.TikTokPeriodicWorker#@androidx.work.systemjobscheduler@com.google.android.dialer/androidx.work.impl.background.systemjob.SystemJobService
+  JOB androidx.work.systemjobscheduler:u0a150/13: c861aa0 #TikTokWorker#com.google.android.libraries.mdi.download.workmanager.tiktok.TikTokPeriodicWorker#@androidx.work.systemjobscheduler@com.google.android.dialer/androidx.work.impl.background.systemjob.SystemJobService
     u0a150 tag=*job*r/#TikTokWorker#com.google.android.libraries.mdi.download.workmanager.tiktok.TikTokPeriodicWorker#@androidx.work.systemjobscheduler@com.google.android.dialer/androidx.work.impl.background.systemjob.SystemJobService
     Source: uid=u0a150 user=0 pkg=com.google.android.dialer
     JobInfo:
@@ -2187,15 +2146,15 @@ Registered 169 jobs:
     Num Required Flexible constraints: 0
     Num Dropped Flexible constraints: 0
     Constraint history:
-      -3m48s288ms = FLEXIBILITY [0x200000]
-      -3m48s288ms = CONNECTIVITY FLEXIBILITY [0x10200000]
-      -3m48s288ms = CHARGING CONNECTIVITY FLEXIBILITY [0x10200001]
-      -3m48s288ms = CHARGING BATTERY_NOT_LOW CONNECTIVITY FLEXIBILITY [0x10200003]
-      -3m48s288ms = CHARGING BATTERY_NOT_LOW CONNECTIVITY FLEXIBILITY BACKGROUND_NOT_RESTRICTED [0x10600003]
-      -3m48s288ms = CHARGING BATTERY_NOT_LOW CONNECTIVITY FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED [0x12600003]
-      -3m48s288ms = CHARGING BATTERY_NOT_LOW CONNECTIVITY FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x13600003]
-      -3m4s448ms = BATTERY_NOT_LOW CONNECTIVITY FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x13600002]
-      -22s82ms = BATTERY_NOT_LOW FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x3600002]
+      -3m41s593ms = FLEXIBILITY [0x200000]
+      -3m41s593ms = CONNECTIVITY FLEXIBILITY [0x10200000]
+      -3m41s593ms = CHARGING CONNECTIVITY FLEXIBILITY [0x10200001]
+      -3m41s593ms = CHARGING BATTERY_NOT_LOW CONNECTIVITY FLEXIBILITY [0x10200003]
+      -3m41s593ms = CHARGING BATTERY_NOT_LOW CONNECTIVITY FLEXIBILITY BACKGROUND_NOT_RESTRICTED [0x10600003]
+      -3m41s593ms = CHARGING BATTERY_NOT_LOW CONNECTIVITY FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED [0x12600003]
+      -3m41s593ms = CHARGING BATTERY_NOT_LOW CONNECTIVITY FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x13600003]
+      -3m1s822ms = BATTERY_NOT_LOW CONNECTIVITY FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x13600002]
+      -22s85ms = BATTERY_NOT_LOW FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x3600002]
       -22s82ms = BATTERY_NOT_LOW FLEXIBILITY BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x1600002]
     Tracking: BATTERY CONNECTIVITY IDLE QUOTA
     Implicit constraints:
@@ -2204,11 +2163,11 @@ Registered 169 jobs:
       readyComponentEnabled: true
     Started with foreground flag: false
     Standby bucket: ACTIVE
-    Enqueue time: -3m48s288ms
+    Enqueue time: -3m41s593ms
     Run time: earliest=none, latest=none, original latest=none
     Restricted due to: none.
     Ready: false (job=false user=true !restricted=true !pending=true !active=true !backingup=true comp=true)
-  JOB androidx.work.systemjobscheduler:u0a150/13: 97f576b #TikTokWorker#com.google.android.libraries.mdi.download.workmanager.tiktok.TikTokPeriodicWorker#@androidx.work.systemjobscheduler@com.google.android.dialer/androidx.work.impl.background.systemjob.SystemJobService
+  JOB androidx.work.systemjobscheduler:u0a150/14: fbbef15 #TikTokWorker#com.google.android.libraries.mdi.download.workmanager.tiktok.TikTokPeriodicWorker#@androidx.work.systemjobscheduler@com.google.android.dialer/androidx.work.impl.background.systemjob.SystemJobService
     u0a150 tag=*job*r/#TikTokWorker#com.google.android.libraries.mdi.download.workmanager.tiktok.TikTokPeriodicWorker#@androidx.work.systemjobscheduler@com.google.android.dialer/androidx.work.impl.background.systemjob.SystemJobService
     Source: uid=u0a150 user=0 pkg=com.google.android.dialer
     JobInfo:
@@ -2228,15 +2187,15 @@ Registered 169 jobs:
     Num Required Flexible constraints: 0
     Num Dropped Flexible constraints: 0
     Constraint history:
-      -3m48s44ms = FLEXIBILITY [0x200000]
-      -3m48s44ms = CONNECTIVITY FLEXIBILITY [0x10200000]
-      -3m48s44ms = CHARGING CONNECTIVITY FLEXIBILITY [0x10200001]
-      -3m48s44ms = CHARGING BATTERY_NOT_LOW CONNECTIVITY FLEXIBILITY [0x10200003]
-      -3m48s44ms = CHARGING BATTERY_NOT_LOW CONNECTIVITY FLEXIBILITY BACKGROUND_NOT_RESTRICTED [0x10600003]
-      -3m48s44ms = CHARGING BATTERY_NOT_LOW CONNECTIVITY FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED [0x12600003]
-      -3m48s44ms = CHARGING BATTERY_NOT_LOW CONNECTIVITY FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x13600003]
-      -3m4s448ms = BATTERY_NOT_LOW CONNECTIVITY FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x13600002]
-      -22s82ms = BATTERY_NOT_LOW FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x3600002]
+      -3m41s570ms = FLEXIBILITY [0x200000]
+      -3m41s570ms = CONNECTIVITY FLEXIBILITY [0x10200000]
+      -3m41s570ms = CHARGING CONNECTIVITY FLEXIBILITY [0x10200001]
+      -3m41s570ms = CHARGING BATTERY_NOT_LOW CONNECTIVITY FLEXIBILITY [0x10200003]
+      -3m41s570ms = CHARGING BATTERY_NOT_LOW CONNECTIVITY FLEXIBILITY BACKGROUND_NOT_RESTRICTED [0x10600003]
+      -3m41s570ms = CHARGING BATTERY_NOT_LOW CONNECTIVITY FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED [0x12600003]
+      -3m41s570ms = CHARGING BATTERY_NOT_LOW CONNECTIVITY FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x13600003]
+      -3m1s822ms = BATTERY_NOT_LOW CONNECTIVITY FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x13600002]
+      -22s85ms = BATTERY_NOT_LOW FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x3600002]
       -22s82ms = BATTERY_NOT_LOW FLEXIBILITY BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x1600002]
     Tracking: BATTERY CONNECTIVITY IDLE QUOTA
     Implicit constraints:
@@ -2245,11 +2204,11 @@ Registered 169 jobs:
       readyComponentEnabled: true
     Started with foreground flag: false
     Standby bucket: ACTIVE
-    Enqueue time: -3m48s58ms
+    Enqueue time: -3m41s570ms
     Run time: earliest=none, latest=none, original latest=none
     Restricted due to: none.
     Ready: false (job=false user=true !restricted=true !pending=true !active=true !backingup=true comp=true)
-  JOB androidx.work.systemjobscheduler:u0a150/14: c1df5dd #TikTokWorker#com.google.apps.tiktok.sync.impl.workmanager.SyncPeriodicWorker#@androidx.work.systemjobscheduler@com.google.android.dialer/androidx.work.impl.background.systemjob.SystemJobService
+  JOB androidx.work.systemjobscheduler:u0a150/15: 51b622a #TikTokWorker#com.google.apps.tiktok.sync.impl.workmanager.SyncPeriodicWorker#@androidx.work.systemjobscheduler@com.google.android.dialer/androidx.work.impl.background.systemjob.SystemJobService
     u0a150 tag=*job*r/#TikTokWorker#com.google.apps.tiktok.sync.impl.workmanager.SyncPeriodicWorker#@androidx.work.systemjobscheduler@com.google.android.dialer/androidx.work.impl.background.systemjob.SystemJobService
     Source: uid=u0a150 user=0 pkg=com.google.android.dialer
     JobInfo:
@@ -2258,7 +2217,7 @@ Registered 169 jobs:
       Requires: charging=false batteryNotLow=false deviceIdle=false
       Has media backup exemption=false 
       Extras: mParcelledData.dataSize=248
-      Minimum latency: +12h6m29s595ms
+      Minimum latency: +12h7m36s931ms
       Backoff: policy=1 initial=+30s0ms
       Has early constraint
       Trace tag: TikTokWorker#com.google.apps.tiktok.sync.impl.workmanager.SyncPeriodicWorker
@@ -2269,10 +2228,10 @@ Registered 169 jobs:
     Num Required Flexible constraints: 0
     Num Dropped Flexible constraints: 0
     Constraint history:
-      -3m47s835ms = FLEXIBILITY [0x200000]
-      -3m47s835ms = FLEXIBILITY BACKGROUND_NOT_RESTRICTED [0x600000]
-      -3m47s835ms = FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED [0x2600000]
-      -3m47s835ms = FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x3600000]
+      -3m41s561ms = FLEXIBILITY [0x200000]
+      -3m41s561ms = FLEXIBILITY BACKGROUND_NOT_RESTRICTED [0x600000]
+      -3m41s561ms = FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED [0x2600000]
+      -3m41s561ms = FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x3600000]
       -22s82ms = FLEXIBILITY BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x1600000]
     Tracking: TIME QUOTA
     Implicit constraints:
@@ -2281,50 +2240,11 @@ Registered 169 jobs:
       readyComponentEnabled: true
     Started with foreground flag: false
     Standby bucket: ACTIVE
-    Enqueue time: -3m47s835ms
-    Run time: earliest=+12h2m41s760ms, latest=none, original latest=none
+    Enqueue time: -3m41s561ms
+    Run time: earliest=+12h3m55s370ms, latest=none, original latest=none
     Restricted due to: none.
     Ready: false (job=false user=true !restricted=true !pending=true !active=true !backingup=true comp=true)
-  JOB androidx.work.systemjobscheduler:u0a150/15: 62e0444 #TikTokWorker#com.google.apps.tiktok.sync.impl.workmanager.SyncPeriodicWorker#@androidx.work.systemjobscheduler@com.google.android.dialer/androidx.work.impl.background.systemjob.SystemJobService
-    u0a150 tag=*job*r/#TikTokWorker#com.google.apps.tiktok.sync.impl.workmanager.SyncPeriodicWorker#@androidx.work.systemjobscheduler@com.google.android.dialer/androidx.work.impl.background.systemjob.SystemJobService
-    Source: uid=u0a150 user=0 pkg=com.google.android.dialer
-    JobInfo:
-      Service: com.google.android.dialer/androidx.work.impl.background.systemjob.SystemJobService
-      Priority: 300 [DEFAULT]
-      Requires: charging=false batteryNotLow=false deviceIdle=false
-      Has media backup exemption=false 
-      Extras: mParcelledData.dataSize=248
-      Network type: NetworkRequest [ NONE id=0, [ Capabilities: NOT_METERED&INTERNET&TRUSTED&VALIDATED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10150 UnderlyingNetworks: Null] ]
-      Minimum latency: +6h6m29s579ms
-      Backoff: policy=1 initial=+30s0ms
-      Has early constraint
-      Trace tag: TikTokWorker#com.google.apps.tiktok.sync.impl.workmanager.SyncPeriodicWorker
-    Required constraints: TIMING_DELAY CONNECTIVITY FLEXIBILITY [0x90200000]
-    Dynamic constraints:
-    Satisfied constraints: FLEXIBILITY BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x1600000]
-    Unsatisfied constraints: TIMING_DELAY CONNECTIVITY DEVICE_NOT_DOZING [0x92000000]
-    Num Required Flexible constraints: 0
-    Num Dropped Flexible constraints: 0
-    Constraint history:
-      -3m47s810ms = FLEXIBILITY [0x200000]
-      -3m47s810ms = CONNECTIVITY FLEXIBILITY [0x10200000]
-      -3m47s810ms = CONNECTIVITY FLEXIBILITY BACKGROUND_NOT_RESTRICTED [0x10600000]
-      -3m47s810ms = CONNECTIVITY FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED [0x12600000]
-      -3m47s810ms = CONNECTIVITY FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x13600000]
-      -22s82ms = FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x3600000]
-      -22s82ms = FLEXIBILITY BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x1600000]
-    Tracking: CONNECTIVITY TIME QUOTA
-    Implicit constraints:
-      readyNotDozing: false
-      readyNotRestrictedInBg: true
-      readyComponentEnabled: true
-    Started with foreground flag: false
-    Standby bucket: ACTIVE
-    Enqueue time: -3m47s810ms
-    Run time: earliest=+6h2m41s769ms, latest=none, original latest=none
-    Restricted due to: none.
-    Ready: false (job=false user=true !restricted=true !pending=true !active=true !backingup=true comp=true)
-  JOB androidx.work.systemjobscheduler:u0a150/16: 8baed01 #TikTokWorker#com.google.apps.tiktok.sync.impl.workmanager.SyncPeriodicWorker#@androidx.work.systemjobscheduler@com.google.android.dialer/androidx.work.impl.background.systemjob.SystemJobService
+  JOB androidx.work.systemjobscheduler:u0a150/16: d256bd0 #TikTokWorker#com.google.apps.tiktok.sync.impl.workmanager.SyncPeriodicWorker#@androidx.work.systemjobscheduler@com.google.android.dialer/androidx.work.impl.background.systemjob.SystemJobService
     u0a150 tag=*job*r/#TikTokWorker#com.google.apps.tiktok.sync.impl.workmanager.SyncPeriodicWorker#@androidx.work.systemjobscheduler@com.google.android.dialer/androidx.work.impl.background.systemjob.SystemJobService
     Source: uid=u0a150 user=0 pkg=com.google.android.dialer
     JobInfo:
@@ -2333,7 +2253,7 @@ Registered 169 jobs:
       Requires: charging=true batteryNotLow=false deviceIdle=false
       Has media backup exemption=false 
       Extras: mParcelledData.dataSize=248
-      Minimum latency: +12h6m29s154ms
+      Minimum latency: +12h7m36s886ms
       Backoff: policy=1 initial=+30s0ms
       Has early constraint
       Trace tag: TikTokWorker#com.google.apps.tiktok.sync.impl.workmanager.SyncPeriodicWorker
@@ -2344,13 +2264,13 @@ Registered 169 jobs:
     Num Required Flexible constraints: 0
     Num Dropped Flexible constraints: 0
     Constraint history:
-      -3m47s390ms = FLEXIBILITY [0x200000]
-      -3m47s390ms = CHARGING FLEXIBILITY [0x200001]
-      -3m47s390ms = CHARGING BATTERY_NOT_LOW FLEXIBILITY [0x200003]
-      -3m47s390ms = CHARGING BATTERY_NOT_LOW FLEXIBILITY BACKGROUND_NOT_RESTRICTED [0x600003]
-      -3m47s390ms = CHARGING BATTERY_NOT_LOW FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED [0x2600003]
-      -3m47s390ms = CHARGING BATTERY_NOT_LOW FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x3600003]
-      -3m4s448ms = BATTERY_NOT_LOW FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x3600002]
+      -3m41s513ms = FLEXIBILITY [0x200000]
+      -3m41s513ms = CHARGING FLEXIBILITY [0x200001]
+      -3m41s513ms = CHARGING BATTERY_NOT_LOW FLEXIBILITY [0x200003]
+      -3m41s513ms = CHARGING BATTERY_NOT_LOW FLEXIBILITY BACKGROUND_NOT_RESTRICTED [0x600003]
+      -3m41s513ms = CHARGING BATTERY_NOT_LOW FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED [0x2600003]
+      -3m41s513ms = CHARGING BATTERY_NOT_LOW FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x3600003]
+      -3m1s822ms = BATTERY_NOT_LOW FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x3600002]
       -22s82ms = BATTERY_NOT_LOW FLEXIBILITY BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x1600002]
     Tracking: BATTERY TIME QUOTA
     Implicit constraints:
@@ -2359,12 +2279,12 @@ Registered 169 jobs:
       readyComponentEnabled: true
     Started with foreground flag: false
     Standby bucket: ACTIVE
-    Enqueue time: -3m47s390ms
-    Run time: earliest=+12h2m41s764ms, latest=none, original latest=none
+    Enqueue time: -3m41s513ms
+    Run time: earliest=+12h3m55s373ms, latest=none, original latest=none
     Restricted due to: none.
     Ready: false (job=false user=true !restricted=true !pending=true !active=true !backingup=true comp=true)
-  JOB androidx.work.systemjobscheduler:u0a150/20: eb5b0bb #TikTokWorker#com.android.dialer.voicemail.service.metrics.VvmNotificationWorker#@androidx.work.systemjobscheduler@com.google.android.dialer/androidx.work.impl.background.systemjob.SystemJobService
-    u0a150 tag=*job*r/#TikTokWorker#com.android.dialer.voicemail.service.metrics.VvmNotificationWorker#@androidx.work.systemjobscheduler@com.google.android.dialer/androidx.work.impl.background.systemjob.SystemJobService
+  JOB androidx.work.systemjobscheduler:u0a150/17: bf1f3e2 #TikTokWorker#com.google.apps.tiktok.sync.impl.workmanager.SyncPeriodicWorker#@androidx.work.systemjobscheduler@com.google.android.dialer/androidx.work.impl.background.systemjob.SystemJobService
+    u0a150 tag=*job*r/#TikTokWorker#com.google.apps.tiktok.sync.impl.workmanager.SyncPeriodicWorker#@androidx.work.systemjobscheduler@com.google.android.dialer/androidx.work.impl.background.systemjob.SystemJobService
     Source: uid=u0a150 user=0 pkg=com.google.android.dialer
     JobInfo:
       Service: com.google.android.dialer/androidx.work.impl.background.systemjob.SystemJobService
@@ -2372,34 +2292,37 @@ Registered 169 jobs:
       Requires: charging=false batteryNotLow=false deviceIdle=false
       Has media backup exemption=false 
       Extras: mParcelledData.dataSize=248
-      Minimum latency: +23h59m59s643ms
+      Network type: NetworkRequest [ NONE id=0, [ Capabilities: NOT_METERED&INTERNET&TRUSTED&VALIDATED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10150 UnderlyingNetworks: Null] ]
+      Minimum latency: +6h7m36s751ms
       Backoff: policy=1 initial=+30s0ms
       Has early constraint
-      Trace tag: TikTokWorker#com.android.dialer.voicemail.service.metrics.VvmNotificationWorker
-    Required constraints: TIMING_DELAY FLEXIBILITY [0x80200000]
+      Trace tag: TikTokWorker#com.google.apps.tiktok.sync.impl.workmanager.SyncPeriodicWorker
+    Required constraints: TIMING_DELAY CONNECTIVITY FLEXIBILITY [0x90200000]
     Dynamic constraints:
     Satisfied constraints: FLEXIBILITY BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x1600000]
-    Unsatisfied constraints: TIMING_DELAY DEVICE_NOT_DOZING [0x82000000]
+    Unsatisfied constraints: TIMING_DELAY CONNECTIVITY DEVICE_NOT_DOZING [0x92000000]
     Num Required Flexible constraints: 0
     Num Dropped Flexible constraints: 0
     Constraint history:
-      -3m46s578ms = FLEXIBILITY [0x200000]
-      -3m46s578ms = FLEXIBILITY BACKGROUND_NOT_RESTRICTED [0x600000]
-      -3m46s578ms = FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED [0x2600000]
-      -3m46s578ms = FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x3600000]
+      -3m41s369ms = FLEXIBILITY [0x200000]
+      -3m41s369ms = CONNECTIVITY FLEXIBILITY [0x10200000]
+      -3m41s369ms = CONNECTIVITY FLEXIBILITY BACKGROUND_NOT_RESTRICTED [0x10600000]
+      -3m41s369ms = CONNECTIVITY FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED [0x12600000]
+      -3m41s369ms = CONNECTIVITY FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x13600000]
+      -22s85ms = FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x3600000]
       -22s82ms = FLEXIBILITY BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x1600000]
-    Tracking: TIME QUOTA
+    Tracking: CONNECTIVITY TIME QUOTA
     Implicit constraints:
       readyNotDozing: false
       readyNotRestrictedInBg: true
       readyComponentEnabled: true
     Started with foreground flag: false
     Standby bucket: ACTIVE
-    Enqueue time: -3m46s578ms
-    Run time: earliest=+23h56m13s65ms, latest=none, original latest=none
+    Enqueue time: -3m41s369ms
+    Run time: earliest=+6h3m55s382ms, latest=none, original latest=none
     Restricted due to: none.
     Ready: false (job=false user=true !restricted=true !pending=true !active=true !backingup=true comp=true)
-  JOB androidx.work.systemjobscheduler:u0a150/22: 6f7867a #TikTokWorker#com.android.dialer.voicemail.service.receivers.VvmDailyWorker#@androidx.work.systemjobscheduler@com.google.android.dialer/androidx.work.impl.background.systemjob.SystemJobService
+  JOB androidx.work.systemjobscheduler:u0a150/21: 215917d #TikTokWorker#com.android.dialer.voicemail.service.receivers.VvmDailyWorker#@androidx.work.systemjobscheduler@com.google.android.dialer/androidx.work.impl.background.systemjob.SystemJobService
     u0a150 tag=*job*r/#TikTokWorker#com.android.dialer.voicemail.service.receivers.VvmDailyWorker#@androidx.work.systemjobscheduler@com.google.android.dialer/androidx.work.impl.background.systemjob.SystemJobService
     Source: uid=u0a150 user=0 pkg=com.google.android.dialer
     JobInfo:
@@ -2408,7 +2331,7 @@ Registered 169 jobs:
       Requires: charging=false batteryNotLow=false deviceIdle=false
       Has media backup exemption=false 
       Extras: mParcelledData.dataSize=248
-      Minimum latency: +23h59m59s836ms
+      Minimum latency: +23h59m30s163ms
       Backoff: policy=1 initial=+30s0ms
       Has early constraint
       Trace tag: TikTokWorker#com.android.dialer.voicemail.service.receivers.VvmDailyWorker
@@ -2419,10 +2342,10 @@ Registered 169 jobs:
     Num Required Flexible constraints: 0
     Num Dropped Flexible constraints: 0
     Constraint history:
-      -3m46s269ms = FLEXIBILITY [0x200000]
-      -3m46s269ms = FLEXIBILITY BACKGROUND_NOT_RESTRICTED [0x600000]
-      -3m46s269ms = FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED [0x2600000]
-      -3m46s269ms = FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x3600000]
+      -3m8s823ms = FLEXIBILITY [0x200000]
+      -3m8s822ms = FLEXIBILITY BACKGROUND_NOT_RESTRICTED [0x600000]
+      -3m8s822ms = FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED [0x2600000]
+      -3m8s822ms = FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x3600000]
       -22s82ms = FLEXIBILITY BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x1600000]
     Tracking: TIME QUOTA
     Implicit constraints:
@@ -2431,11 +2354,47 @@ Registered 169 jobs:
       readyComponentEnabled: true
     Started with foreground flag: false
     Standby bucket: ACTIVE
-    Enqueue time: -3m46s269ms
-    Run time: earliest=+23h56m13s567ms, latest=none, original latest=none
+    Enqueue time: -3m8s823ms
+    Run time: earliest=+23h56m21s340ms, latest=none, original latest=none
     Restricted due to: none.
     Ready: false (job=false user=true !restricted=true !pending=true !active=true !backingup=true comp=true)
-  JOB androidx.work.systemjobscheduler:u0a150/24: 50b59a7 #TikTokWorker#com.android.dialer.voicemail.service.impl.VvmTaskWorker#@androidx.work.systemjobscheduler@com.google.android.dialer/androidx.work.impl.background.systemjob.SystemJobService
+  JOB androidx.work.systemjobscheduler:u0a150/23: 18bfb26 #TikTokWorker#com.android.dialer.voicemail.service.metrics.VvmNotificationWorker#@androidx.work.systemjobscheduler@com.google.android.dialer/androidx.work.impl.background.systemjob.SystemJobService
+    u0a150 tag=*job*r/#TikTokWorker#com.android.dialer.voicemail.service.metrics.VvmNotificationWorker#@androidx.work.systemjobscheduler@com.google.android.dialer/androidx.work.impl.background.systemjob.SystemJobService
+    Source: uid=u0a150 user=0 pkg=com.google.android.dialer
+    JobInfo:
+      Service: com.google.android.dialer/androidx.work.impl.background.systemjob.SystemJobService
+      Priority: 300 [DEFAULT]
+      Requires: charging=false batteryNotLow=false deviceIdle=false
+      Has media backup exemption=false 
+      Extras: mParcelledData.dataSize=248
+      Minimum latency: +23h59m59s505ms
+      Backoff: policy=1 initial=+30s0ms
+      Has early constraint
+      Trace tag: TikTokWorker#com.android.dialer.voicemail.service.metrics.VvmNotificationWorker
+    Required constraints: TIMING_DELAY FLEXIBILITY [0x80200000]
+    Dynamic constraints:
+    Satisfied constraints: FLEXIBILITY BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x1600000]
+    Unsatisfied constraints: TIMING_DELAY DEVICE_NOT_DOZING [0x82000000]
+    Num Required Flexible constraints: 0
+    Num Dropped Flexible constraints: 0
+    Constraint history:
+      -3m39s820ms = FLEXIBILITY [0x200000]
+      -3m39s820ms = FLEXIBILITY BACKGROUND_NOT_RESTRICTED [0x600000]
+      -3m39s820ms = FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED [0x2600000]
+      -3m39s820ms = FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x3600000]
+      -22s82ms = FLEXIBILITY BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x1600000]
+    Tracking: TIME QUOTA
+    Implicit constraints:
+      readyNotDozing: false
+      readyNotRestrictedInBg: true
+      readyComponentEnabled: true
+    Started with foreground flag: false
+    Standby bucket: ACTIVE
+    Enqueue time: -3m39s820ms
+    Run time: earliest=+23h56m19s680ms, latest=none, original latest=none
+    Restricted due to: none.
+    Ready: false (job=false user=true !restricted=true !pending=true !active=true !backingup=true comp=true)
+  JOB androidx.work.systemjobscheduler:u0a150/28: a697a9 #TikTokWorker#com.android.dialer.voicemail.service.impl.VvmTaskWorker#@androidx.work.systemjobscheduler@com.google.android.dialer/androidx.work.impl.background.systemjob.SystemJobService
     u0a150 tag=*job*r/#TikTokWorker#com.android.dialer.voicemail.service.impl.VvmTaskWorker#@androidx.work.systemjobscheduler@com.google.android.dialer/androidx.work.impl.background.systemjob.SystemJobService
     Source: uid=u0a150 user=0 pkg=com.google.android.dialer
     JobInfo:
@@ -2445,7 +2404,7 @@ Registered 169 jobs:
       Has media backup exemption=false 
       Extras: mParcelledData.dataSize=248
       Network type: NetworkRequest [ NONE id=0, [ Capabilities: INTERNET&TRUSTED&VALIDATED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10150 UnderlyingNetworks: Null] ]
-      Minimum latency: +1m59s943ms
+      Minimum latency: +1m59s899ms
       Backoff: policy=1 initial=+30s0ms
       Has early constraint
       Trace tag: TikTokWorker#com.android.dialer.voicemail.service.impl.VvmTaskWorker
@@ -2456,12 +2415,12 @@ Registered 169 jobs:
     Num Required Flexible constraints: 0
     Num Dropped Flexible constraints: 0
     Constraint history:
-      -1m35s991ms = FLEXIBILITY [0x200000]
-      -1m35s991ms = CONNECTIVITY FLEXIBILITY [0x10200000]
-      -1m35s991ms = CONNECTIVITY FLEXIBILITY BACKGROUND_NOT_RESTRICTED [0x10600000]
-      -1m35s991ms = CONNECTIVITY FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED [0x12600000]
-      -1m35s991ms = CONNECTIVITY FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x13600000]
-      -22s82ms = FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x3600000]
+      -2m1s546ms = FLEXIBILITY [0x200000]
+      -2m1s546ms = CONNECTIVITY FLEXIBILITY [0x10200000]
+      -2m1s543ms = CONNECTIVITY FLEXIBILITY BACKGROUND_NOT_RESTRICTED [0x10600000]
+      -2m1s543ms = CONNECTIVITY FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED [0x12600000]
+      -2m1s543ms = CONNECTIVITY FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x13600000]
+      -22s85ms = FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x3600000]
       -22s82ms = FLEXIBILITY BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x1600000]
     Tracking: CONNECTIVITY TIME QUOTA
     Implicit constraints:
@@ -2470,11 +2429,11 @@ Registered 169 jobs:
       readyComponentEnabled: true
     Started with foreground flag: false
     Standby bucket: ACTIVE
-    Enqueue time: -1m35s991ms
-    Run time: earliest=+23s952ms, latest=none, original latest=none
+    Enqueue time: -2m1s546ms
+    Run time: earliest=-1s648ms, latest=none, original latest=none
     Restricted due to: none.
     Ready: false (job=false user=true !restricted=true !pending=true !active=true !backingup=true comp=true)
-  JOB #u0a150/100: eb03ebc com.google.android.dialer/com.android.dialer.shortcuts.PeriodicJobService
+  JOB #u0a150/100: 60082f9 com.google.android.dialer/com.android.dialer.shortcuts.PeriodicJobService
     u0a150 tag=*job*r/com.google.android.dialer/com.android.dialer.shortcuts.PeriodicJobService
     Source: uid=u0a150 user=0 pkg=com.google.android.dialer
     JobInfo:
@@ -2494,6 +2453,41 @@ Registered 169 jobs:
     Num Required Flexible constraints: 0
     Num Dropped Flexible constraints: 0
     Constraint history:
-      -3m51s276ms = FLEXIBILITY [0x200000]
-      -3m51s276ms = TIMING_DELAY FLEXIBILITY [0x80200000]
-      -3m51s276ms = CHARGING TIMING_DELAY FLEXIBIL
+      -3m46s344ms = FLEXIBILITY [0x200000]
+      -3m46s344ms = TIMING_DELAY FLEXIBILITY [0x80200000]
+      -3m46s344ms = CHARGING TIMING_DELAY FLEXIBILITY [0x80200001]
+      -3m46s344ms = CHARGING BATTERY_NOT_LOW TIMING_DELAY FLEXIBILITY [0x80200003]
+      -3m46s344ms = CHARGING BATTERY_NOT_LOW TIMING_DELAY FLEXIBILITY BACKGROUND_NOT_RESTRICTED [0x80600003]
+      -3m46s344ms = CHARGING BATTERY_NOT_LOW TIMING_DELAY FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED [0x82600003]
+      -3m46s344ms = CHARGING BATTERY_NOT_LOW TIMING_DELAY FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x83600003]
+      -3m1s822ms = BATTERY_NOT_LOW TIMING_DELAY FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x83600002]
+      -22s82ms = BATTERY_NOT_LOW TIMING_DELAY FLEXIBILITY BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x81600002]
+    Tracking: BATTERY IDLE TIME QUOTA
+    Implicit constraints:
+      readyNotDozing: false
+      readyNotRestrictedInBg: true
+      readyComponentEnabled: true
+    Started with foreground flag: false
+    Standby bucket: ACTIVE
+    Enqueue time: -3m46s344ms
+    Run time: earliest=-3m46s344ms, latest=+23h56m13s656ms, original latest=+23h56m13s656ms
+    Restricted due to: none.
+    Ready: false (job=false user=true !restricted=true !pending=true !active=true !backingup=true comp=true)
+  JOB androidx.work.systemjobscheduler:u0a151/0: 5bfdfa6 #TikTokWorker#com.google.apps.tiktok.sync.impl.workmanager.SyncWorker#@androidx.work.systemjobscheduler@com.google.android.apps.restore/androidx.work.impl.background.systemjob.SystemJobService
+    u0a151 tag=*job*r/#TikTokWorker#com.google.apps.tiktok.sync.impl.workmanager.SyncWorker#@androidx.work.systemjobscheduler@com.google.android.apps.restore/androidx.work.impl.background.systemjob.SystemJobService
+    Source: uid=u0a151 user=0 pkg=com.google.android.apps.restore
+    JobInfo:
+      Service: com.google.android.apps.restore/androidx.work.impl.background.systemjob.SystemJobService
+      Priority: 300 [DEFAULT]
+      Requires: charging=false batteryNotLow=false deviceIdle=false
+      Has media backup exemption=false 
+      Extras: mParcelledData.dataSize=248
+      Minimum latency: +7d0h2m6s917ms
+      Backoff: policy=1 initial=+30s0ms
+      Has early constraint
+      Trace tag: TikTokWorker#com.google.apps.tiktok.sync.impl.workmanager.SyncWorker
+    Required constraints: TIMING_DELAY FLEXIBILITY [0x80200000]
+    Dynamic constraints:
+    Satisfied constraints: FLEXIBILITY BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x1600000]
+    Unsatisfied constraints: TIMING_DELAY DEVICE_NOT_DOZING [0x82000000]
+    Num Required Flexible constraints: 

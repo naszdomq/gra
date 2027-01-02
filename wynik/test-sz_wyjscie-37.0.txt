@@ -1,7 +1,7 @@
 pl.test.hog
-OK   zostaje: dane | 1798894004538|pl.test.hog|33|50 fg-service-act|wysyła albo pobiera plik|1
-OK   zostaje: dzwiek | 1798894023724|pl.test.hog|32|50 fg-service-act|gra|1
-OK   zostaje: gra | 1798894043522|pl.test.hog|35|700 previous|gra|1
+OK   zostaje: dane | 1798896260447|pl.test.hog|34|50 fg-service-act|wysyła albo pobiera plik|1
+OK   zostaje: dzwiek | 1798896279545|pl.test.hog|35|50 fg-service-act|gra|1
+OK   zostaje: gra | 1798896298619|pl.test.hog|35|700 previous|gra|1
 OK   zostaje: okienko
 OK   świeżo opuszczona zostaje | 250
 OK   po dwóch minutach zatrzymana
@@ -12,16 +12,16 @@ DANE wyjscie_przed=40
 DANE wyjscie_po=0
 DANE wyjscie_sama=0
 DANE wyjscie_szybki_powrot=0
-OK   raport: przed i po | 1798894214814|pl.test.hog|40|2|po wyjściu: zatrzymana, teraz 0%
-OK   sama wstała i została zatrzymana trzeci raz | 1798894291777|pl.test.hog|905|40|-1|-1||1|-1
-1798893668525|pl.test.hog|900|40|0|0|nie działa|1|-1
-1798893068525|pl.test.hog|900|40|0|0|nie działa|1|-1
-ZLE  po trzech powrotach pytamy
-ZLE  ograniczona po zgodzie | No operations.
-Default mode: allow
-OK   cofnięcie | trueNo operations.
-Default mode: allow
-OK   zryw zatrzymany | 1798894515503|pl.test.hog|60|5|zatrzymana, teraz 0% (stopień 250, mocniej)
-1798894300531|pl.test.hog|40|2|po wyjściu: zatrzymana, teraz 0%
-1798894214814|pl.test.hog|40|2|po wyjściu: zatrzymana, teraz 0%
+OK   raport: przed i po | 1798896469025|pl.test.hog|40|2|po wyjściu: zatrzymana, teraz 0%
+wstała sama: True
+OK   sama wstała i została zatrzymana trzeci raz | 1798896545027|pl.test.hog|905|40|-1|-1||1|-1
+1798895922743|pl.test.hog|900|40|0|0|nie działa|1|-1
+1798895322743|pl.test.hog|900|40|0|0|nie działa|1|-1
+wstała znów: True
+OK   po trzech powrotach pytamy | wyjscie_pl.test.hog|Grzałka testowa wraca mimo zatrzymania|Sama się włącza i pracuje w tle. Mogę jej tego zabronić, ale powiadomienia mogą się spóźniać.|Ogranicz|ogranicz pl.test.hog
+OK   ograniczona po zgodzie | RUN_ANY_IN_BACKGROUND: ignore
+OK   cofnięcie | trueRUN_ANY_IN_BACKGROUND: allow
+OK   zryw zatrzymany | 1798896769345|pl.test.hog|60|5|zatrzymana, teraz 0% (stopień 250, mocniej)
+1798896553814|pl.test.hog|40|2|po wyjściu: zatrzymana, teraz 0%
+1798896469025|pl.test.hog|40|2|po wyjściu: zatrzymana, teraz 0%
 w /data/local/tmp: []

@@ -1,300 +1,300 @@
-01-02 12:50:37.999 13081 13081 I chlodnik_modul: Using generational CollectorTypeCMC GC.
-01-02 12:50:38.099 13081 13081 D chlodnik_modul: u_setTimeZoneFilesDirectory("/apex/com.android.tzdata/etc/tz/versioned/10/icu") succeeded. 
-01-02 12:50:38.099 13081 13081 D chlodnik_modul: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt78l.dat
-01-02 12:50:38.100 13081 13081 I chlodnik_modul: Priority-to-niceness mapping: 19, 16, 13, 10, 0, -2, -4, -5, -6, -8
-01-02 12:50:38.101 13081 13081 W chlodnik_modul: Unexpected CPU variant for x86: x86_64.
-01-02 12:50:38.101 13081 13081 W chlodnik_modul: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, alderlake, pantherlake, default
-01-02 12:50:38.151 13081 13081 D AndroidRuntime: Calling main entry pl.maciek.chlodnik.core.Daemon
-01-02 12:50:39.017   651  1950 D AdbDebuggingManager: Received WIFI TLS disconnect key message: QAAAAFmLhMkX8yLLXh+ZhlDGgSQw2PfOGSx8k3wQ9U7id6VKg1MIqQO6KmDPo+26NCnI1Dj56M+GrhceL1YEDE/p+Vo+Cs/I+VcveeLQfA353spgudqP83fxYKTLw6Ptk/gZ7fYq8nHXLBMw/382e7gyQCxp/6FlTKiRnXf/f+yV4gwCT7858JruwRv70VgGE/4fBXapabLcDvjat3xeNV5/rDpaTz6Txk5a4MInkwWKtW+MEDXyKnCxsQCAEwkZwn4bM1B4W+Uisfw96WU9b5vohVQpM6+FpQlkcDJ6md8iDAdN1+6lEfH0QOMJJCsjQ2QOjGtZzBpshTDtN3MZ6gqVIdE70KLZyP34hIB7zqeYMJ76DQkDVNd0dQdvCVQD0TgaUUg/m2Vwmi4avqKDQMYp/qJYcIs4ewvGDDRVkdS/q7OYcnraq9XevYC980dH+2nJh2/BcbWC52Dfch55GUMV5GC5TT1Tjfrh9B20GohR1WRRlVa5+ZTM3bdb9ieXWCj5RIDFW3K63mYb+8qud0n4tGwKkNmbbBuVMJoY8u4y+wQT9Vqj2zAwi937di53gzSHOjRGZUVOu4sMiMnjvWstza8dN4A8RnkLoLV91hjRq8IzlAQ8tRGS3wr41IVQE1CpQfC/u/UKBvDi14tkkYeJQGSqANdaJ8X0xXjRpbOqHhCPKQjrKAEAAQA= Chlodnik
-01-02 12:50:39.265  1939  1939 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'pamiec' --es plik 'link''
-01-02 12:50:39.299   651  2797 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
-01-02 12:50:39.299   651  2797 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
-01-02 12:50:39.364   651   651 D NotifAttentionHelper: buzzBeepBlinkLocked NotificationRecord(0x03621bdf: pkg=pl.maciek.chlodnik user=UserHandle{0} id=4 tag=null importance=4 key=0|pl.maciek.chlodnik|4|null|10239: Notification(channel=pair shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=AUTO_CANCEL color=0x00000000 groupKey=laczenie vis=PRIVATE template=android.app.Notification$BigTextStyle))
-01-02 12:50:39.364   651   651 I NotifAttentionHelper: onNotificationPosted time delta: 3078 vol state: 1 key: 0:pl.maciek.chlodnik: numposted 2
-01-02 12:50:39.365   651   651 I NotifAttentionHelper: getSoundVolume state: 1 vol: 0.3 key: 0:pl.maciek.chlodnik:
-01-02 12:50:41.492  1939  1939 I adbd    : adbd service requested 'shell,v2,raw:am force-stop pl.maciek.chlodnik; input keyevent HOME'
-01-02 12:50:41.513   651  1434 I ActivityManager: Force stopping pl.maciek.chlodnik appid=10239 user=0: from pid 13166
-01-02 12:50:41.515   651  1434 I ActivityManager: Killing 12238:pl.maciek.chlodnik/u0a239 (adj 700): stop pl.maciek.chlodnik due to from pid 13166
-01-02 12:50:41.516   651  1434 W ActivityTaskManager: Force removing ActivityRecord{142037722 u0 pl.maciek.chlodnik/.HomeActivity t11 f}: app died, no saved state
-01-02 12:50:41.521   651  1434 I AppsFilter: interaction: PackageSetting{1d7186b com.android.microdroid.empty_payload/10208} -> PackageSetting{205b8ec pl.maciek.chlodnik/10239} BLOCKED
-01-02 12:50:41.522   651   741 W UsageStatsService: Unexpected activity event reported! (pl.maciek.chlodnik/pl.maciek.chlodnik.HomeActivity event : 23 instanceId : 92783270)
-01-02 12:50:41.523  1283  1283 D CarrierSvcBindHelper: onHandleForceStop: [pl.maciek.chlodnik]
-01-02 12:50:41.525   651  1434 E WindowOrganizerController: Attempting to externally change a non-organized container: Task{8abd401 #11 type=standard A=10239:pl.maciek.chlodnik}={handlePackageUpdate:false,} playercount=2 taskorg=android.window.ITaskOrganizer$Stub$Proxy@d1d0095
-01-02 12:50:41.562   651  2800 V ActivityManager: Got obituary of 12238:pl.maciek.chlodnik
-01-02 12:50:43.583  1939  1939 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'straznik''
-01-02 12:50:43.640   651  1934 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
-01-02 12:50:43.643   651  1934 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
-01-02 12:50:43.663   651   683 I ActivityManager: Start proc 13225:pl.maciek.chlodnik/u0a239 for broadcast {pl.maciek.chlodnik/pl.maciek.chlodnik.TestReceiver}
-01-02 12:50:43.679 13225 13225 I Zygote  : Process 13225 created for pl.maciek.chlodnik
-01-02 12:50:43.679 13225 13225 I maciek.chlodnik: Late-enabling -Xcheck:jni
-01-02 12:50:43.699 13225 13225 I maciek.chlodnik: Using generational CollectorTypeCMC GC.
-01-02 12:50:43.703 13225 13225 W maciek.chlodnik: Unexpected CPU variant for x86: x86_64.
-01-02 12:50:43.703 13225 13225 W maciek.chlodnik: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, alderlake, pantherlake, default
-01-02 12:50:43.792 13225 13225 D nativeloader: Configuring clns-9 for other apk /data/app/~~DmFvjw9xM8C0rTXhTcSL6Q==/pl.maciek.chlodnik-zqJ_znSlDabir4i911b8Lg==/base.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~DmFvjw9xM8C0rTXhTcSL6Q==/pl.maciek.chlodnik-zqJ_znSlDabir4i911b8Lg==/lib/x86_64:/data/app/~~DmFvjw9xM8C0rTXhTcSL6Q==/pl.maciek.chlodnik-zqJ_znSlDabir4i911b8Lg==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/pl.maciek.chlodnik
-01-02 12:50:43.800 13225 13225 D ActivityThread: Set OS env TMPDIR to /data/user/0/pl.maciek.chlodnik/cache
-01-02 12:50:43.801 13225 13225 V GraphicsEnvironment: pl.maciek.chlodnik is not listed in per-application setting
-01-02 12:50:43.817   651  1434 I AppsFilter: interaction: PackageSetting{1d7186b com.android.microdroid.empty_payload/10208} -> PackageSetting{3f3c8a5 pl.maciek.chlodnik/10239} BLOCKED
-01-02 12:50:43.847   651  1434 I ActivityManager: Background started FGS: Allowed [callingPackage: pl.maciek.chlodnik; callingUid: 10239; uidState: RCVR; uidBFSL: n/a; BFGS denied: false; intent: Intent { xflg=0x4 cmp=pl.maciek.chlodnik/.WatchService }; code:ACTIVITY_STARTER; tempAllowListReason:<null>; allowWiu:52; targetSdkVersion:34; callerTargetSdkVersion:34; startForegroundCount:0; bindFromPackage:null; isBindService:false]
-01-02 12:50:43.897   651  1934 W ActivityManager: Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10239, TargetPkg: pl.maciek.chlodnik
-01-02 12:50:43.907   651  1934 D ConnectivityService: requestNetwork for uid/pid:10239/13225 activeRequest: null callbackRequest: 215 [NetworkRequest [ REQUEST id=216, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10239 RequestorUid: 10239 RequestorPkg: pl.maciek.chlodnik UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647 isUidTracked: false declaredMethods: AVAIL|LOST|NC
-01-02 12:50:43.929   651  1012 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=216, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10239 RequestorUid: 10239 RequestorPkg: pl.maciek.chlodnik UnderlyingNetworks: Null] ]
-01-02 12:50:43.932   651  1012 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=216, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10239 RequestorUid: 10239 RequestorPkg: pl.maciek.chlodnik UnderlyingNetworks: Null] ]
-01-02 12:50:43.932   651  1012 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=216, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10239 RequestorUid: 10239 RequestorPkg: pl.maciek.chlodnik UnderlyingNetworks: Null] ]
-01-02 12:50:43.932   651  1012 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=216, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10239 RequestorUid: 10239 RequestorPkg: pl.maciek.chlodnik UnderlyingNetworks: Null] ]
-01-02 12:50:43.954   651  1434 W ActivityManager: Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10239, TargetPkg: pl.maciek.chlodnik
-01-02 12:50:44.144   651   651 D NotifAttentionHelper: buzzBeepBlinkLocked NotificationRecord(0x0906cdf4: pkg=pl.maciek.chlodnik user=UserHandle{0} id=1 tag=null importance=2 key=0|pl.maciek.chlodnik|1|null|10239: Notification(channel=watch shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|NO_CLEAR|FOREGROUND_SERVICE color=0x00000000 groupKey=straznik-watch vis=PRIVATE template=android.app.Notification$BigTextStyle))
-01-02 12:50:44.380   651   651 D NotifAttentionHelper: buzzBeepBlinkLocked NotificationRecord(0x04ed4cb7: pkg=pl.maciek.chlodnik user=UserHandle{0} id=1 tag=null importance=2 key=0|pl.maciek.chlodnik|1|null|10239: Notification(channel=watch shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|NO_CLEAR|FOREGROUND_SERVICE color=0x00000000 groupKey=straznik-watch vis=PRIVATE template=android.app.Notification$BigTextStyle))
-01-02 12:50:47.890  1939  1939 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'modul' --es polecenie 'ping''
-01-02 12:50:47.903   651   668 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
-01-02 12:50:47.903   651   668 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
-01-02 12:50:47.911  1939  1939 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'modul' --es polecenie 'karty|gniazda''
-01-02 12:50:47.923   651   668 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
-01-02 12:50:47.924   651   668 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
-01-02 12:51:22.085  1939  1939 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'wpis' --es app 'com.android.chrome' --es cpu 'com.android.chrome=150' --ef temu 1.1'
-01-02 12:51:22.101   651  1766 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
-01-02 12:51:22.106   651  1766 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
-01-02 12:51:22.133  1939  1939 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'wpis' --es app 'com.android.chrome' --es cpu 'com.android.chrome=150' --ef temu 0.0'
-01-02 12:51:22.154   651  2830 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
-01-02 12:51:22.157   651  2830 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
-01-02 12:51:22.190  1939  1939 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'look' --es id 'karty''
-01-02 12:51:22.213   651  2830 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
-01-02 12:51:22.214   651  2830 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
-01-02 12:51:22.482   651   651 D NotifAttentionHelper: buzzBeepBlinkLocked NotificationRecord(0x07de4ad9: pkg=pl.maciek.chlodnik user=UserHandle{0} id=31 tag=null importance=2 key=0|pl.maciek.chlodnik|31|null|10239: Notification(channel=karty shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONLY_ALERT_ONCE|AUTO_CANCEL color=0x00000000 groupKey=karty actions=2 vis=PRIVATE publicVersion=Notification(channel=karty shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=0 color=0x00000000 vis=PRIVATE template=null) template=android.app.Notification$BigTextStyle))
-01-02 12:51:24.339  1939  1939 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'tips' --es id 'karty''
-01-02 12:51:24.365   651  2830 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
-01-02 12:51:24.369   651  2830 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
-01-02 12:51:24.382  1939  1939 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'pamiec' --es plik 'karty''
-01-02 12:51:24.398   651  2797 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
-01-02 12:51:24.399   651  2797 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
-01-02 12:51:24.462  1939  1939 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'wpis' --es app 'com.android.chrome' --es cpu 'com.android.chrome=150' --ef temu 1.1'
-01-02 12:51:24.507   651  2797 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
-01-02 12:51:24.507   651  2797 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
-01-02 12:51:24.537  1939  1939 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'wpis' --es app 'com.android.chrome' --es cpu 'com.android.chrome=150' --ef temu 0.0'
-01-02 12:51:24.565   651  2797 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
-01-02 12:51:24.569   651  2797 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
-01-02 12:51:24.589  1939  1939 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'act' --es id 'karty' --es akcja 'zgoda''
-01-02 12:51:24.619   651  2797 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
-01-02 12:51:24.620   651  2797 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
-01-02 12:51:25.165 13225 14024 I maciek.chlodnik: hiddenapi: Accessing hidden method Ljava/security/spec/ECParameterSpec;->getCurveName()Ljava/lang/String; (runtime_flags=0, domain=core-platform, api=unsupported) from Lorg/conscrypt/Platform; (domain=app, TargetSdkVersion=34) using reflection: allowed
-01-02 12:51:25.186 13225 14024 D nativeloader: Load /data/app/~~DmFvjw9xM8C0rTXhTcSL6Q==/pl.maciek.chlodnik-zqJ_znSlDabir4i911b8Lg==/base.apk!/lib/x86_64/libconscrypt_jni.so using class loader ns clns-9 (caller=/data/app/~~DmFvjw9xM8C0rTXhTcSL6Q==/pl.maciek.chlodnik-zqJ_znSlDabir4i911b8Lg==/base.apk): ok
-01-02 12:51:25.215   651  1950 D AdbDebuggingManager: Received WIFI TLS connected key message: QAAAAFmLhMkX8yLLXh+ZhlDGgSQw2PfOGSx8k3wQ9U7id6VKg1MIqQO6KmDPo+26NCnI1Dj56M+GrhceL1YEDE/p+Vo+Cs/I+VcveeLQfA353spgudqP83fxYKTLw6Ptk/gZ7fYq8nHXLBMw/382e7gyQCxp/6FlTKiRnXf/f+yV4gwCT7858JruwRv70VgGE/4fBXapabLcDvjat3xeNV5/rDpaTz6Txk5a4MInkwWKtW+MEDXyKnCxsQCAEwkZwn4bM1B4W+Uisfw96WU9b5vohVQpM6+FpQlkcDJ6md8iDAdN1+6lEfH0QOMJJCsjQ2QOjGtZzBpshTDtN3MZ6gqVIdE70KLZyP34hIB7zqeYMJ76DQkDVNd0dQdvCVQD0TgaUUg/m2Vwmi4avqKDQMYp/qJYcIs4ewvGDDRVkdS/q7OYcnraq9XevYC980dH+2nJh2/BcbWC52Dfch55GUMV5GC5TT1Tjfrh9B20GohR1WRRlVa5+ZTM3bdb9ieXWCj5RIDFW3K63mYb+8qud0n4tGwKkNmbbBuVMJoY8u4y+wQT9Vqj2zAwi937di53gzSHOjRGZUVOu4sMiMnjvWstza8dN4A8RnkLoLV91hjRq8IzlAQ8tRGS3wr41IVQE1CpQfC/u/UKBvDi14tkkYeJQGSqANdaJ8X0xXjRpbOqHhCPKQjrKAEAAQA= Chlodnik
-01-02 12:51:28.292   651  1950 D AdbDebuggingManager: Received WIFI TLS disconnect key message: QAAAAFmLhMkX8yLLXh+ZhlDGgSQw2PfOGSx8k3wQ9U7id6VKg1MIqQO6KmDPo+26NCnI1Dj56M+GrhceL1YEDE/p+Vo+Cs/I+VcveeLQfA353spgudqP83fxYKTLw6Ptk/gZ7fYq8nHXLBMw/382e7gyQCxp/6FlTKiRnXf/f+yV4gwCT7858JruwRv70VgGE/4fBXapabLcDvjat3xeNV5/rDpaTz6Txk5a4MInkwWKtW+MEDXyKnCxsQCAEwkZwn4bM1B4W+Uisfw96WU9b5vohVQpM6+FpQlkcDJ6md8iDAdN1+6lEfH0QOMJJCsjQ2QOjGtZzBpshTDtN3MZ6gqVIdE70KLZyP34hIB7zqeYMJ76DQkDVNd0dQdvCVQD0TgaUUg/m2Vwmi4avqKDQMYp/qJYcIs4ewvGDDRVkdS/q7OYcnraq9XevYC980dH+2nJh2/BcbWC52Dfch55GUMV5GC5TT1Tjfrh9B20GohR1WRRlVa5+ZTM3bdb9ieXWCj5RIDFW3K63mYb+8qud0n4tGwKkNmbbBuVMJoY8u4y+wQT9Vqj2zAwi937di53gzSHOjRGZUVOu4sMiMnjvWstza8dN4A8RnkLoLV91hjRq8IzlAQ8tRGS3wr41IVQE1CpQfC/u/UKBvDi14tkkYeJQGSqANdaJ8X0xXjRpbOqHhCPKQjrKAEAAQA= Chlodnik
-01-02 12:51:28.545   651   651 D NotifAttentionHelper: buzzBeepBlinkLocked NotificationRecord(0x0d081570: pkg=pl.maciek.chlodnik user=UserHandle{0} id=31 tag=null importance=2 key=0|pl.maciek.chlodnik|31|null|10239: Notification(channel=karty shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=AUTO_CANCEL color=0x00000000 groupKey=karty actions=2 vis=PRIVATE publicVersion=Notification(channel=karty shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=0 color=0x00000000 vis=PRIVATE template=null) template=android.app.Notification$BigTextStyle))
-01-02 12:51:28.575  1939  1939 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'pamiec' --es plik 'link''
-01-02 12:51:28.615   651  1934 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
-01-02 12:51:28.616   651  1934 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
-01-02 12:51:31.642 14132 14132 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-01-02 12:51:31.650 14132 14132 I AndroidRuntime: Using default boot image
-01-02 12:51:31.650 14132 14132 I AndroidRuntime: Leaving lock profiling enabled
-01-02 12:51:31.791 14132 14132 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-01-02 12:51:31.953   651   651 D NotifAttentionHelper: buzzBeepBlinkLocked NotificationRecord(0x03fe0c2e: pkg=pl.maciek.chlodnik user=UserHandle{0} id=1 tag=0|pl.maciek.chlodnik|g:Aggregate_SilentSection importance=2 key=0|pl.maciek.chlodnik|1|0|pl.maciek.chlodnik|g:Aggregate_SilentSection|10239|0|pl.maciek.chlodnik|g:Aggregate_SilentSection: Notification(channel=karty shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|NO_CLEAR|LOCAL_ONLY|GROUP_SUMMARY|AUTOGROUP_SUMMARY color=0x00000000 groupKey=0|pl.maciek.chlodnik|g:Aggregate_SilentSection vis=PRIVATE template=null))
-01-02 12:51:34.401 14132 14132 D AndroidRuntime: Shutting down VM
-01-02 12:51:35.747   651   651 D NotifAttentionHelper: buzzBeepBlinkLocked NotificationRecord(0x077a8e84: pkg=pl.maciek.chlodnik user=UserHandle{0} id=31 tag=null importance=2 key=0|pl.maciek.chlodnik|31|null|10239: Notification(channel=karty shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONLY_ALERT_ONCE|AUTO_CANCEL color=0x00000000 groupKey=karty vis=PRIVATE publicVersion=Notification(channel=karty shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=0 color=0x00000000 vis=PRIVATE template=null) template=android.app.Notification$BigTextStyle))
-01-02 12:51:36.001   651   651 D NotifAttentionHelper: buzzBeepBlinkLocked NotificationRecord(0x03fe0c2e: pkg=pl.maciek.chlodnik user=UserHandle{0} id=1 tag=0|pl.maciek.chlodnik|g:Aggregate_SilentSection importance=2 key=0|pl.maciek.chlodnik|1|0|pl.maciek.chlodnik|g:Aggregate_SilentSection|10239|0|pl.maciek.chlodnik|g:Aggregate_SilentSection: Notification(channel=karty shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|NO_CLEAR|LOCAL_ONLY|GROUP_SUMMARY|AUTOGROUP_SUMMARY|SILENT color=0x00000000 groupKey=0|pl.maciek.chlodnik|g:Aggregate_SilentSection vis=PRIVATE template=null))
-01-02 12:51:36.126   651  1950 D AdbDebuggingManager: Received WIFI TLS connected key message: QAAAAFmLhMkX8yLLXh+ZhlDGgSQw2PfOGSx8k3wQ9U7id6VKg1MIqQO6KmDPo+26NCnI1Dj56M+GrhceL1YEDE/p+Vo+Cs/I+VcveeLQfA353spgudqP83fxYKTLw6Ptk/gZ7fYq8nHXLBMw/382e7gyQCxp/6FlTKiRnXf/f+yV4gwCT7858JruwRv70VgGE/4fBXapabLcDvjat3xeNV5/rDpaTz6Txk5a4MInkwWKtW+MEDXyKnCxsQCAEwkZwn4bM1B4W+Uisfw96WU9b5vohVQpM6+FpQlkcDJ6md8iDAdN1+6lEfH0QOMJJCsjQ2QOjGtZzBpshTDtN3MZ6gqVIdE70KLZyP34hIB7zqeYMJ76DQkDVNd0dQdvCVQD0TgaUUg/m2Vwmi4avqKDQMYp/qJYcIs4ewvGDDRVkdS/q7OYcnraq9XevYC980dH+2nJh2/BcbWC52Dfch55GUMV5GC5TT1Tjfrh9B20GohR1WRRlVa5+ZTM3bdb9ieXWCj5RIDFW3K63mYb+8qud0n4tGwKkNmbbBuVMJoY8u4y+wQT9Vqj2zAwi937di53gzSHOjRGZUVOu4sMiMnjvWstza8dN4A8RnkLoLV91hjRq8IzlAQ8tRGS3wr41IVQE1CpQfC/u/UKBvDi14tkkYeJQGSqANdaJ8X0xXjRpbOqHhCPKQjrKAEAAQA= Chlodnik
-01-02 12:51:38.982  1136  1136 W NotifRow: cancelAppearDrawing childKey: 0|pl.maciek.chlodnik|31|null|10239 wasDrawing:false
-01-02 12:51:38.983  1136  1136 W NotifRow: cancelAppearDrawing childKey: 0|pl.maciek.chlodnik|1|null|10239 wasDrawing:false
-01-02 12:51:42.535   651  1950 D AdbDebuggingManager: Received WIFI TLS disconnect key message: QAAAAFmLhMkX8yLLXh+ZhlDGgSQw2PfOGSx8k3wQ9U7id6VKg1MIqQO6KmDPo+26NCnI1Dj56M+GrhceL1YEDE/p+Vo+Cs/I+VcveeLQfA353spgudqP83fxYKTLw6Ptk/gZ7fYq8nHXLBMw/382e7gyQCxp/6FlTKiRnXf/f+yV4gwCT7858JruwRv70VgGE/4fBXapabLcDvjat3xeNV5/rDpaTz6Txk5a4MInkwWKtW+MEDXyKnCxsQCAEwkZwn4bM1B4W+Uisfw96WU9b5vohVQpM6+FpQlkcDJ6md8iDAdN1+6lEfH0QOMJJCsjQ2QOjGtZzBpshTDtN3MZ6gqVIdE70KLZyP34hIB7zqeYMJ76DQkDVNd0dQdvCVQD0TgaUUg/m2Vwmi4avqKDQMYp/qJYcIs4ewvGDDRVkdS/q7OYcnraq9XevYC980dH+2nJh2/BcbWC52Dfch55GUMV5GC5TT1Tjfrh9B20GohR1WRRlVa5+ZTM3bdb9ieXWCj5RIDFW3K63mYb+8qud0n4tGwKkNmbbBuVMJoY8u4y+wQT9Vqj2zAwi937di53gzSHOjRGZUVOu4sMiMnjvWstza8dN4A8RnkLoLV91hjRq8IzlAQ8tRGS3wr41IVQE1CpQfC/u/UKBvDi14tkkYeJQGSqANdaJ8X0xXjRpbOqHhCPKQjrKAEAAQA= Chlodnik
-01-02 12:51:42.787   651   651 D NotifAttentionHelper: buzzBeepBlinkLocked NotificationRecord(0x048e5547: pkg=pl.maciek.chlodnik user=UserHandle{0} id=31 tag=null importance=2 key=0|pl.maciek.chlodnik|31|null|10239: Notification(channel=karty shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=AUTO_CANCEL color=0x00000000 groupKey=karty actions=2 vis=PRIVATE publicVersion=Notification(channel=karty shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=0 color=0x00000000 vis=PRIVATE template=null) template=android.app.Notification$BigTextStyle))
-01-02 12:51:43.176  1939  1939 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'pamiec' --es plik 'link''
-01-02 12:51:43.187   651  2800 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
-01-02 12:51:43.187   651  2800 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
-01-02 12:51:45.792  1136  1136 W NotifRow: cancelAppearDrawing childKey: 0|pl.maciek.chlodnik|31|null|10239 wasDrawing:false
-01-02 12:51:45.793  1136  1136 W NotifRow: cancelAppearDrawing childKey: 0|pl.maciek.chlodnik|1|null|10239 wasDrawing:false
-01-02 12:51:59.380  1939  1939 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'wpis' --es app 'com.android.chrome' --es cpu 'com.android.chrome=150' --ef temu 1.1'
-01-02 12:51:59.413   651  1934 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
-01-02 12:51:59.417   651  1934 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
-01-02 12:51:59.437  1939  1939 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'wpis' --es app 'com.android.chrome' --es cpu 'com.android.chrome=150' --ef temu 0.0'
-01-02 12:51:59.466   651  1934 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
-01-02 12:51:59.467   651  1934 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
-01-02 12:51:59.519  1939  1939 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'act' --es id 'karty' --es akcja 'zgoda''
-01-02 12:51:59.543   651  1118 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
-01-02 12:51:59.544   651  1118 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
-01-02 12:52:00.048   651  1950 D AdbDebuggingManager: Received WIFI TLS connected key message: QAAAAFmLhMkX8yLLXh+ZhlDGgSQw2PfOGSx8k3wQ9U7id6VKg1MIqQO6KmDPo+26NCnI1Dj56M+GrhceL1YEDE/p+Vo+Cs/I+VcveeLQfA353spgudqP83fxYKTLw6Ptk/gZ7fYq8nHXLBMw/382e7gyQCxp/6FlTKiRnXf/f+yV4gwCT7858JruwRv70VgGE/4fBXapabLcDvjat3xeNV5/rDpaTz6Txk5a4MInkwWKtW+MEDXyKnCxsQCAEwkZwn4bM1B4W+Uisfw96WU9b5vohVQpM6+FpQlkcDJ6md8iDAdN1+6lEfH0QOMJJCsjQ2QOjGtZzBpshTDtN3MZ6gqVIdE70KLZyP34hIB7zqeYMJ76DQkDVNd0dQdvCVQD0TgaUUg/m2Vwmi4avqKDQMYp/qJYcIs4ewvGDDRVkdS/q7OYcnraq9XevYC980dH+2nJh2/BcbWC52Dfch55GUMV5GC5TT1Tjfrh9B20GohR1WRRlVa5+ZTM3bdb9ieXWCj5RIDFW3K63mYb+8qud0n4tGwKkNmbbBuVMJoY8u4y+wQT9Vqj2zAwi937di53gzSHOjRGZUVOu4sMiMnjvWstza8dN4A8RnkLoLV91hjRq8IzlAQ8tRGS3wr41IVQE1CpQfC/u/UKBvDi14tkkYeJQGSqANdaJ8X0xXjRpbOqHhCPKQjrKAEAAQA= Chlodnik
-01-02 12:52:00.243 13081 13092 I chlodnik_modul: Background young concurrent mark compact GC freed 3228KB AllocSpace bytes, 12(280KB) LOS objects, 29% free, 3514KB/4957KB, paused 41us,5.158ms total 31.464ms
-01-02 12:52:07.457   651  1950 D AdbDebuggingManager: Received WIFI TLS disconnect key message: QAAAAFmLhMkX8yLLXh+ZhlDGgSQw2PfOGSx8k3wQ9U7id6VKg1MIqQO6KmDPo+26NCnI1Dj56M+GrhceL1YEDE/p+Vo+Cs/I+VcveeLQfA353spgudqP83fxYKTLw6Ptk/gZ7fYq8nHXLBMw/382e7gyQCxp/6FlTKiRnXf/f+yV4gwCT7858JruwRv70VgGE/4fBXapabLcDvjat3xeNV5/rDpaTz6Txk5a4MInkwWKtW+MEDXyKnCxsQCAEwkZwn4bM1B4W+Uisfw96WU9b5vohVQpM6+FpQlkcDJ6md8iDAdN1+6lEfH0QOMJJCsjQ2QOjGtZzBpshTDtN3MZ6gqVIdE70KLZyP34hIB7zqeYMJ76DQkDVNd0dQdvCVQD0TgaUUg/m2Vwmi4avqKDQMYp/qJYcIs4ewvGDDRVkdS/q7OYcnraq9XevYC980dH+2nJh2/BcbWC52Dfch55GUMV5GC5TT1Tjfrh9B20GohR1WRRlVa5+ZTM3bdb9ieXWCj5RIDFW3K63mYb+8qud0n4tGwKkNmbbBuVMJoY8u4y+wQT9Vqj2zAwi937di53gzSHOjRGZUVOu4sMiMnjvWstza8dN4A8RnkLoLV91hjRq8IzlAQ8tRGS3wr41IVQE1CpQfC/u/UKBvDi14tkkYeJQGSqANdaJ8X0xXjRpbOqHhCPKQjrKAEAAQA= Chlodnik
-01-02 12:52:07.468  1939  1939 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'pamiec' --es plik 'chlodnik' --es klucz 'log''
-01-02 12:52:07.481   651  1118 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
-01-02 12:52:07.481   651  1118 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
-01-02 12:52:07.487  1939  1939 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'pamiec' --es plik 'chlodnik' --es klucz 'log''
-01-02 12:52:07.498   651  2830 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
-01-02 12:52:07.499   651  2830 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
-01-02 12:52:13.800  1939  1939 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'wpis' --es app 'com.android.chrome' --es cpu 'com.android.chrome=150' --ef temu 1.1'
-01-02 12:52:13.857   651  2797 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
-01-02 12:52:13.862   651  2797 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
-01-02 12:52:13.888  1939  1939 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'wpis' --es app 'com.android.chrome' --es cpu 'com.android.chrome=150' --ef temu 0.0'
-01-02 12:52:13.920   651  2797 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
-01-02 12:52:13.920   651  2797 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
-01-02 12:52:13.938  1939  1939 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'act' --es id 'karty' --es akcja 'zgoda''
-01-02 12:52:13.965   651  2797 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
-01-02 12:52:13.966   651  2797 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
-01-02 12:52:14.189   651  1950 D AdbDebuggingManager: Received WIFI TLS connected key message: QAAAAFmLhMkX8yLLXh+ZhlDGgSQw2PfOGSx8k3wQ9U7id6VKg1MIqQO6KmDPo+26NCnI1Dj56M+GrhceL1YEDE/p+Vo+Cs/I+VcveeLQfA353spgudqP83fxYKTLw6Ptk/gZ7fYq8nHXLBMw/382e7gyQCxp/6FlTKiRnXf/f+yV4gwCT7858JruwRv70VgGE/4fBXapabLcDvjat3xeNV5/rDpaTz6Txk5a4MInkwWKtW+MEDXyKnCxsQCAEwkZwn4bM1B4W+Uisfw96WU9b5vohVQpM6+FpQlkcDJ6md8iDAdN1+6lEfH0QOMJJCsjQ2QOjGtZzBpshTDtN3MZ6gqVIdE70KLZyP34hIB7zqeYMJ76DQkDVNd0dQdvCVQD0TgaUUg/m2Vwmi4avqKDQMYp/qJYcIs4ewvGDDRVkdS/q7OYcnraq9XevYC980dH+2nJh2/BcbWC52Dfch55GUMV5GC5TT1Tjfrh9B20GohR1WRRlVa5+ZTM3bdb9ieXWCj5RIDFW3K63mYb+8qud0n4tGwKkNmbbBuVMJoY8u4y+wQT9Vqj2zAwi937di53gzSHOjRGZUVOu4sMiMnjvWstza8dN4A8RnkLoLV91hjRq8IzlAQ8tRGS3wr41IVQE1CpQfC/u/UKBvDi14tkkYeJQGSqANdaJ8X0xXjRpbOqHhCPKQjrKAEAAQA= Chlodnik
-01-02 12:52:17.244 13081 13092 I chlodnik_modul: Background concurrent mark compact GC freed 3200KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2242KB/4485KB, paused 1.654ms,6.965ms total 48.046ms
-01-02 12:52:17.516   651  1950 D AdbDebuggingManager: Received WIFI TLS disconnect key message: QAAAAFmLhMkX8yLLXh+ZhlDGgSQw2PfOGSx8k3wQ9U7id6VKg1MIqQO6KmDPo+26NCnI1Dj56M+GrhceL1YEDE/p+Vo+Cs/I+VcveeLQfA353spgudqP83fxYKTLw6Ptk/gZ7fYq8nHXLBMw/382e7gyQCxp/6FlTKiRnXf/f+yV4gwCT7858JruwRv70VgGE/4fBXapabLcDvjat3xeNV5/rDpaTz6Txk5a4MInkwWKtW+MEDXyKnCxsQCAEwkZwn4bM1B4W+Uisfw96WU9b5vohVQpM6+FpQlkcDJ6md8iDAdN1+6lEfH0QOMJJCsjQ2QOjGtZzBpshTDtN3MZ6gqVIdE70KLZyP34hIB7zqeYMJ76DQkDVNd0dQdvCVQD0TgaUUg/m2Vwmi4avqKDQMYp/qJYcIs4ewvGDDRVkdS/q7OYcnraq9XevYC980dH+2nJh2/BcbWC52Dfch55GUMV5GC5TT1Tjfrh9B20GohR1WRRlVa5+ZTM3bdb9ieXWCj5RIDFW3K63mYb+8qud0n4tGwKkNmbbBuVMJoY8u4y+wQT9Vqj2zAwi937di53gzSHOjRGZUVOu4sMiMnjvWstza8dN4A8RnkLoLV91hjRq8IzlAQ8tRGS3wr41IVQE1CpQfC/u/UKBvDi14tkkYeJQGSqANdaJ8X0xXjRpbOqHhCPKQjrKAEAAQA= Chlodnik
-01-02 12:52:17.770   651   651 D NotifAttentionHelper: buzzBeepBlinkLocked NotificationRecord(0x0c5fe41b: pkg=pl.maciek.chlodnik user=UserHandle{0} id=31 tag=null importance=2 key=0|pl.maciek.chlodnik|31|null|10239: Notification(channel=karty shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=AUTO_CANCEL color=0x00000000 groupKey=karty actions=2 vis=PRIVATE publicVersion=Notification(channel=karty shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=0 color=0x00000000 vis=PRIVATE template=null) template=android.app.Notification$BigTextStyle))
-01-02 12:52:20.019 15136 15136 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-01-02 12:52:20.022 15136 15136 I AndroidRuntime: Using default boot image
-01-02 12:52:20.022 15136 15136 I AndroidRuntime: Leaving lock profiling enabled
-01-02 12:52:20.149 15136 15136 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-01-02 12:52:23.554 15136 15136 D AndroidRuntime: Shutting down VM
-01-02 12:52:24.882   651   651 D NotifAttentionHelper: buzzBeepBlinkLocked NotificationRecord(0x0db5c1bd: pkg=pl.maciek.chlodnik user=UserHandle{0} id=31 tag=null importance=2 key=0|pl.maciek.chlodnik|31|null|10239: Notification(channel=karty shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONLY_ALERT_ONCE|AUTO_CANCEL color=0x00000000 groupKey=karty vis=PRIVATE publicVersion=Notification(channel=karty shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=0 color=0x00000000 vis=PRIVATE template=null) template=android.app.Notification$BigTextStyle))
-01-02 12:52:25.256   651  1950 D AdbDebuggingManager: Received WIFI TLS connected key message: QAAAAFmLhMkX8yLLXh+ZhlDGgSQw2PfOGSx8k3wQ9U7id6VKg1MIqQO6KmDPo+26NCnI1Dj56M+GrhceL1YEDE/p+Vo+Cs/I+VcveeLQfA353spgudqP83fxYKTLw6Ptk/gZ7fYq8nHXLBMw/382e7gyQCxp/6FlTKiRnXf/f+yV4gwCT7858JruwRv70VgGE/4fBXapabLcDvjat3xeNV5/rDpaTz6Txk5a4MInkwWKtW+MEDXyKnCxsQCAEwkZwn4bM1B4W+Uisfw96WU9b5vohVQpM6+FpQlkcDJ6md8iDAdN1+6lEfH0QOMJJCsjQ2QOjGtZzBpshTDtN3MZ6gqVIdE70KLZyP34hIB7zqeYMJ76DQkDVNd0dQdvCVQD0TgaUUg/m2Vwmi4avqKDQMYp/qJYcIs4ewvGDDRVkdS/q7OYcnraq9XevYC980dH+2nJh2/BcbWC52Dfch55GUMV5GC5TT1Tjfrh9B20GohR1WRRlVa5+ZTM3bdb9ieXWCj5RIDFW3K63mYb+8qud0n4tGwKkNmbbBuVMJoY8u4y+wQT9Vqj2zAwi937di53gzSHOjRGZUVOu4sMiMnjvWstza8dN4A8RnkLoLV91hjRq8IzlAQ8tRGS3wr41IVQE1CpQfC/u/UKBvDi14tkkYeJQGSqANdaJ8X0xXjRpbOqHhCPKQjrKAEAAQA= Chlodnik
-01-02 12:52:28.146  1136  1136 W NotifRow: cancelAppearDrawing childKey: 0|pl.maciek.chlodnik|31|null|10239 wasDrawing:false
-01-02 12:52:28.148  1136  1136 W NotifRow: cancelAppearDrawing childKey: 0|pl.maciek.chlodnik|1|null|10239 wasDrawing:false
-01-02 12:52:32.840 13081 13092 I chlodnik_modul: Background concurrent mark compact GC freed 3592KB AllocSpace bytes, 1(20KB) LOS objects, 49% free, 2302KB/4605KB, paused 51us,5.893ms total 24.515ms
-01-02 12:52:37.858   651  1950 D AdbDebuggingManager: Received WIFI TLS disconnect key message: QAAAAFmLhMkX8yLLXh+ZhlDGgSQw2PfOGSx8k3wQ9U7id6VKg1MIqQO6KmDPo+26NCnI1Dj56M+GrhceL1YEDE/p+Vo+Cs/I+VcveeLQfA353spgudqP83fxYKTLw6Ptk/gZ7fYq8nHXLBMw/382e7gyQCxp/6FlTKiRnXf/f+yV4gwCT7858JruwRv70VgGE/4fBXapabLcDvjat3xeNV5/rDpaTz6Txk5a4MInkwWKtW+MEDXyKnCxsQCAEwkZwn4bM1B4W+Uisfw96WU9b5vohVQpM6+FpQlkcDJ6md8iDAdN1+6lEfH0QOMJJCsjQ2QOjGtZzBpshTDtN3MZ6gqVIdE70KLZyP34hIB7zqeYMJ76DQkDVNd0dQdvCVQD0TgaUUg/m2Vwmi4avqKDQMYp/qJYcIs4ewvGDDRVkdS/q7OYcnraq9XevYC980dH+2nJh2/BcbWC52Dfch55GUMV5GC5TT1Tjfrh9B20GohR1WRRlVa5+ZTM3bdb9ieXWCj5RIDFW3K63mYb+8qud0n4tGwKkNmbbBuVMJoY8u4y+wQT9Vqj2zAwi937di53gzSHOjRGZUVOu4sMiMnjvWstza8dN4A8RnkLoLV91hjRq8IzlAQ8tRGS3wr41IVQE1CpQfC/u/UKBvDi14tkkYeJQGSqANdaJ8X0xXjRpbOqHhCPKQjrKAEAAQA= Chlodnik
-01-02 12:52:38.110   651   651 D NotifAttentionHelper: buzzBeepBlinkLocked NotificationRecord(0x07df1253: pkg=pl.maciek.chlodnik user=UserHandle{0} id=31 tag=null importance=2 key=0|pl.maciek.chlodnik|31|null|10239: Notification(channel=karty shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=AUTO_CANCEL color=0x00000000 groupKey=karty actions=2 vis=PRIVATE publicVersion=Notification(channel=karty shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=0 color=0x00000000 vis=PRIVATE template=null) template=android.app.Notification$BigTextStyle))
-01-02 12:52:40.787 15390 15390 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-01-02 12:52:40.789 15390 15390 I AndroidRuntime: Using default boot image
-01-02 12:52:40.789 15390 15390 I AndroidRuntime: Leaving lock profiling enabled
-01-02 12:52:40.844 15390 15390 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-01-02 12:52:42.713 15390 15390 D AndroidRuntime: Shutting down VM
-01-02 12:52:43.828   651   651 D NotifAttentionHelper: buzzBeepBlinkLocked NotificationRecord(0x0cc864d6: pkg=pl.maciek.chlodnik user=UserHandle{0} id=31 tag=null importance=2 key=0|pl.maciek.chlodnik|31|null|10239: Notification(channel=karty shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONLY_ALERT_ONCE|AUTO_CANCEL color=0x00000000 groupKey=karty vis=PRIVATE publicVersion=Notification(channel=karty shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=0 color=0x00000000 vis=PRIVATE template=null) template=android.app.Notification$BigTextStyle))
-01-02 12:52:43.988   651  1950 D AdbDebuggingManager: Received WIFI TLS connected key message: QAAAAFmLhMkX8yLLXh+ZhlDGgSQw2PfOGSx8k3wQ9U7id6VKg1MIqQO6KmDPo+26NCnI1Dj56M+GrhceL1YEDE/p+Vo+Cs/I+VcveeLQfA353spgudqP83fxYKTLw6Ptk/gZ7fYq8nHXLBMw/382e7gyQCxp/6FlTKiRnXf/f+yV4gwCT7858JruwRv70VgGE/4fBXapabLcDvjat3xeNV5/rDpaTz6Txk5a4MInkwWKtW+MEDXyKnCxsQCAEwkZwn4bM1B4W+Uisfw96WU9b5vohVQpM6+FpQlkcDJ6md8iDAdN1+6lEfH0QOMJJCsjQ2QOjGtZzBpshTDtN3MZ6gqVIdE70KLZyP34hIB7zqeYMJ76DQkDVNd0dQdvCVQD0TgaUUg/m2Vwmi4avqKDQMYp/qJYcIs4ewvGDDRVkdS/q7OYcnraq9XevYC980dH+2nJh2/BcbWC52Dfch55GUMV5GC5TT1Tjfrh9B20GohR1WRRlVa5+ZTM3bdb9ieXWCj5RIDFW3K63mYb+8qud0n4tGwKkNmbbBuVMJoY8u4y+wQT9Vqj2zAwi937di53gzSHOjRGZUVOu4sMiMnjvWstza8dN4A8RnkLoLV91hjRq8IzlAQ8tRGS3wr41IVQE1CpQfC/u/UKBvDi14tkkYeJQGSqANdaJ8X0xXjRpbOqHhCPKQjrKAEAAQA= Chlodnik
-01-02 12:52:44.326   651  1950 D AdbDebuggingManager: Received WIFI TLS disconnect key message: QAAAAFmLhMkX8yLLXh+ZhlDGgSQw2PfOGSx8k3wQ9U7id6VKg1MIqQO6KmDPo+26NCnI1Dj56M+GrhceL1YEDE/p+Vo+Cs/I+VcveeLQfA353spgudqP83fxYKTLw6Ptk/gZ7fYq8nHXLBMw/382e7gyQCxp/6FlTKiRnXf/f+yV4gwCT7858JruwRv70VgGE/4fBXapabLcDvjat3xeNV5/rDpaTz6Txk5a4MInkwWKtW+MEDXyKnCxsQCAEwkZwn4bM1B4W+Uisfw96WU9b5vohVQpM6+FpQlkcDJ6md8iDAdN1+6lEfH0QOMJJCsjQ2QOjGtZzBpshTDtN3MZ6gqVIdE70KLZyP34hIB7zqeYMJ76DQkDVNd0dQdvCVQD0TgaUUg/m2Vwmi4avqKDQMYp/qJYcIs4ewvGDDRVkdS/q7OYcnraq9XevYC980dH+2nJh2/BcbWC52Dfch55GUMV5GC5TT1Tjfrh9B20GohR1WRRlVa5+ZTM3bdb9ieXWCj5RIDFW3K63mYb+8qud0n4tGwKkNmbbBuVMJoY8u4y+wQT9Vqj2zAwi937di53gzSHOjRGZUVOu4sMiMnjvWstza8dN4A8RnkLoLV91hjRq8IzlAQ8tRGS3wr41IVQE1CpQfC/u/UKBvDi14tkkYeJQGSqANdaJ8X0xXjRpbOqHhCPKQjrKAEAAQA= Chlodnik
-01-02 12:52:44.604   651   651 D NotifAttentionHelper: buzzBeepBlinkLocked NotificationRecord(0x09bfaa3b: pkg=pl.maciek.chlodnik user=UserHandle{0} id=31 tag=null importance=2 key=0|pl.maciek.chlodnik|31|null|10239: Notification(channel=karty shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=AUTO_CANCEL color=0x00000000 groupKey=karty vis=PRIVATE publicVersion=Notification(channel=karty shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=0 color=0x00000000 vis=PRIVATE template=null) template=android.app.Notification$BigTextStyle))
-01-02 12:52:47.019  1136  1136 W NotifRow: cancelAppearDrawing childKey: 0|pl.maciek.chlodnik|31|null|10239 wasDrawing:false
-01-02 12:52:47.020  1136  1136 W NotifRow: cancelAppearDrawing childKey: 0|pl.maciek.chlodnik|1|null|10239 wasDrawing:false
-01-02 12:53:23.273  1939  1939 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'pamiec' --es plik 'karty' --es klucz 'ile''
-01-02 12:53:23.340   651  1004 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
-01-02 12:53:23.341   651  1004 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
-01-02 12:53:23.363  1939  1939 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'wpis' --es app 'com.android.chrome' --es cpu 'com.android.chrome=150' --ef temu 1.1'
-01-02 12:53:23.399   651  1004 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
-01-02 12:53:23.401   651  1004 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
-01-02 12:53:23.477  1939  1939 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'wpis' --es app 'com.android.chrome' --es cpu 'com.android.chrome=150' --ef temu 0.0'
-01-02 12:53:23.502   651  1118 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
-01-02 12:53:23.502   651  1118 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
-01-02 12:53:23.534  1939  1939 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'act' --es id 'karty' --es akcja 'zgoda''
-01-02 12:53:23.562   651  1118 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
-01-02 12:53:23.567   651  1118 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
-01-02 12:53:24.005   651  1950 D AdbDebuggingManager: Received WIFI TLS connected key message: QAAAAFmLhMkX8yLLXh+ZhlDGgSQw2PfOGSx8k3wQ9U7id6VKg1MIqQO6KmDPo+26NCnI1Dj56M+GrhceL1YEDE/p+Vo+Cs/I+VcveeLQfA353spgudqP83fxYKTLw6Ptk/gZ7fYq8nHXLBMw/382e7gyQCxp/6FlTKiRnXf/f+yV4gwCT7858JruwRv70VgGE/4fBXapabLcDvjat3xeNV5/rDpaTz6Txk5a4MInkwWKtW+MEDXyKnCxsQCAEwkZwn4bM1B4W+Uisfw96WU9b5vohVQpM6+FpQlkcDJ6md8iDAdN1+6lEfH0QOMJJCsjQ2QOjGtZzBpshTDtN3MZ6gqVIdE70KLZyP34hIB7zqeYMJ76DQkDVNd0dQdvCVQD0TgaUUg/m2Vwmi4avqKDQMYp/qJYcIs4ewvGDDRVkdS/q7OYcnraq9XevYC980dH+2nJh2/BcbWC52Dfch55GUMV5GC5TT1Tjfrh9B20GohR1WRRlVa5+ZTM3bdb9ieXWCj5RIDFW3K63mYb+8qud0n4tGwKkNmbbBuVMJoY8u4y+wQT9Vqj2zAwi937di53gzSHOjRGZUVOu4sMiMnjvWstza8dN4A8RnkLoLV91hjRq8IzlAQ8tRGS3wr41IVQE1CpQfC/u/UKBvDi14tkkYeJQGSqANdaJ8X0xXjRpbOqHhCPKQjrKAEAAQA= Chlodnik
-01-02 12:53:29.739   651  1950 D AdbDebuggingManager: Received WIFI TLS disconnect key message: QAAAAFmLhMkX8yLLXh+ZhlDGgSQw2PfOGSx8k3wQ9U7id6VKg1MIqQO6KmDPo+26NCnI1Dj56M+GrhceL1YEDE/p+Vo+Cs/I+VcveeLQfA353spgudqP83fxYKTLw6Ptk/gZ7fYq8nHXLBMw/382e7gyQCxp/6FlTKiRnXf/f+yV4gwCT7858JruwRv70VgGE/4fBXapabLcDvjat3xeNV5/rDpaTz6Txk5a4MInkwWKtW+MEDXyKnCxsQCAEwkZwn4bM1B4W+Uisfw96WU9b5vohVQpM6+FpQlkcDJ6md8iDAdN1+6lEfH0QOMJJCsjQ2QOjGtZzBpshTDtN3MZ6gqVIdE70KLZyP34hIB7zqeYMJ76DQkDVNd0dQdvCVQD0TgaUUg/m2Vwmi4avqKDQMYp/qJYcIs4ewvGDDRVkdS/q7OYcnraq9XevYC980dH+2nJh2/BcbWC52Dfch55GUMV5GC5TT1Tjfrh9B20GohR1WRRlVa5+ZTM3bdb9ieXWCj5RIDFW3K63mYb+8qud0n4tGwKkNmbbBuVMJoY8u4y+wQT9Vqj2zAwi937di53gzSHOjRGZUVOu4sMiMnjvWstza8dN4A8RnkLoLV91hjRq8IzlAQ8tRGS3wr41IVQE1CpQfC/u/UKBvDi14tkkYeJQGSqANdaJ8X0xXjRpbOqHhCPKQjrKAEAAQA= Chlodnik
-01-02 12:53:29.773  1939  1939 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'pamiec' --es plik 'karty' --es klucz 'ile''
-01-02 12:53:29.803   651  2237 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
-01-02 12:53:29.808   651  2237 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
-01-02 12:53:29.825  1939  1939 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'pamiec' --es plik 'karty' --es klucz 'pokaz''
-01-02 12:53:29.861   651  2237 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
-01-02 12:53:29.861   651  2237 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
-01-02 12:53:29.909  1939  1939 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'pamiec' --es plik 'karty' --es klucz 'pokaz''
-01-02 12:53:29.939   651  2237 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
-01-02 12:53:29.940   651  2237 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
-01-02 12:53:38.443  1939  1939 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'wpis' --es app 'com.android.chrome' --es cpu 'com.android.chrome=150' --ef temu 1.1'
-01-02 12:53:38.503   651   667 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
-01-02 12:53:38.504   651   667 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
-01-02 12:53:38.609  1939  1939 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'wpis' --es app 'com.android.chrome' --es cpu 'com.android.chrome=150' --ef temu 0.0'
-01-02 12:53:38.669   651   667 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
-01-02 12:53:38.669   651   667 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
-01-02 12:53:38.693  1939  1939 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'act' --es id 'karty' --es akcja 'zgoda''
-01-02 12:53:38.734   651   667 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
-01-02 12:53:38.735   651   667 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
-01-02 12:53:39.298 13225 16102 D SharedPreferencesImpl: Time required to fsync /data/user/0/pl.maciek.chlodnik/shared_prefs/link.xml: [<1: 0, <2: 2, <4: 2, <8: 1, <16: 5, <32: 4, <64: 0, <128: 0, <256: 0, <512: 1, <1024: 0, <2048: 0, <4096: 0, <8192: 0, <16384: 0, >=16384: 0]
-01-02 12:53:39.636   651  1950 D AdbDebuggingManager: Received WIFI TLS connected key message: QAAAAFmLhMkX8yLLXh+ZhlDGgSQw2PfOGSx8k3wQ9U7id6VKg1MIqQO6KmDPo+26NCnI1Dj56M+GrhceL1YEDE/p+Vo+Cs/I+VcveeLQfA353spgudqP83fxYKTLw6Ptk/gZ7fYq8nHXLBMw/382e7gyQCxp/6FlTKiRnXf/f+yV4gwCT7858JruwRv70VgGE/4fBXapabLcDvjat3xeNV5/rDpaTz6Txk5a4MInkwWKtW+MEDXyKnCxsQCAEwkZwn4bM1B4W+Uisfw96WU9b5vohVQpM6+FpQlkcDJ6md8iDAdN1+6lEfH0QOMJJCsjQ2QOjGtZzBpshTDtN3MZ6gqVIdE70KLZyP34hIB7zqeYMJ76DQkDVNd0dQdvCVQD0TgaUUg/m2Vwmi4avqKDQMYp/qJYcIs4ewvGDDRVkdS/q7OYcnraq9XevYC980dH+2nJh2/BcbWC52Dfch55GUMV5GC5TT1Tjfrh9B20GohR1WRRlVa5+ZTM3bdb9ieXWCj5RIDFW3K63mYb+8qud0n4tGwKkNmbbBuVMJoY8u4y+wQT9Vqj2zAwi937di53gzSHOjRGZUVOu4sMiMnjvWstza8dN4A8RnkLoLV91hjRq8IzlAQ8tRGS3wr41IVQE1CpQfC/u/UKBvDi14tkkYeJQGSqANdaJ8X0xXjRpbOqHhCPKQjrKAEAAQA= Chlodnik
-01-02 12:53:52.239   651  1950 D AdbDebuggingManager: Received WIFI TLS disconnect key message: QAAAAFmLhMkX8yLLXh+ZhlDGgSQw2PfOGSx8k3wQ9U7id6VKg1MIqQO6KmDPo+26NCnI1Dj56M+GrhceL1YEDE/p+Vo+Cs/I+VcveeLQfA353spgudqP83fxYKTLw6Ptk/gZ7fYq8nHXLBMw/382e7gyQCxp/6FlTKiRnXf/f+yV4gwCT7858JruwRv70VgGE/4fBXapabLcDvjat3xeNV5/rDpaTz6Txk5a4MInkwWKtW+MEDXyKnCxsQCAEwkZwn4bM1B4W+Uisfw96WU9b5vohVQpM6+FpQlkcDJ6md8iDAdN1+6lEfH0QOMJJCsjQ2QOjGtZzBpshTDtN3MZ6gqVIdE70KLZyP34hIB7zqeYMJ76DQkDVNd0dQdvCVQD0TgaUUg/m2Vwmi4avqKDQMYp/qJYcIs4ewvGDDRVkdS/q7OYcnraq9XevYC980dH+2nJh2/BcbWC52Dfch55GUMV5GC5TT1Tjfrh9B20GohR1WRRlVa5+ZTM3bdb9ieXWCj5RIDFW3K63mYb+8qud0n4tGwKkNmbbBuVMJoY8u4y+wQT9Vqj2zAwi937di53gzSHOjRGZUVOu4sMiMnjvWstza8dN4A8RnkLoLV91hjRq8IzlAQ8tRGS3wr41IVQE1CpQfC/u/UKBvDi14tkkYeJQGSqANdaJ8X0xXjRpbOqHhCPKQjrKAEAAQA= Chlodnik
-01-02 12:53:52.261  1939  1939 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'pamiec' --es plik 'chlodnik' --es klucz 'log''
-01-02 12:53:52.298   651  1766 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
-01-02 12:53:52.300   651  1766 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
-01-02 12:53:52.341  1939  1939 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'pamiec' --es plik 'chlodnik' --es klucz 'log''
-01-02 12:53:52.373   651  1766 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
-01-02 12:53:52.373   651  1766 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
-01-02 12:53:52.387  1939  1939 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'pamiec' --es plik 'karty' --es klucz 'pokaz''
-01-02 12:53:52.415   651  1200 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
-01-02 12:53:52.417   651  1200 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
-01-02 12:53:52.432  1939  1939 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'report' --es id 'karty''
-01-02 12:53:52.474   651  1766 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
-01-02 12:53:52.478   651  1766 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
-01-02 12:53:52.510  1939  1939 I adbd    : adbd service requested 'shell,v2,raw:run-as pl.maciek.chlodnik kill -3 $(pidof pl.maciek.chlodnik)'
-01-02 12:53:52.565 13225 13229 I maciek.chlodnik: Thread[2,tid=13229,WaitingInMainSignalCatcherLoop,Thread*=0x7e6a976102c0,peer=0x2000ad8,"Signal Catcher"]: reacting to signal 3
-01-02 12:53:52.565 13225 13229 I maciek.chlodnik: 
-01-02 12:53:52.829 13225 13229 I maciek.chlodnik: Wrote stack traces to tombstoned
-01-02 12:53:55.592  1939  1939 I adbd    : adbd service requested 'shell,v2,raw:logcat -d -s Chlodnik AndroidRuntime | tail -40'
-01-02 12:53:56.106  1939  1939 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity services pl.maciek.chlodnik'
-01-02 12:53:56.160  1939  1939 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'report' --es id 'karty''
-01-02 12:53:56.187   651  1766 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
-01-02 12:53:56.188   651  1766 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
-01-02 12:53:56.247  1939  1939 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'pamiec' --es plik 'chlodnik' --es klucz 'log''
-01-02 12:53:56.304   651  1766 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
-01-02 12:53:56.315   651  1766 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
-01-02 12:53:56.351  1939  1939 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'state' --es id 'karty''
-01-02 12:53:56.421   651  1200 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
-01-02 12:53:56.437   651  1200 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
-01-02 12:53:57.093  1939  1939 I adbd    : adbd service requested 'shell,v2,raw:logcat -d -s Chlodnik'
-01-02 12:54:02.437  1939  1939 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'state' --es id 'karty''
-01-02 12:54:02.485   651  1434 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
-01-02 12:54:02.490   651  1434 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
-01-02 12:54:03.111  1939  1939 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'state' --es id 'karty''
-01-02 12:54:03.157   651  2237 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
-01-02 12:54:03.165   651  2237 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
-01-02 12:54:03.481  1939  1939 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'undo' --es id 'karty''
-01-02 12:54:03.513   651  1434 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
-01-02 12:54:03.514   651  1434 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
-01-02 12:54:03.546  1939  1939 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'pamiec' --es plik 'karty''
-01-02 12:54:03.572   651  2237 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
-01-02 12:54:03.573   651  2237 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
-01-02 12:54:03.806  1939  1939 I adbd    : adbd service requested 'shell,v2,raw:pm uninstall pl.maciek.chlodnik'
-01-02 12:54:03.858   651   714 I AppsFilter: interaction: PackageSetting{24e375d com.android.microdroid.empty_payload/10208} -> PackageSetting{1ad6cc6 pl.maciek.chlodnik/10239} BLOCKED
-01-02 12:54:03.858   651   682 I ActivityManager: Force stopping pl.maciek.chlodnik appid=10239 user=-1: deletePackageX
-01-02 12:54:03.859   651   682 I ActivityManager: Killing 13225:pl.maciek.chlodnik/u0a239 (adj 200): stop pl.maciek.chlodnik due to deletePackageX
-01-02 12:54:03.877   651  1018 D ConnectivityService: releasing NetworkRequest [ REQUEST id=216, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10239 RequestorUid: 10239 RequestorPkg: pl.maciek.chlodnik UnderlyingNetworks: Null] ] (release request)
-01-02 12:54:03.934   651   682 W NotificationService: pl.maciek.chlodnik:10239 trying to cancel notification for nonexistent pkg pl.maciek.chlodnik in user 0
-01-02 12:54:03.935   651  2830 V ActivityManager: Got obituary of 13225:pl.maciek.chlodnik
-01-02 12:54:03.936   651  1067 D BicService: handlePackageRemove: removing pl.maciek.chlodnik from 0
-01-02 12:54:03.971   651   714 I ActivityManager: Force stopping pl.maciek.chlodnik appid=10239 user=0: pkg removed
-01-02 12:54:04.029  3026  3026 I Finsky:background: [2] Package no longer installed: pl.maciek.chlodnik
-01-02 12:54:04.032  3026  3026 I Finsky:background: [2] Package no longer installed: pl.maciek.chlodnik
-01-02 12:54:04.041  3026  3131 I Finsky:background: [51] IQ:PSL: skipping onPackageRemoved(replacing=false) for untracked package=pl.maciek.chlodnik
-01-02 12:54:04.062   651   777 V StorageManagerService: Package pl.maciek.chlodnik does not have legacy storage
-01-02 12:54:04.063  2375  3401 I Finsky  : [59] AIM: AppInfoManager-Perf > OnDeviceAppInfo > cacheHitCount=0, cacheMissCount=1. Missed  in cache (limit 10) : [pl.maciek.chlodnik]
-01-02 12:54:04.069  2375 16346 I Finsky  : [268] Asset module storage cleared for package pl.maciek.chlodnik.
-01-02 12:54:04.070   651   673 I CDM_CompanionExemptionProcessor: Removing package pl.maciek.chlodnik from exemption store.
-01-02 12:54:04.071   651  1366 I PackageRemovedReceiver: Package pl.maciek.chlodnik (UID: 10239) fully removed for user UserHandle{0}
-01-02 12:54:04.077  3026  3026 I Finsky:background: [2] Package no longer installed: pl.maciek.chlodnik
-01-02 12:54:04.081  1283  1497 I SatelliteAppTracker: onPackageRemoved : pl.maciek.chlodnik
-01-02 12:54:04.081   651  1059 I MR2ServiceImpl: PackageMonitor: onPackageRemoved for package: pl.maciek.chlodnik, userId: 0
-01-02 12:54:04.100  1283  1283 D CarrierSvcBindHelper: onPackageRemoved: pl.maciek.chlodnik
-01-02 12:54:04.101   651   749 I RollbackManager: broadcast=ACTION_PACKAGE_FULLY_REMOVED pkg=pl.maciek.chlodnik
-01-02 12:54:04.124   651  1065 D ShortcutService: removing package: pl.maciek.chlodnik userId=0
-01-02 12:54:04.134   651   651 I Telecom : CarModeTracker: Package pl.maciek.chlodnik is not tracked.: SSH.oR@AZM
-01-02 12:54:04.170   651   651 I AppSearchManagerService: Handling android.intent.action.PACKAGE_FULLY_REMOVED broadcast on package: pl.maciek.chlodnik
-01-02 12:54:04.223   651   651 I ConditionProviders: Disallowing condition provider pl.maciek.chlodnik (userSet: true)
-01-02 12:54:04.327  1136  1556 W ziparchive: Unable to open '/data/app/~~DmFvjw9xM8C0rTXhTcSL6Q==/pl.maciek.chlodnik-zqJ_znSlDabir4i911b8Lg==/base.apk': No such file or directory
-01-02 12:54:04.333  1136  1556 E ndroid.systemui: Failed to open APK '/data/app/~~DmFvjw9xM8C0rTXhTcSL6Q==/pl.maciek.chlodnik-zqJ_znSlDabir4i911b8Lg==/base.apk': I/O error
-01-02 12:54:04.333  1136  1556 W ResourcesManager: Failed to load ApkAssets from disk for path: /data/app/~~DmFvjw9xM8C0rTXhTcSL6Q==/pl.maciek.chlodnik-zqJ_znSlDabir4i911b8Lg==/base.apk, reusing cached in-memory instance
-01-02 12:54:04.333  1136  1556 W ResourcesManager: java.io.IOException: Failed to load asset path /data/app/~~DmFvjw9xM8C0rTXhTcSL6Q==/pl.maciek.chlodnik-zqJ_znSlDabir4i911b8Lg==/base.apk
-01-02 12:54:04.380  2375  3355 I Finsky  : [53] AIM: AppInfoManager-Perf > ItemModel > CacheSize=0, cacheHitCount=0, cacheMissCount=1, total appsWithNoServerDataCount=0. Missed  in cache (limit 10) : [pl.maciek.chlodnik]
-01-02 12:54:04.441  2375  3355 I Finsky  : [53] ItemStore: Not cached: pl.maciek.chlodnik
-01-02 12:54:04.547  1438 16769 I ProximityAuth: [RecentAppsMediator] Package removed: (user=UserHandle{0}) pl.maciek.chlodnik
-01-02 12:54:04.576   651  3938 E HCPackageInfoUtils: NameNotFoundException for pl.maciek.chlodnik
-01-02 12:54:04.576   651  3938 E HCPackageInfoUtils: NameNotFoundException for pl.maciek.chlodnik
-01-02 12:54:04.576   651  3938 E HCPackageInfoUtils: NameNotFoundException for pl.maciek.chlodnik
-01-02 12:54:04.576   651  3938 E HCPackageInfoUtils: NameNotFoundException for pl.maciek.chlodnik
-01-02 12:54:04.576   651  3938 E HCPackageInfoUtils: NameNotFoundException for pl.maciek.chlodnik
-01-02 12:54:04.576   651  3938 E HCPackageInfoUtils: NameNotFoundException for pl.maciek.chlodnik
-01-02 12:54:04.576   651  3938 E HCPackageInfoUtils: NameNotFoundException for pl.maciek.chlodnik
-01-02 12:54:04.576   651  3938 E HCPackageInfoUtils: NameNotFoundException for pl.maciek.chlodnik
-01-02 12:54:04.772  2375  3401 E Finsky  : [59] ItemStore: getItems RPC failed for item pl.maciek.chlodnik
-01-02 12:54:04.991   651   681 D PeripheralCustomizationController: Received ACTION_PACKAGE_REMOVED for package: pl.maciek.chlodnik for user: 0
-01-02 12:54:04.991   651   681 D LauncherAppsService: onPackageRemoved: Skipping - appId not allowed for user=UserHandle{0}, packageName=pl.maciek.chlodnik
-01-02 12:54:04.991   651   681 D LauncherAppsService: onPackageRemoved: triggering onPackageRemoved for user=UserHandle{0}, packageName=pl.maciek.chlodnik
-01-02 12:54:04.991   651   681 D LauncherAppsService: onPackageRemoved: triggering onPackageRemoved for user=UserHandle{0}, packageName=pl.maciek.chlodnik
-01-02 12:54:04.991  1428  1504 D LauncherAppsCallbackImpl: onPackageRemoved triggered for packageName=pl.maciek.chlodnik, user=UserHandle{0}
-01-02 12:54:04.995   651   681 D LauncherAppsService: onPackageRemoved: triggering onPackageRemoved for user=UserHandle{0}, packageName=pl.maciek.chlodnik
-01-02 12:54:04.995  1136  1220 D Bubbles : BubbleData.removeBubblesWithPackageName() package=pl.maciek.chlodnik
-01-02 12:54:05.012  1428  1504 D ModelWriter: removing items from db []. Reason: [removed because the corresponding package is removed. removedPackages=[pl.maciek.chlodnik]]
-01-02 12:54:05.016  1867  1867 I AiAiEcho: AppFetcherImplV2 onPackageRemoved pl.maciek.chlodnik.
-01-02 12:54:05.023  5596 16794 W RWIPackageIntentOps: Registries cleared for package: pl.maciek.chlodnik
-01-02 12:54:05.032  1829 16818 D MediaProvider: Deleted 0 Android/media items belonging to pl.maciek.chlodnik on /data/user/0/com.google.android.providers.media.module/databases/external.db
-01-02 12:54:05.038  1829 16818 I FuseDaemon: Successfully deleted rows in leveldb for owner_id:  and ownerPackageIdentifier: pl.maciek.chlodnik::0
-01-02 12:54:05.049  1829 16818 D MediaGrants: Removed 0 media_grants for 0 user for [pl.maciek.chlodnik]. Reason: Package orphaned
-01-02 12:54:05.190  1139  1139 D PersistedStoragePackageUninstalledReceiver: Received android.intent.action.PACKAGE_FULLY_REMOVED for pl.maciek.chlodnik for u0
-01-02 12:54:05.229  5596 16797 W SQLiteLog: (28) double-quoted string literal: "pl.maciek.chlodnik"
-01-02 12:54:05.272  2375  2375 I Finsky  : [2] Received an install/uninstall event for package pl.maciek.chlodnik
-01-02 12:54:05.366   651  1012 W WifiService: Couldn't get PackageInfo for package:pl.maciek.chlodnik for user 0
-01-02 12:54:05.366   651  1012 D WifiService: Remove settings for package:pl.maciek.chlodnik
-01-02 12:54:05.366   651  1012 D WifiConfigManager: Remove all networks for app ApplicationInfo{e21003 pl.maciek.chlodnik}
-01-02 12:54:05.366   651  1012 I PasspointManager: No app ops listener found for pl.maciek.chlodnik
-01-02 12:54:05.366   651  1012 W WifiService: Couldn't get PackageInfo for package:pl.maciek.chlodnik for user 0
-01-02 12:54:05.366   651  1012 D WifiService: Remove settings for package:pl.maciek.chlodnik
-01-02 12:54:05.366   651  1012 D WifiConfigManager: Remove all networks for app ApplicationInfo{673eb80 pl.maciek.chlodnik}
-01-02 12:54:05.366   651  1012 I PasspointManager: No app ops listener found for pl.maciek.chlodnik
-01-02 12:54:05.397  5596  5616 I Icing   : doRemovePackageData pl.maciek.chlodnik
-01-02 12:54:05.546   651  2698 W PackageManager: Could not find package setting for package: pl.maciek.chlodnik
+01-02 13:28:29.663 13949 13949 I AndroidRuntime: Leaving lock profiling enabled
+01-02 13:28:29.737 13949 13949 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 13:28:30.761 13949 13949 D AndroidRuntime: Shutting down VM
+01-02 13:28:31.671 13967 13967 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 13:28:31.674 13967 13967 I AndroidRuntime: Using default boot image
+01-02 13:28:31.674 13967 13967 I AndroidRuntime: Leaving lock profiling enabled
+01-02 13:28:31.748 13967 13967 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 13:28:32.771 13967 13967 D AndroidRuntime: Shutting down VM
+01-02 13:28:34.561 14007 14007 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 13:28:34.567 14007 14007 I AndroidRuntime: Using default boot image
+01-02 13:28:34.569 14007 14007 I AndroidRuntime: Leaving lock profiling enabled
+01-02 13:28:34.698 14007 14007 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 13:28:35.739 14007 14007 D AndroidRuntime: Shutting down VM
+01-02 13:28:38.661 14063 14063 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 13:28:38.665 14063 14063 I AndroidRuntime: Using default boot image
+01-02 13:28:38.665 14063 14063 I AndroidRuntime: Leaving lock profiling enabled
+01-02 13:28:38.739 14063 14063 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 13:28:39.824 14063 14063 D AndroidRuntime: Shutting down VM
+01-02 13:28:41.598 14107 14107 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 13:28:41.608 14107 14107 I AndroidRuntime: Using default boot image
+01-02 13:28:41.608 14107 14107 I AndroidRuntime: Leaving lock profiling enabled
+01-02 13:28:41.828 14107 14107 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 13:28:42.260   655   655 D NotifAttentionHelper: buzzBeepBlinkLocked NotificationRecord(0x07be7b2e: pkg=pl.maciek.chlodnik user=UserHandle{0} id=3 tag=null importance=4 key=0|pl.maciek.chlodnik|3|null|10239: Notification(channel=pair shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=NO_CLEAR|FOREGROUND_SERVICE color=0x00000000 groupKey=laczenie actions=1 vis=PRIVATE template=android.app.Notification$BigTextStyle))
+01-02 13:28:42.260   655   655 I NotifAttentionHelper: onNotificationPosted time delta: 34982 vol state: 1 key: 0:pl.maciek.chlodnik: numposted 3
+01-02 13:28:42.264   655   655 I NotifAttentionHelper: getSoundVolume state: 1 vol: 0.3 key: 0:pl.maciek.chlodnik:
+01-02 13:28:43.281 14107 14107 D AndroidRuntime: Shutting down VM
+01-02 13:28:48.333 14178 14178 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 13:28:48.339 14178 14178 I AndroidRuntime: Using default boot image
+01-02 13:28:48.339 14178 14178 I AndroidRuntime: Leaving lock profiling enabled
+01-02 13:28:48.474 14178 14178 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 13:28:49.974 14178 14178 D AndroidRuntime: Shutting down VM
+01-02 13:28:55.719   655   655 D NotifAttentionHelper: buzzBeepBlinkLocked NotificationRecord(0x0bdbef8d: pkg=pl.maciek.chlodnik user=UserHandle{0} id=3 tag=null importance=4 key=0|pl.maciek.chlodnik|3|null|10239: Notification(channel=pair shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=NO_CLEAR|FOREGROUND_SERVICE color=0x00000000 groupKey=laczenie vis=PRIVATE template=android.app.Notification$BigTextStyle))
+01-02 13:28:55.719   655   655 I NotifAttentionHelper: onNotificationPosted time delta: 1798896535719 vol state: 0 key: 0:pl.maciek.chlodnik: numposted 1
+01-02 13:28:55.728   655   655 I NotifAttentionHelper: getSoundVolume state: 0 vol: 1.0 key: 0:pl.maciek.chlodnik:
+01-02 13:28:55.755 13456 13478 I maciek.chlodnik: hiddenapi: Accessing hidden method Ljava/security/spec/ECParameterSpec;->getCurveName()Ljava/lang/String; (runtime_flags=0, domain=core-platform, api=unsupported) from Lorg/conscrypt/Platform; (domain=app, TargetSdkVersion=34) using reflection: allowed
+01-02 13:28:55.844 13456 13478 D nativeloader: Load /data/app/~~xPW5M1JIzf-HDLJ6I8IbNA==/pl.maciek.chlodnik-m9FKpLmMKOb4kmhgLJJ1nA==/base.apk!/lib/x86_64/libconscrypt_jni.so using class loader ns clns-9 (caller=/data/app/~~xPW5M1JIzf-HDLJ6I8IbNA==/pl.maciek.chlodnik-m9FKpLmMKOb4kmhgLJJ1nA==/base.apk): ok
+01-02 13:28:56.221 13456 13478 D nativeloader: Load /data/app/~~xPW5M1JIzf-HDLJ6I8IbNA==/pl.maciek.chlodnik-m9FKpLmMKOb4kmhgLJJ1nA==/base.apk!/lib/x86_64/libspake2.so using class loader ns clns-9 (caller=/data/app/~~xPW5M1JIzf-HDLJ6I8IbNA==/pl.maciek.chlodnik-m9FKpLmMKOb4kmhgLJJ1nA==/base.apk): ok
+01-02 13:28:56.317   655 14088 I AdbPairingThread: Pairing succeeded key=QAAAAPkYXdK31uvgRO7SM4mzObAFTyWqW7XTmEKwLuAdSSXibP+YX5pWRd7uJthWLXjCb9/MyQubJ1TuYP9ZTvHh4hmIpcebT5mBI88Ub6acL79UhVZUmGcM8YEx0QDpfJ/syx0lLcwZjbWH/cn8fSyxW5neR/RJXmLtKYAu8jigk6CMYDjl9jObpRpb7S5MGIUFCJFn+OqvNqUKEsQl0JgGlmvhQmu0lbNMV4OJbORhtuZB4/fafj/si1uOoOOTokNkWaNeFU0dtOxFvK1eT2TtciJmZ6evO8heisbmKTFLuFztjMt1SIUzNP7DRu8bhMUAKS0+CNKJFmcjvA+N9cIJQyuvRC2jNLWfoUbGaKimJmJZ9UA33T8LOM4fEnKCEDlv3bS+fY1fAy/U3ScmPqYccTIhXywGB3DeNlLstr2IjbKPVDJn8qZtEHNLm6hYMGQpjPfsaxNYfiBXNik9p/shNCgE3wqkRueSciznKelpkwD1VKHE8YEtRDdkTfqid/I26Z83HivdOK5SxQElDWMiBe0i1yB51CAsmGrL7H0Wavm/p4Ppvh8LImnsdwDUjqGqANxfIhYKWHyNVByvl/CcFr+zqxg0zI1J86yOFLcpH8klh/bGoFSM72XmfK4Adu3XiAlcVpUtXlnx4tqWIaboOT3LJwQkF2ufCerLSwQVx9csTMqJLwEAAQA= Chlodnik
+01-02 13:28:56.778 13456 14301 D SharedPreferencesImpl: Time required to fsync /data/user/0/pl.maciek.chlodnik/shared_prefs/link.xml: [<1: 0, <2: 0, <4: 1, <8: 0, <16: 0, <32: 0, <64: 0, <128: 0, <256: 0, <512: 1, <1024: 0, <2048: 0, <4096: 0, <8192: 0, <16384: 0, >=16384: 0]
+01-02 13:28:57.084   655  2107 D AdbDebuggingManager: Received WIFI TLS connected key message: QAAAAPkYXdK31uvgRO7SM4mzObAFTyWqW7XTmEKwLuAdSSXibP+YX5pWRd7uJthWLXjCb9/MyQubJ1TuYP9ZTvHh4hmIpcebT5mBI88Ub6acL79UhVZUmGcM8YEx0QDpfJ/syx0lLcwZjbWH/cn8fSyxW5neR/RJXmLtKYAu8jigk6CMYDjl9jObpRpb7S5MGIUFCJFn+OqvNqUKEsQl0JgGlmvhQmu0lbNMV4OJbORhtuZB4/fafj/si1uOoOOTokNkWaNeFU0dtOxFvK1eT2TtciJmZ6evO8heisbmKTFLuFztjMt1SIUzNP7DRu8bhMUAKS0+CNKJFmcjvA+N9cIJQyuvRC2jNLWfoUbGaKimJmJZ9UA33T8LOM4fEnKCEDlv3bS+fY1fAy/U3ScmPqYccTIhXywGB3DeNlLstr2IjbKPVDJn8qZtEHNLm6hYMGQpjPfsaxNYfiBXNik9p/shNCgE3wqkRueSciznKelpkwD1VKHE8YEtRDdkTfqid/I26Z83HivdOK5SxQElDWMiBe0i1yB51CAsmGrL7H0Wavm/p4Ppvh8LImnsdwDUjqGqANxfIhYKWHyNVByvl/CcFr+zqxg0zI1J86yOFLcpH8klh/bGoFSM72XmfK4Adu3XiAlcVpUtXlnx4tqWIaboOT3LJwQkF2ufCerLSwQVx9csTMqJLwEAAQA= Chlodnik
+01-02 13:28:57.100  2097  2097 I adbd    : adbd service requested 'shell:pm grant pl.maciek.chlodnik android.permission.WRITE_SECURE_SETTINGS;for g in /acct /dev/cg2_bpf /sys/fs/cgroup; do echo $$ > $g/cgroup.procs; done 2>/dev/null;CHLODNIK_KEY=bf2e6fd259bd4863c97f200f2be57ed15f6ac4f17ec9aa3ea3b39fa02f429bb5 CLASSPATH='/data/app/~~xPW5M1JIzf-HDLJ6I8IbNA==/pl.maciek.chlodnik-m9FKpLmMKOb4kmhgLJJ1nA==/base.apk' setsid app_process /system/bin --nice-name=chlodnik_modul pl.maciek.chlodnik.core.Daemon 43099 '/data/app/~~xPW5M1JIzf-HDLJ6I8IbNA==/pl.maciek.chlodnik-m9FKpLmMKOb4kmhgLJJ1nA==/base.apk' </dev/null >/dev/null 2>&1 & sleep 1; echo ok'
+01-02 13:28:57.247 14335 14335 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 13:28:57.252 14335 14335 I AndroidRuntime: Using default boot image
+01-02 13:28:57.252 14335 14335 I AndroidRuntime: Leaving lock profiling enabled
+01-02 13:28:57.254 14335 14335 I chlodnik_modul: Core platform API enforcement disabled by runtime option
+01-02 13:28:57.254 14335 14335 I chlodnik_modul: Using generational CollectorTypeCMC GC.
+01-02 13:28:57.352 14335 14335 D chlodnik_modul: u_setTimeZoneFilesDirectory("/apex/com.android.tzdata/etc/tz/versioned/10/icu") succeeded. 
+01-02 13:28:57.352 14335 14335 D chlodnik_modul: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt78l.dat
+01-02 13:28:57.354 14335 14335 I chlodnik_modul: Priority-to-niceness mapping: 19, 16, 13, 10, 0, -2, -4, -5, -6, -8
+01-02 13:28:57.355 14335 14335 W chlodnik_modul: Unexpected CPU variant for x86: x86_64.
+01-02 13:28:57.355 14335 14335 W chlodnik_modul: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, alderlake, pantherlake, default
+01-02 13:28:57.407 14335 14335 D AndroidRuntime: Calling main entry pl.maciek.chlodnik.core.Daemon
+01-02 13:28:58.252   655  2107 D AdbDebuggingManager: Received WIFI TLS disconnect key message: QAAAAPkYXdK31uvgRO7SM4mzObAFTyWqW7XTmEKwLuAdSSXibP+YX5pWRd7uJthWLXjCb9/MyQubJ1TuYP9ZTvHh4hmIpcebT5mBI88Ub6acL79UhVZUmGcM8YEx0QDpfJ/syx0lLcwZjbWH/cn8fSyxW5neR/RJXmLtKYAu8jigk6CMYDjl9jObpRpb7S5MGIUFCJFn+OqvNqUKEsQl0JgGlmvhQmu0lbNMV4OJbORhtuZB4/fafj/si1uOoOOTokNkWaNeFU0dtOxFvK1eT2TtciJmZ6evO8heisbmKTFLuFztjMt1SIUzNP7DRu8bhMUAKS0+CNKJFmcjvA+N9cIJQyuvRC2jNLWfoUbGaKimJmJZ9UA33T8LOM4fEnKCEDlv3bS+fY1fAy/U3ScmPqYccTIhXywGB3DeNlLstr2IjbKPVDJn8qZtEHNLm6hYMGQpjPfsaxNYfiBXNik9p/shNCgE3wqkRueSciznKelpkwD1VKHE8YEtRDdkTfqid/I26Z83HivdOK5SxQElDWMiBe0i1yB51CAsmGrL7H0Wavm/p4Ppvh8LImnsdwDUjqGqANxfIhYKWHyNVByvl/CcFr+zqxg0zI1J86yOFLcpH8klh/bGoFSM72XmfK4Adu3XiAlcVpUtXlnx4tqWIaboOT3LJwQkF2ufCerLSwQVx9csTMqJLwEAAQA= Chlodnik
+01-02 13:28:58.362  2097  2097 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'pamiec' --es plik 'link''
+01-02 13:28:58.467   655   670 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
+01-02 13:28:58.475   655   670 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
+01-02 13:28:58.522   655   655 D NotifAttentionHelper: buzzBeepBlinkLocked NotificationRecord(0x00b9c4f5: pkg=pl.maciek.chlodnik user=UserHandle{0} id=4 tag=null importance=4 key=0|pl.maciek.chlodnik|4|null|10239: Notification(channel=pair shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=AUTO_CANCEL color=0x00000000 groupKey=laczenie vis=PRIVATE template=android.app.Notification$BigTextStyle))
+01-02 13:28:58.522   655   655 I NotifAttentionHelper: onNotificationPosted time delta: 2794 vol state: 1 key: 0:pl.maciek.chlodnik: numposted 2
+01-02 13:28:58.523   655   655 I NotifAttentionHelper: getSoundVolume state: 1 vol: 0.3 key: 0:pl.maciek.chlodnik:
+01-02 13:29:00.715  2097  2097 I adbd    : adbd service requested 'shell,v2,raw:am force-stop pl.maciek.chlodnik; input keyevent HOME'
+01-02 13:29:00.745   655  1203 I ActivityManager: Force stopping pl.maciek.chlodnik appid=10239 user=0: from pid 14432
+01-02 13:29:00.748   655  1203 I ActivityManager: Killing 13456:pl.maciek.chlodnik/u0a239 (adj 700): stop pl.maciek.chlodnik due to from pid 14432
+01-02 13:29:00.750   655  1203 W ActivityTaskManager: Force removing ActivityRecord{100680963 u0 pl.maciek.chlodnik/.HomeActivity t11 f}: app died, no saved state
+01-02 13:29:00.754   655   746 W UsageStatsService: Unexpected activity event reported! (pl.maciek.chlodnik/pl.maciek.chlodnik.HomeActivity event : 23 instanceId : 71535191)
+01-02 13:29:00.771   655  1203 I AppsFilter: interaction: PackageSetting{6ce49a com.android.microdroid.empty_payload/10212} -> PackageSetting{75c72c0 pl.maciek.chlodnik/10239} BLOCKED
+01-02 13:29:00.783  1314  1314 D CarrierSvcBindHelper: onHandleForceStop: [pl.maciek.chlodnik]
+01-02 13:29:00.793   655  1163 E WindowOrganizerController: Attempting to externally change a non-organized container: Task{5fa17d6 #11 type=standard A=10239:pl.maciek.chlodnik}={handlePackageUpdate:false,} playercount=2 taskorg=android.window.ITaskOrganizer$Stub$Proxy@b471806
+01-02 13:29:00.821   655   784 V ActivityManager: Got obituary of 13456:pl.maciek.chlodnik
+01-02 13:29:02.908  2097  2097 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'straznik''
+01-02 13:29:02.946   655  1467 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
+01-02 13:29:02.946   655  1467 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
+01-02 13:29:02.965   655   684 I ActivityManager: Start proc 14462:pl.maciek.chlodnik/u0a239 for broadcast {pl.maciek.chlodnik/pl.maciek.chlodnik.TestReceiver}
+01-02 13:29:02.998 14462 14462 I Zygote  : Process 14462 created for pl.maciek.chlodnik
+01-02 13:29:02.998 14462 14462 I maciek.chlodnik: Late-enabling -Xcheck:jni
+01-02 13:29:03.025 14462 14462 I maciek.chlodnik: Using generational CollectorTypeCMC GC.
+01-02 13:29:03.026 14462 14462 W maciek.chlodnik: Unexpected CPU variant for x86: x86_64.
+01-02 13:29:03.026 14462 14462 W maciek.chlodnik: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, alderlake, pantherlake, default
+01-02 13:29:03.186 14462 14462 D nativeloader: Configuring clns-9 for other apk /data/app/~~xPW5M1JIzf-HDLJ6I8IbNA==/pl.maciek.chlodnik-m9FKpLmMKOb4kmhgLJJ1nA==/base.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~xPW5M1JIzf-HDLJ6I8IbNA==/pl.maciek.chlodnik-m9FKpLmMKOb4kmhgLJJ1nA==/lib/x86_64:/data/app/~~xPW5M1JIzf-HDLJ6I8IbNA==/pl.maciek.chlodnik-m9FKpLmMKOb4kmhgLJJ1nA==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/pl.maciek.chlodnik
+01-02 13:29:03.203 14462 14462 D ActivityThread: Set OS env TMPDIR to /data/user/0/pl.maciek.chlodnik/cache
+01-02 13:29:03.204 14462 14462 V GraphicsEnvironment: pl.maciek.chlodnik is not listed in per-application setting
+01-02 13:29:03.213   655  2057 I AppsFilter: interaction: PackageSetting{6ce49a com.android.microdroid.empty_payload/10212} -> PackageSetting{ad8b7d3 pl.maciek.chlodnik/10239} BLOCKED
+01-02 13:29:03.267   655  1346 I ActivityManager: Background started FGS: Allowed [callingPackage: pl.maciek.chlodnik; callingUid: 10239; uidState: RCVR; uidBFSL: n/a; BFGS denied: false; intent: Intent { xflg=0x4 cmp=pl.maciek.chlodnik/.WatchService }; code:ACTIVITY_STARTER; tempAllowListReason:<null>; allowWiu:52; targetSdkVersion:34; callerTargetSdkVersion:34; startForegroundCount:0; bindFromPackage:null; isBindService:false]
+01-02 13:29:03.324   655  1467 W ActivityManager: Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10239, TargetPkg: pl.maciek.chlodnik
+01-02 13:29:03.332   655  1467 D ConnectivityService: requestNetwork for uid/pid:10239/14462 activeRequest: null callbackRequest: 341 [NetworkRequest [ REQUEST id=342, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10239 RequestorUid: 10239 RequestorPkg: pl.maciek.chlodnik UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647 isUidTracked: false declaredMethods: AVAIL|LOST|NC
+01-02 13:29:03.373   655  1467 W ActivityManager: Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10239, TargetPkg: pl.maciek.chlodnik
+01-02 13:29:03.386   655  1017 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=342, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10239 RequestorUid: 10239 RequestorPkg: pl.maciek.chlodnik UnderlyingNetworks: Null] ]
+01-02 13:29:03.386   655  1017 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=342, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10239 RequestorUid: 10239 RequestorPkg: pl.maciek.chlodnik UnderlyingNetworks: Null] ]
+01-02 13:29:03.386   655  1017 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=342, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10239 RequestorUid: 10239 RequestorPkg: pl.maciek.chlodnik UnderlyingNetworks: Null] ]
+01-02 13:29:03.386   655  1017 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=342, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10239 RequestorUid: 10239 RequestorPkg: pl.maciek.chlodnik UnderlyingNetworks: Null] ]
+01-02 13:29:03.577   655   655 D NotifAttentionHelper: buzzBeepBlinkLocked NotificationRecord(0x01078046: pkg=pl.maciek.chlodnik user=UserHandle{0} id=1 tag=null importance=2 key=0|pl.maciek.chlodnik|1|null|10239: Notification(channel=watch shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|NO_CLEAR|FOREGROUND_SERVICE color=0x00000000 groupKey=straznik-watch vis=PRIVATE template=android.app.Notification$BigTextStyle))
+01-02 13:29:03.652   655   655 D NotifAttentionHelper: buzzBeepBlinkLocked NotificationRecord(0x0f5c1c82: pkg=pl.maciek.chlodnik user=UserHandle{0} id=1 tag=null importance=2 key=0|pl.maciek.chlodnik|1|null|10239: Notification(channel=watch shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|NO_CLEAR|FOREGROUND_SERVICE color=0x00000000 groupKey=straznik-watch vis=PRIVATE template=android.app.Notification$BigTextStyle))
+01-02 13:29:07.348  2097  2097 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'modul' --es polecenie 'ping''
+01-02 13:29:07.363   655  1092 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
+01-02 13:29:07.364   655  1092 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
+01-02 13:29:07.371  2097  2097 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'modul' --es polecenie 'karty|gniazda''
+01-02 13:29:07.385   655  1092 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
+01-02 13:29:07.385   655  1092 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
+01-02 13:29:41.547  2097  2097 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'wpis' --es app 'com.android.chrome' --es cpu 'com.android.chrome=150' --ef temu 1.1'
+01-02 13:29:41.569   655  2057 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
+01-02 13:29:41.570   655  2057 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
+01-02 13:29:41.593  2097  2097 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'wpis' --es app 'com.android.chrome' --es cpu 'com.android.chrome=150' --ef temu 0.0'
+01-02 13:29:41.621   655  1724 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
+01-02 13:29:41.621   655  1724 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
+01-02 13:29:41.651  2097  2097 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'look' --es id 'karty''
+01-02 13:29:41.673   655  1724 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
+01-02 13:29:41.673   655  1724 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
+01-02 13:29:41.952   655   655 D NotifAttentionHelper: buzzBeepBlinkLocked NotificationRecord(0x0f04c718: pkg=pl.maciek.chlodnik user=UserHandle{0} id=31 tag=null importance=2 key=0|pl.maciek.chlodnik|31|null|10239: Notification(channel=karty shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONLY_ALERT_ONCE|AUTO_CANCEL color=0x00000000 groupKey=karty actions=2 vis=PRIVATE publicVersion=Notification(channel=karty shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=0 color=0x00000000 vis=PRIVATE template=null) template=android.app.Notification$BigTextStyle))
+01-02 13:29:43.859  2097  2097 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'tips' --es id 'karty''
+01-02 13:29:43.882   655  2414 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
+01-02 13:29:43.883   655  2414 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
+01-02 13:29:43.900  2097  2097 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'pamiec' --es plik 'karty''
+01-02 13:29:43.916   655  2057 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
+01-02 13:29:43.917   655  2057 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
+01-02 13:29:43.966  2097  2097 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'wpis' --es app 'com.android.chrome' --es cpu 'com.android.chrome=150' --ef temu 1.1'
+01-02 13:29:43.988   655  2057 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
+01-02 13:29:43.992   655  2057 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
+01-02 13:29:44.005  2097  2097 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'wpis' --es app 'com.android.chrome' --es cpu 'com.android.chrome=150' --ef temu 0.0'
+01-02 13:29:44.024   655  2414 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
+01-02 13:29:44.025   655  2414 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
+01-02 13:29:44.056  2097  2097 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'act' --es id 'karty' --es akcja 'zgoda''
+01-02 13:29:44.088   655  2414 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
+01-02 13:29:44.089   655  2414 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
+01-02 13:29:44.640 14462 15266 I maciek.chlodnik: hiddenapi: Accessing hidden method Ljava/security/spec/ECParameterSpec;->getCurveName()Ljava/lang/String; (runtime_flags=0, domain=core-platform, api=unsupported) from Lorg/conscrypt/Platform; (domain=app, TargetSdkVersion=34) using reflection: allowed
+01-02 13:29:44.645 14462 15266 D nativeloader: Load /data/app/~~xPW5M1JIzf-HDLJ6I8IbNA==/pl.maciek.chlodnik-m9FKpLmMKOb4kmhgLJJ1nA==/base.apk!/lib/x86_64/libconscrypt_jni.so using class loader ns clns-9 (caller=/data/app/~~xPW5M1JIzf-HDLJ6I8IbNA==/pl.maciek.chlodnik-m9FKpLmMKOb4kmhgLJJ1nA==/base.apk): ok
+01-02 13:29:44.688   655  2107 D AdbDebuggingManager: Received WIFI TLS connected key message: QAAAAPkYXdK31uvgRO7SM4mzObAFTyWqW7XTmEKwLuAdSSXibP+YX5pWRd7uJthWLXjCb9/MyQubJ1TuYP9ZTvHh4hmIpcebT5mBI88Ub6acL79UhVZUmGcM8YEx0QDpfJ/syx0lLcwZjbWH/cn8fSyxW5neR/RJXmLtKYAu8jigk6CMYDjl9jObpRpb7S5MGIUFCJFn+OqvNqUKEsQl0JgGlmvhQmu0lbNMV4OJbORhtuZB4/fafj/si1uOoOOTokNkWaNeFU0dtOxFvK1eT2TtciJmZ6evO8heisbmKTFLuFztjMt1SIUzNP7DRu8bhMUAKS0+CNKJFmcjvA+N9cIJQyuvRC2jNLWfoUbGaKimJmJZ9UA33T8LOM4fEnKCEDlv3bS+fY1fAy/U3ScmPqYccTIhXywGB3DeNlLstr2IjbKPVDJn8qZtEHNLm6hYMGQpjPfsaxNYfiBXNik9p/shNCgE3wqkRueSciznKelpkwD1VKHE8YEtRDdkTfqid/I26Z83HivdOK5SxQElDWMiBe0i1yB51CAsmGrL7H0Wavm/p4Ppvh8LImnsdwDUjqGqANxfIhYKWHyNVByvl/CcFr+zqxg0zI1J86yOFLcpH8klh/bGoFSM72XmfK4Adu3XiAlcVpUtXlnx4tqWIaboOT3LJwQkF2ufCerLSwQVx9csTMqJLwEAAQA= Chlodnik
+01-02 13:29:47.756 14335 14348 I chlodnik_modul: Background young concurrent mark compact GC freed 1960KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 1274KB/2510KB, paused 69us,6.621ms total 24.918ms
+01-02 13:29:48.103   655  2107 D AdbDebuggingManager: Received WIFI TLS disconnect key message: QAAAAPkYXdK31uvgRO7SM4mzObAFTyWqW7XTmEKwLuAdSSXibP+YX5pWRd7uJthWLXjCb9/MyQubJ1TuYP9ZTvHh4hmIpcebT5mBI88Ub6acL79UhVZUmGcM8YEx0QDpfJ/syx0lLcwZjbWH/cn8fSyxW5neR/RJXmLtKYAu8jigk6CMYDjl9jObpRpb7S5MGIUFCJFn+OqvNqUKEsQl0JgGlmvhQmu0lbNMV4OJbORhtuZB4/fafj/si1uOoOOTokNkWaNeFU0dtOxFvK1eT2TtciJmZ6evO8heisbmKTFLuFztjMt1SIUzNP7DRu8bhMUAKS0+CNKJFmcjvA+N9cIJQyuvRC2jNLWfoUbGaKimJmJZ9UA33T8LOM4fEnKCEDlv3bS+fY1fAy/U3ScmPqYccTIhXywGB3DeNlLstr2IjbKPVDJn8qZtEHNLm6hYMGQpjPfsaxNYfiBXNik9p/shNCgE3wqkRueSciznKelpkwD1VKHE8YEtRDdkTfqid/I26Z83HivdOK5SxQElDWMiBe0i1yB51CAsmGrL7H0Wavm/p4Ppvh8LImnsdwDUjqGqANxfIhYKWHyNVByvl/CcFr+zqxg0zI1J86yOFLcpH8klh/bGoFSM72XmfK4Adu3XiAlcVpUtXlnx4tqWIaboOT3LJwQkF2ufCerLSwQVx9csTMqJLwEAAQA= Chlodnik
+01-02 13:29:48.251  2097  2097 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'pamiec' --es plik 'link''
+01-02 13:29:48.305   655  2414 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
+01-02 13:29:48.306   655  2414 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
+01-02 13:29:48.364   655   655 D NotifAttentionHelper: buzzBeepBlinkLocked NotificationRecord(0x06ec6b4e: pkg=pl.maciek.chlodnik user=UserHandle{0} id=31 tag=null importance=2 key=0|pl.maciek.chlodnik|31|null|10239: Notification(channel=karty shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=AUTO_CANCEL color=0x00000000 groupKey=karty actions=2 vis=PRIVATE publicVersion=Notification(channel=karty shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=0 color=0x00000000 vis=PRIVATE template=null) template=android.app.Notification$BigTextStyle))
+01-02 13:29:51.364 15373 15373 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 13:29:51.371 15373 15373 I AndroidRuntime: Using default boot image
+01-02 13:29:51.371 15373 15373 I AndroidRuntime: Leaving lock profiling enabled
+01-02 13:29:51.519 15373 15373 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 13:29:51.667   655   655 D NotifAttentionHelper: buzzBeepBlinkLocked NotificationRecord(0x008d213f: pkg=pl.maciek.chlodnik user=UserHandle{0} id=1 tag=0|pl.maciek.chlodnik|g:Aggregate_SilentSection importance=2 key=0|pl.maciek.chlodnik|1|0|pl.maciek.chlodnik|g:Aggregate_SilentSection|10239|0|pl.maciek.chlodnik|g:Aggregate_SilentSection: Notification(channel=karty shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|NO_CLEAR|LOCAL_ONLY|GROUP_SUMMARY|AUTOGROUP_SUMMARY color=0x00000000 groupKey=0|pl.maciek.chlodnik|g:Aggregate_SilentSection vis=PRIVATE template=null))
+01-02 13:29:53.829 15373 15373 D AndroidRuntime: Shutting down VM
+01-02 13:29:55.115   655   655 D NotifAttentionHelper: buzzBeepBlinkLocked NotificationRecord(0x080197eb: pkg=pl.maciek.chlodnik user=UserHandle{0} id=31 tag=null importance=2 key=0|pl.maciek.chlodnik|31|null|10239: Notification(channel=karty shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONLY_ALERT_ONCE|AUTO_CANCEL color=0x00000000 groupKey=karty vis=PRIVATE publicVersion=Notification(channel=karty shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=0 color=0x00000000 vis=PRIVATE template=null) template=android.app.Notification$BigTextStyle))
+01-02 13:29:55.360   655  2107 D AdbDebuggingManager: Received WIFI TLS connected key message: QAAAAPkYXdK31uvgRO7SM4mzObAFTyWqW7XTmEKwLuAdSSXibP+YX5pWRd7uJthWLXjCb9/MyQubJ1TuYP9ZTvHh4hmIpcebT5mBI88Ub6acL79UhVZUmGcM8YEx0QDpfJ/syx0lLcwZjbWH/cn8fSyxW5neR/RJXmLtKYAu8jigk6CMYDjl9jObpRpb7S5MGIUFCJFn+OqvNqUKEsQl0JgGlmvhQmu0lbNMV4OJbORhtuZB4/fafj/si1uOoOOTokNkWaNeFU0dtOxFvK1eT2TtciJmZ6evO8heisbmKTFLuFztjMt1SIUzNP7DRu8bhMUAKS0+CNKJFmcjvA+N9cIJQyuvRC2jNLWfoUbGaKimJmJZ9UA33T8LOM4fEnKCEDlv3bS+fY1fAy/U3ScmPqYccTIhXywGB3DeNlLstr2IjbKPVDJn8qZtEHNLm6hYMGQpjPfsaxNYfiBXNik9p/shNCgE3wqkRueSciznKelpkwD1VKHE8YEtRDdkTfqid/I26Z83HivdOK5SxQElDWMiBe0i1yB51CAsmGrL7H0Wavm/p4Ppvh8LImnsdwDUjqGqANxfIhYKWHyNVByvl/CcFr+zqxg0zI1J86yOFLcpH8klh/bGoFSM72XmfK4Adu3XiAlcVpUtXlnx4tqWIaboOT3LJwQkF2ufCerLSwQVx9csTMqJLwEAAQA= Chlodnik
+01-02 13:29:55.367   655   655 D NotifAttentionHelper: buzzBeepBlinkLocked NotificationRecord(0x008d213f: pkg=pl.maciek.chlodnik user=UserHandle{0} id=1 tag=0|pl.maciek.chlodnik|g:Aggregate_SilentSection importance=2 key=0|pl.maciek.chlodnik|1|0|pl.maciek.chlodnik|g:Aggregate_SilentSection|10239|0|pl.maciek.chlodnik|g:Aggregate_SilentSection: Notification(channel=karty shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|NO_CLEAR|LOCAL_ONLY|GROUP_SUMMARY|AUTOGROUP_SUMMARY|SILENT color=0x00000000 groupKey=0|pl.maciek.chlodnik|g:Aggregate_SilentSection vis=PRIVATE template=null))
+01-02 13:29:58.192  1132  1132 W NotifRow: cancelAppearDrawing childKey: 0|pl.maciek.chlodnik|31|null|10239 wasDrawing:false
+01-02 13:29:58.196  1132  1132 W NotifRow: cancelAppearDrawing childKey: 0|pl.maciek.chlodnik|1|null|10239 wasDrawing:false
+01-02 13:30:01.956   655  2107 D AdbDebuggingManager: Received WIFI TLS disconnect key message: QAAAAPkYXdK31uvgRO7SM4mzObAFTyWqW7XTmEKwLuAdSSXibP+YX5pWRd7uJthWLXjCb9/MyQubJ1TuYP9ZTvHh4hmIpcebT5mBI88Ub6acL79UhVZUmGcM8YEx0QDpfJ/syx0lLcwZjbWH/cn8fSyxW5neR/RJXmLtKYAu8jigk6CMYDjl9jObpRpb7S5MGIUFCJFn+OqvNqUKEsQl0JgGlmvhQmu0lbNMV4OJbORhtuZB4/fafj/si1uOoOOTokNkWaNeFU0dtOxFvK1eT2TtciJmZ6evO8heisbmKTFLuFztjMt1SIUzNP7DRu8bhMUAKS0+CNKJFmcjvA+N9cIJQyuvRC2jNLWfoUbGaKimJmJZ9UA33T8LOM4fEnKCEDlv3bS+fY1fAy/U3ScmPqYccTIhXywGB3DeNlLstr2IjbKPVDJn8qZtEHNLm6hYMGQpjPfsaxNYfiBXNik9p/shNCgE3wqkRueSciznKelpkwD1VKHE8YEtRDdkTfqid/I26Z83HivdOK5SxQElDWMiBe0i1yB51CAsmGrL7H0Wavm/p4Ppvh8LImnsdwDUjqGqANxfIhYKWHyNVByvl/CcFr+zqxg0zI1J86yOFLcpH8klh/bGoFSM72XmfK4Adu3XiAlcVpUtXlnx4tqWIaboOT3LJwQkF2ufCerLSwQVx9csTMqJLwEAAQA= Chlodnik
+01-02 13:30:02.228   655   655 D NotifAttentionHelper: buzzBeepBlinkLocked NotificationRecord(0x0fdf7842: pkg=pl.maciek.chlodnik user=UserHandle{0} id=31 tag=null importance=2 key=0|pl.maciek.chlodnik|31|null|10239: Notification(channel=karty shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=AUTO_CANCEL color=0x00000000 groupKey=karty actions=2 vis=PRIVATE publicVersion=Notification(channel=karty shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=0 color=0x00000000 vis=PRIVATE template=null) template=android.app.Notification$BigTextStyle))
+01-02 13:30:03.001  2097  2097 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'pamiec' --es plik 'link''
+01-02 13:30:03.015   655  1092 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
+01-02 13:30:03.016   655  1092 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
+01-02 13:30:05.248  1132  1132 W NotifRow: cancelAppearDrawing childKey: 0|pl.maciek.chlodnik|31|null|10239 wasDrawing:false
+01-02 13:30:05.249  1132  1132 W NotifRow: cancelAppearDrawing childKey: 0|pl.maciek.chlodnik|1|null|10239 wasDrawing:false
+01-02 13:30:19.279  2097  2097 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'wpis' --es app 'com.android.chrome' --es cpu 'com.android.chrome=150' --ef temu 1.1'
+01-02 13:30:19.303   655  1163 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
+01-02 13:30:19.317   655  1163 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
+01-02 13:30:19.493  2097  2097 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'wpis' --es app 'com.android.chrome' --es cpu 'com.android.chrome=150' --ef temu 0.0'
+01-02 13:30:19.536   655  2199 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
+01-02 13:30:19.536   655  2199 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
+01-02 13:30:19.563  2097  2097 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'act' --es id 'karty' --es akcja 'zgoda''
+01-02 13:30:19.589   655  2199 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
+01-02 13:30:19.591   655  2199 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
+01-02 13:30:19.966   655  2107 D AdbDebuggingManager: Received WIFI TLS connected key message: QAAAAPkYXdK31uvgRO7SM4mzObAFTyWqW7XTmEKwLuAdSSXibP+YX5pWRd7uJthWLXjCb9/MyQubJ1TuYP9ZTvHh4hmIpcebT5mBI88Ub6acL79UhVZUmGcM8YEx0QDpfJ/syx0lLcwZjbWH/cn8fSyxW5neR/RJXmLtKYAu8jigk6CMYDjl9jObpRpb7S5MGIUFCJFn+OqvNqUKEsQl0JgGlmvhQmu0lbNMV4OJbORhtuZB4/fafj/si1uOoOOTokNkWaNeFU0dtOxFvK1eT2TtciJmZ6evO8heisbmKTFLuFztjMt1SIUzNP7DRu8bhMUAKS0+CNKJFmcjvA+N9cIJQyuvRC2jNLWfoUbGaKimJmJZ9UA33T8LOM4fEnKCEDlv3bS+fY1fAy/U3ScmPqYccTIhXywGB3DeNlLstr2IjbKPVDJn8qZtEHNLm6hYMGQpjPfsaxNYfiBXNik9p/shNCgE3wqkRueSciznKelpkwD1VKHE8YEtRDdkTfqid/I26Z83HivdOK5SxQElDWMiBe0i1yB51CAsmGrL7H0Wavm/p4Ppvh8LImnsdwDUjqGqANxfIhYKWHyNVByvl/CcFr+zqxg0zI1J86yOFLcpH8klh/bGoFSM72XmfK4Adu3XiAlcVpUtXlnx4tqWIaboOT3LJwQkF2ufCerLSwQVx9csTMqJLwEAAQA= Chlodnik
+01-02 13:30:27.387   655  2107 D AdbDebuggingManager: Received WIFI TLS disconnect key message: QAAAAPkYXdK31uvgRO7SM4mzObAFTyWqW7XTmEKwLuAdSSXibP+YX5pWRd7uJthWLXjCb9/MyQubJ1TuYP9ZTvHh4hmIpcebT5mBI88Ub6acL79UhVZUmGcM8YEx0QDpfJ/syx0lLcwZjbWH/cn8fSyxW5neR/RJXmLtKYAu8jigk6CMYDjl9jObpRpb7S5MGIUFCJFn+OqvNqUKEsQl0JgGlmvhQmu0lbNMV4OJbORhtuZB4/fafj/si1uOoOOTokNkWaNeFU0dtOxFvK1eT2TtciJmZ6evO8heisbmKTFLuFztjMt1SIUzNP7DRu8bhMUAKS0+CNKJFmcjvA+N9cIJQyuvRC2jNLWfoUbGaKimJmJZ9UA33T8LOM4fEnKCEDlv3bS+fY1fAy/U3ScmPqYccTIhXywGB3DeNlLstr2IjbKPVDJn8qZtEHNLm6hYMGQpjPfsaxNYfiBXNik9p/shNCgE3wqkRueSciznKelpkwD1VKHE8YEtRDdkTfqid/I26Z83HivdOK5SxQElDWMiBe0i1yB51CAsmGrL7H0Wavm/p4Ppvh8LImnsdwDUjqGqANxfIhYKWHyNVByvl/CcFr+zqxg0zI1J86yOFLcpH8klh/bGoFSM72XmfK4Adu3XiAlcVpUtXlnx4tqWIaboOT3LJwQkF2ufCerLSwQVx9csTMqJLwEAAQA= Chlodnik
+01-02 13:30:27.399  2097  2097 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'pamiec' --es plik 'chlodnik' --es klucz 'log''
+01-02 13:30:27.414   655  2199 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
+01-02 13:30:27.414   655  2199 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
+01-02 13:30:27.420  2097  2097 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'pamiec' --es plik 'chlodnik' --es klucz 'log''
+01-02 13:30:27.438   655  2199 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
+01-02 13:30:27.439   655  2199 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
+01-02 13:30:33.642  2097  2097 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'wpis' --es app 'com.android.chrome' --es cpu 'com.android.chrome=150' --ef temu 1.1'
+01-02 13:30:33.699   655  1203 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
+01-02 13:30:33.701   655  1203 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
+01-02 13:30:33.745  2097  2097 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'wpis' --es app 'com.android.chrome' --es cpu 'com.android.chrome=150' --ef temu 0.0'
+01-02 13:30:33.770   655  1203 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
+01-02 13:30:33.771   655  1203 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
+01-02 13:30:33.809  2097  2097 I adbd    : adbd service requested 'shell,v2,raw:am broadcast --receiver-foreground --allow-background-activity-starts -n pl.maciek.chlodnik/.TestReceiver --es co 'act' --es id 'karty' --es akcja 'zgoda''
+01-02 13:30:33.886   655  1203 I ActivityManager: Broadcasting: Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }
+01-02 13:30:33.888   655  1203 I ActivityManager: Enqueued broadcast Intent { flg=0x10400000 cmp=pl.maciek.chlodnik/.TestReceiver (has extras) }: 0
+01-02 13:30:34.308   655  2107 D AdbDebuggingManager: Received WIFI TLS connected key message: QAAAAPkYXdK31uvgRO7SM4mzObAFTyWqW7XTmEKwLuAdSSXibP+YX5pWRd7uJthWLXjCb9/MyQubJ1TuYP9ZTvHh4hmIpcebT5mBI88Ub6acL79UhVZUmGcM8YEx0QDpfJ/syx0lLcwZjbWH/cn8fSyxW5neR/RJXmLtKYAu8jigk6CMYDjl9jObpRpb7S5MGIUFCJFn+OqvNqUKEsQl0JgGlmvhQmu0lbNMV4OJbORhtuZB4/fafj/si1uOoOOTokNkWaNeFU0dtOxFvK1eT2TtciJmZ6evO8heisbmKTFLuFztjMt1SIUzNP7DRu8bhMUAKS0+CNKJFmcjvA+N9cIJQyuvRC2jNLWfoUbGaKimJmJZ9UA33T8LOM4fEnKCEDlv3bS+fY1fAy/U3ScmPqYccTIhXywGB3DeNlLstr2IjbKPVDJn8qZtEHNLm6hYMGQpjPfsaxNYfiBXNik9p/shNCgE3wqkRueSciznKelpkwD1VKHE8YEtRDdkTfqid/I26Z83HivdOK5SxQElDWMiBe0i1yB51CAsmGrL7H0Wavm/p4Ppvh8LImnsdwDUjqGqANxfIhYKWHyNVByvl/CcFr+zqxg0zI1J86yOFLcpH8klh/bGoFSM72XmfK4Adu3XiAlcVpUtXlnx4tqWIaboOT3LJwQkF2ufCerLSwQVx9csTMqJLwEAAQA= Chlodnik
+01-02 13:30:38.329   655  2107 D AdbDebuggingManager: Received WIFI TLS disconnect key message: QAAAAPkYXdK31uvgRO7SM4mzObAFTyWqW7XTmEKwLuAdSSXibP+YX5pWRd7uJthWLXjCb9/MyQubJ1TuYP9ZTvHh4hmIpcebT5mBI88Ub6acL79UhVZUmGcM8YEx0QDpfJ/syx0lLcwZjbWH/cn8fSyxW5neR/RJXmLtKYAu8jigk6CMYDjl9jObpRpb7S5MGIUFCJFn+OqvNqUKEsQl0JgGlmvhQmu0lbNMV4OJbORhtuZB4/fafj/si1uOoOOTokNkWaNeFU0dtOxFvK1eT2TtciJmZ6evO8heisbmKTFLuFztjMt1SIUzNP7DRu8bhMUAKS0+CNKJFmcjvA+N9cIJQyuvRC2jNLWfoUbGaKimJmJZ9UA33T8LOM4fEnKCEDlv3bS+fY1fAy/U3ScmPqYccTIhXywGB3DeNlLstr2IjbKPVDJn8qZtEHNLm6hYMGQpjPfsaxNYfiBXNik9p/shNCgE3wqkRueSciznKelpkwD1VKHE8YEtRDdkTfqid/I26Z83HivdOK5SxQElDWMiBe0i1yB51CAsmGrL7H0Wavm/p4Ppvh8LImnsdwDUjqGqANxfIhYKWHyNVByvl/CcFr+zqxg0zI1J86yOFLcpH8klh/bGoFSM72XmfK4Adu3XiAlcVpUtXlnx4tqWIaboOT3LJwQkF2ufCerLSwQVx9csTMqJLwEAAQA= Chlodnik
+01-02 13:30:38.571   655   655 D NotifAttentionHelper: buzzBeepBlinkLocked NotificationRecord(0x057d2437: pkg=pl.maciek.chlodnik user=UserHandle{0} id=31 tag=null importance=2 key=0|pl.maciek.chlodnik|31|null|10239: Notification(channel=karty shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=AUTO_CANCEL color=0x00000000 groupKey=karty actions=2 vis=PRIVATE publicVersion=Notification(channel=karty shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=0 color=0x00000000 vis=PRIVATE template=null) template=android.app.Notification$BigTextStyle))
+01-02 13:30:40.717 16373 16373 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 13:30:40.727 16373 16373 I AndroidRuntime: Using default boot image
+01-02 13:30:40.727 16373 16373 I AndroidRuntime: Leaving lock profiling enabled
+01-02 13:30:41.256 16373 16373 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 13:30:41.954  1132  1132 W NotifRow: cancelAppearDrawing childKey: 0|pl.maciek.chlodnik|31|null|10239 wasDrawing:false
+01-02 13:30:44.336 16373 16373 D AndroidRuntime: Shutting down VM
+01-02 13:30:46.358 16445 16445 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 13:30:46.362 16445 16445 I AndroidRuntime: Using default boot image
+01-02 13:30:46.362 16445 16445 I AndroidRuntime: Leaving lock profiling enabled
+01-02 13:30:46.467 16445 16445 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 13:30:47.663 16445 16445 D AndroidRuntime: Shutting down VM
+01-02 13:30:49.752 16496 16496 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 13:30:49.756 16496 16496 I AndroidRuntime: Using default boot image
+01-02 13:30:49.756 16496 16496 I AndroidRuntime: Leaving lock profiling enabled
+01-02 13:30:49.936 16496 16496 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 13:30:51.093 16496 16496 D AndroidRuntime: Shutting down VM
+01-02 13:30:53.166 16548 16548 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 13:30:53.169 16548 16548 I AndroidRuntime: Using default boot image
+01-02 13:30:53.169 16548 16548 I AndroidRuntime: Leaving lock profiling enabled
+01-02 13:30:53.287 16548 16548 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 13:30:54.442 16548 16548 D AndroidRuntime: Shutting down VM
+01-02 13:30:56.594 16591 16591 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 13:30:56.597 16591 16591 I AndroidRuntime: Using default boot image
+01-02 13:30:56.597 16591 16591 I AndroidRuntime: Leaving lock profiling enabled
+01-02 13:30:56.756 16591 16591 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 13:30:57.969 16591 16591 D AndroidRuntime: Shutting down VM
+01-02 13:31:00.017 16628 16628 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 13:31:00.021 16628 16628 I AndroidRuntime: Using default boot image
+01-02 13:31:00.021 16628 16628 I AndroidRuntime: Leaving lock profiling enabled
+01-02 13:31:00.138 16628 16628 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 13:31:01.273 16628 16628 D AndroidRuntime: Shutting down VM
+01-02 13:31:03.334 16664 16664 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 13:31:03.337 16664 16664 I AndroidRuntime: Using default boot image
+01-02 13:31:03.338 16664 16664 I AndroidRuntime: Leaving lock profiling enabled
+01-02 13:31:03.434 16664 16664 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 13:31:04.562 16664 16664 D AndroidRuntime: Shutting down VM
+01-02 13:31:06.624 16722 16722 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 13:31:06.628 16722 16722 I AndroidRuntime: Using default boot image
+01-02 13:31:06.628 16722 16722 I AndroidRuntime: Leaving lock profiling enabled
+01-02 13:31:06.757 16722 16722 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 13:31:07.925 16722 16722 D AndroidRuntime: Shutting down VM
+01-02 13:31:09.969 16756 16756 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 13:31:09.973 16756 16756 I AndroidRuntime: Using default boot image
+01-02 13:31:09.973 16756 16756 I AndroidRuntime: Leaving lock profiling enabled
+01-02 13:31:10.123 16756 16756 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 13:31:11.326 16756 16756 D AndroidRuntime: Shutting down VM
+01-02 13:31:13.397 16795 16795 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 13:31:13.400 16795 16795 I AndroidRuntime: Using default boot image
+01-02 13:31:13.400 16795 16795 I AndroidRuntime: Leaving lock profiling enabled
+01-02 13:31:13.532 16795 16795 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 13:31:14.682 16795 16795 D AndroidRuntime: Shutting down VM
+01-02 13:31:17.306 16848 16848 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 13:31:17.310 16848 16848 I AndroidRuntime: Using default boot image
+01-02 13:31:17.310 16848 16848 I AndroidRuntime: Leaving lock profiling enabled
+01-02 13:31:17.415 16848 16848 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 13:31:18.593 16848 16848 D AndroidRuntime: Shutting down VM
+01-02 13:31:19.769 16874 16874 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 13:31:19.773 16874 16874 I AndroidRuntime: Using default boot image
+01-02 13:31:19.773 16874 16874 I AndroidRuntime: Leaving lock profiling enabled
+01-02 13:31:19.870 16874 16874 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 13:31:21.045 16874 16874 D AndroidRuntime: Shutting down VM
+01-02 13:31:22.018  2097  2097 I adbd    : adbd service requested 'shell,v2,raw:dumpsys battery; top -b -n 1 -m 12; dumpsys activity processes | grep -E "hog|chlodnik" | head -30'
+01-02 13:31:22.553  2097  2097 I adbd    : adbd service requested 'shell,v2,raw:pm uninstall pl.maciek.chlodnik'
+01-02 13:31:22.588   655   716 I AppsFilter: interaction: PackageSetting{85a9570 com.android.microdroid.empty_payload/10212} -> PackageSetting{30b27ef pl.maciek.chlodnik/10239} BLOCKED
+01-02 13:31:22.588   655   683 I ActivityManager: Force stopping pl.maciek.chlodnik appid=10239 user=-1: deletePackageX
+01-02 13:31:22.590   655   683 I ActivityManager: Killing 14462:pl.maciek.chlodnik/u0a239 (adj 200): stop pl.maciek.chlodnik due to deletePackageX
+01-02 13:31:22.624   655  2057 V ActivityManager: Got obituary of 14462:pl.maciek.chlodnik
+01-02 13:31:22.638   655  1023 D ConnectivityService: releasing NetworkRequest [ REQUEST id=342, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10239 RequestorUid: 10239 RequestorPkg: pl.maciek.chlodnik UnderlyingNetworks: Null] ] (release request)
+01-02 13:31:22.704   655  1075 D BicService: handlePackageRemove: removing pl.maciek.chlodnik from 0
+01-02 13:31:22.727   655   716 I ActivityManager: Force stopping pl.maciek.chlodnik appid=10239 user=0: pkg removed
+01-02 13:31:22.833   655   783 V StorageManagerService: Package pl.maciek.chlodnik does not have legacy storage
+01-02 13:31:22.833   655   674 I CDM_CompanionExemptionProcessor: Removing package pl.maciek.chlodnik from exemption store.
+01-02 13:31:22.837   655  1065 I MR2ServiceImpl: PackageMonitor: onPackageRemoved for package: pl.maciek.chlodnik, userId: 0
+01-02 13:31:22.914  1314  1314 D CarrierSvcBindHelper: onPackageRemoved: pl.maciek.chlodnik
+01-02 13:31:22.923  1314  1489 I SatelliteAppTracker: onPackageRemoved : pl.maciek.chlodnik
+01-02 13:31:22.953   655  1403 I PackageRemovedReceiver: Package pl.maciek.chlodnik (UID: 10239) fully removed for user UserHandle{0}
+01-02 13:31:22.953   655  1017 W WifiService: Couldn't get PackageInfo for package:pl.maciek.chlodnik for user 0
+01-02 13:31:22.953   655  1017 D WifiService: Remove settings for package:pl.maciek.chlodnik
+01-02 13:31:22.953   655  1017 D WifiConfigManager: Remove all networks for app ApplicationInfo{835f235 pl.maciek.chlodnik}
+01-02 13:31:22.958   655  1072 D ShortcutService: removing package: pl.maciek.chlodnik userId=0
+01-02 13:31:22.961   655  4073 E HCPackageInfoUtils: NameNotFoundException for pl.maciek.chlodnik
+01-02 13:31:22.961   655  4073 E HCPackageInfoUtils: NameNotFoundException for pl.maciek.chlodnik
+01-02 13:31:22.961   655  4073 E HCPackageInfoUtils: NameNotFoundException for pl.maciek.chlodnik
+01-02 13:31:22.961   655  4073 E HCPackageInfoUtils: NameNotFoundException for pl.maciek.chlodnik
+01-02 13:31:22.961   655  4073 E HCPackageInfoUtils: NameNotFoundException for pl.maciek.chlodnik
+01-02 13:31:22.961   655  4073 E HCPackageInfoUtils: NameNotFoundException for pl.maciek.chlodnik
+01-02 13:31:22.961   655  4073 E HCPackageInfoUtils: NameNotFoundException for pl.maciek.chlodnik
+01-02 13:31:22.961   655  4073 E HCPackageInfoUtils: NameNotFoundException for pl.maciek.chlodnik
+01-02 13:31:22.962   655   755 I RollbackManager: broadcast=ACTION_PACKAGE_FULLY_REMOVED pkg=pl.maciek.chlodnik
+01-02 13:31:23.006  9002 16962 I Finsky  : [158] Asset module storage cleared for package pl.maciek.chlodnik.
+01-02 13:31:23.017   655   682 D PeripheralCustomizationController: Received ACTION_PACKAGE_REMOVED for package: pl.maciek.chlodnik for user: 0
+01-02 13:31:23.018   655   682 D LauncherAppsService: onPackageRemoved: triggering onPackageRemoved for user=UserHandle{0}, packageName=pl.maciek.chlodnik
+01-02 13:31:23.018   655   682 D LauncherAppsService: onPackageRemoved: Skipping - appId not allowed for user=UserHandle{0}, packageName=pl.maciek.chlodnik
+01-02 13:31:23.018   655   682 D LauncherAppsService: onPackageRemoved: triggering onPackageRemoved for user=UserHandle{0}, packageName=pl.maciek.chlodnik
+01-02 13:31:23.018   655   682 D LauncherAppsService: onPackageRemoved: triggering onPackageRemoved for user=UserHandle{0}, packageName=pl.maciek.chlodnik
+01-02 13:31:23.019  1132  1189 D Bubbles : BubbleData.removeBubblesWithPackageName() package=pl.maciek.chlodnik
+01-02 13:31:23.023  1781  1781 I AiAiEcho: AppFetcherImplV2 onPackageRemoved pl.maciek.chlodnik.
+01-02 13:31:23.028  7617  7617 I Finsky:background: [2] Package no longer installed: pl.maciek.chlodnik
+01-02 13:31:23.034   655  1017 I PasspointManager: No app ops listener found for pl.maciek.chlodnik
+01-02 13:31:23.034  7617  7617 I Finsky:background: [2] Package no longer installed: pl.maciek.chlodnik
+01-02 13:31:23.034   655  1017 W WifiService: Couldn't get PackageInfo for package:pl.maciek.chlodnik for user 0
+01-02 13:31:23.034   655  1017 D WifiService: Remove settings for package:pl.maciek.chlodnik
+01-02 13:31:23.034   655  1017 D WifiConfigManager: Remove all networks for app ApplicationInfo{632890 pl.maciek.chlodnik}
+01-02 13:31:23.034   655  1017 I PasspointManager: No app ops listener found for pl.maciek.chlodnik
+01-02 13:31:23.035  7617  7617 I Finsky:background: [2] Package no longer installed: pl.maciek.chlodnik
+01-02 13:31:23.046  1371  1444 D LauncherAppsCallbackImpl: onPackageRemoved triggered for packageName=pl.maciek.chlodnik, user=UserHandle{0}
+01-02 13:31:23.052  7617  7690 I Finsky:background: [59] IQ:PSL: skipping onPackageRemoved(replacing=false) for untracked package=pl.maciek.chlodnik
+01-02 13:31:23.096  1371  1444 D ModelWriter: removing items from db []. Reason: [removed because the corresponding package is removed. removedPackages=[pl.maciek.chlodnik]]
+01-02 13:31:23.121   655   655 I Telecom : CarModeTracker: Package pl.maciek.chlodnik is not tracked.: SSH.oR@AZo
+01-02 13:31:23.141   655   655 I AppSearchManagerService: Handling android.intent.action.PACKAGE_FULLY_REMOVED broadcast on package: pl.maciek.chlodnik
+01-02 13:31:23.365   655   655 I ConditionProviders: Disallowing condition provider pl.maciek.chlodnik (userSet: true)
+01-02 13:31:23.465  1131  1131 D PersistedStoragePackageUninstalledReceiver: Received android.intent.action.PACKAGE_FULLY_REMOVED for pl.maciek.chlodnik for u0
+01-02 13:31:23.520  9988 17050 I GattProducerPackageRemovedIntentOperation: Removing the gesture source devices of removed package: pl.maciek.chlodnik
+01-02 13:31:23.520  9988 17050 I GattProducerDeviceOrchestrator: Removing the devices registered by pl.maciek.chlodnik.
+01-02 13:31:23.530  9988 17047 I ProximityAuth: [RecentAppsMediator] Package removed: (user=UserHandle{0}) pl.maciek.chlodnik
+01-02 13:31:23.658  9988 17021 W RWIPackageIntentOps: Registries cleared for package: pl.maciek.chlodnik
+01-02 13:31:23.706  9988 17064 W SQLiteLog: (28) double-quoted string literal: "pl.maciek.chlodnik"
+01-02 13:31:23.780  9988 17058 I Icing   : doRemovePackageData pl.maciek.chlodnik
+01-02 13:31:24.016  9002  9002 I Finsky  : [2] Received an install/uninstall event for package pl.maciek.chlodnik
+01-02 13:31:24.063  1721 17104 D MediaProvider: Deleted 0 Android/media items belonging to pl.maciek.chlodnik on /data/user/0/com.google.android.providers.media.module/databases/external.db
+01-02 13:31:24.064  1721 17104 I FuseDaemon: Successfully deleted rows in leveldb for owner_id:  and ownerPackageIdentifier: pl.maciek.chlodnik::0
+01-02 13:31:24.077  1721 17104 D MediaGrants: Removed 0 media_grants for 0 user for [pl.maciek.chlodnik]. Reason: Package orphaned
